@@ -9,6 +9,7 @@ import { Dog, Fence, Clock, Accessibility, Mountain, Waves } from 'lucide-react'
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroGameSection from '@/components/HeroGameSection';
+import TrailCard from '@/components/TrailCard';
 
 export const metadata: Metadata = {
   title: 'Find a Dog Park Near Me - The Best NYC Dog Parks, Voted by Redditors',
@@ -17,68 +18,108 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1>Find your dog's new favorite spot in 30 seconds</h1>
-          <p className="hero-subtitle">See what 10,000+ NYC dog parents are raving about right now</p>
-          <div className="browse-hooks">
-            <span className="hook">This week's most talked-about parks</span>
-            <span className="hook">Secret spots your neighbors don't want you to know</span>
-            <span className="hook">Parks perfect for your dog's personality</span>
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section - styled to match Anima layout */}
+      <section className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-block bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              🐾 NYC&apos;s #1 dog run directory (separate small dog areas, water, shade & safety)
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Find the perfect dog run near you
+            </h1>
+            <p className="text-lg md:text-xl text-gray-600 mb-8">
+              Discover vetted NYC dog runs with separate small dog areas, water fountains, shade, seating,
+              accessibility info, and safety ratings—so you know exactly what you&apos;re walking into.
+            </p>
+            <div className="flex flex-wrap gap-4 justify-center text-sm text-gray-800">
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">🏃</span>
+                <span>{dogParks.length}+ dog runs</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">⭐</span>
+                <span>Safety-first picks</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">💧</span>
+                <span>Water & shade filters</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">♿</span>
+                <span>Accessibility-friendly spots</span>
+              </div>
+            </div>
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="/parks"
+                className="inline-flex items-center justify-center px-8 py-3 rounded-lg text-base font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+              >
+                Browse all NYC dog runs
+              </Link>
+              <HeroButtons />
+            </div>
           </div>
         </div>
       </section>
 
-      <HeroGameSection />
-
-      {/* Removed Top Parks Carousel for MVP stability */}
-      {/* <TopParksCarousel /> */}
-
-      {/* Stats Section */}
-      <div className="bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <Dog className="w-10 h-10 mx-auto text-blue-500 mb-2" />
-              <div className="text-3xl font-bold text-gray-900 mb-1">{dogParks.length}</div>
-              <p className="text-gray-600">Dog Parks</p>
+      {/* Lightweight & visual stats row (Anima-style pills) */}
+      <section className="bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="bg-white rounded-xl border border-gray-100 p-5 text-center shadow-sm">
+              <Dog className="w-8 h-8 mx-auto text-green-600 mb-2" />
+              <div className="text-2xl font-bold text-gray-900 mb-1">
+                {dogParks.length}
+              </div>
+              <p className="text-sm text-gray-600">Dog runs tracked</p>
             </div>
-            <div className="text-center">
-              <Fence className="w-10 h-10 mx-auto text-green-500 mb-2" />
-              <div className="text-3xl font-bold text-gray-900 mb-1">
+            <div className="bg-white rounded-xl border border-gray-100 p-5 text-center shadow-sm">
+              <Fence className="w-8 h-8 mx-auto text-blue-600 mb-2" />
+              <div className="text-2xl font-bold text-gray-900 mb-1">
                 {dogParks.filter(park => park.features.separateAreas).length}
               </div>
-              <p className="text-gray-600">Separate Areas</p>
+              <p className="text-sm text-gray-600">Separate small dog areas</p>
             </div>
-            <div className="text-center">
-              <Clock className="w-10 h-10 mx-auto text-purple-500 mb-2" />
-              <div className="text-3xl font-bold text-gray-900 mb-1">
+            <div className="bg-white rounded-xl border border-gray-100 p-5 text-center shadow-sm">
+              <Clock className="w-8 h-8 mx-auto text-purple-600 mb-2" />
+              <div className="text-2xl font-bold text-gray-900 mb-1">
                 {dogParks.filter(park => park.hours.extendedHours).length}
               </div>
-              <p className="text-gray-600">Extended Hours</p>
+              <p className="text-sm text-gray-600">Extended / late-night hours</p>
             </div>
-            <div className="text-center">
-              <Accessibility className="w-10 h-10 mx-auto text-orange-500 mb-2" />
-              <div className="text-3xl font-bold text-gray-900 mb-1">
+            <div className="bg-white rounded-xl border border-gray-100 p-5 text-center shadow-sm">
+              <Accessibility className="w-8 h-8 mx-auto text-orange-500 mb-2" />
+              <div className="text-2xl font-bold text-gray-900 mb-1">
                 {dogParks.filter(park => park.accessibility.wheelchairAccessible).length}
               </div>
-              <p className="text-gray-600">Accessible</p>
+              <p className="text-sm text-gray-600">Wheelchair-accessible entries</p>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Featured Parks Grid */}
-      <div id="directory" className="bg-slate-50">
+      {/* Hero game / quiz section (kept, but visually below hero like Anima content blocks) */}
+      <section className="bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <HeroGameSection />
+        </div>
+      </section>
+
+      {/* Featured Parks Grid styled like Anima directory section */}
+      <section id="directory" className="bg-gray-50 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 max-w-2xl mx-auto">
+            <div className="inline-block bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold mb-4 uppercase tracking-wide">
+              This week&apos;s favorites
+            </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              This Week&apos;s Favorites
+              Where NYC dog parents are actually going
             </h2>
-            <p className="text-xl text-gray-600">
-              Parks other dog parents can&apos;t stop talking about (see why everyone&apos;s obsessed)
+            <p className="text-lg text-gray-600">
+              A rotating set of dog runs with strong safety scores, separate small dog areas,
+              and real-world amenities like shade, seating, and water.
             </p>
           </div>
 
@@ -89,77 +130,83 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Link href="/parks" className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-              See This Week&apos;s Most Popular Spots
+            <Link
+              href="/parks"
+              className="inline-flex items-center justify-center bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            >
+              See all NYC dog runs
             </Link>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Paws on the Path Section */}
-      <div className="py-16">
+      {/* Trails & swimming are kept but visually simplified to feel like Anima sub-sections */}
+      <section className="bg-white border-t border-gray-100 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-3">
               <Mountain className="w-8 h-8 text-green-600" />
               Paws on the Path
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-gray-600">
               Explore the best dog-friendly hiking and walking trails in and around NYC.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {dogFriendlyTrails.map((trail) => (
-              <div key={trail.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                <div className="h-40 w-full bg-gray-200 flex items-center justify-center">
-                  <span className="text-gray-500">Image</span>
-                </div>
-                <div className="p-4">
-                  <div className="text-sm font-semibold text-blue-600">{trail.location.area}</div>
-                  <h3 className="text-lg font-semibold text-gray-900 mt-1">{trail.name}</h3>
-                  <p className="text-gray-600 text-sm mt-2">{trail.length} · {trail.difficulty}</p>
-                  <Link href={`/trails/${trail.slug}`} className="text-blue-600 hover:text-blue-700 font-semibold mt-4 inline-block">
-                    Explore Trail &rarr;
-                  </Link>
-                </div>
-              </div>
+              <TrailCard key={trail.id} trail={trail} />
             ))}
           </div>
           
           <div className="text-center mt-12">
-            <Link href="/trails" className="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
-              View All Trails
+            <Link
+              href="/trails"
+              className="inline-flex items-center justify-center bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+            >
+              View all trails
             </Link>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Doggie Paddles Section */}
-      <div className="bg-slate-50 py-16">
+      <section className="bg-gray-50 border-t border-gray-100 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-3">
               <Waves className="w-8 h-8 text-blue-600" />
               Doggie Paddles
             </h2>
-            <p className="text-xl text-gray-600">
-              Discover NYC&#39;s top dog-friendly swimming spots.
+            <p className="text-lg text-gray-600">
+              Discover NYC&apos;s top dog-friendly swimming spots.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {dogSwimmingSpots.map((spot) => (
-              <div key={spot.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+              <div
+                key={spot.id}
+                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
+              >
                 <div className="h-40 w-full bg-blue-200 flex items-center justify-center">
                   <span className="text-blue-500">Image</span>
                 </div>
                 <div className="p-4">
-                  <div className="text-sm font-semibold text-blue-600">{spot.location.area}</div>
-                  <h3 className="text-lg font-semibold text-gray-900 mt-1">{spot.name}</h3>
-                  <p className="text-gray-600 text-sm mt-2">{spot.type} · <span className="font-medium">{spot.water_quality}</span></p>
-                  <Link href={`/swimming/${spot.slug}`} className="text-blue-600 hover:text-blue-700 font-semibold mt-4 inline-block">
-                    Learn More &rarr;
+                  <div className="text-sm font-semibold text-blue-600">
+                    {spot.location.area}
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-900 mt-1">
+                    {spot.name}
+                  </h3>
+                  <p className="text-gray-600 text-sm mt-2">
+                    {spot.type} ·{' '}
+                    <span className="font-medium">{spot.water_quality}</span>
+                  </p>
+                  <Link
+                    href={`/swimming/${spot.slug}`}
+                    className="text-blue-600 hover:text-blue-700 font-semibold mt-4 inline-block"
+                  >
+                    Learn more &rarr;
                   </Link>
                 </div>
               </div>
@@ -167,29 +214,31 @@ export default function Home() {
           </div>
           
           <div className="text-center mt-12">
-            <Link href="/swimming" className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-              View All Swimming Spots
+            <Link
+              href="/swimming"
+              className="inline-flex items-center justify-center bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            >
+              View all swimming spots
             </Link>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* CTA Section */}
-      <div className="bg-gray-900 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">
-            Find Your Spot in 30 Seconds
-          </h2>
-          <p className="text-xl text-gray-300 mb-8">
-            Join 10,000+ dog parents who discovered their go-to parks here (see what you&apos;ve been missing)
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <HeroButtons />
+      {/* About / trust section at the bottom */}
+      <section className="bg-gray-900 text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-4">
+              Built from real NYC dog park research
+            </h2>
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+              DogRunNearMe is powered by web scraping, manual vetting, and dog parent feedback
+              to spotlight runs with safe separation, real amenities, and clear expectations.
+            </p>
           </div>
+          <AboutSection />
         </div>
-      </div>
-
-      <AboutSection />
+      </section>
     </div>
   );
 }

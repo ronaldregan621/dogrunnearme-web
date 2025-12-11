@@ -7,9 +7,9 @@ export default function HeroGameSection() {
   const reqRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const canvasEl = canvasRef.current as HTMLCanvasElement | null;
+    if (!canvasEl) return;
+    const ctx = canvasEl.getContext('2d');
     if (!ctx) return;
 
     const scoreElement = document.getElementById('score');
@@ -31,9 +31,17 @@ export default function HeroGameSection() {
       grounded: true,
     };
 
-    let balls: Array<{ x: number; y: number; radius: number; speed: number }> = [];
+    type Ball = { x: number; y: number; radius: number; speed: number };
+    type Log = { x: number; y: number; width: number; height: number; speed: number };
+
+    let balls: Ball[] = [];
+    let logs: Log[] = [];
     let ballSpawnTimer = 0;
+    let logSpawnTimer = 0;
     const groundY = 240;
+
+    // Show a starter doghouse for a short time
+    let doghouseTimer = 300; // frames
 
     dog.y = groundY - dog.height;
     if (highScoreElement) highScoreElement.textContent = String(highScore);
@@ -58,7 +66,7 @@ export default function HeroGameSection() {
       ctx.fillRect(dog.x - 15, dog.y + 10, 20, 8);
     }
 
-    function drawBall(ball: { x: number; y: number; radius: number }) {
+    function drawBall(ball: Ball) {
       if (!ctx) return;
       ctx.fillStyle = '#FF6B6B';
       ctx.beginPath();
@@ -70,16 +78,84 @@ export default function HeroGameSection() {
       ctx.fill();
     }
 
+    function drawLog(log: Log) {
+      if (!ctx) return;
+      // Log base
+      ctx.fillStyle = '#8B5A2B';
+      ctx.fillRect(log.x, log.y, log.width, log.height);
+      // Bark texture lines
+      ctx.fillStyle = '#6B4423';
+      for (let i = 0; i < log.width; i += 8) {
+        ctx.fillRect(log.x + i, log.y + 4, 2, log.height - 8);
+      }
+      // Rounded ends
+      ctx.fillStyle = '#A0522D';
+      ctx.beginPath();
+      ctx.arc(log.x, log.y + log.height / 2, log.height / 2, Math.PI / 2, Math.PI * 1.5);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(log.x + log.width, log.y + log.height / 2, log.height / 2, -Math.PI / 2, Math.PI / 2);
+      ctx.fill();
+    }
+
+    function drawDoghouse() {
+      if (!ctx || doghouseTimer <= 0) return;
+      const x = 20;
+      const y = groundY - 70;
+      const w = 80;
+      const h = 60;
+      // House body
+      ctx.fillStyle = '#D2691E';
+      ctx.fillRect(x, y, w, h);
+      // Roof
+      ctx.fillStyle = '#8B0000';
+      ctx.beginPath();
+      ctx.moveTo(x - 10, y);
+      ctx.lineTo(x + w / 2, y - 30);
+      ctx.lineTo(x + w + 10, y);
+      ctx.closePath();
+      ctx.fill();
+      // Door
+      ctx.fillStyle = '#3B2F2F';
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + h, 16, Math.PI, 0);
+      ctx.fill();
+      // Name plaque
+      ctx.fillStyle = '#FFF8DC';
+      ctx.fillRect(x + 10, y + 8, w - 20, 16);
+      ctx.fillStyle = '#000';
+      ctx.font = 'bold 12px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('Fernando', x + w / 2, y + 20);
+    }
+
     function drawGround() {
-      if (!ctx || !canvas) return;
+      if (!ctx || !canvasEl) return;
       ctx.fillStyle = '#228B22';
-      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+      ctx.fillRect(0, groundY, canvasEl.width, canvasEl.height - groundY);
       ctx.fillStyle = '#32CD32';
-      for (let i = 0; canvas && i < canvas.width; i += 20) {
+      for (let i = 0; canvasEl && i < canvasEl.width; i += 20) {
         ctx.fillRect(i, groundY, 2, 10);
         ctx.fillRect(i + 7, groundY, 2, 8);
         ctx.fillRect(i + 14, groundY, 2, 12);
       }
+    }
+
+    function resetGame() {
+      score = 0;
+      gameSpeed = 2;
+      dog.velocityY = 0;
+      dog.jumping = false;
+      dog.grounded = true;
+      balls = [];
+      logs = [];
+      ballSpawnTimer = 0;
+      logSpawnTimer = 0;
+      doghouseTimer = 300;
+      if (scoreElement) scoreElement.textContent = '0';
+      if (gameStatusElement) gameStatusElement.textContent = '';
+      gameRunning = true;
+      reqRef.current = requestAnimationFrame(loop);
     }
 
     function updateDog() {
@@ -105,10 +181,22 @@ export default function HeroGameSection() {
 
     function spawnBall() {
       balls.push({
-        x: canvas.width,
-        y: Math.random() * 100 + 150,
+        x: canvasEl.width,
+        y: Math.random() * 100 + 120,
         radius: 12,
         speed: gameSpeed + Math.random() * 2,
+      });
+    }
+
+    function spawnLog() {
+      const height = Math.random() * 15 + 20; // 20-35
+      const width = Math.random() * 30 + 40; // 40-70
+      logs.push({
+        x: canvasEl.width,
+        y: groundY - height,
+        width,
+        height,
+        speed: gameSpeed + 1.2,
       });
     }
 
@@ -139,44 +227,83 @@ export default function HeroGameSection() {
       }
     }
 
+    function updateLogs() {
+      for (let i = logs.length - 1; i >= 0; i--) {
+        logs[i].x -= logs[i].speed;
+        // Collision AABB
+        const overlapX = dog.x < logs[i].x + logs[i].width && dog.x + dog.width > logs[i].x;
+        const overlapY = dog.y < logs[i].y + logs[i].height && dog.y + dog.height > logs[i].y;
+        if (overlapX && overlapY) {
+          gameRunning = false;
+          if (gameStatusElement) gameStatusElement.textContent = 'Game Over — Press SPACE to restart';
+          return;
+        }
+        if (logs[i].x + logs[i].width < 0) {
+          logs.splice(i, 1);
+        }
+      }
+    }
+
     const loop = () => {
-      if (!ctx || !canvas) return;
+      if (!ctx || !canvasEl) return;
+      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+      drawGround();
+      drawDoghouse();
+      updateDog();
       if (gameRunning) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        drawGround();
-        updateDog();
+        updateLogs();
         updateBalls();
         ballSpawnTimer++;
-        if (ballSpawnTimer > 120 - score * 2) {
+        logSpawnTimer++;
+        if (ballSpawnTimer > Math.max(60, 120 - score * 2)) {
           spawnBall();
           ballSpawnTimer = 0;
         }
+        if (logSpawnTimer > Math.max(80, 150 - score * 2)) {
+          spawnLog();
+          logSpawnTimer = 0;
+        }
         drawDog();
+        logs.forEach(drawLog);
         balls.forEach(drawBall);
+        doghouseTimer = Math.max(0, doghouseTimer - 1);
         reqRef.current = requestAnimationFrame(loop);
+      } else {
+        // Draw current state even when stopped
+        drawDog();
+        logs.forEach(drawLog);
+        balls.forEach(drawBall);
       }
     };
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.code === 'Space') {
         e.preventDefault();
-        jump();
+        if (!gameRunning) {
+          resetGame();
+        } else {
+          jump();
+        }
       }
     }
 
     function handleTouchStart(e: TouchEvent) {
       e.preventDefault();
-      jump();
+      if (!gameRunning) {
+        resetGame();
+      } else {
+        jump();
+      }
     }
 
-    document.addEventListener('keydown', handleKeyDown);
-    if (canvas) canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
-
+        document.addEventListener('keydown', handleKeyDown);
+    canvasEl!.addEventListener('touchstart', handleTouchStart, { passive: false });
+ 
     function handleVisibility() {
       if (document.hidden) {
         gameRunning = false;
       } else {
-        if (!gameRunning) {
+        if (!gameRunning && (!gameStatusElement || gameStatusElement.textContent === '')) {
           gameRunning = true;
           reqRef.current = requestAnimationFrame(loop);
         }
@@ -190,9 +317,7 @@ export default function HeroGameSection() {
     return () => {
       if (reqRef.current) cancelAnimationFrame(reqRef.current);
       document.removeEventListener('keydown', handleKeyDown);
-      if (canvas) {
-        canvas.removeEventListener('touchstart', handleTouchStart);
-      }
+      canvasEl!.removeEventListener('touchstart', handleTouchStart);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
@@ -203,8 +328,8 @@ export default function HeroGameSection() {
         <h1 className="hero-title" style={{ fontSize: '2rem' }}>NYC&apos;s Ultimate Dog Park Directory</h1>
         <p className="hero-subtitle">Discover the perfect park for you and your furry friend across all five boroughs</p>
         <div className="game-container" style={{ maxWidth: 600, padding: 24 }}>
-          <h2 className="game-title">🐕 Catch the Ball! 🎾</h2>
-          <p className="game-instructions">Press SPACEBAR to make your dog jump and catch the balls!</p>
+          <h2 className="game-title">🐕 Jump to Catch the Ball — Avoid the Logs! 🎾</h2>
+          <p className="game-instructions">Press SPACEBAR or tap to jump. Catch balls for points. Hitting a log ends the game. A special shoutout to Fernando&apos;s Doghouse!</p>
           <canvas ref={canvasRef} id="gameCanvas" width={520} height={260} />
           <div className="score-container">
             <div className="score">Score: <span id="score">0</span></div>
