@@ -3,6 +3,23 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Westchester directory palette: warm green and sunny yellow on white */
+  --wc-green: #2f7d45;
+  --wc-green-dark: #1e5a30;
+  --wc-green-soft: #eaf5ec;
+  --wc-sun: #f5c13d;
+  --wc-sun-soft: #fff7dc;
+  --wc-ink: #1d2a21;
+  --wc-body: #3a4a3f;
+  --wc-muted: #5d6b61;
+  --wc-line: #d9e6dc;
+}
+
+.font-display {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 @theme inline {

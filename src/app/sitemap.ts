@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { dogParks } from '@/data/dogParks';
+import { allRuns, towns } from '@/lib/westchester';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.dogrunnearme.com';
@@ -20,5 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date().toISOString(),
   }));
 
-  return [...staticRoutes, ...parkRoutes];
+  const westchesterRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/westchester`, changeFrequency: 'weekly', priority: 0.9 },
+    ...towns.map((t) => ({ url: `${baseUrl}/westchester/${t.slug}`, changeFrequency: 'weekly' as const, priority: 0.7 })),
+    ...allRuns.map((r) => ({ url: `${baseUrl}${r.path}`, changeFrequency: 'weekly' as const, priority: 0.8, lastModified: r.verified_date })),
+  ];
+
+  return [...staticRoutes, ...parkRoutes, ...westchesterRoutes];
 } 

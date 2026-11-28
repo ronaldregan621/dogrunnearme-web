@@ -3,8 +3,13 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ParkPhotoGallery from '@/components/ParkPhotoGallery';
 
 type PageParams = { slug: string };
+
+export function generateStaticParams(): PageParams[] {
+  return dogParks.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
   const { slug } = await params;
@@ -60,6 +65,8 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
           className="w-full rounded-lg mb-4"
         />
 
+        <ParkPhotoGallery photoKey={park.slug} placeName={`${park.name} in ${park.location.borough}`} />
+
         <div className="mb-8">
           <a
             href={`https://maps.google.com/maps?q=${encodeURIComponent(`${park.name}, ${park.location.address}`)}`}
@@ -68,7 +75,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
             aria-label={`Directions to ${park.name}`}
             className="inline-block border border-gray-300 text-gray-800 px-4 py-2 rounded hover:bg-gray-50 transition-colors"
           >
-            📍 Directions
+            Directions
           </a>
         </div>
 

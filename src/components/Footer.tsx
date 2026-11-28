@@ -9,6 +9,7 @@ export default function Footer() {
             <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Navigation</h3>
             <ul className="mt-4 space-y-4">
               <li><Link href="/" className="text-base text-gray-300 hover:text-white">Home</Link></li>
+              <li><Link href="/westchester" className="text-base text-gray-300 hover:text-white">Westchester Dog Runs</Link></li>
               <li><Link href="/parks" className="text-base text-gray-300 hover:text-white">All Parks</Link></li>
               <li><Link href="/trails" className="text-base text-gray-300 hover:text-white">Trails</Link></li>
               <li><Link href="/swimming" className="text-base text-gray-300 hover:text-white">Swimming</Link></li>

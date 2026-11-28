@@ -2,6 +2,7 @@ import { dogParks } from '@/data/dogParks';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import ParkPhotoGallery from '@/components/ParkPhotoGallery';
 
 const prospectPark = dogParks.find(p => p.slug === 'prospect-park-dog-run');
 
@@ -45,6 +46,8 @@ export default function ProspectParkDogBeachPage() {
         <p className="text-gray-600 mb-6">
           Off-leash dog-friendly water access located within Prospect Park, Brooklyn.
         </p>
+
+        <ParkPhotoGallery photoKey="prospect-park-dog-beach" placeName="Prospect Park Dog Beach in Brooklyn" />
 
         <Image
           src={staticMapUrl}

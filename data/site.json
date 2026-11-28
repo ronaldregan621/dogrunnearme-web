@@ -1,0 +1,5 @@
+{
+  "name": "DogRunNearMe",
+  "base_url": "https://www.dogrunnearme.com",
+  "formspree_endpoint": "FORMSPREE_ENDPOINT_HERE"
+}
