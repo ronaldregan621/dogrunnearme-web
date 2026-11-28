@@ -144,3 +144,29 @@ Also checked: `/dog-runs/larchmont/larchmont-dog-beach-unverified` shows "Not co
 3. Ratings: should ratings be held back for every run until someone checks them in Google Maps (the data methodology says to "recheck in Google Maps before public badges")? Or is my current rule fine (show unless rating_notes say to confirm)?
 4. Playland counts as open for "nearest" results while its status is `seasonal_currently_open`. Its notes say off leash use on the sand is not confirmed. Should it stay in nearest results?
 5. May I fix the pre existing dashes and emoji in the NYC pages (homepage line 34, /dog-rules, the game title) in M5? It is copy only, with no URL changes.
+
+## Fix pass
+
+Done after the architect review of M1. Only the listed items were changed.
+
+### Changes
+
+1. `data/westchester/towns.json`: lat, lng and coord_source for all 34 towns now come from the architect's `town_coords_census.json` (US Census Bureau 2024 Gazetteer internal points). All 34 slugs matched, with none missing and none extra. Every other town field (name, slug, has_runs) is unchanged. The top level `source_note` was rewritten to say the coordinates are Census Gazetteer internal points, since the old note said they were unverified Wikipedia values. This closes known gap 1.
+2. `src/components/HeroGameSection.tsx`: added `if (!canvasEl) return;` at the top of `spawnBall` and `spawnLog`. This is the same guard the file already uses in its draw functions. `canvasEl` is never null at that point (the effect returns early if it is), so game behavior does not change.
+3. Architect answers recorded. Current behavior is kept for all of them: Larchmont keeps its page with the leash notice (27 run pages); hyphens inside official names stay; Google ratings stay hidden when rating_notes say to confirm first; Playland stays in nearest results only while seasonal and open, with its Seasonal badge; the NYC dash cleanup waits for M5.
+
+### Done tests
+
+| Test | Result | Pass or fail |
+| --- | --- | --- |
+| `npx tsc --noEmit` | No output, exit 0. The two HeroGameSection errors (lines 184 and 195) are gone. The whole project is clean. | Pass |
+| `npm run build` | Compiled. 109 of 109 static pages generated. | Pass |
+| Run pages | 27 HTML files under `.next/server/app/dog-runs/` | Pass |
+| Town pages | 34 HTML files under `.next/server/app/westchester/` | Pass |
+| Scarsdale nearest (no runs) | Paws Place Dog Park at Ward Acres about 2.6 miles, Battle Hill Park Dog Park about 2.6 miles, Ardsley Dog Park about 3.1 miles, Bark Dog Park about 3.3 miles, Harrison Dog Park about 3.8 miles. No closed, uncertain or Larchmont entries. | Pass |
+| Tarrytown nearest (no runs) | Kingsland Point Park Dog Park about 1.6 miles, Elmsford Dog Park about 2.8 miles, East Rumbrook Dog Park about 3.0 miles, Ardsley Dog Park about 3.9 miles, Battle Hill Park Dog Park about 4.9 miles. No closed, uncertain or Larchmont entries. | Pass |
+| `src/data/park-photos.json` | The prebuild rewrote it, so it was restored with `git checkout -- src/data/park-photos.json`. | Pass |
+
+### Remaining gaps
+
+The rest of the known gaps above (2 to 8) are unchanged and belong to later milestones.

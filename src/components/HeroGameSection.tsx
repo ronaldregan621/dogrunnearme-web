@@ -180,6 +180,7 @@ export default function HeroGameSection() {
     }
 
     function spawnBall() {
+      if (!canvasEl) return;
       balls.push({
         x: canvasEl.width,
         y: Math.random() * 100 + 120,
@@ -189,6 +190,7 @@ export default function HeroGameSection() {
     }
 
     function spawnLog() {
+      if (!canvasEl) return;
       const height = Math.random() * 15 + 20; // 20-35
       const width = Math.random() * 30 + 40; // 40-70
       logs.push({
