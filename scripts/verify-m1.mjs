@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, '.next', 'server', 'app');
 const runsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/westchester/westchester_dog_runs.json'), 'utf8'));
 const townsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/westchester/towns.json'), 'utf8'));

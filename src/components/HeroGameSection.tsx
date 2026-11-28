@@ -327,7 +327,7 @@ export default function HeroGameSection() {
   return (
     <section className="hero-game-section" style={{ padding: '40px 16px', marginBottom: 24 }}>
       <div className="hero-content">
-        <h1 className="hero-title" style={{ fontSize: '2rem' }}>NYC&apos;s Ultimate Dog Park Directory</h1>
+        <h2 className="hero-title" style={{ fontSize: '2rem' }}>NYC&apos;s Ultimate Dog Park Directory</h2>
         <p className="hero-subtitle">Discover the perfect park for you and your furry friend across all five boroughs</p>
         <div className="game-container" style={{ maxWidth: 600, padding: 24 }}>
           <h2 className="game-title">🐕 Jump to Catch the Ball — Avoid the Logs! 🎾</h2>

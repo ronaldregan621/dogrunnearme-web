@@ -7,13 +7,19 @@ import {
   formatDate,
   listedRuns,
   marketVerifiedDate,
+  nearMePoints,
   runsInTown,
+  toMapRun,
   townPath,
   towns,
 } from '@/lib/westchester';
+import { searchAliases, searchTowns, searchZips } from '@/lib/searchData';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import RunCard from '@/components/westchester/RunCard';
 import RunIllustration from '@/components/westchester/RunIllustration';
+import TownSearch from '@/components/westchester/TownSearch';
+import NearMe from '@/components/westchester/NearMe';
+import WestchesterExplorer from '@/components/westchester/WestchesterExplorer';
 
 const counts = countsByStatus(listedRuns);
 const listedTownNames = Array.from(new Set(listedRuns.map((r) => r.town)));
@@ -55,21 +61,29 @@ export default function WestchesterHubPage() {
           <RunIllustration className="h-48 w-full rounded-2xl md:h-56" />
         </header>
 
+        <section aria-labelledby="find-heading" className="mt-8 rounded-2xl border border-[var(--wc-line)] p-5 sm:p-6">
+          <h2 id="find-heading" className="text-lg font-semibold text-[var(--wc-ink)]">
+            Find the dog run closest to you
+          </h2>
+          <div className="mt-3 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
+            <TownSearch towns={searchTowns} zips={searchZips} aliases={searchAliases} />
+            <NearMe runs={nearMePoints()} />
+          </div>
+        </section>
+
         <section aria-labelledby="open-heading" className="mt-12">
           <h2 id="open-heading" className="font-display text-2xl text-[var(--wc-ink)] sm:text-3xl">
-            Open dog runs in Westchester
+            Dog park map: open dog runs in Westchester
           </h2>
           <p className="mt-2 text-[var(--wc-body)]">
             Many runs need a permit or a dog license, and some are open to residents only, so check the permit line before
             you drive over.
           </p>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {openNow.map((r) => (
-              <li key={r.id}>
-                <RunCard run={r} />
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6">
+            <WestchesterExplorer
+              items={openNow.map((r) => ({ run: toMapRun(r), card: <RunCard run={r} /> }))}
+            />
+          </div>
         </section>
 
         {closed.length > 0 ? (

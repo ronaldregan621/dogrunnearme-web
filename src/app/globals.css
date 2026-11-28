@@ -22,6 +22,25 @@
   letter-spacing: -0.01em;
 }
 
+/* Map pins for the Westchester map (Leaflet divIcon) */
+.wc-pin {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--wc-green);
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.wc-pin-seasonal {
+  background: var(--wc-sun);
+}
+.leaflet-marker-icon:focus-visible .wc-pin,
+.leaflet-marker-icon:hover .wc-pin {
+  outline: 3px solid var(--wc-green-dark);
+  outline-offset: 2px;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

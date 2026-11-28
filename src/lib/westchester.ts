@@ -4,6 +4,8 @@
 
 import runsFile from '../../data/westchester/westchester_dog_runs.json';
 import townsFile from '../../data/westchester/towns.json';
+import { formatMiles, haversineMiles } from './geo';
+import { classifyAll, type FeatureState, type FilterKey } from './filters';
 
 export type RunStatus = 'open' | 'closed' | 'seasonal_currently_open' | 'uncertain';
 export type RunType =
@@ -193,23 +195,7 @@ export function countsByStatus(runs: WestchesterRun[]): Record<RunStatus, number
 
 // ---------- Distance ----------
 
-const EARTH_RADIUS_MILES = 3958.8;
-
-/** Straight line (great circle) distance in miles. */
-export function haversineMiles(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const toRad = (d: number) => (d * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return 2 * EARTH_RADIUS_MILES * Math.asin(Math.sqrt(a));
-}
-
-export function formatMiles(miles: number): string {
-  if (miles < 0.1) return 'less than 0.1 miles';
-  const rounded = Math.round(miles * 10) / 10;
-  return rounded === 1 ? 'about 1 mile' : `about ${rounded.toFixed(1)} miles`;
-}
+export { haversineMiles, formatMiles };
 
 export interface RunWithDistance {
   run: RunWithSlugs;
@@ -400,6 +386,42 @@ export function osmEmbedUrl(lat: number, lng: number): string {
   const dLng = 0.009;
   const bbox = [lng - dLng, lat - dLat, lng + dLng, lat + dLat].map((n) => n.toFixed(5)).join('%2C');
   return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`;
+}
+
+// ---------- Slim records for client components (map, filters, near me) ----------
+
+export interface MapRun {
+  id: string;
+  name: string;
+  town: string;
+  path: string;
+  lat: number;
+  lng: number;
+  status: RunStatus;
+  statusText: string;
+  typeText: string;
+  features: Record<FilterKey, FeatureState>;
+}
+
+export function toMapRun(run: RunWithSlugs): MapRun {
+  const season = seasonText(run);
+  return {
+    id: run.id,
+    name: run.name,
+    town: run.town,
+    path: run.path,
+    lat: run.latitude,
+    lng: run.longitude,
+    status: run.status,
+    statusText: season ? `${statusLabel(run.status)}: ${season}` : statusLabel(run.status),
+    typeText: typeLabel(run.type),
+    features: classifyAll(run),
+  };
+}
+
+/** Points for "Near me": only runs that can be recommended now (never closed or uncertain). */
+export function nearMePoints(): MapRun[] {
+  return recommendableRuns.map(toMapRun);
 }
 
 export function osmLinkUrl(lat: number, lng: number): string {

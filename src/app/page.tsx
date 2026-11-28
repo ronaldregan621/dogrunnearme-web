@@ -3,68 +3,128 @@ import { dogFriendlyTrails } from '@/data/dogFriendlyTrails';
 import { dogSwimmingSpots } from '@/data/dogSwimmingSpots';
 import ParkCard from '@/components/ParkCard';
 // import TopParksCarousel from '@/components/TopParksCarousel';
-import HeroButtons from '@/components/HeroButtons';
 import AboutSection from '@/components/AboutSection';
 import { Dog, Fence, Clock, Accessibility, Mountain, Waves } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroGameSection from '@/components/HeroGameSection';
 import TrailCard from '@/components/TrailCard';
+import TownSearch from '@/components/westchester/TownSearch';
+import NearMe from '@/components/westchester/NearMe';
+import RunCard from '@/components/westchester/RunCard';
+import RunIllustration from '@/components/westchester/RunIllustration';
+import { formatDate, listedRuns, marketVerifiedDate, nearMePoints, recommendableRuns, showableRating, towns } from '@/lib/westchester';
+import { searchAliases, searchTowns, searchZips } from '@/lib/searchData';
 
 export const metadata: Metadata = {
-  title: 'Find a Dog Park Near Me - The Best NYC Dog Parks, Voted by Redditors',
-  description: "Looking for a dog park near me in NYC? Discover the best off-leash areas with our complete guide, featuring safety reviews, photos, and community insights. Because dog runs beat dog parks every time.",
+  title: { absolute: 'Dog Runs Near Me in Westchester and NYC | DogRunNearMe' },
+  description:
+    'Find a dog run near you in Westchester County or New York City. Search by town or ZIP, see hours, permit costs, small dog areas and directions for each run.',
 };
 
+// Featured: open runs with a dog park specific Google rating, most reviewed first.
+const featured = recommendableRuns
+  .filter((r) => showableRating(r))
+  .sort((a, b) => (b.google_review_count ?? 0) - (a.google_review_count ?? 0))
+  .slice(0, 6);
+
+const NYC_BOROUGHS = [
+  { slug: 'manhattan', name: 'Manhattan' },
+  { slug: 'brooklyn', name: 'Brooklyn' },
+  { slug: 'queens', name: 'Queens' },
+  { slug: 'bronx', name: 'Bronx' },
+  { slug: 'staten-island', name: 'Staten Island' },
+];
+
 export default function Home() {
+  const listedTownCount = new Set(listedRuns.map((r) => r.town)).size;
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero Section - styled to match Anima layout */}
-      <section className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-block bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
-              🐾 NYC&apos;s #1 dog run directory (separate small dog areas, water, shade & safety)
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Find the perfect dog run near you
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 mb-8">
-              Discover vetted NYC dog runs with separate small dog areas, water fountains, shade, seating,
-              accessibility info, and safety ratings—so you know exactly what you&apos;re walking into.
+      {/* Hero: search by town or ZIP, and Near me */}
+      <section className="border-b border-[var(--wc-line)] bg-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr] lg:px-8 lg:py-20">
+          <div>
+            <p className="inline-block rounded-full bg-[var(--wc-sun-soft)] px-4 py-1.5 text-sm font-semibold text-[#7a5600]">
+              Westchester County and New York City
             </p>
-            <div className="flex flex-wrap gap-4 justify-center text-sm text-gray-800">
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">🏃</span>
-                <span>{dogParks.length}+ dog runs</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">⭐</span>
-                <span>Safety-first picks</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">💧</span>
-                <span>Water & shade filters</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">♿</span>
-                <span>Accessibility-friendly spots</span>
-              </div>
+            <h1 className="font-display mt-4 text-4xl leading-tight text-[var(--wc-ink)] sm:text-5xl">
+              Find dog runs near me, with hours and permit rules
+            </h1>
+            <p className="mt-4 text-lg text-[var(--wc-body)]">
+              We list {listedRuns.length} dog runs and dog parks in {listedTownCount} Westchester towns, plus our New York City
+              favorites. Each listing shows the hours, permit cost and small dog area as the town or park publishes them.
+            </p>
+            <div className="mt-8 space-y-4">
+              <TownSearch towns={searchTowns} zips={searchZips} aliases={searchAliases} />
+              <NearMe runs={nearMePoints()} />
             </div>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/parks"
-                className="inline-flex items-center justify-center px-8 py-3 rounded-lg text-base font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
-              >
-                Browse all NYC dog runs
-              </Link>
-              <HeroButtons />
-            </div>
+          </div>
+          <RunIllustration className="hidden h-72 w-full rounded-3xl md:block" />
+        </div>
+      </section>
+
+      {/* Featured Westchester runs */}
+      <section aria-labelledby="featured-heading" className="bg-[var(--wc-green-soft)]/50">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <h2 id="featured-heading" className="font-display text-3xl text-[var(--wc-ink)]">
+              Popular dog runs in Westchester
+            </h2>
+            <p className="mt-2 text-[var(--wc-body)]">
+              The open Westchester runs with the most Google reviews for the dog park itself, as of{' '}
+              {formatDate(marketVerifiedDate)}.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((r) => (
+              <li key={r.id}>
+                <RunCard run={r} />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link
+              href="/westchester"
+              className="inline-flex min-h-12 items-center rounded-xl bg-[var(--wc-green)] px-6 font-semibold text-white transition hover:bg-[var(--wc-green-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green-dark)]"
+            >
+              See the Westchester map and all {listedRuns.length} runs
+            </Link>
+            <span className="text-sm text-[var(--wc-muted)]">{towns.length} town pages, including nearest runs for towns without one</span>
           </div>
         </div>
       </section>
 
-      {/* Lightweight & visual stats row (Anima-style pills) */}
+      {/* NYC link */}
+      <section aria-labelledby="nyc-heading" className="border-t border-gray-100 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+          <h2 id="nyc-heading" className="font-display text-3xl text-[var(--wc-ink)]">
+            Dog parks in New York City
+          </h2>
+          <p className="mt-2 max-w-2xl text-[var(--wc-body)]">
+            Our NYC guide covers {dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island,
+            with hours and amenities for each one.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              href="/parks"
+              className="inline-flex min-h-11 items-center rounded-full bg-[var(--wc-ink)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--wc-green-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green-dark)]"
+            >
+              All NYC dog parks
+            </Link>
+            {NYC_BOROUGHS.map((b) => (
+              <Link
+                key={b.slug}
+                href={`/nyc/${b.slug}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-[var(--wc-line)] px-4 text-sm text-[var(--wc-ink)] transition hover:border-[var(--wc-green)] hover:bg-[var(--wc-green-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green)]"
+              >
+                Dog parks in {b.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NYC stats row */}
       <section className="bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
