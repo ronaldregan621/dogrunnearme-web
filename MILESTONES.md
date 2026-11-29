@@ -34,3 +34,22 @@ Done tests: build and tsc clean; a script asserts every page has a unique title 
 ## M5: Polish and QA
 Build: design pass per frontend_design_skill, mobile layout check, NYC integration check (all old URLs work, nav includes both markets), accessibility basics (labels, focus, contrast, alt text), image optimization.
 Done tests: build and tsc clean; `npm run lint` with no new errors; full no dash and no emoji scan over rendered HTML in .next; Lighthouse style sanity (run `npx lighthouse` against `npm run start` if available, otherwise report bundle sizes and LCP image handling); repeat the seo-audit.md checklist and the Larchmont, Bronxville, Playland checks.
+
+## M2.5 Redesign to mockup
+
+Goal: rebuild the visual layer to match design/DESIGN.md (and the mockup images in design/ when present).
+Premium feel: layered shadows, subtle motion, real photos, Fraunces + Plus Jakarta Sans. Keep every M1 to M3 feature.
+
+Done-tests:
+- [ ] globals.css defines the DESIGN.md palette, radii, shadow-1..4 and shadow-sun tokens; old NYC era colors and fonts are gone from layout.tsx.
+- [ ] Fonts load via next/font (Fraunces display, Plus Jakarta Sans body).
+- [ ] Shared Header (sticky, scroll shadow, mobile sheet) and Footer (pine-900) used on every page including NYC.
+- [ ] Homepage has: hero with big search panel and Use my location, quick town chips, stats strip, map preview with filter chips, top rated RunCard grid, browse by town, sponsor band, NYC band.
+- [ ] /westchester has split list/map on desktop, map plus list toggle on mobile, custom pins with drop animation, filter chips with aria-pressed.
+- [ ] Town and run pages follow DESIGN.md sections 8.10 and 8.11; FeaturedSponsorCard (yellow) appears with empty and filled states.
+- [ ] /advertise follows section 8.12 with working form validation and no fake testimonials.
+- [ ] Cards lift on hover; sections reveal on scroll; everything is disabled under prefers-reduced-motion.
+- [ ] No emoji and no dash characters in customer facing copy.
+- [ ] Visible focus rings; images use next/image; map is client only.
+- [ ] `npm run build` passes; every scripts/verify-*.mjs passes (update selectors only if markup changed, never weaken a check).
+- [ ] reports/milestone-2.5.md written with what changed, dependencies added, and open questions. Committed on westchester-build, not pushed.
