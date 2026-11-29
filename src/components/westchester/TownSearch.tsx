@@ -6,6 +6,7 @@ import { useId, useMemo, useState } from 'react';
 import {
   buildSearchIndex,
   resolveSearch,
+  resultHref,
   searchSuggestions,
   townHref,
   type PlaceAlias,
@@ -34,7 +35,7 @@ export default function TownSearch({
     e.preventDefault();
     const r = resolveSearch(query, index);
     setResult(r);
-    if (r.kind === 'match' && r.towns.length === 1) router.push(townHref(r.towns[0].slug));
+    if (r.kind === 'match' && r.towns.length === 1) router.push(resultHref(r.towns[0].slug, r.nearest));
   }
 
   return (
@@ -85,7 +86,17 @@ function SearchMessage({ result }: { result: SearchResult | null }) {
     case 'empty':
       return <p>Type a Westchester town name or a 5 digit ZIP code.</p>;
     case 'match':
-      if (result.towns.length === 1) return <p>Opening {result.towns[0].name}.</p>;
+      if (result.towns.length === 1) {
+        if (result.nearest) {
+          return (
+            <p>
+              {result.nearest.place} does not have its own page yet. Opening {result.towns[0].name}, the closest town page,
+              about {result.nearest.miles.toFixed(1)} miles away.
+            </p>
+          );
+        }
+        return <p>Opening {result.towns[0].name}.</p>;
+      }
       return (
         <p>
           {result.via === 'zip' ? `ZIP ${result.label} covers more than one town: ` : 'Did you mean: '}

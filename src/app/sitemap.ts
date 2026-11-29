@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/questions`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${baseUrl}/trails`, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/swimming`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${baseUrl}/advertise`, changeFrequency: 'monthly', priority: 0.4 },
   ];
 
   const parkRoutes: MetadataRoute.Sitemap = dogParks.map((p) => ({

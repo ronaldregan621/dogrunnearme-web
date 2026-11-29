@@ -15,6 +15,9 @@ import {
   type RunWithSlugs,
   type Town,
 } from '@/lib/westchester';
+import { Suspense } from 'react';
+import { nearestPlacesFor } from '@/lib/searchData';
+import SearchedPlaceNotice from '@/components/westchester/SearchedPlaceNotice';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import RunCard from '@/components/westchester/RunCard';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
@@ -113,6 +116,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
   const others = all.filter((r) => !usable.includes(r));
   const hasUsable = usable.length > 0;
   const nearest = nearestRuns(town.lat, town.lng, { limit: 5, excludeIds: all.map((r) => r.id) });
+  const placesHere = nearestPlacesFor(town.slug);
 
   return (
     <div className="bg-white">
@@ -124,6 +128,12 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             { name: town.name },
           ]}
         />
+
+        {placesHere.length > 0 ? (
+          <Suspense fallback={null}>
+            <SearchedPlaceNotice townName={town.name} places={placesHere} />
+          </Suspense>
+        ) : null}
 
         {hasUsable ? (
           <>
@@ -234,7 +244,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
         />
 
         <div className="mt-10 max-w-md">
-          <SponsorBlock townSlug={town.slug} />
+          <SponsorBlock townSlug={town.slug} townName={town.name} />
         </div>
 
         <p className="mt-10 text-sm text-[var(--wc-muted)]">

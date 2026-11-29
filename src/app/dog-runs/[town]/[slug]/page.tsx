@@ -33,6 +33,7 @@ import RunCard from '@/components/westchester/RunCard';
 import RunIllustration from '@/components/westchester/RunIllustration';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
 import GearBlock from '@/components/westchester/GearBlock';
+import { reportChangeHref } from '@/lib/site';
 
 type Params = { town: string; slug: string };
 
@@ -378,10 +379,26 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                 </p>
               ) : null}
             </section>
+
+            <section aria-labelledby="report-heading" data-report-change className="mt-6 rounded-2xl border border-[var(--wc-line)] p-5">
+              <h2 id="report-heading" className="font-display text-xl text-[var(--wc-ink)]">
+                Report a change
+              </h2>
+              <p className="mt-2 text-[var(--wc-body)]">
+                Did the hours, permit cost or rules at {run.name} change, or is something here wrong? Tell us what you saw. We check
+                every report against the official source before we update the page.
+              </p>
+              <a
+                href={reportChangeHref(run.name, `${SITE_URL}${run.path}`)}
+                className="mt-3 inline-flex items-center rounded-full border-2 border-[var(--wc-green)] px-5 py-2 font-semibold text-[var(--wc-green-dark)] transition hover:bg-[var(--wc-green-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green)]"
+              >
+                Report a change to this listing
+              </a>
+            </section>
           </div>
 
           <aside className="space-y-6">
-            <SponsorBlock townSlug={run.townSlug} />
+            <SponsorBlock townSlug={run.townSlug} townName={run.town} />
             <GearBlock />
             <p className="text-sm text-[var(--wc-muted)]">
               <Link href={`/westchester/${run.townSlug}`} className="font-semibold text-[var(--wc-green-dark)] underline underline-offset-4">

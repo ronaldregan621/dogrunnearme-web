@@ -22,6 +22,7 @@ export default function Footer() {
               <li><Link href="/#about" className="text-base text-gray-300 hover:text-white">Our Story</Link></li>
               <li><Link href="/faq" className="text-base text-gray-300 hover:text-white">FAQ</Link></li>
               <li><Link href="/questions" className="text-base text-gray-300 hover:text-white">Q&A</Link></li>
+              <li><Link href="/advertise" className="text-base text-gray-300 hover:text-white">Advertise with us</Link></li>
             </ul>
           </div>
           <div>
