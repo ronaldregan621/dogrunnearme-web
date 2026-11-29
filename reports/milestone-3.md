@@ -137,3 +137,10 @@ There are 110 static pages: 109 from M2 plus `/advertise`. That includes 27 run 
 2. Should the empty "Your business here" card show on every town and run page, as now, or only on a subset until the first sponsor signs?
 3. Is hello@dogrunnearme.com the right inbox for Report a change and sponsor inquiries, or should Report a change get its own address or a Formspree form?
 4. Is a limit of 2 sponsors per town right?
+
+## Architect decisions
+
+1. Jefferson Valley stays with Yorktown.
+2. Show the empty sponsor card on every town and run page.
+3. hello@dogrunnearme.com for both for now; owner to confirm inbox.
+4. Two sponsors per town is right.
