@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight, CircleHelp, ShieldCheck } from 'lucide-react';
 import {
   SITE_URL,
   allRuns,
@@ -16,10 +17,13 @@ import {
 import { searchAliases, searchTowns, searchZips } from '@/lib/searchData';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import RunCard from '@/components/westchester/RunCard';
-import RunIllustration from '@/components/westchester/RunIllustration';
 import TownSearch from '@/components/westchester/TownSearch';
 import NearMe from '@/components/westchester/NearMe';
+import SponsorBlock from '@/components/westchester/SponsorBlock';
 import WestchesterExplorer from '@/components/westchester/WestchesterExplorer';
+import Container from '@/components/ui/Container';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeader from '@/components/ui/SectionHeader';
 
 const counts = countsByStatus(listedRuns);
 const listedTownNames = Array.from(new Set(listedRuns.map((r) => r.town)));
@@ -33,6 +37,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/westchester` },
 };
 
+const townPill =
+  'group motion-lift inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink-900 shadow-1 transition-[transform,box-shadow,border-color,background-color] duration-150 ease-out-expo hover:-translate-y-px hover:border-pine-300 hover:bg-pine-50 hover:shadow-2 active:scale-[.96]';
+
 export default function WestchesterHubPage() {
   const openNow = listedRuns.filter((r) => r.status !== 'closed');
   const closed = listedRuns.filter((r) => r.status === 'closed');
@@ -40,125 +47,149 @@ export default function WestchesterHubPage() {
   const withoutRuns = towns.filter((t) => !t.has_runs);
 
   return (
-    <div className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Westchester' }]} />
+    <div>
+      {/* Hero band */}
+      <section className="relative overflow-hidden bg-cream">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="float-slow absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sun-200/60 blur-3xl" />
+          <div className="bg-dots absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+        </div>
+        <Container className="relative pb-12 pt-6 md:pb-16 md:pt-8">
+          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Westchester' }]} />
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+            <div>
+              <p className="eyebrow">Westchester County</p>
+              <h1 className="text-h1 mt-3 text-pine-900">Dog Runs in Westchester County, NY</h1>
+              <p className="text-body-lg prose-width mt-4 text-ink-700">
+                We list {listedRuns.length} dog runs, dog parks and dog areas across {listedTownNames.length} Westchester
+                towns. {counts.open} are open, {counts.seasonal_currently_open} is a seasonal dog beach that is open now,
+                and {counts.closed} is closed for construction. {fencedCount} of the open places are listed as fenced, and{' '}
+                {smallDogCount} have a separate small dog area. Each listing shows hours, permit rules and costs as the
+                town or park operator publishes them, and we link to that source.
+              </p>
+              <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-pine-700 shadow-1">
+                <ShieldCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                Last verified {formatDate(marketVerifiedDate)}
+              </p>
+            </div>
 
-        <header className="mt-6 grid items-center gap-6 md:grid-cols-[1.3fr_1fr]">
-          <div>
-            <h1 className="font-display text-4xl leading-tight text-[var(--wc-ink)] sm:text-5xl">
-              Dog Runs in Westchester County, NY
-            </h1>
-            <p className="mt-4 text-lg text-[var(--wc-body)]">
-              We list {listedRuns.length} dog runs, dog parks and dog areas across {listedTownNames.length} Westchester
-              towns. {counts.open} are open, {counts.seasonal_currently_open} is a seasonal dog beach that is open now,
-              and {counts.closed} is closed for construction. {fencedCount} of the open places are listed as fenced, and{' '}
-              {smallDogCount} have a separate small dog area. Each listing shows hours, permit rules and costs as the
-              town or park operator publishes them, and we link to that source.
-            </p>
-            <p className="mt-3 text-sm text-[var(--wc-muted)]">Last verified {formatDate(marketVerifiedDate)}.</p>
+            <section id="near-me" aria-labelledby="find-heading" className="rounded-xl border border-line bg-white p-5 shadow-3 md:p-6">
+              <h2 id="find-heading" className="text-h3 text-ink-900">
+                Find the dog run closest to you
+              </h2>
+              <TownSearch towns={searchTowns} zips={searchZips} aliases={searchAliases} size="md" className="mt-4" />
+              <NearMe runs={nearMePoints()} autoFromHash className="mt-3" />
+            </section>
           </div>
-          <RunIllustration className="h-48 w-full rounded-2xl md:h-56" />
-        </header>
+        </Container>
+      </section>
 
-        <section aria-labelledby="find-heading" className="mt-8 rounded-2xl border border-[var(--wc-line)] p-5 sm:p-6">
-          <h2 id="find-heading" className="text-lg font-semibold text-[var(--wc-ink)]">
-            Find the dog run closest to you
-          </h2>
-          <div className="mt-3 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
-            <TownSearch towns={searchTowns} zips={searchZips} aliases={searchAliases} />
-            <NearMe runs={nearMePoints()} />
-          </div>
-        </section>
-
-        <section aria-labelledby="open-heading" className="mt-12">
-          <h2 id="open-heading" className="font-display text-2xl text-[var(--wc-ink)] sm:text-3xl">
-            Dog park map: open dog runs in Westchester
-          </h2>
-          <p className="mt-2 text-[var(--wc-body)]">
-            Many runs need a permit or a dog license, and some are open to residents only, so check the permit line before
-            you drive over.
-          </p>
+      {/* Split list and map */}
+      <section aria-labelledby="open-heading" className="py-12 md:py-16">
+        <Container>
+          <SectionHeader
+            id="open-heading"
+            eyebrow="Map and list"
+            title="Dog park map: open dog runs in Westchester"
+            intro="Many runs need a permit or a dog license, and some are open to residents only, so check the permit line before you drive over."
+          />
           <div className="mt-6">
             <WestchesterExplorer
+              stickyChips
               items={openNow.map((r) => ({ run: toMapRun(r), card: <RunCard run={r} /> }))}
+              insert={<SponsorBlock layout="wide" />}
             />
           </div>
-        </section>
+        </Container>
+      </section>
 
-        {closed.length > 0 ? (
-          <section aria-labelledby="closed-heading" className="mt-12">
-            <h2 id="closed-heading" className="font-display text-2xl text-[var(--wc-ink)]">
-              Closed right now
-            </h2>
-            <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {closed.length > 0 ? (
+        <section aria-labelledby="closed-heading" className="pb-12 md:pb-16">
+          <Container>
+            <SectionHeader id="closed-heading" eyebrow="Status" title="Closed right now" />
+            <Reveal as="ul" stagger className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {closed.map((r) => (
-                <li key={r.id}>
-                  <RunCard run={r} />
-                </li>
+                <RunCard key={r.id} run={r} />
               ))}
-            </ul>
-          </section>
-        ) : null}
+            </Reveal>
+          </Container>
+        </section>
+      ) : null}
 
-        <section aria-labelledby="towns-heading" className="mt-12">
-          <h2 id="towns-heading" className="font-display text-2xl text-[var(--wc-ink)] sm:text-3xl">
-            Dog parks by town
-          </h2>
-          <h3 className="mt-6 text-lg font-semibold text-[var(--wc-ink)]">Towns with a dog run</h3>
-          <ul className="mt-3 flex flex-wrap gap-2">
+      <section aria-labelledby="towns-heading" className="bg-cream py-12 md:py-20">
+        <Container>
+          <Reveal>
+            <SectionHeader
+              id="towns-heading"
+              eyebrow="Browse by town"
+              title="Dog parks by town"
+              intro={`${towns.length} town pages. Towns without a run of their own list the closest open runs instead.`}
+            />
+          </Reveal>
+          <h3 className="text-h3 mt-10 text-ink-900">Towns with a dog run</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {withRuns.map((t) => {
               const n = runsInTown(t.name).filter((r) => r.status !== 'uncertain').length;
               return (
                 <li key={t.slug}>
-                  <Link
-                    href={townPath(t.slug)}
-                    className="inline-block rounded-full border border-[var(--wc-line)] px-4 py-2 text-sm text-[var(--wc-ink)] transition hover:border-[var(--wc-green)] hover:bg-[var(--wc-green-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green)]"
-                  >
+                  <Link href={townPath(t.slug)} className={townPill}>
                     {t.name}
-                    {n > 0 ? <span className="text-[var(--wc-muted)]"> ({n})</span> : null}
+                    {n > 0 ? (
+                      <span className="tabular rounded-full bg-pine-100 px-2 py-0.5 text-xs font-bold text-pine-800">
+                        <span className="sr-only">(</span>
+                        {n}
+                        <span className="sr-only">)</span>
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <h3 className="mt-6 text-lg font-semibold text-[var(--wc-ink)]">Nearest dog runs to towns without one</h3>
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <h3 className="text-h3 mt-10 text-ink-900">Nearest dog runs to towns without one</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {withoutRuns.map((t) => (
               <li key={t.slug}>
-                <Link
-                  href={townPath(t.slug)}
-                  className="inline-block rounded-full border border-[var(--wc-line)] px-4 py-2 text-sm text-[var(--wc-ink)] transition hover:border-[var(--wc-green)] hover:bg-[var(--wc-green-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green)]"
-                >
+                <Link href={townPath(t.slug)} className={townPill}>
                   Near {t.name}
+                  <ArrowRight className="h-3.5 w-3.5 text-pine-600 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
+        </Container>
+      </section>
 
+      <Container className="py-12 md:py-16">
         {uncertainRuns.length > 0 ? (
-          <section aria-labelledby="unconfirmed-heading" className="mt-12 rounded-2xl bg-gray-50 p-5">
-            <h2 id="unconfirmed-heading" className="text-lg font-semibold text-[var(--wc-ink)]">
-              Not included in this list
-            </h2>
-            <p className="mt-2 text-sm text-[var(--wc-body)]">
-              Some guides mention an off leash dog beach in Larchmont. Official Larchmont Manor Park rules say dogs must be
-              leashed, so we do not list it as a dog run.{' '}
-              {uncertainRuns.map((r) => (
-                <Link key={r.id} href={r.path} className="font-semibold text-[var(--wc-green-dark)] underline underline-offset-4">
-                  Read what we found
-                </Link>
-              ))}
-              .
-            </p>
+          <section aria-labelledby="unconfirmed-heading" className="flex gap-4 rounded-lg border border-line bg-white p-6 shadow-2">
+            <CircleHelp className="mt-0.5 h-6 w-6 shrink-0 text-ink-500" strokeWidth={1.75} aria-hidden="true" />
+            <div>
+              <h2 id="unconfirmed-heading" className="text-h3 text-ink-900">
+                Not included in this list
+              </h2>
+              <p className="mt-2 text-ink-700">
+                Some guides mention an off leash dog beach in Larchmont. Official Larchmont Manor Park rules say dogs must be
+                leashed, so we do not list it as a dog run.{' '}
+                {uncertainRuns.map((r) => (
+                  <Link key={r.id} href={r.path} className="font-semibold text-pine-700 underline underline-offset-4">
+                    Read what we found
+                  </Link>
+                ))}
+                .
+              </p>
+            </div>
           </section>
         ) : null}
 
-        <p className="mt-12 text-sm text-[var(--wc-muted)]">
-          Looking for New York City? See our <Link href="/parks" className="font-semibold text-[var(--wc-green-dark)] underline underline-offset-4">NYC dog parks</Link>.
+        <p className="mt-8 text-ink-700">
+          Looking for New York City? See our{' '}
+          <Link href="/parks" className="font-semibold text-pine-700 underline underline-offset-4">
+            NYC dog parks
+          </Link>
+          .
         </p>
-      </div>
+      </Container>
     </div>
   );
 }

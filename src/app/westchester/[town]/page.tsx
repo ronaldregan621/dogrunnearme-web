@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArrowRight, CircleSlash, CircleHelp, Info, ShieldCheck } from 'lucide-react';
 import {
   SITE_URL,
   cleanBody,
@@ -11,7 +12,9 @@ import {
   publicText,
   runsInTown,
   statusLabel,
+  toMapRun,
   towns,
+  typeLabel,
   type RunWithSlugs,
   type Town,
 } from '@/lib/westchester';
@@ -21,6 +24,11 @@ import SearchedPlaceNotice from '@/components/westchester/SearchedPlaceNotice';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import RunCard from '@/components/westchester/RunCard';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
+import WestchesterExplorer from '@/components/westchester/WestchesterExplorer';
+import Accordion from '@/components/ui/Accordion';
+import Container from '@/components/ui/Container';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeader from '@/components/ui/SectionHeader';
 
 type Params = { town: string };
 
@@ -73,13 +81,14 @@ function joinNames(names: string[]): string {
 function TownIntro({ town, all, usable }: { town: Town; all: RunWithSlugs[]; usable: RunWithSlugs[] }) {
   const operators = Array.from(new Set(usable.map((r) => cleanBody(r.operator))));
   return (
-    <div className="mt-4 space-y-3 text-lg text-[var(--wc-body)]">
-      <p>
+    <div className="prose-width mt-4 space-y-3 text-ink-700">
+      <p className="text-body-lg">
         {town.name} has {usable.length} {plural(usable.length, 'dog run', 'dog runs')} we list:{' '}
-        {joinNames(usable.map((r) => r.name))}. {operators.length === 1 ? `It is run by ${operators[0]}.` : `They are run by ${joinNames(operators)}.`}
+        {joinNames(usable.map((r) => r.name))}.{' '}
+        {operators.length === 1 ? `It is run by ${operators[0]}.` : `They are run by ${joinNames(operators)}.`}
       </p>
       {all.length > usable.length ? (
-        <p className="text-base">
+        <p>
           We also track{' '}
           {joinNames(all.filter((r) => !usable.includes(r)).map((r) => `${r.name} (${statusLabel(r.status).toLowerCase()})`))}
           , shown further down.
@@ -89,20 +98,17 @@ function TownIntro({ town, all, usable }: { town: Town; all: RunWithSlugs[]; usa
   );
 }
 
-function NearestList({ items, headingId, heading }: { items: ReturnType<typeof nearestRuns>; headingId: string; heading: string }) {
+function NearestList({ items, headingId, heading, intro }: { items: ReturnType<typeof nearestRuns>; headingId: string; heading: string; intro?: string }) {
   return (
-    <section aria-labelledby={headingId} className="mt-10">
-      <h2 id={headingId} className="font-display text-2xl text-[var(--wc-ink)] sm:text-3xl">
-        {heading}
-      </h2>
-      <p className="mt-2 text-sm text-[var(--wc-muted)]">Distances are straight line, not driving distance.</p>
-      <ol className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((n) => (
-          <li key={n.run.id}>
-            <RunCard run={n.run} miles={n.miles} />
-          </li>
-        ))}
-      </ol>
+    <section aria-labelledby={headingId} className="py-12 md:py-16">
+      <Container>
+        <SectionHeader id={headingId} eyebrow="Nearby" title={heading} intro={intro || 'Distances are straight line, not driving distance.'} />
+        <Reveal as="ol" stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((n) => (
+            <RunCard key={n.run.id} run={n.run} miles={n.miles} />
+          ))}
+        </Reveal>
+      </Container>
     </section>
   );
 }
@@ -117,144 +123,201 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
   const hasUsable = usable.length > 0;
   const nearest = nearestRuns(town.lat, town.lng, { limit: 5, excludeIds: all.map((r) => r.id) });
   const placesHere = nearestPlacesFor(town.slug);
+  const verified = usable[0]?.verified_date || nearest[0]?.run.verified_date || '';
 
   return (
-    <div className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[
-            { name: 'Home', href: '/' },
-            { name: 'Westchester', href: '/westchester' },
-            { name: town.name },
-          ]}
-        />
-
-        {placesHere.length > 0 ? (
-          <Suspense fallback={null}>
-            <SearchedPlaceNotice townName={town.name} places={placesHere} />
-          </Suspense>
-        ) : null}
-
-        {hasUsable ? (
-          <>
-            <h1 className="mt-6 font-display text-4xl leading-tight text-[var(--wc-ink)] sm:text-5xl">
-              Dog Runs in {town.name}, NY
-            </h1>
-            <TownIntro town={town} all={all} usable={usable} />
-
-            <section aria-labelledby="runs-heading" className="mt-10">
-              <h2 id="runs-heading" className="font-display text-2xl text-[var(--wc-ink)] sm:text-3xl">
-                {town.name} dog {plural(usable.length, 'park', 'parks')}
-              </h2>
-              <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {usable.map((r) => (
-                  <li key={r.id}>
-                    <RunCard run={r} showTown={false} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section aria-labelledby="know-heading" className="mt-10">
-              <h2 id="know-heading" className="font-display text-2xl text-[var(--wc-ink)]">
-                Permits and access in {town.name}
-              </h2>
-              <div className="mt-4 space-y-5">
-                {usable.map((r) => (
-                  <div key={r.id}>
-                    <h3 className="text-lg font-semibold text-[var(--wc-ink)]">
-                      <Link href={r.path} className="hover:underline">
-                        {r.name}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-[var(--wc-body)]">{r.access ? publicText(r.access) : 'Access rules are not listed.'}</p>
-                    <p className="mt-1 text-[var(--wc-body)]">
-                      <span className="font-semibold">Cost: </span>
-                      {r.permit_cost ? publicText(r.permit_cost) : 'Not listed'}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </>
-        ) : (
-          <>
-            <h1 className="mt-6 font-display text-4xl leading-tight text-[var(--wc-ink)] sm:text-5xl">
-              Nearest Dog Runs to {town.name}, NY
-            </h1>
-            <div className="mt-4 space-y-3 text-lg text-[var(--wc-body)]">
-              {others.length === 0 ? (
-                <p>
-                  We have not found a public fenced dog run in {town.name}. These are the {nearest.length} closest open
-                  runs we list, measured in a straight line from the center of {town.name}. The nearest is{' '}
-                  <Link href={nearest[0].run.path} className="font-semibold text-[var(--wc-green-dark)] underline underline-offset-4">
-                    {nearest[0].run.name}
-                  </Link>{' '}
-                  in {nearest[0].run.town}, {formatMiles(nearest[0].miles)} away.
-                </p>
-              ) : (
-                <p>
-                  {town.name} has no open dog run we can recommend right now. The closest open runs are below, measured in a
-                  straight line from the center of {town.name}. The nearest is{' '}
-                  <Link href={nearest[0].run.path} className="font-semibold text-[var(--wc-green-dark)] underline underline-offset-4">
-                    {nearest[0].run.name}
-                  </Link>{' '}
-                  in {nearest[0].run.town}, {formatMiles(nearest[0].miles)} away.
-                </p>
-              )}
-              <p className="text-base">
-                Many Westchester runs need a permit, and some are for residents only. Check the permit line on each
-                listing before you go.
-              </p>
-            </div>
-          </>
-        )}
-
-        {others.length > 0 ? (
-          <section aria-labelledby="others-heading" className="mt-10">
-            <h2 id="others-heading" className="font-display text-2xl text-[var(--wc-ink)]">
-              {others.every((r) => r.status === 'closed') ? `Closed in ${town.name}` : `Also in ${town.name}`}
-            </h2>
-            <ul className="mt-4 space-y-4">
-              {others.map((r) => (
-                <li key={r.id} className="rounded-2xl border border-[var(--wc-line)] bg-gray-50 p-5">
-                  <p className="text-lg font-semibold text-[var(--wc-ink)]">
-                    <Link href={r.path} className="hover:underline">
-                      {r.name}
-                    </Link>{' '}
-                    <span className="ml-2 rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase ring-1 ring-gray-300">
-                      {statusLabel(r.status)}
-                    </span>
-                  </p>
-                  <p className="mt-2 text-[var(--wc-body)]">
-                    {r.status === 'closed'
-                      ? cleanBody(r.access)
-                      : 'Official sources say dogs must be leashed here. We do not list it as an off leash dog run.'}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        <NearestList
-          items={hasUsable ? nearest.slice(0, 3) : nearest}
-          headingId="nearest-heading"
-          heading={hasUsable ? `Dog runs near ${town.name}` : `Closest open dog runs to ${town.name}`}
-        />
-
-        <div className="mt-10 max-w-md">
-          <SponsorBlock townSlug={town.slug} townName={town.name} />
+    <div>
+      {/* Hero band */}
+      <section className="relative overflow-hidden bg-cream">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="float-slow absolute -right-20 -top-24 h-72 w-72 rounded-full bg-sun-200/60 blur-3xl" />
+          <div className="bg-dots absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
         </div>
+        <Container className="relative pb-12 pt-6 md:pb-14 md:pt-8">
+          <Breadcrumbs
+            items={[
+              { name: 'Home', href: '/' },
+              { name: 'Westchester', href: '/westchester' },
+              { name: town.name },
+            ]}
+          />
 
-        <p className="mt-10 text-sm text-[var(--wc-muted)]">
-          Last verified {formatDate(usable[0]?.verified_date || nearest[0]?.run.verified_date || '')}.{' '}
-          <Link href="/westchester" className="font-semibold text-[var(--wc-green-dark)] underline underline-offset-4">
-            See every Westchester dog run
-          </Link>
-          .
+          {placesHere.length > 0 ? (
+            <Suspense fallback={null}>
+              <SearchedPlaceNotice townName={town.name} places={placesHere} />
+            </Suspense>
+          ) : null}
+
+          <p className="eyebrow mt-8">Westchester County</p>
+          {hasUsable ? (
+            <>
+              <h1 className="text-h1 mt-3 text-pine-900">Dog Runs in {town.name}, NY</h1>
+              <TownIntro town={town} all={all} usable={usable} />
+            </>
+          ) : (
+            <>
+              <h1 className="text-h1 mt-3 text-pine-900">Nearest Dog Runs to {town.name}, NY</h1>
+              <div className="prose-width mt-4 space-y-3 text-ink-700">
+                {others.length === 0 ? (
+                  <p className="text-body-lg">
+                    We have not found a public fenced dog run in {town.name}. These are the {nearest.length} closest open
+                    runs we list, measured in a straight line from the center of {town.name}. The nearest is{' '}
+                    <Link href={nearest[0].run.path} className="font-semibold text-pine-700 underline underline-offset-4">
+                      {nearest[0].run.name}
+                    </Link>{' '}
+                    in {nearest[0].run.town}, {formatMiles(nearest[0].miles)} away.
+                  </p>
+                ) : (
+                  <p className="text-body-lg">
+                    {town.name} has no open dog run we can recommend right now. The closest open runs are below, measured in a
+                    straight line from the center of {town.name}. The nearest is{' '}
+                    <Link href={nearest[0].run.path} className="font-semibold text-pine-700 underline underline-offset-4">
+                      {nearest[0].run.name}
+                    </Link>{' '}
+                    in {nearest[0].run.town}, {formatMiles(nearest[0].miles)} away.
+                  </p>
+                )}
+                <p>
+                  Many Westchester runs need a permit, and some are for residents only. Check the permit line on each listing
+                  before you go.
+                </p>
+              </div>
+            </>
+          )}
+          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-pine-700 shadow-1">
+            <ShieldCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            Last verified {formatDate(verified)}
+          </p>
+        </Container>
+      </section>
+
+      {hasUsable ? (
+        <>
+          <section aria-labelledby="runs-heading" className="py-12 md:py-16">
+            <Container>
+              <SectionHeader
+                id="runs-heading"
+                eyebrow="Map and list"
+                title={`${town.name} dog ${plural(usable.length, 'park', 'parks')}`}
+              />
+              <div className="mt-6">
+                <WestchesterExplorer
+                  stickyChips
+                  noun={`open dog ${plural(usable.length, 'run', 'runs')} in ${town.name}`}
+                  mapLabel={`Map of the open dog runs in ${town.name} that match your filters`}
+                  items={usable.map((r) => ({ run: toMapRun(r), card: <RunCard run={r} showTown={false} /> }))}
+                  insert={<SponsorBlock townSlug={town.slug} townName={town.name} layout="wide" />}
+                />
+              </div>
+            </Container>
+          </section>
+
+          <section aria-labelledby="know-heading" className="bg-cream py-12 md:py-16">
+            <Container>
+              <SectionHeader
+                id="know-heading"
+                eyebrow="Before you go"
+                title={`Permits and access in ${town.name}`}
+                intro="Who can use each run and what it costs, as the operator publishes it."
+              />
+              <Accordion
+                className="mt-8"
+                defaultOpen={usable.length}
+                items={usable.map((r) => ({
+                  id: r.id,
+                  title: r.name,
+                  meta: typeLabel(r.type),
+                  body: (
+                    <div className="space-y-2">
+                      <p>{r.access ? publicText(r.access) : 'Access rules are not listed.'}</p>
+                      <p>
+                        <span className="font-semibold text-ink-900">Cost: </span>
+                        {r.permit_cost ? publicText(r.permit_cost) : 'Not listed'}
+                      </p>
+                      <Link href={r.path} className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-pine-700">
+                        Hours, rules and directions for {r.name}
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  ),
+                }))}
+              />
+            </Container>
+          </section>
+        </>
+      ) : null}
+
+      {others.length > 0 ? (
+        <section aria-labelledby="others-heading" className="pt-12 md:pt-16">
+          <Container>
+            <SectionHeader
+              id="others-heading"
+              eyebrow="Status"
+              title={others.every((r) => r.status === 'closed') ? `Closed in ${town.name}` : `Also in ${town.name}`}
+            />
+            <ul className="mt-6 space-y-4">
+              {others.map((r) => {
+                const closed = r.status === 'closed';
+                const Icon = closed ? CircleSlash : CircleHelp;
+                return (
+                  <li
+                    key={r.id}
+                    className={
+                      closed
+                        ? 'flex gap-4 rounded-lg border border-[#f6c4ab] bg-[#fff6f1] p-5 shadow-1'
+                        : 'flex gap-4 rounded-lg border border-line bg-cream p-5 shadow-1'
+                    }
+                  >
+                    <Icon className={closed ? 'mt-1 h-6 w-6 shrink-0 text-danger' : 'mt-1 h-6 w-6 shrink-0 text-ink-500'} strokeWidth={1.75} aria-hidden="true" />
+                    <div>
+                      <p className="text-h3 text-ink-900">
+                        <Link href={r.path} className="underline-offset-4 hover:underline">
+                          {r.name}
+                        </Link>{' '}
+                        <span className="ml-1 inline-flex rounded-full bg-white px-2.5 py-1 align-middle text-xs font-semibold uppercase tracking-wide text-ink-700 ring-1 ring-line">
+                          {statusLabel(r.status)}
+                        </span>
+                      </p>
+                      <p className="mt-2 text-ink-700">
+                        {closed
+                          ? cleanBody(r.access)
+                          : 'Official sources say dogs must be leashed here. We do not list it as an off leash dog run.'}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
+
+      <NearestList
+        items={hasUsable ? nearest.slice(0, 3) : nearest}
+        headingId="nearest-heading"
+        heading={hasUsable ? `Dog runs near ${town.name}` : `Closest open dog runs to ${town.name}`}
+      />
+
+      {hasUsable ? null : (
+        <Container className="pb-4">
+          <Reveal>
+            <SponsorBlock townSlug={town.slug} townName={town.name} layout="wide" />
+          </Reveal>
+        </Container>
+      )}
+
+      <Container className="py-10">
+        <p className="flex items-start gap-2 text-sm text-ink-500">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          <span>
+            Last verified {formatDate(verified)}.{' '}
+            <Link href="/westchester" className="font-semibold text-pine-700 underline underline-offset-4">
+              See every Westchester dog run
+            </Link>
+            .
+          </span>
         </p>
-      </div>
+      </Container>
     </div>
   );
 }

@@ -1,8 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
-import NavBar from "@/components/NavBar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import MotionProvider from "@/components/ui/MotionProvider";
+
+// Display: Fraunces (variable, opsz and SOFT axes). Body and UI: Plus Jakarta Sans. Both self hosted by next/font.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -11,6 +28,10 @@ export const metadata: Metadata = {
   },
   description: "Find the best dog parks in NYC with off-leash hours, user photos, and safety reviews. Your guide to dog-friendly parks in Manhattan, Brooklyn, Queens, and more.",
   keywords: "dog park near me, dog parks NYC, dog parks within 5 mi, NYC off-leash hours, best dog parks Brooklyn, dog-friendly parks Manhattan, dog park reviews, local dog parks",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#24573F",
 };
 
 export default function RootLayout({
@@ -39,7 +60,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" />
         <meta property="og:title" content="Best Dog Parks in NYC 2025 | Voted by r/AskNYC" />
@@ -49,14 +70,23 @@ export default function RootLayout({
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
+        {/* Scroll reveals start hidden. Without JavaScript, show everything. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
       </head>
-      <body className="antialiased font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-blue-600 text-white px-3 py-2 rounded">Skip to content</a>
-        <NavBar />
-        <main id="main" role="main">
-          {children}
-        </main>
-        <Footer />
+      <body className="min-h-screen bg-white font-sans text-ink-700 antialiased">
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-pine-700 px-4 py-3 font-semibold text-white shadow-3 focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100]"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>

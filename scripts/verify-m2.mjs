@@ -112,7 +112,8 @@ const openNow = runs.filter((r) => r.status === 'open' || r.status === 'seasonal
 check(`hub explorer starts with all ${openNow.length} open runs`, hub.includes(`data-explorer-count="${openNow.length}"`));
 check('hub has map region', hub.includes('aria-label="Map of the open Westchester dog runs'));
 check('hub has search form', hub.includes('aria-label="Find dog runs by town or ZIP code"'));
-check('hub has Near me button', hub.includes('Dog runs near me'));
+// M2.5: the Near me button label is now "Use my location" (DESIGN.md 8.2) and carries data-near-me-button.
+check('hub has Near me button', hub.includes('data-near-me-button') && hub.includes('Use my location'));
 // The explorer data (map and filter records) is serialized into the page with each run id.
 const idInPayload = (id) => new RegExp(`\\\\?"id\\\\?":\\\\?"${id}\\\\?"`).test(hub);
 for (const r of openNow) check(`hub map data includes ${r.id}`, idInPayload(r.id));
@@ -123,7 +124,7 @@ check('Bronxville still listed on the hub under Closed right now', hub.includes(
 // ---------- 7. Homepage HTML ----------
 const home = fs.readFileSync(path.join(appDir, 'index.html'), 'utf8');
 check('home has search form', home.includes('aria-label="Find dog runs by town or ZIP code"'));
-check('home has Near me button', home.includes('Dog runs near me'));
+check('home has Near me button', home.includes('data-near-me-button') && home.includes('Use my location'));
 check('home links NYC', home.includes('href="/parks"') && home.includes('href="/nyc/brooklyn"'));
 check('home links Westchester hub', home.includes('href="/westchester"'));
 check('home keeps the ball game', /canvas/i.test(home));
@@ -173,12 +174,16 @@ const visible = (html) =>
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&copy;|©/g, ' ');
-// The homepage still contains the untouched NYC sections and the game; check the new Westchester parts only.
-const homeBody = home.slice(home.indexOf('<main'));
-const homeNew = homeBody.slice(0, homeBody.indexOf('Dog runs tracked'));
-check('homepage new section slice found', homeNew.length > 1000 && homeBody.indexOf('Dog runs tracked') > 0);
+// M2.5: the homepage was rebuilt and the old NYC stats row ("Dog runs tracked") is gone. Every section before the
+// ball game is new, so the slice now runs from <main to the game marker (data-ball-game), which covers more than before.
+// The game copy was also cleaned, so the whole <main> is checked as well.
+const homeBody = home.slice(home.indexOf('<main'), home.indexOf('</main>'));
+const homeNew = homeBody.slice(0, homeBody.indexOf('data-ball-game'));
+check('homepage new section slice found', homeNew.length > 1000 && homeBody.indexOf('data-ball-game') > 0);
 check('no dashes in rendered homepage hero, featured and NYC link sections', !dashRe.test(visible(homeNew)));
 check('no emoji in rendered homepage hero, featured and NYC link sections', !emojiRe.test(visible(homeNew)));
+check('no dashes in rendered homepage main, including the game', !dashRe.test(visible(homeBody)));
+check('no emoji in rendered homepage main, including the game', !emojiRe.test(visible(homeBody)));
 check('no dashes in rendered /westchester', !dashRe.test(visible(hub)));
 check('no emoji in rendered /westchester', !emojiRe.test(visible(hub)));
 

@@ -1,21 +1,44 @@
+import { CalendarRange, CircleCheck, CircleSlash, CircleHelp } from 'lucide-react';
 import type { WestchesterRun } from '@/lib/westchester';
 import { seasonText, statusLabel } from '@/lib/westchester';
+import { cn } from '@/lib/cn';
 
 const STYLES: Record<WestchesterRun['status'], string> = {
-  open: 'bg-[var(--wc-green-soft)] text-[var(--wc-green-dark)] ring-[var(--wc-green)]/30',
-  seasonal_currently_open: 'bg-[var(--wc-sun-soft)] text-[#7a5600] ring-[var(--wc-sun)]/60',
-  closed: 'bg-red-50 text-red-800 ring-red-300',
-  uncertain: 'bg-gray-100 text-gray-800 ring-gray-300',
+  open: 'bg-pine-100 text-pine-800',
+  seasonal_currently_open: 'bg-sun-100 text-sun-800 ring-1 ring-inset ring-sun-400',
+  closed: 'bg-[#fff1ea] text-danger ring-1 ring-inset ring-[#f6c4ab]',
+  uncertain: 'bg-cream text-ink-700 ring-1 ring-inset ring-line',
 };
 
-export default function StatusBadge({ run, showSeason = false }: { run: WestchesterRun; showSeason?: boolean }) {
+const ICONS = {
+  open: CircleCheck,
+  seasonal_currently_open: CalendarRange,
+  closed: CircleSlash,
+  uncertain: CircleHelp,
+} as const;
+
+export default function StatusBadge({
+  run,
+  showSeason = false,
+  className,
+}: {
+  run: WestchesterRun;
+  showSeason?: boolean;
+  className?: string;
+}) {
   const season = showSeason ? seasonText(run) : '';
+  const Icon = ICONS[run.status];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ring-1 ${STYLES[run.status]}`}
+      className={cn(
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold leading-none',
+        STYLES[run.status],
+        className,
+      )}
     >
+      <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
       {statusLabel(run.status)}
-      {season ? <span className="font-medium normal-case tracking-normal">: {season}</span> : null}
+      {season ? <span className="font-medium">: {season}</span> : null}
     </span>
   );
 }

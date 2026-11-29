@@ -1,10 +1,15 @@
+import { ArrowUpRight, Megaphone } from 'lucide-react';
 import Link from 'next/link';
 import sponsorsFile from '../../../data/sponsors.json';
+import { cn } from '@/lib/cn';
+import { buttonClass } from '@/components/ui/Button';
 
+// FeaturedSponsorCard (DESIGN.md 8.8), the yellow box.
 // Reads data/sponsors.json, which stays an empty array until a real sponsor signs up.
 // Never add fake or sample sponsors to that file. Each entry looks like:
 // { "name": "...", "town": "<towns.json slug>", "category": "groomer" | "vet" | "trainer" | "daycare" | "other",
 //   "url": "https://...", "blurb": "One short line in plain words." }
+// This is a server component on purpose: sponsor data never ships in client JavaScript.
 export interface Sponsor {
   name: string;
   town: string;
@@ -39,69 +44,104 @@ export function sponsorsFor(townSlug: string, category?: string): Sponsor[] {
     .slice(0, MAX_SHOWN);
 }
 
+const shell =
+  'on-sun sheen rounded-xl border-[1.5px] border-sun-400 bg-sun-100 p-6 shadow-sun transition-[transform,box-shadow] duration-[250ms] ease-out-expo';
+
+function Eyebrow() {
+  return (
+    <p className="relative z-[2] flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-sun-800">
+      <Megaphone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+      Featured local sponsor
+    </p>
+  );
+}
+
+/**
+ * With a town, shows that town's sponsors (or the empty card). Without a town (hub, homepage, advertise
+ * preview), always shows the empty card, since sponsors are sold per town.
+ */
 export default function SponsorBlock({
   townSlug,
   townName,
   category,
+  className,
+  layout = 'stack',
 }: {
-  townSlug: string;
-  townName: string;
+  townSlug?: string;
+  townName?: string;
   category?: string;
+  className?: string;
+  layout?: 'stack' | 'wide';
 }) {
-  const matches = sponsorsFor(townSlug, category);
+  const matches = townSlug ? sponsorsFor(townSlug, category) : [];
+  const where = townName || 'Westchester';
 
   if (matches.length === 0) {
     return (
-      <aside
-        aria-label="Featured local sponsor"
-        data-sponsor-block="empty"
-        className="rounded-2xl border-2 border-dashed border-[var(--wc-sun)] bg-[var(--wc-sun-soft)] p-5"
-      >
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#7a5600]">Featured local sponsor</p>
-        <p className="mt-2 font-display text-lg text-[var(--wc-ink)]">Your business here</p>
-        <p className="mt-1 text-sm text-[var(--wc-body)]">
-          Groomers, vets, trainers and daycares in {townName} can feature their business in this spot for dog owners
-          looking at runs nearby.
-        </p>
-        <Link
-          href="/advertise"
-          className="mt-3 inline-flex items-center rounded-full bg-[var(--wc-ink)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--wc-green-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green-dark)]"
-        >
-          Advertise with us
-        </Link>
+      <aside aria-label="Featured local sponsor" data-sponsor-block="empty" className={cn(shell, className)}>
+        <div className={cn('relative z-[2]', layout === 'wide' && 'md:flex md:items-center md:justify-between md:gap-8')}>
+          <div>
+            <Eyebrow />
+            <p className="mt-3 font-display text-2xl font-bold leading-tight text-pine-900">Your business here</p>
+            <p className="mt-2 font-semibold text-ink-900">Reach dog owners looking at dog runs in {where}.</p>
+            <p className="mt-1 text-sm text-ink-700">
+              Groomers, vets, trainers and daycares in {where} can feature their business in this spot for dog owners
+              looking at runs nearby.
+            </p>
+          </div>
+          <Link href="/advertise" className={buttonClass('primary', 'sm', cn('mt-5', layout === 'wide' && 'md:mt-0 md:shrink-0'))}>
+            Advertise with us
+          </Link>
+        </div>
       </aside>
     );
   }
 
   return (
-    <aside aria-label="Featured local sponsor" data-sponsor-block="filled" className="rounded-2xl border border-[var(--wc-line)] bg-white p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--wc-muted)]">Featured local sponsor</p>
-      <ul className="mt-3 space-y-4">
-        {matches.map((s) => (
-          <li key={`${s.town}-${s.name}`} data-sponsor-name={s.name}>
-            <p className="text-xs text-[var(--wc-muted)]">{SPONSOR_CATEGORIES[s.category] || SPONSOR_CATEGORIES.other} in {townName}</p>
-            {s.url && /^https:\/\//.test(s.url) ? (
-              <a
-                href={s.url}
-                rel="sponsored noopener"
-                target="_blank"
-                className="font-display text-lg text-[var(--wc-green-dark)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wc-green)]"
-              >
-                {s.name}
-              </a>
-            ) : (
-              <span className="font-display text-lg text-[var(--wc-ink)]">{s.name}</span>
-            )}
-            {s.blurb ? <p className="mt-1 text-sm text-[var(--wc-body)]">{s.blurb}</p> : null}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-xs text-[var(--wc-muted)]">
-        Sponsors pay to appear here. We do not rank dog runs by sponsorship.{' '}
-        <Link href="/advertise" className="underline underline-offset-2 hover:text-[var(--wc-green-dark)]">
-          Advertise with us
-        </Link>
-      </p>
+    <aside aria-label="Featured local sponsor" data-sponsor-block="filled" className={cn(shell, className)}>
+      <div className="relative z-[2]">
+        <Eyebrow />
+        <ul className="mt-4 space-y-5">
+          {matches.map((s) => {
+            const live = Boolean(s.url && /^https:\/\//.test(s.url));
+            return (
+              <li key={`${s.town}-${s.name}`} data-sponsor-name={s.name} className="flex gap-4">
+                <span
+                  aria-hidden="true"
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white font-display text-xl font-bold text-pine-800 shadow-1 ring-1 ring-sun-400"
+                >
+                  {s.name.trim().charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0">
+                  <span className="inline-flex rounded-full bg-white px-2.5 py-1 text-xs font-semibold leading-none text-sun-800 ring-1 ring-inset ring-sun-200">
+                    {SPONSOR_CATEGORIES[s.category] || SPONSOR_CATEGORIES.other} in {where}
+                  </span>
+                  <p className="mt-2 font-display text-xl font-bold leading-snug text-pine-900">{s.name}</p>
+                  {s.blurb ? <p className="mt-1 text-sm text-ink-700">{s.blurb}</p> : null}
+                  {live ? (
+                    <a
+                      href={s.url}
+                      rel="sponsored noopener"
+                      target="_blank"
+                      className={buttonClass('primary', 'sm', 'mt-3')}
+                    >
+                      Visit {s.name}
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-5 text-xs text-ink-700">
+          Sponsors pay to appear here. We do not rank dog runs by sponsorship.{' '}
+          <Link href="/advertise" className="font-semibold underline underline-offset-2 hover:text-pine-800">
+            Advertise with us
+          </Link>
+        </p>
+      </div>
     </aside>
   );
 }
