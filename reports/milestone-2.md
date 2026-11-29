@@ -163,3 +163,10 @@ There are 109 static pages, unchanged from M1. No routes were added in M2.
 2. Should "reported" features (from secondary sources) get their own opt in, such as "include features mentioned by other sites"? Or should the filter stay strict, as now?
 3. Is "Popular dog runs in Westchester" (ranked by number of Google reviews) fine as the homepage feature? Or do you want a different rule, or to wait for the M4 best list?
 4. Should ZIPs for places with no town page (Chappaqua, Katonah, Valhalla and others) go to the nearest town page, or get new town pages later?
+
+## Architect decisions
+
+1. Free calls stand as made: Croton and Ossining are not free, Armonk and Playland are free.
+2. Filters stay strict to verified sources. No opt in for reported features for now.
+3. Most Google reviews is fine for the homepage feature until the M4 best list replaces it.
+4. ZIPs for places with no town page should route to the nearest town page. Implement at the start of M3.
