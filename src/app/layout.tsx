@@ -70,10 +70,6 @@ export default function RootLayout({
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
-        {/* Scroll reveals start hidden. Without JavaScript, show everything. */}
-        <noscript>
-          <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
-        </noscript>
       </head>
       <body className="min-h-screen bg-white font-sans text-ink-700 antialiased">
         <a

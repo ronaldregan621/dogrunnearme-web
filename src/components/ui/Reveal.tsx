@@ -1,21 +1,24 @@
 'use client';
 
-import { m, type Variants } from 'motion/react';
-import { Children, type ReactNode } from 'react';
+import { Children, createElement, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 const MAX_STAGGER = 8;
-const VIEWPORT = { once: true, margin: '0px 0px -10% 0px' };
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 type Tag = 'div' | 'section' | 'ul' | 'ol' | 'header' | 'aside';
 
 /**
  * Fades content up once when it scrolls into view (opacity 0 to 1, y 16px to 0, 500ms).
- * With stagger, each direct child is wrapped (li for lists, div otherwise) and animates 60ms after the
- * previous one, for the first 8 children.
- * Reduced motion: MotionProvider sets reducedMotion "user", so transforms are skipped and only the fade
- * remains; globals.css also cuts durations to near zero. The content is always in the served HTML, and a
- * noscript rule in the layout keeps it visible when JS is off.
+ *
+ * Progressive enhancement: the server HTML is always fully visible, with no inline opacity or transform.
+ * After hydration, and only if the block is still below the fold, the browser supports
+ * IntersectionObserver and the visitor has not asked for reduced motion, the block is "armed"
+ * (the reveal-armed class hides it) and then revealed when it scrolls in. Anything already on screen
+ * at load is never hidden, so above the fold content never waits on animation, and pages work the same
+ * with JavaScript off.
+ *
+ * With stagger, each direct child is wrapped (li for lists, div otherwise) and the first 8 get a 60ms
+ * step delay through a CSS variable.
  */
 export default function Reveal({
   as = 'div',
@@ -41,56 +44,62 @@ export default function Reveal({
   'aria-labelledby'?: string;
   'aria-label'?: string;
 }) {
-  const MotionTag = m[as];
+  const ref = useRef<HTMLElement | null>(null);
+
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    // Only arm blocks that start below the fold. Visible content stays visible.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    el.classList.add('reveal-armed');
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.classList.add('reveal-in');
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      el.classList.remove('reveal-armed', 'reveal-in');
+    };
+  }, []);
+
+  const common = {
+    ref,
+    id,
+    'aria-labelledby': labelledBy,
+    'aria-label': label,
+    className,
+    'data-reveal': '',
+  };
 
   if (!stagger) {
-    return (
-      <MotionTag
-        data-reveal=""
-        id={id}
-        aria-labelledby={labelledBy}
-        aria-label={label}
-        className={className}
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={VIEWPORT}
-        transition={{ duration: 0.5, ease: EASE, delay }}
-      >
-        {children}
-      </MotionTag>
-    );
+    return createElement(as, { ...common, style: delay ? { ['--reveal-delay' as string]: `${delay * 1000}ms` } : undefined }, children);
   }
 
-  const container: Variants = { hidden: {}, show: { transition: { staggerChildren: step, delayChildren: delay } } };
-  const item: Variants = {
-    hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-  };
   const isList = as === 'ul' || as === 'ol';
-  const Item = isList ? m.li : m.div;
+  const Item = isList ? 'li' : 'div';
 
-  return (
-    <MotionTag
-      id={id}
-      aria-labelledby={labelledBy}
-      aria-label={label}
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={VIEWPORT}
-      variants={container}
-    >
-      {Children.toArray(children).map((c, i) =>
-        i < MAX_STAGGER ? (
-          <Item key={i} data-reveal="" variants={item} className={itemClassName}>
-            {c}
-          </Item>
-        ) : (
-          <Item key={i} className={itemClassName}>
-            {c}
-          </Item>
-        ),
-      )}
-    </MotionTag>
+  return createElement(
+    as,
+    { ...common, 'data-reveal-stagger': '' },
+    Children.toArray(children).map((c, i) =>
+      createElement(
+        Item,
+        {
+          key: i,
+          className: itemClassName,
+          'data-reveal-item': i < MAX_STAGGER ? '' : undefined,
+          style: i < MAX_STAGGER ? { ['--reveal-delay' as string]: `${Math.round((delay + i * step) * 1000)}ms` } : undefined,
+        },
+        c,
+      ),
+    ),
   );
 }

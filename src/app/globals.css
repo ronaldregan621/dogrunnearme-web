@@ -191,23 +191,39 @@ h2,
   }
 }
 
-/* Hero load in: words and the search panel fade up, staggered 80ms. CSS so it starts at first paint. */
+/* Hero load in: words and the search panel rise a few pixels, staggered 80ms. Transform only, never
+   opacity, so the hero is fully visible at first paint, in screenshots, and with animations paused. */
 .hero-in {
   display: inline-block;
-  animation: hero-in 600ms var(--ease-out-expo) both;
+  animation: hero-in 600ms var(--ease-out-expo) backwards;
 }
 .hero-in-block {
-  animation: hero-in 600ms var(--ease-out-expo) both;
+  animation: hero-in 600ms var(--ease-out-expo) backwards;
 }
 @keyframes hero-in {
   from {
-    opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
+}
+
+/* Scroll reveal (see Reveal.tsx). Server HTML is visible. Only blocks that start below the fold get
+   reveal-armed after hydration, then reveal-in when they scroll into view. */
+[data-reveal].reveal-armed:not([data-reveal-stagger]),
+[data-reveal].reveal-armed > [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].reveal-armed.reveal-in:not([data-reveal-stagger]),
+[data-reveal].reveal-armed.reveal-in > [data-reveal-item] {
+  opacity: 1;
+  transform: none;
 }
 
 /* Floating hero shapes, 20s loop */
@@ -263,7 +279,7 @@ h2,
   width: 34px;
   height: 42px;
   transform-origin: 50% 100%;
-  animation: pin-drop 520ms var(--ease-out-expo) both;
+  animation: pin-drop 520ms var(--ease-out-expo) backwards;
   animation-delay: var(--pin-delay, 0ms);
   transition: transform 200ms var(--ease-out-expo);
   filter: drop-shadow(0 3px 4px rgba(18, 53, 36, 0.28));
@@ -305,18 +321,15 @@ h2,
 }
 @keyframes pin-drop {
   0% {
-    opacity: 0;
     transform: translateY(-12px);
   }
   60% {
-    opacity: 1;
     transform: translateY(2px);
   }
   80% {
     transform: translateY(-1px);
   }
   100% {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -563,6 +576,11 @@ h2,
   }
   .dr-pin {
     animation: none !important;
+  }
+  [data-reveal].reveal-armed,
+  [data-reveal].reveal-armed > [data-reveal-item] {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .sheen::after {
     display: none;

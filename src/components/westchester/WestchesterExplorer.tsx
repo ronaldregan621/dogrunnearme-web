@@ -153,6 +153,12 @@ function Split({
   insertAfter: number;
   stickyChips: boolean;
 }) {
+  // Rows in the server HTML and the first client render are visible as is. Only rows that appear later
+  // (after a filter change) fade in.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    firstRender.current = false;
+  }, []);
   const mapRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -189,8 +195,7 @@ function Split({
     rows.push(
       <m.li
         key={i.run.id}
-        data-reveal=""
-        initial={{ opacity: 0, y: 12 }}
+        initial={firstRender.current ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: Math.min(idx, 8) * 0.04 }}
         onMouseEnter={() => setHovered(i.run.id)}

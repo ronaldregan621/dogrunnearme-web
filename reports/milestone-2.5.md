@@ -199,3 +199,42 @@ No check was removed or loosened.
 2. **H1:** the homepage H1 is now "Find the best dog run near you" (DESIGN.md) instead of "Find dog runs near me, with hours and permit rules". Keep it, or put the exact "dog runs near me" keyword back in M4?
 3. **sun-800:** approve it as a token for small text on yellow?
 4. **Homepage NYC sections:** the old NYC cards, trails and swimming grids, and the About section with the r/AskNYC voting claim are replaced by the NYC band and links. All of those routes still exist and are linked. OK, or do you want NYC cards back on the homepage?
+
+## Fix pass: content visible without JS (2026-11-29)
+
+### Problem
+A headless Chrome screenshot of the homepage (1440 wide, no scrolling) showed the header and an empty hero. Two causes, both of which hid server HTML until JavaScript ran:
+1. `Reveal` used motion's `initial={{ opacity: 0, y: 16 }}`, so every reveal block and staggered item shipped `style="opacity:0;transform:translateY(16px)"` in the static HTML. The noscript override only helped with JS fully off. A browser that runs JS but has not hydrated yet, or does not fire IntersectionObserver (like a headless screenshot), showed nothing. The Westchester explorer list items (`m.li`) shipped the same inline opacity 0.
+2. The hero `.hero-in` and `.hero-in-block` CSS keyframes started at `opacity: 0` with fill mode `both`, so the H1, subhead, search, chips and hero collage were transparent at first paint and during each item's delay. Map pin `pin-drop` did the same.
+
+The old build failed the new check on 67 of 121 assertions (every Westchester page, /advertise and the homepage).
+
+### Fix (progressive enhancement)
+- `src/components/ui/Reveal.tsx`: rewritten without motion. It renders plain elements with no inline opacity or transform. After hydration it arms a block (adds `reveal-armed`, which hides it) only when all of these are true: the block starts below the fold, IntersectionObserver exists, and the visitor has not asked for reduced motion. It adds `reveal-in` when the block scrolls into view. Content already on screen at load is never hidden. The stagger delay is a `--reveal-delay` CSS variable.
+- `src/app/globals.css`: the hero and pin keyframes now animate transform only, never opacity, with fill mode `backwards`. Added the `reveal-armed` and `reveal-in` rules, plus a reduced motion override that forces armed blocks visible.
+- `src/components/ui/CountUp.tsx`: the real number shows in the HTML and at first paint. The count up runs only for numbers that start below the fold, and it starts from 0 only when the number scrolls into view. Before, it dropped to 0 before first paint, even above the fold.
+- `src/components/westchester/WestchesterExplorer.tsx`: list rows render with `initial={false}` on the first render, so the server HTML is visible. Only rows that appear after a filter change fade in.
+- `src/app/layout.tsx`: removed the noscript `[data-reveal]` override, which nothing needs now.
+- Checked for the same issue and found it nowhere else: NYC pages (/parks, /park/[slug], /nyc/[borough], /trails, /swimming, /questions, /faq, /dog-rules) use no Reveal or hero animation. Motion use in SiteHeader, TownSearch, NearMe, FilterChips and AdvertiseForm covers only client-only states (open menus, dropdowns, results, success message) or already uses `initial={false}`.
+
+### New done test: `scripts/verify-m25.mjs`
+It sweeps every prerendered HTML page (104), including the required /, /westchester, a town with runs, a town without runs, an open run page, the closed run page and /advertise. It fails if any of these are found:
+- Inside `<main>` (skipping `aria-hidden` decorative layers): an inline `opacity:0`, `visibility:hidden` or `display:none`; an `opacity-0` or `invisible` class; a `hidden` attribute; or a `data-reveal` block with an inline opacity or transform.
+- In the built CSS: `hero-in` or `pin-drop` keyframes that touch opacity, or a rule that hides `[data-reveal]` without requiring `.reveal-armed`.
+- A leftover noscript reveal override.
+
+It also checks that the homepage `<main>` has an H1 with text and the search form, and that /westchester server HTML names every listed run.
+
+### Done test results (after the fix)
+| Test | Result |
+|---|---|
+| `npm run build` | PASS, 110 static pages generated |
+| `npx tsc --noEmit` | PASS, no errors |
+| `node scripts/verify-m1.mjs` | PASS, ALL CHECKS PASSED |
+| `node scripts/verify-m2.mjs` | PASS, 1103 passed, 0 failed |
+| `node scripts/verify-m3.mjs` | PASS, 739 passed, 0 failed |
+| `node scripts/verify-m25.mjs` | PASS, 122 passed, 0 failed (104 built pages swept). The pre fix build gave 54 passed, 67 failed |
+| `grep -c 'opacity:0'` on built index, westchester, advertise, parks HTML | 0 in each |
+
+### Gap
+I could not take the headless Chrome screenshot again. Running Chrome directly and the Playwright tools were not permitted in this session. The fix is verified on the built HTML and CSS only. Please take the 1440 wide no scroll screenshot of / again, plus /westchester, a town page, a run page and /advertise, once with JS on and once with JS off.

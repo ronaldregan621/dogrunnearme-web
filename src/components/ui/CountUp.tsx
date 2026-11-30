@@ -1,40 +1,48 @@
 'use client';
 
-import { animate, useInView, useReducedMotion } from 'motion/react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+import { animate } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
- * Counts up to a number when it scrolls into view. The served HTML always holds the real number, so
- * crawlers, screen readers and visitors with reduced motion get it as is.
+ * Counts up to a number when it scrolls into view.
+ *
+ * Progressive enhancement: the served HTML and the first paint always show the real number. The count
+ * up only runs for numbers that start below the fold, and it starts from 0 only at the moment the
+ * number scrolls into view, so nothing on screen at load ever shows a placeholder value. Reduced motion
+ * and browsers without IntersectionObserver keep the real number.
  */
 export default function CountUp({ value, className }: { value: number; className?: string }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
-  const reduce = useReducedMotion();
   const [shown, setShown] = useState(value);
-  const started = useRef(false);
-
-  // Before the first paint after hydration, drop to 0 so the count up has somewhere to start.
-  useIsoLayoutEffect(() => {
-    if (!reduce && !started.current) setShown(0);
-  }, []);
 
   useEffect(() => {
-    if (!inView || started.current) return;
-    started.current = true;
-    if (reduce) {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    let stop: (() => void) | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const controls = animate(0, value, {
+          duration: Math.min(1.4, 0.6 + value / 60),
+          ease: [0.22, 1, 0.36, 1],
+          onUpdate: (v) => setShown(Math.round(v)),
+          onComplete: () => setShown(value),
+        });
+        stop = () => controls.stop();
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      stop?.();
       setShown(value);
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: Math.min(1.4, 0.6 + value / 60),
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setShown(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, reduce, value]);
+    };
+  }, [value]);
 
   return (
     <span ref={ref} className={className}>
