@@ -6,10 +6,12 @@ import type { Map as LeafletMap, LayerGroup, Marker } from 'leaflet';
 import type { MapRun } from '@/lib/westchester';
 import { cn } from '@/lib/cn';
 
-// CARTO Positron: a soft, light basemap. Free, no key. Attribution to OpenStreetMap and CARTO is required.
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+// Esri World Light Gray Canvas: a soft, light basemap with a separate label layer. No key needed.
+// CARTO basemaps started requiring an API key in 2026, which showed "API key required" on every tile.
+const TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const LABEL_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
 const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+  'Tiles &copy; <a href="https://www.esri.com">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 // Rough Westchester bounds, used before markers load and when a filter leaves nothing to show.
 const COUNTY_BOUNDS: [[number, number], [number, number]] = [
   [40.88, -73.98],
@@ -64,7 +66,8 @@ export default function RunMap({
       lib.current = L;
       const m = L.map(el.current, { scrollWheelZoom: false, zoomControl: false });
       L.control.zoom({ position: 'topright' }).addTo(m);
-      const tiles = L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 19, subdomains: 'abcd', detectRetina: true }).addTo(m);
+      const tiles = L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 16 }).addTo(m);
+      L.tileLayer(LABEL_URL, { maxZoom: 16, pane: 'shadowPane' }).addTo(m);
       tiles.once('load', () => !cancelled && setReady(true));
       // Do not leave the skeleton up forever if tiles are slow or blocked.
       window.setTimeout(() => !cancelled && setReady(true), 2500);

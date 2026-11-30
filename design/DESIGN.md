@@ -170,7 +170,7 @@ the accessible name and the tooltip). Color is never the only signal.
 4. MapPanel: radius-xl, overflow hidden, shadow-4, border line. Desktop /westchester: split view, list left (scrolling) and
    map right (sticky, top 88px, height calc(100vh - 112px)). Mobile: map on top (h-[55vh]) with a list below, plus a floating
    "List / Map" toggle pill. Custom pins (section 6), popups styled as mini cards (photo thumb, name, town, link).
-   Use a soft, light tile style (CARTO Positron: https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png with attribution).
+   Use a soft, light tile style (Esri World Light Gray Canvas (no key needed).basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png with attribution).
 5. RunCard: white card, radius-lg, shadow-2, hover per section 6. Top: 4/3 photo with badges overlaid top-left
    (Free in pine-100/pine-800, Small dog area, etc., max 2 shown plus "+n") and a distance pill top-right when known.
    Body: name (h3, ink-900), town with MapPin (ink-500), rating row (sun-500 stars, value, review count),
