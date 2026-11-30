@@ -1,0 +1,62 @@
+import { formatDate, listedRuns, marketVerifiedDate, recommendableRuns, statusLabel, townPath, towns } from '@/lib/westchester';
+import { SITE_URL } from '@/lib/seo';
+import { bestRuns } from '@/lib/westchesterSeo';
+import { dogParks } from '@/data/dogParks';
+
+// /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
+// Built at build time from the same data as the pages, so every number here traces to data/westchester.
+export const dynamic = 'force-static';
+
+const url = (path: string) => `${SITE_URL}${path}`;
+
+function body(): string {
+  const openTowns = new Set(recommendableRuns.map((r) => r.town)).size;
+  const top = bestRuns().slice(0, 5);
+  const lines = [
+    '# DogRunNearMe',
+    '',
+    `> A free directory of public dog runs and dog parks in Westchester County, New York, plus a smaller guide to dog runs in New York City. Each Westchester listing shows hours, who can use the run, permit costs, amenities, directions and a link to the official source. Last verified ${formatDate(marketVerifiedDate)}.`,
+    '',
+    'How the data works:',
+    '',
+    `- We list ${listedRuns.length} Westchester dog runs. ${recommendableRuns.length} are open now in ${openTowns} towns. Closed runs are marked closed and are never recommended.`,
+    '- Facts come from official town, village and county pages where they exist, and every run page names its sources. When a field says not listed, no source we checked said. We do not guess hours, fees or amenities.',
+    '- Distances are straight line from a town center or from your location, labeled "about X miles". They are not driving distances.',
+    '- Google ratings are shown only when we found a rating for the dog park itself, with its review count and the date we checked it.',
+    '- One place some guides call the Larchmont dog beach is not listed as a dog run, because official Larchmont Manor Park rules say dogs must be leashed.',
+    '- Featured local sponsors are labeled as sponsors and never change the order of any list.',
+    '',
+    '## Main pages',
+    '',
+    `- [Dog runs in Westchester County, NY](${url('/westchester')}): every run on a map with filters for free, small dog area, water, shade and fenced`,
+    `- [Best dog runs in Westchester](${url('/westchester/best-dog-runs')}): open runs with a Google rating for the dog park itself, most reviewed first`,
+    `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
+    `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
+    '',
+    '## Most reviewed open dog runs in Westchester',
+    '',
+    ...top.map((i) => `- [${i.run.name}, ${i.run.town}](${url(i.run.path)}): ${i.rating.rating.toFixed(1)} stars from ${i.rating.count} Google reviews`),
+    '',
+    '## Westchester dog runs',
+    '',
+    ...listedRuns.map((r) => `- [${r.name}, ${r.town}](${url(r.path)}): ${statusLabel(r.status)}`),
+    '',
+    '## Westchester towns',
+    '',
+    ...towns.map((t) => `- [${t.name}](${url(townPath(t.slug))})${t.has_runs ? '' : ': no run of its own, lists the nearest open runs'}`),
+    '',
+    '## Optional',
+    '',
+    `- [Dog park questions and answers](${url('/questions')})`,
+    `- [Dog friendly trails near NYC](${url('/trails')})`,
+    `- [Where dogs can swim near NYC](${url('/swimming')})`,
+    `- [NYC dog rules](${url('/dog-rules')})`,
+    `- [Sitemap](${url('/sitemap.xml')})`,
+    '',
+  ];
+  return lines.join('\n');
+}
+
+export function GET() {
+  return new Response(body(), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

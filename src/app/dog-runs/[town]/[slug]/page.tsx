@@ -11,7 +11,6 @@ import {
   cleanText,
   directionsUrl,
   extractUrls,
-  firstSentence,
   formatDate,
   formatMiles,
   getRun,
@@ -46,6 +45,9 @@ import Container from '@/components/ui/Container';
 import Rating from '@/components/ui/Rating';
 import Reveal from '@/components/ui/Reveal';
 import { reportChangeHref } from '@/lib/site';
+import { pageMeta } from '@/lib/seo';
+import { runDescription, runJsonLd, runTitle } from '@/lib/westchesterSeo';
+import JsonLd from '@/components/seo/JsonLd';
 
 type Params = { town: string; slug: string };
 
@@ -60,27 +62,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { town, slug } = await params;
   const run = getRun(town, slug);
   if (!run) return {};
-  const canonical = `${SITE_URL}${run.path}`;
-  if (run.status === 'closed') {
-    return {
-      title: `${run.name} (Closed): Nearest Open Dog Runs`,
-      description: `${run.name} in ${run.town}, NY is closed. ${firstSentence(run.access)} See the nearest open dog runs, with distances and permit rules.`,
-      alternates: { canonical },
-    };
-  }
-  if (run.status === 'uncertain') {
-    return {
-      title: `${run.name}: Leash Rules and Nearby Dog Runs`,
-      description: `Official rules for ${run.town} Manor Park say dogs must be leashed. See what we found and the nearest open dog runs in Westchester.`,
-      alternates: { canonical },
-    };
-  }
-  const hours = run.hours ? firstSentence(run.hours) : '';
-  return {
-    title: `${run.name}, ${run.town} NY: Hours, Permits and Rules`,
-    description: `${run.name} in ${run.town}, NY. ${hours ? `Hours: ${hours} ` : ''}Permit cost, rules, amenities and directions, from official sources.`,
-    alternates: { canonical },
-  };
+  const nearestOpen = nearestRuns(run.latitude, run.longitude, { limit: 1, excludeIds: [run.id] })[0]?.run;
+  return pageMeta({ title: runTitle(run), description: runDescription(run, nearestOpen), path: run.path });
 }
 
 const linkClass = 'font-semibold text-pine-700 underline underline-offset-4 hover:text-pine-900';
@@ -235,6 +218,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
 
   return (
     <div className="pb-6">
+      <JsonLd data={runJsonLd(run)} />
       {/* Hero: 16/9 illustrative photo (an AI scene, not this park) with rounded bottom corners and a caption. */}
       <div className="relative md:px-3">
         <figure data-run-hero className="relative aspect-[4/3] max-h-[520px] w-full overflow-hidden rounded-b-xl bg-pine-100 sm:aspect-[16/9]">
@@ -243,6 +227,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           <Container className="absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 pt-5">
             <div className="inline-flex max-w-full rounded-lg bg-white/90 px-3 py-1 shadow-1 backdrop-blur">
               <Breadcrumbs
+                path={run.path}
                 items={[
                   { name: 'Home', href: '/' },
                   { name: 'Westchester', href: '/westchester' },
@@ -360,7 +345,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           </Reveal>
 
           <Reveal>
-            <Panel id="amenities-heading" eyebrow="What is there" title="Amenities">
+            <Panel id="amenities-heading" eyebrow="What is there" title={`Amenities at ${cleanBody(run.name)}`}>
               <dl className="mt-6 grid gap-3 sm:grid-cols-2">
                 {AMENITIES.map(({ key, label, icon }) => {
                   const value = run[key];
@@ -537,6 +522,10 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
             </ol>
             <Link href={`/westchester/${run.townSlug}`} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-pine-700 hover:text-pine-900">
               More dog runs near {run.town}
+              <Icon icon={ArrowRight} size={16} />
+            </Link>
+            <Link href="/westchester/best-dog-runs" className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-pine-700 hover:text-pine-900">
+              Best dog runs in Westchester
               <Icon icon={ArrowRight} size={16} />
             </Link>
           </section>

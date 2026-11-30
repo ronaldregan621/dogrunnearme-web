@@ -6,6 +6,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import ParkPhotoGallery from '@/components/ParkPhotoGallery';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import JsonLd from '@/components/seo/JsonLd';
+import { pageMeta } from '@/lib/seo';
+import { boroughSlug, nycParkDescription, nycParkJsonLd, nycParkTitle } from '@/lib/nycSeo';
 
 type PageParams = { slug: string };
 
@@ -16,32 +20,8 @@ export function generateStaticParams(): PageParams[] {
 export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
   const { slug } = await params;
   const park = dogParks.find((p) => p.slug === slug);
-  if (!park) {
-    return {
-      title: 'Park Not Found',
-    };
-  }
-
-  const title = `${park.name} - ${park.location.borough} | DogRunNearMe`;
-  const description = `Find details for ${park.name}, a dog-friendly park in ${park.location.borough}. View off-leash hours, amenities, safety ratings, and user photos.`;
-  const keywords = `dog park ${park.location.borough}, ${park.name}, dog runs ${park.location.borough}, ${park.location.address}`;
-
-  return {
-    title,
-    description,
-    keywords,
-    openGraph: {
-      title,
-      description,
-      images: [
-        {
-          url: `https://www.dogrunnearme.com/api/og?title=${encodeURIComponent(park.name)}`,
-          width: 1200,
-          height: 630,
-        },
-      ],
-    },
-  };
+  if (!park) return {};
+  return pageMeta({ title: nycParkTitle(park), description: nycParkDescription(park), path: `/park/${park.slug}` });
 }
 
 export default async function Page({ params }: { params: Promise<PageParams> }) {
@@ -54,6 +34,17 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <JsonLd data={nycParkJsonLd(park)} />
+        <Breadcrumbs
+          path={`/park/${park.slug}`}
+          className="mb-6"
+          items={[
+            { name: 'Home', href: '/' },
+            { name: 'NYC Dog Parks', href: '/parks' },
+            { name: park.location.borough, href: `/nyc/${boroughSlug(park.location.borough)}` },
+            { name: park.name },
+          ]}
+        />
         <h1 className="text-3xl font-bold text-gray-900 mb-2">{park.name}</h1>
         <p className="text-gray-600 mb-4">
           {park.location.address} · {park.location.borough}

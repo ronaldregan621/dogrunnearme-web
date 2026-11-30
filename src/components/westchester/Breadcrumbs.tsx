@@ -2,16 +2,28 @@ import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/cn';
 import Icon from '@/components/ui/Icon';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd, type Crumb } from '@/lib/seo';
 
-export interface Crumb {
-  name: string;
-  href?: string;
-}
+export type { Crumb };
 
-export default function Breadcrumbs({ items, className, tone = 'dark' }: { items: Crumb[]; className?: string; tone?: 'dark' | 'light' }) {
+/** Visible breadcrumbs plus the matching BreadcrumbList JSON-LD, so the two never drift apart. */
+export default function Breadcrumbs({
+  items,
+  path,
+  className,
+  tone = 'dark',
+}: {
+  items: Crumb[];
+  /** Path of the current page, used as the URL of the last crumb in the JSON-LD. */
+  path?: string;
+  className?: string;
+  tone?: 'dark' | 'light';
+}) {
   const light = tone === 'light';
   return (
     <nav aria-label="Breadcrumb" className={cn('text-sm', light ? 'text-pine-100' : 'text-ink-500', className)}>
+      <JsonLd data={breadcrumbJsonLd(items, path)} />
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((c, i) => (
           <li key={`${c.name}-${i}`} className="flex items-center gap-1.5">

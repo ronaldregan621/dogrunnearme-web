@@ -32,12 +32,14 @@ import {
   towns,
 } from '@/lib/westchester';
 import { searchAliases, searchTowns, searchZips } from '@/lib/searchData';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Dog Runs Near Me in Westchester and NYC | DogRunNearMe' },
+export const metadata: Metadata = pageMeta({
+  title: 'Dog Runs Near Me in Westchester County, NY | DogRunNearMe',
   description:
     'Find a dog run near you in Westchester County or New York City. Search by town or ZIP, see hours, permit costs, small dog areas and directions for each run.',
-};
+  path: '/',
+});
 
 // Top rated: open runs with a dog park specific Google rating, most reviewed first.
 const featured = recommendableRuns
@@ -227,7 +229,7 @@ export default function Home() {
               eyebrow="Top rated"
               title="Top rated dog runs in Westchester"
               intro={`Open runs with a Google rating for the dog park itself, most reviewed first, as of ${formatDate(marketVerifiedDate)}.`}
-              link={{ href: '/westchester', label: `See all ${listedRuns.length} runs` }}
+              link={{ href: '/westchester/best-dog-runs', label: 'See the full ranking' }}
             />
           </Reveal>
           <Reveal as="ul" stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

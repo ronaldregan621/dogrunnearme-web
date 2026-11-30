@@ -4,8 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { IconTile } from '@/components/ui/FeatureBadge';
 import { ICONS } from '@/components/ui/icons';
+import { fitDescription, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import {
-  SITE_URL,
   allRuns,
   countsByStatus,
   formatDate,
@@ -34,11 +35,14 @@ const fencedCount = listedRuns.filter((r) => /^yes/i.test(r.fenced) && r.status 
 const smallDogCount = listedRuns.filter((r) => /^yes/i.test(r.small_dog_section) && r.status !== 'closed').length;
 const uncertainRuns = allRuns.filter((r) => r.status === 'uncertain');
 
-export const metadata: Metadata = {
-  title: 'Dog Runs in Westchester County, NY: Map, Hours and Permits',
-  description: `Every public dog run and dog park we have verified in Westchester County, NY, with hours, permit costs, small dog areas and directions. Last checked ${formatDate(marketVerifiedDate)}.`,
-  alternates: { canonical: `${SITE_URL}/westchester` },
-};
+export const metadata: Metadata = pageMeta({
+  title: fitTitle(['Dog Runs in Westchester County, NY: Map and Permits', 'Dog Runs in Westchester County, NY: Map, Hours and Permits']),
+  description: fitDescription(
+    [`Every public dog run and dog park we have verified in Westchester County, NY: ${listedRuns.length} runs in ${listedTownNames.length} towns.`],
+    [['Hours, permit costs, small dog areas and a map.', 'Hours, permits and a map.'], `Last checked ${formatDate(marketVerifiedDate)}.`],
+  ),
+  path: '/westchester',
+});
 
 const townPill =
   'group motion-lift inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink-900 shadow-1 transition-[transform,box-shadow,border-color,background-color] duration-150 ease-out-expo hover:-translate-y-px hover:border-pine-300 hover:bg-pine-50 hover:shadow-2 active:scale-[.96]';
@@ -51,6 +55,7 @@ export default function WestchesterHubPage() {
 
   return (
     <div>
+      <JsonLd data={itemListJsonLd('Dog runs in Westchester County, NY', listedRuns.map((r) => ({ name: r.name, path: r.path })))} />
       {/* Hero band */}
       <section className="relative overflow-hidden bg-cream">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -58,7 +63,7 @@ export default function WestchesterHubPage() {
           <div className="bg-dots absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
         </div>
         <Container className="relative pb-12 pt-6 md:pb-16 md:pt-8">
-          <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Westchester' }]} />
+          <Breadcrumbs path="/westchester" items={[{ name: 'Home', href: '/' }, { name: 'Westchester' }]} />
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
               <p className="eyebrow">Westchester County</p>
@@ -186,7 +191,11 @@ export default function WestchesterHubPage() {
         ) : null}
 
         <p className="mt-8 text-ink-700">
-          Looking for New York City? See our{' '}
+          Want a shortlist? See the{' '}
+          <Link href="/westchester/best-dog-runs" className="font-semibold text-pine-700 underline underline-offset-4">
+            best dog runs in Westchester
+          </Link>
+          , ranked by Google reviews. Looking for New York City? See our{' '}
           <Link href="/parks" className="font-semibold text-pine-700 underline underline-offset-4">
             NYC dog parks
           </Link>

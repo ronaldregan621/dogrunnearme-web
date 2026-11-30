@@ -1,15 +1,16 @@
 /* eslint-disable react/no-unescaped-entities */
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
+import { NYC_STATIC } from '@/lib/nycSeo';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 
-export const metadata: Metadata = {
-  title: 'Dog Park FAQs - Find a Dog Park Near You in NYC',
-  description: 'Frequently asked questions about finding a dog park nearby within 5 miles, off-leash hours, indoor dog parks, and what makes a park dog-friendly in NYC.',
-};
+export const metadata: Metadata = pageMeta({ ...NYC_STATIC['/faq'], path: '/faq' });
 
 export default function FAQPage() {
   return (
     <div className="bg-white py-12 sm:py-16">
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
+        <Breadcrumbs path="/faq" className="mb-8" items={[{ name: 'Home', href: '/' }, { name: 'FAQ' }]} />
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             Frequently Asked Questions

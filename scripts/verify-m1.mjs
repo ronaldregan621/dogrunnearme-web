@@ -43,7 +43,9 @@ const check = (ok, msg) => {
 
 // 1. Page counts
 const runPages = listHtml(path.join(APP, 'dog-runs'));
-const townPages = listHtml(path.join(APP, 'westchester'));
+// M4 adds one static guide under /westchester. It is not a town page, and no town may use its slug.
+const WESTCHESTER_STATIC = ['best-dog-runs'];
+const townPages = listHtml(path.join(APP, 'westchester')).filter((p) => !WESTCHESTER_STATIC.includes(path.basename(p, '.html')));
 const hub = path.join(APP, 'westchester.html');
 const expectedRuns = runsJson.dog_runs.map((r) => `${slugify(r.town)}/${slugify(r.name)}`).sort();
 const builtRuns = runPages.map((p) => path.relative(path.join(APP, 'dog-runs'), p).replace(/\.html$/, '')).sort();
@@ -52,6 +54,7 @@ check(JSON.stringify(builtRuns) === JSON.stringify(expectedRuns), 'every /dog-ru
 const builtTowns = townPages.map((p) => path.basename(p, '.html')).sort();
 const expectedTowns = townsJson.towns.map((t) => t.slug).sort();
 check(builtTowns.length === 34 && JSON.stringify(builtTowns) === JSON.stringify(expectedTowns), `/westchester/[town] pages: ${builtTowns.length} built, ${expectedTowns.length} in towns.json`);
+check(townsJson.towns.every((t) => !WESTCHESTER_STATIC.includes(t.slug)), 'no town slug collides with a static /westchester page');
 check(townsJson.towns.filter((t) => t.has_runs).length === 23 && townsJson.towns.filter((t) => !t.has_runs).length === 11, 'towns.json: 23 with runs, 11 without');
 const runTowns = new Set(runsJson.dog_runs.map((r) => r.town));
 check([...runTowns].every((n) => townsJson.towns.some((t) => t.name === n && t.has_runs)), 'every run town is in towns.json with has_runs true');

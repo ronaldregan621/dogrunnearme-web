@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight, Footprints, Home, Mail, MapPinned, Tag, Truck } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { IconTile } from '@/components/ui/FeatureBadge';
-import { SITE_URL, recommendableRuns, towns } from '@/lib/westchester';
+import { recommendableRuns, towns } from '@/lib/westchester';
+import { fitTitle, pageMeta } from '@/lib/seo';
 import { dogParks } from '@/data/dogParks';
 import { CONTACT_EMAIL, FORMSPREE_ENDPOINT } from '@/lib/site';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
@@ -17,13 +18,12 @@ import SectionHeader from '@/components/ui/SectionHeader';
 
 const openRunTowns = new Set(recommendableRuns.map((r) => r.town)).size;
 
-export const metadata: Metadata = {
-  // The root layout template adds " | DogRunNearMe".
-  title: 'Advertise to Westchester Dog Owners',
+export const metadata: Metadata = pageMeta({
+  title: fitTitle(['Advertise to Westchester Dog Owners']),
   description:
     'Put your groomer, vet, trainer or daycare in front of dog owners looking up Westchester dog runs. Ask about a featured local sponsor spot on a town page.',
-  alternates: { canonical: `${SITE_URL}/advertise` },
-};
+  path: '/advertise',
+});
 
 const steps = [
   {
@@ -67,7 +67,7 @@ export default function AdvertisePage() {
         <div aria-hidden="true" className="float-slow pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-pine-600/60 blur-3xl" />
         <div aria-hidden="true" className="float-slow-alt pointer-events-none absolute -bottom-32 left-10 h-80 w-80 rounded-full bg-sun-500/15 blur-3xl" />
         <Container className="relative pb-28 pt-6 md:pb-32 md:pt-8">
-          <Breadcrumbs tone="light" items={[{ name: 'Home', href: '/' }, { name: 'Advertise' }]} />
+          <Breadcrumbs tone="light" path="/advertise" items={[{ name: 'Home', href: '/' }, { name: 'Advertise' }]} />
           <div className="mt-10 max-w-3xl">
             <p className="eyebrow text-sun-400">For local pet businesses</p>
             <h1 className="text-display-xl hero-in-block mt-4 text-white">Put your business in front of Westchester dog owners</h1>

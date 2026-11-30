@@ -7,8 +7,11 @@ import Icon from '@/components/ui/Icon';
 import { IconTile } from '@/components/ui/FeatureBadge';
 import { ICONS } from '@/components/ui/icons';
 import { heroPhotos, runPhoto, type WestchesterPhoto } from '@/lib/westchesterPhotos';
+import { itemListJsonLd, pageMeta } from '@/lib/seo';
+import { townDescription, townFaqs, townTitle } from '@/lib/westchesterSeo';
+import JsonLd from '@/components/seo/JsonLd';
+import FaqSection from '@/components/seo/FaqSection';
 import {
-  SITE_URL,
   cleanBody,
   formatDate,
   formatMiles,
@@ -18,6 +21,7 @@ import {
   runsInTown,
   statusLabel,
   toMapRun,
+  townPath,
   towns,
   typeLabel,
   type RunWithSlugs,
@@ -53,24 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { town: slug } = await params;
   const town = getTown(slug);
   if (!town) return {};
-  const { usable } = townRunsIn(town);
-  const canonical = `${SITE_URL}/westchester/${town.slug}`;
-  if (usable.length > 0) {
-    const names = usable.map((r) => r.name).join(', ');
-    return {
-      title: `${town.name} Dog Run: Dog Parks in ${town.name}, NY`,
-      description: `Dog parks in ${town.name}, NY: ${names}. Hours, permit costs, small dog areas and directions from official sources.`,
-      alternates: { canonical },
-    };
-  }
-  const near = nearestRuns(town.lat, town.lng, { limit: 3 });
-  return {
-    title: `Nearest Dog Park to ${town.name}, NY`,
-    description: `${town.name} has no public fenced dog run we can list. The closest open runs are ${near
-      .map((n) => `${n.run.name} (${formatMiles(n.miles)})`)
-      .join(', ')}.`,
-    alternates: { canonical },
-  };
+  return pageMeta({ title: townTitle(town), description: townDescription(town), path: townPath(town.slug) });
 }
 
 function plural(n: number, one: string, many: string) {
@@ -131,9 +118,17 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
   const verified = usable[0]?.verified_date || nearest[0]?.run.verified_date || '';
   // Town with a run: the scene assigned to its first run. Town without one: the generic secondary hero scene.
   const heroPhoto: WestchesterPhoto = (usable[0] && runPhoto(usable[0].id)) || heroPhotos.secondary;
+  const listed = hasUsable ? usable : nearest.map((n) => n.run);
+  const faqs = townFaqs(town);
 
   return (
     <div>
+      <JsonLd
+        data={itemListJsonLd(
+          hasUsable ? `Dog runs in ${town.name}, NY` : `Nearest dog runs to ${town.name}, NY`,
+          listed.map((r) => ({ name: r.name, path: r.path })),
+        )}
+      />
       {/* Hero band */}
       <section className="relative overflow-hidden bg-cream">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -142,6 +137,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
         </div>
         <Container className="relative pb-12 pt-6 md:pb-14 md:pt-8">
           <Breadcrumbs
+            path={townPath(town.slug)}
             items={[
               { name: 'Home', href: '/' },
               { name: 'Westchester', href: '/westchester' },
@@ -322,6 +318,14 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
         </Container>
       )}
 
+      <FaqSection
+        id="faq-heading"
+        title={hasUsable ? `${town.name} dog run questions` : `Dog runs near ${town.name}: questions`}
+        intro="Answered only from the official sources we checked. If we do not know something, we leave the question out."
+        faqs={faqs}
+        className="bg-cream py-12 md:py-16"
+      />
+
       <Container className="py-10">
         <p className="flex items-start gap-2 text-sm text-ink-500">
           <Icon icon={ICONS.info} size={16} firstLine />
@@ -329,6 +333,10 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             Last verified {formatDate(verified)}.{' '}
             <Link href="/westchester" className="font-semibold text-pine-700 underline underline-offset-4">
               See every Westchester dog run
+            </Link>{' '}
+            or the{' '}
+            <Link href="/westchester/best-dog-runs" className="font-semibold text-pine-700 underline underline-offset-4">
+              best dog runs in Westchester
             </Link>
             .
           </span>

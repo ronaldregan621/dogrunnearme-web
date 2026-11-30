@@ -15,6 +15,7 @@ const topTowns = towns
 
 const explore = [
   { href: '/westchester', label: 'Westchester dog runs' },
+  { href: '/westchester/best-dog-runs', label: 'Best dog runs in Westchester' },
   { href: '/parks', label: 'NYC dog parks' },
   { href: '/trails', label: 'Dog friendly trails' },
   { href: '/swimming', label: 'Dog swimming spots' },

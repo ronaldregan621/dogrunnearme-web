@@ -12,8 +12,12 @@ import Logo from '@/components/Logo';
 
 // "Best Dog Runs" points at the top rated section on the homepage until the M4 guide page exists.
 const NAV = [
-  { href: '/westchester', label: 'Westchester', match: (p: string) => p.startsWith('/westchester') || p.startsWith('/dog-runs') },
-  { href: '/#top-rated', label: 'Best Dog Runs', match: () => false },
+  {
+    href: '/westchester',
+    label: 'Westchester',
+    match: (p: string) => (p.startsWith('/westchester') && !p.startsWith('/westchester/best-dog-runs')) || p.startsWith('/dog-runs'),
+  },
+  { href: '/westchester/best-dog-runs', label: 'Best Dog Runs', match: (p: string) => p.startsWith('/westchester/best-dog-runs') },
   { href: '/parks', label: 'NYC', match: (p: string) => /^\/(parks|park|nyc|trails|swimming)(\/|$)/.test(p) },
   { href: '/advertise', label: 'Advertise', match: (p: string) => p.startsWith('/advertise') },
 ];

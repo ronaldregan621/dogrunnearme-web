@@ -1,25 +1,28 @@
-export const metadata = {
-  title: '2025 Guide to NYC Dog Rules',
-  description: 'Understand leash hours, city-wide regulations, and park-specific guidelines before visiting any NYC dog run.'
-};
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
+import { NYC_STATIC } from '@/lib/nycSeo';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+
+export const metadata: Metadata = pageMeta({ ...NYC_STATIC['/dog-rules'], path: '/dog-rules' });
 
 export default function DogRulesPage() {
   const rules = [
     'Dogs must always be under control of their owner.',
     'Dogs must wear a NYC license tag and a valid rabies tag.',
     'Dogs may not dig, chase, or harm wildlife; damage Park property; or interfere with other Park users.',
-    'Always clean up after your dog—including brushed-off hair.',
+    'Always clean up after your dog, including brushed off hair.',
     'Respect signs, fences, and red flags indicating temporary closures.',
     'Owners may be fined for any violation.'
   ];
 
   const leashHours = [
-    { label: 'Off-leash', time: '6:00 am – 9:00 am & 9:00 pm – 1:00 am' },
-    { label: 'Leashed', time: '9:00 am – 9:00 pm' }
+    { label: 'Off leash', time: '6:00 am to 9:00 am and 9:00 pm to 1:00 am' },
+    { label: 'Leashed', time: '9:00 am to 9:00 pm' }
   ];
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
+      <Breadcrumbs path="/dog-rules" className="mb-6" items={[{ name: 'Home', href: '/' }, { name: 'NYC Dog Parks', href: '/parks' }, { name: 'Dog Rules' }]} />
       <h1 className="text-3xl font-bold text-gray-900 mb-6">2025 Guide to NYC Dog Rules</h1>
 
       <h2 className="text-xl font-semibold text-gray-800 mb-4">City-wide Regulations</h2>
@@ -42,7 +45,7 @@ export default function DogRulesPage() {
       </table>
 
       <p className="text-gray-600 mb-8">
-        These regulations are enforced by NYC Parks across all boroughs. Individual parks may have additional rules or restricted areas—always read signage on-site.
+        These regulations are enforced by NYC Parks across all boroughs. Individual parks may have additional rules or restricted areas, so always read the signs on site.
       </p>
 
       <h2 className="text-xl font-semibold text-gray-800 mb-4">Always-Leash Zones in Central Park</h2>
