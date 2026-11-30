@@ -138,5 +138,53 @@ const otherPages = listHtml(APP).filter((p) => !p.startsWith(path.join(APP, 'par
 const leaked = otherPages.filter((p) => allPhotoPaths.some((ph) => fs.readFileSync(p, 'utf8').includes(ph.src)));
 check(leaked.length === 0, `no park photo on any non park page (${leaked.length})`);
 
+// 7. Westchester illustrative photos (owner approved AI scenes, CLAUDE.md rule 7).
+// They live only in public/images/westchester, are assigned per run in photo-assignments.json, appear only on
+// Westchester pages and the homepage (never on an NYC page), and every run page hero is captioned "Illustrative photo".
+// The NYC checks in section 6 are unchanged: NYC photos still appear only on their own park page.
+const WC_DIR = '/images/westchester/';
+const photoFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/westchester/photo-assignments.json'), 'utf8'));
+const wcFiles = photoFile.images.map((i) => i.file);
+const wcMissing = wcFiles.filter((f) => /[\\/]/.test(f) || !fs.existsSync(path.join(ROOT, 'public', WC_DIR, f)));
+check(wcMissing.length === 0, `every Westchester photo is a file in public${WC_DIR} (${wcMissing.length} missing: ${wcMissing.join(', ')})`);
+const unassigned = runsJson.dog_runs.filter((r) => !photoFile.assignments[r.id] || !wcFiles.includes(photoFile.assignments[r.id].file));
+check(unassigned.length === 0, `every run has an assigned photo from the image list (${unassigned.map((r) => r.id).join(', ') || 'none missing'})`);
+const strayKeys = Object.keys(photoFile.assignments).filter((k) => !runsJson.dog_runs.some((r) => r.id === k));
+check(strayKeys.length === 0, `every photo assignment matches a run id (${strayKeys.join(', ') || 'no strays'})`);
+const nycPhotoInWc = allPhotoPaths.filter((ph) => wcFiles.some((f) => ph.src.endsWith(`/${f}`) && ph.src.includes(WC_DIR)));
+check(nycPhotoInWc.length === 0, 'no NYC manifest photo is filed under the Westchester photo folder');
+
+const hasWcPhoto = (html, f) => html.includes(`${WC_DIR}${f}`) || html.includes(encodeURIComponent(`${WC_DIR}${f}`));
+const anyWcPhoto = (html) => html.includes(WC_DIR) || html.includes(encodeURIComponent(WC_DIR));
+let heroBad = 0;
+for (const r of runsJson.dog_runs) {
+  const rel = `dog-runs/${slugify(r.town)}/${slugify(r.name)}.html`;
+  const html = fs.readFileSync(path.join(APP, rel), 'utf8');
+  const hero = (html.split('data-run-hero')[1] || '').split('</figure>')[0];
+  const assigned = photoFile.assignments[r.id].file;
+  const okPhoto = hasWcPhoto(hero, assigned);
+  const okCaption = /data-illustrative-caption[^>]*>\s*Illustrative photo\s*</.test(hero);
+  const altMatch = hero.match(/<img[^>]*\balt="([^"]*)"/);
+  const okAlt = Boolean(altMatch && altMatch[1].length > 20 && !altMatch[1].includes(r.name));
+  if (!okPhoto || !okCaption || !okAlt) {
+    heroBad += 1;
+    console.log(`   run hero on ${r.id}: photo=${okPhoto} caption=${okCaption} alt=${okAlt}`);
+  }
+}
+check(heroBad === 0, 'every run page hero shows its assigned photo, a generic alt that does not name the park, and the "Illustrative photo" caption');
+
+const nycPages = [
+  ...listHtml(path.join(APP, 'park')),
+  ...listHtml(path.join(APP, 'nyc')),
+  ...listHtml(path.join(APP, 'trails')),
+  ...listHtml(path.join(APP, 'swimming')),
+  ...listHtml(path.join(APP, 'questions')),
+  ...['parks', 'trails', 'swimming', 'questions', 'faq', 'dog-rules'].map((p) => path.join(APP, `${p}.html`)),
+].filter((p) => fs.existsSync(p));
+const wcOnNyc = nycPages.filter((p) => anyWcPhoto(fs.readFileSync(p, 'utf8')));
+check(wcOnNyc.length === 0, `no Westchester photo on any NYC page (${wcOnNyc.length} of ${nycPages.length} NYC pages)`);
+const homeHtml = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
+check(hasWcPhoto(homeHtml, 'hero-1.jpg'), 'homepage hero uses hero-1.jpg');
+
 console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

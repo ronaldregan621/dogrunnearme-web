@@ -238,3 +238,92 @@ It also checks that the homepage `<main>` has an H1 with text and the search for
 
 ### Gap
 I could not take the headless Chrome screenshot again. Running Chrome directly and the Playwright tools were not permitted in this session. The fix is verified on the built HTML and CSS only. Please take the 1440 wide no scroll screenshot of / again, plus /westchester, a town page, a run page and /advertise, once with JS on and once with JS off.
+
+## Polish pass: AI photos and icon system (2026-11-29)
+
+### 1. Photos
+The owner approved AI generated lifestyle scenes in `public/images/westchester/` (hero-1, hero-2 and 13 card scenes), mapped per run in `data/westchester/photo-assignments.json`. That file and the images are committed with this pass; their content is unchanged.
+
+- **`src/lib/westchesterPhotos.ts`** (new) reads the assignments. `runPhoto(id)` returns the run's card scene, `heroPhotos` returns hero-1 (main) and hero-2 (secondary), and `collagePhoto` is one generic card scene for the homepage collage. The JSON stays server side: a search of `.next/static` finds none of its text.
+- **Alt text** is the provided generic description, with one change. Hyphenated compounds are written as separate words ("liver-and-white" becomes "liver and white", "leaf-strewn" becomes "leaf strewn") because CLAUDE.md rule 6 covers alt text. No alt names a park. verify-m1 now checks this on every run page.
+- **`RunPhoto`** (new, `src/components/westchester/RunPhoto.tsx`): next/image with `fill`, `sizes`, quality 70 and object-cover. It is lazy unless given `priority`. A `decorative` option gives an empty alt for thumbnails. If a run has no assignment, it falls back to PhotoPlaceholder.
+- **Where the photos appear:**
+  - **Homepage hero:** hero-1 is the main collage photo, with `priority`, so it is the LCP image. On mobile it now shows as a wide rounded photo under the search; before, mobile had no hero image. On desktop, hero-2 and `card-small-dogs.jpg` fill the rotated collage beside the "Most reviewed run" card and the Verified pill. The two secondary photos load eagerly without a preload, and are hidden below lg.
+  - **RunCard** (every grid, list and nearest row): the run's assigned scene, with a soft top and bottom gradient so the badges stay legible.
+  - **Run page hero:** the run's scene at 16/9 (4/3 on mobile), with `priority` and `sizes="100vw"`, inside a `<figure>`. A small `figcaption` reading "Illustrative photo" (a pine-900/55 pill) sits top right, opposite the breadcrumbs. It is placed there because the title card covers the bottom of the hero.
+  - **Run page "Close by" sidebar:** a 48px decorative thumbnail per nearby run.
+  - **Town page hero (desktop):** a 4/3 photo card beside the intro with the same "Illustrative photo" caption. For a town with runs it shows the scene assigned to its first open run; for a town without one it shows hero-2.
+  - **Map popups:** the hand copied Dog SVG is replaced by the run's photo through the Next image optimizer (w=384, q=70). `MapRun` has a new `photo` field.
+- **CLAUDE.md rule 7 is rewritten.**
+  - NYC photos stay on their own NYC park page only.
+  - Westchester uses the approved AI scenes, with generic alt text that never names a park and an "Illustrative photo" caption on run heroes.
+  - The two photo sets never cross over, and an AI scene is never presented as a photo of a specific park.
+- **verify-m1:**
+  - Section 6, the NYC photo checks, is unchanged: no NYC photo on another park's page, all 14 manifest photos on their own page, and no NYC photo on any non park page.
+  - New section 7, Westchester photos, checks that:
+    - every image in the list is a file in `public/images/westchester/`;
+    - every run has an assignment from that list, and every assignment matches a real run id;
+    - no NYC manifest photo is filed under the Westchester folder;
+    - every run page hero shows its assigned photo, an alt of more than 20 characters that does not contain the run name, and the "Illustrative photo" caption;
+    - no Westchester photo appears on any of the 40 NYC pages (/park, /nyc, /trails, /swimming, /questions, /parks, /faq, /dog-rules);
+    - the homepage uses hero-1.
+
+  No existing check was removed or loosened.
+
+### 2. Icon system
+- **`src/components/ui/Icon.tsx`** (new) is now the only way an icon is drawn. It uses lucide-react, a stroke fixed at 1.75 with `absoluteStrokeWidth` (a 16px icon is as heavy as a 24px one), and sizes limited to `16 | 20 | 24`. Icons are aria-hidden unless given a `label`. The `firstLine` option wraps the icon in an `h-[1lh]` box so it centers on the first line of wrapping text. That replaces the hand tuned `mt-0.5` and `mt-1` offsets.
+- **`src/components/ui/icons.ts`** (new) gives one glyph per idea, so the same idea never shows two pictures. Two cases changed:
+  - Size and Surface both used Layers. Size is now Ruler.
+  - Free and Permit cost both used BadgeDollarSign. Permit cost is now Ticket.
+
+  "Run by" is now Landmark. The gear leash used Dog, which means small dog area elsewhere; it is now Link.
+- **`src/components/ui/FeatureBadge.tsx`** (new):
+  - `IconTile` is a soft rounded tile in three sizes: sm 32px with a 16 icon, md 40 with 20, lg 48 with 24. The icon is half the tile, and the padding and radius are a quarter.
+  - Tones: pine, sun, neutral, danger, white and dark, from the DESIGN tints, with a 1px inset ring.
+  - `FeatureBadge` maps a feature state to a tone: yes is pine, "reported" is sun, and no or unknown are neutral, with the state in words as the tooltip and screen reader text. It also has a `pill` layout for badges over photos.
+  - `toneForState` is exported.
+- **Hover:** `.icon-tile` lifts 1px and gains shadow-1 over 150ms, and an `.icon-row` parent lifts its tile. Reduced motion drops the lift (in globals.css).
+- **Applied everywhere:**
+  - RunCard: feature pills and the distance pill at 28px, the amenity row as sm FeatureBadge tiles above the card link overlay so the tooltips work, and MapPin, Clock and the arrow at 16.
+  - StatusBadge and Badge are now 28px pills with 16 icons.
+  - Rating stars are 16 and 20 (they were 14 and 16) and are drawn through `Icon` with a fill.
+  - FilterChips: Check at 16 (it was a 2.5 stroke), feature icons at 20.
+  - The run page fact rows use sm tiles, with the answer text aligned to the tile center. The amenity grid uses md tiles with state tones. The closed, unconfirmed, seasonal, Google rating, Sources and Report a change sections use lg tiles. The buttons use 20 (md) or 16 (sm).
+  - The town page, hub, homepage, Advertise page (audience and spot cards in lg tiles), GearBlock (lg white tiles), SponsorBlock, Accordion toggle (md tile), Breadcrumbs, SectionHeader, SiteHeader, Footer, Logo, TownSearch, NearMe, WestchesterExplorer and SearchedPlaceNotice all use the shared components.
+  - The AdvertiseForm success mark was a hand drawn animated SVG. It is now the lucide Check in a pine lg tile that pops in.
+- **Emoji and text arrows removed, NYC included:**
+  - ParkCard status: the green, yellow and red circle emoji became CircleCheck, TriangleAlert and CircleSlash.
+  - The pin emoji in "Directions" on ParkCard and TrailCard and in the /parks distance note became MapPin or Navigation.
+  - The arrow characters on /park/[slug], the dog beach page, /questions, /questions/[slug] and /swimming became lucide ArrowRight or ArrowLeft.
+  - The map popup's text arrow was dropped. No arrow characters or emoji remain in `src`.
+- **DESIGN.md:** section 7 is rewritten for the photos, and a new **7a. Icons** section covers the family and stroke, the size table, optical alignment, tile geometry and tones, feature states, hover, the glyph registry and accessibility.
+
+### Done tests (after a final clean `npm run build`)
+| Test | Result |
+| --- | --- |
+| `npx tsc --noEmit` | PASS, no output |
+| `npm run build` | PASS, 110 of 110 static pages |
+| ESLint on every touched file | 4 errors, all `no-explicit-any` lines that were already there and that this pass did not edit (`ParkCard.tsx:58,59`, `questions/[slug]/page.tsx:20,30`). Nothing new. |
+| `node scripts/verify-m1.mjs` | PASS, ALL CHECKS PASSED, including the 7 new Westchester photo checks |
+| `node scripts/verify-m2.mjs` | PASS, 1103 passed, 0 failed |
+| `node scripts/verify-m3.mjs` | PASS, 739 passed, 0 failed |
+| `node scripts/verify-m3.mjs --sponsor-test` | PASS, 149 passed, 0 failed. The data files were restored, and the site was rebuilt clean afterwards. |
+| `node scripts/verify-m25.mjs` | PASS, 122 passed, 0 failed (104 pages swept) |
+| Spec dash grep (also over DESIGN.md) | Only the same NYC lines as before: `dog-rules/page.tsx:11,17,18,45` and `TopParksCarousel.tsx:14` |
+
+**First load JS** (before, then after): homepage 184 to 190 KB, /westchester 174 to 181 KB, town pages 169 to 176 KB, /advertise 193 KB (unchanged), run pages 150 to 109 KB. The increase on the map pages is the next/image client runtime, not the photo data. The homepage is now about 10 KB over the "about 180 KB where practical" target.
+
+### Known gaps
+1. **No visual browser pass.** The Playwright tools were not permitted in this session. I started `next start` but could not take screenshots. Please check at 1440 and 390 wide:
+   - the homepage collage and the mobile hero photo;
+   - the run hero caption next to long breadcrumbs on mobile;
+   - the town page photo card;
+   - the map popup thumbnails;
+   - the tile hover.
+2. **Unused files.** `src/components/westchester/RunIllustration.tsx` is no longer used, and `PhotoPlaceholder` is now only a fallback. File deletion (`git rm`) was not permitted in this session, so RunIllustration is still in the tree, as NavBar.tsx is.
+3. **Image weights.** The source JPEGs are 300 to 490 KB each at 1280 wide. next/image serves resized WebP or AVIF on Vercel, so visitors do not download those sizes. Compressing the originals would still shrink the repo.
+4. **Popup images.** The map popup thumbnails use the `/_next/image` URL directly. That works with `next start` and on Vercel, but not with a static export.
+
+### Questions for the architect
+1. Should the homepage collage also carry an "Illustrative photo" caption? This pass adds the caption only on run heroes, as asked, and on the town page photo, because it is tied to a run's scene.
+2. Is converting hyphens to spaces in the provided alt text the right call, or should the alt stay exactly as written in photo-assignments.json?

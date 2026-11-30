@@ -1,7 +1,9 @@
 'use client';
 
 import { AnimatePresence, m } from 'motion/react';
-import { MapPin, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useId, useMemo, useRef, useState } from 'react';
@@ -151,7 +153,7 @@ export default function TownSearch({
         <label htmlFor={`${id}-q`} className="sr-only">
           Town or ZIP code
         </label>
-        <Search className={cn('ml-2.5 shrink-0 text-pine-600', big ? 'h-6 w-6' : 'h-5 w-5')} strokeWidth={1.75} aria-hidden="true" />
+        <Icon icon={Search} size={big ? 24 : 20} className="ml-2.5 text-pine-600" />
         <input
           ref={inputRef}
           id={`${id}-q`}
@@ -215,7 +217,7 @@ export default function TownSearch({
                   i === activeIdx ? 'bg-pine-50' : 'bg-white',
                 )}
               >
-                <MapPin className="h-4 w-4 shrink-0 text-pine-500" strokeWidth={1.75} aria-hidden="true" />
+                <Icon icon={ICONS.address} size={16} className="text-pine-600" />
                 <span className="flex-1">
                   <Highlight text={s.label} query={query.trim()} />
                 </span>

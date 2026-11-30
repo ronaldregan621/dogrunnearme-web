@@ -2,6 +2,8 @@ import { dogParks } from '@/data/dogParks';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import ParkPhotoGallery from '@/components/ParkPhotoGallery';
 
 const prospectPark = dogParks.find(p => p.slug === 'prospect-park-dog-run');
@@ -35,8 +37,9 @@ export default function ProspectParkDogBeachPage() {
     <div className="bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <nav className="mb-6">
-          <Link href="/park/prospect-park-dog-run" className="text-blue-600 hover:underline">
-            ← Back to Prospect Park Dog Run
+          <Link href="/park/prospect-park-dog-run" className="inline-flex items-center gap-1.5 text-blue-600 hover:underline">
+            <Icon icon={ArrowLeft} size={20} />
+            Back to Prospect Park Dog Run
           </Link>
         </nav>
 
@@ -81,9 +84,10 @@ export default function ProspectParkDogBeachPage() {
               href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-block mt-3 text-blue-600 hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-blue-600 hover:underline"
             >
-              Open in Google Maps →
+              Open in Google Maps
+              <Icon icon={ArrowRight} size={20} />
             </Link>
           </div>
         </section>

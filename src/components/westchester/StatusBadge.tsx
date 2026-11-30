@@ -1,7 +1,8 @@
-import { CalendarRange, CircleCheck, CircleSlash, CircleHelp } from 'lucide-react';
 import type { WestchesterRun } from '@/lib/westchester';
 import { seasonText, statusLabel } from '@/lib/westchester';
 import { cn } from '@/lib/cn';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 
 const STYLES: Record<WestchesterRun['status'], string> = {
   open: 'bg-pine-100 text-pine-800',
@@ -10,11 +11,11 @@ const STYLES: Record<WestchesterRun['status'], string> = {
   uncertain: 'bg-cream text-ink-700 ring-1 ring-inset ring-line',
 };
 
-const ICONS = {
-  open: CircleCheck,
-  seasonal_currently_open: CalendarRange,
-  closed: CircleSlash,
-  uncertain: CircleHelp,
+const STATUS_ICONS = {
+  open: ICONS.open,
+  seasonal_currently_open: ICONS.seasonal,
+  closed: ICONS.closed,
+  uncertain: ICONS.uncertain,
 } as const;
 
 export default function StatusBadge({
@@ -27,16 +28,15 @@ export default function StatusBadge({
   className?: string;
 }) {
   const season = showSeason ? seasonText(run) : '';
-  const Icon = ICONS[run.status];
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold leading-none',
+        'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full pl-2 pr-2.5 text-xs font-semibold leading-none',
         STYLES[run.status],
         className,
       )}
     >
-      <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+      <Icon icon={STATUS_ICONS[run.status]} size={16} />
       {statusLabel(run.status)}
       {season ? <span className="font-medium">: {season}</span> : null}
     </span>

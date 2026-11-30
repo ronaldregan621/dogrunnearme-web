@@ -89,12 +89,70 @@ Global easing: cubic-bezier(.22,1,.36,1) ("out-expo-ish"). Durations: 150ms micr
   Use useReducedMotion() from motion/react and a CSS @media block.
 
 ## 7. Iconography and imagery
-- lucide-react only (already installed), stroke 1.75, size 18 to 20 in UI. Icons: MapPin, LocateFixed, Search,
-  Droplets (water), Trees (shade), Fence (fenced), Dog (small dog area), BadgeDollarSign or Tag (free), Clock, Star,
-  Navigation, ShieldCheck (verified), Flag (report change), ExternalLink.
-- Photos: use existing park photos (src/data/park-photos.json, public images). Always next/image, aspect 4/3 on cards,
-  16/9 hero on run pages, object-cover, with a soft bottom gradient when text overlays.
-- Fallback when no photo: illustrated placeholder (pine-100 bg, large lucide Trees icon in pine-300, subtle dotted pattern), never a broken image or grey box.
+- Icons: see "7a. Icons" below. lucide-react only, one stroke (1.75), sizes 16, 20 and 24.
+- Photos, NYC: the existing park photos (public/images/parks/<slug>/), only on that park's own page.
+- Photos, Westchester: owner approved AI lifestyle scenes in public/images/westchester/, mapped per run in
+  data/westchester/photo-assignments.json and read through src/lib/westchesterPhotos.ts.
+  hero-1 is the homepage hero (hero-2 and one generic card scene fill the desktop collage; hero-2 is also the town page
+  photo for towns with no run). Each run's assigned card scene shows on its RunCard, its run page hero, its town page
+  hero (first run in the town) and as the map popup thumbnail.
+  They are illustrative: alt text is the provided generic scene description (hyphenated compounds written as words),
+  it never names a park, and the run page hero and town page photo carry a small "Illustrative photo" caption
+  (pine-900/55 pill, white/90 text, xs). Never on an NYC page.
+- Always next/image with `fill` and `sizes`, object-cover, aspect 4/3 on cards, 16/9 hero on run pages (4/3 on mobile),
+  pine-100 behind the image while it loads, a soft gradient when text or badges overlay it. Only the one above the
+  fold image on a page gets `priority`; everything else lazy loads. Thumbnails next to a run name use empty alt.
+- Fallback when a run has no assigned photo: the illustrated PhotoPlaceholder, never a broken image or grey box.
+
+## 7a. Icons
+One family, one weight, one grid. Anything that looks hand placed is a bug.
+
+**Family and stroke.** lucide-react only. No emoji, no text arrows (the arrow characters), no hand drawn SVG icons.
+Every icon goes through `src/components/ui/Icon.tsx`, which fixes the stroke at 1.75px with `absoluteStrokeWidth`,
+so a 16px icon is exactly as heavy as a 24px one. Do not pass strokeWidth or h-/w- classes to an icon.
+Exceptions, on purpose: Rating stars are the same lucide Star filled with currentColor; the map pin is a marker
+graphic, not an icon; the Logo mark is PawPrint through `Icon` inside the sun disc.
+
+**Sizes (4px grid).**
+| Size | Use with | Examples |
+| --- | --- | --- |
+| 16 | text-xs and text-sm: pills, badges, meta lines, small buttons, breadcrumbs, inline links in small text | status badge, feature pill, distance pill, "View details" arrow, town line on a card |
+| 20 | body text and md or lg buttons, chips, nav, form actions | Get directions, filter chips, Search (compact), header button |
+| 24 | headings, the big search, menu toggle, icons inside lg tiles | hero search, hamburger |
+
+**Optical alignment.** In a row with `items-center` just place the icon. When text can wrap (`items-start`), pass
+`firstLine` to `Icon`: it wraps the icon in a box one line of text tall (`h-[1lh]`), so the icon centers on the first
+line at any text size, with no hand tuned margins. Gap between icon and text: 6px (gap-1.5) at 16, 8px (gap-2) at 20
+and 24. Pills that start with an icon use 8px left padding and 10px right padding so the icon side looks even.
+
+**Tiles.** Feature and section icons sit in soft rounded tiles (`IconTile` in `src/components/ui/FeatureBadge.tsx`).
+One geometry at every size: the icon is half the tile, padding and corner radius are a quarter.
+| Tile | Box | Icon | Radius | Use |
+| --- | --- | --- | --- | --- |
+| sm | 32px | 16 | 8px | card amenity row, fact rows on run pages |
+| md | 40px | 20 | 10px | amenity grid, accordion toggle |
+| lg | 48px | 24 | 12px | section and notice icons (Sources, Report a change, closed or unconfirmed notices, gear, Advertise cards) |
+Tones use the DESIGN tints with a 1px inset ring of the next step:
+pine (pine-50 bg, pine-700 icon, pine-100 ring) for confirmed features and trust; sun (sun-100, sun-800, sun-200) for
+money, sponsor and report; neutral (cream, ink-500, line) for not listed or no; danger (#fff1ea, danger, #fbd5c3) for
+closed; white (white, pine-600, line, shadow-1) on tinted panels; dark (white/10, sun-400) on pine bands.
+Hover: the tile lifts 1px and gains shadow-1 over 150ms (`.icon-tile`); a whole row lifts its tile when the row has
+`.icon-row`. Reduced motion keeps the color change and drops the lift.
+
+**Feature states.** `FeatureBadge` turns a feature and its state into a tile: yes is pine, "mentioned only by directory
+sites" is sun, no and not listed are neutral. The state is always in words too (tooltip and screen reader text), so
+unknown is never shown as no. Over photos, features use the `pill` layout (white/95 pill, 28px tall, 16px icon).
+
+**One glyph per idea** (`src/components/ui/icons.ts`, use these keys, do not pick a new glyph for an existing idea):
+free BadgeDollarSign, small dog area Dog, water Droplets, shade Trees, fenced Fence, surface Layers, parking Car,
+size Ruler, hours Clock, address MapPin, run by Landmark, who can use it Users, permit cost Ticket, directions
+Navigation, verified ShieldCheck, last checked CalendarCheck, report Flag, info Info, open CircleCheck, seasonal
+CalendarRange, closed CircleSlash, unconfirmed CircleHelp, sponsor Megaphone. Gear: leash Link, water bottle
+GlassWater, waste bags Package, ball launcher Target. Arrows: ArrowRight for "go", ArrowUpRight for leaving the site
+for a partner, ExternalLink for an outside map or source, ArrowDown for jump links, ChevronRight in breadcrumbs.
+
+**Accessibility.** Icons are aria-hidden unless they stand alone; then give `Icon` or `IconTile` a `label` (it becomes
+the accessible name and the tooltip). Color is never the only signal.
 - Hero background: large high quality dog park photo with a white-to-transparent overlay on the left (desktop) so the
   headline reads on white, OR a cream background with a rounded photo collage on the right. Choose the collage if no
   great wide photo exists.

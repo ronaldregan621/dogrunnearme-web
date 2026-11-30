@@ -17,14 +17,20 @@ const COUNTY_BOUNDS: [[number, number], [number, number]] = [
 ];
 
 const PIN_SVG = `<svg viewBox="0 0 34 42" aria-hidden="true" focusable="false"><path class="dr-pin-body" d="M17 41C17 41 2 25.6 2 16a15 15 0 1 1 30 0c0 9.6-15 25-15 25z"/><path d="M17 41C17 41 2 25.6 2 16a15 15 0 1 1 30 0c0 9.6-15 25-15 25z" fill="none" stroke="#fff" stroke-width="2"/><g class="dr-pin-paw" fill="#fff"><ellipse cx="17" cy="19.4" rx="4.6" ry="3.8"/><circle cx="11.6" cy="14.6" r="1.9"/><circle cx="15" cy="11.6" r="1.9"/><circle cx="19" cy="11.6" r="1.9"/><circle cx="22.4" cy="14.6" r="1.9"/></g></svg>`;
-const THUMB_SVG = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>`;
-
 function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 }
 
+// Popup thumbnail: the run's illustrative photo through the Next image optimizer (384 is one of its default sizes).
+// Decorative (empty alt), because the run name sits right under it.
+function thumbHtml(r: MapRun): string {
+  if (!r.photo) return '';
+  const src = `/_next/image?url=${encodeURIComponent(r.photo)}&w=384&q=70`;
+  return `<div class="dr-popup-thumb"><img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" width="384" height="288"></div>`;
+}
+
 function popupHtml(r: MapRun): string {
-  return `<div class="dr-popup-thumb">${THUMB_SVG}</div><div class="dr-popup-body"><div class="dr-popup-name">${escapeHtml(r.name)}</div><div class="dr-popup-meta">${escapeHtml(r.town)}, NY &middot; ${escapeHtml(r.statusText)}</div><div class="dr-popup-meta">${escapeHtml(r.typeText)}</div><a class="dr-popup-link" href="${escapeHtml(r.path)}">View details <span aria-hidden="true">&rarr;</span></a></div>`;
+  return `${thumbHtml(r)}<div class="dr-popup-body"><div class="dr-popup-name">${escapeHtml(r.name)}</div><div class="dr-popup-meta">${escapeHtml(r.town)}, NY &middot; ${escapeHtml(r.statusText)}</div><div class="dr-popup-meta">${escapeHtml(r.typeText)}</div><a class="dr-popup-link" href="${escapeHtml(r.path)}">View details</a></div>`;
 }
 
 export default function RunMap({

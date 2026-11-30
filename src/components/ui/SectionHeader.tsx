@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import Icon from './Icon';
 
 /** Eyebrow, H2 and an optional "see all" link on the right. */
 export default function SectionHeader({
@@ -49,11 +50,7 @@ export default function SectionHeader({
           )}
         >
           {link.label}
-          <ArrowRight
-            className="h-4 w-4 transition-transform duration-[250ms] ease-out-expo group-hover:translate-x-1"
-            strokeWidth={2}
-            aria-hidden="true"
-          />
+          <Icon icon={ArrowRight} size={20} className="transition-transform duration-[250ms] ease-out-expo group-hover:translate-x-1" />
         </Link>
       ) : null}
     </div>

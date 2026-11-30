@@ -2,7 +2,9 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, m } from 'motion/react';
-import { CircleAlert, LoaderCircle, Send } from 'lucide-react';
+import { Check, CircleAlert, LoaderCircle, Send } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { IconTile } from '@/components/ui/FeatureBadge';
 import { useId, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -44,32 +46,17 @@ const fieldOk = 'border-line hover:border-pine-300 focus:border-pine-600 focus:s
 const fieldBad = 'border-danger focus:shadow-[0_0_0_4px_rgba(194,65,12,.15)]';
 const labelClass = 'block text-sm font-semibold text-ink-900';
 
+// Success mark: the shared lucide Check in a pine tile that pops in. Only ever rendered after a send, on the client.
 function SuccessCheck() {
   return (
-    <svg viewBox="0 0 52 52" className="h-14 w-14" aria-hidden="true">
-      <m.circle
-        cx="26"
-        cy="26"
-        r="24"
-        fill="none"
-        stroke="#40916c"
-        strokeWidth="3"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.5 }}
-      />
-      <m.path
-        d="M15 27l7 7 15-16"
-        fill="none"
-        stroke="#24573f"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.35, delay: 0.4 }}
-      />
-    </svg>
+    <m.span
+      className="inline-flex"
+      initial={{ scale: 0.6, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <IconTile icon={Check} tone="pine" size="lg" />
+    </m.span>
   );
 }
 
@@ -129,7 +116,7 @@ export default function AdvertiseForm({
   const err = (k: keyof Values) =>
     errors[k] ? (
       <p id={`${id}-${k}-err`} className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-danger">
-        <CircleAlert className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <Icon icon={CircleAlert} size={16} />
         {errors[k]?.message}
       </p>
     ) : null;
@@ -254,9 +241,9 @@ export default function AdvertiseForm({
       <div className={cn('mt-7 flex flex-wrap items-center gap-4', status === 'sent' && 'hidden')}>
         <button type="submit" disabled={status === 'sending'} className={buttonClass('primary', 'lg')}>
           {status === 'sending' ? (
-            <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={2} aria-hidden="true" />
+            <Icon icon={LoaderCircle} size={20} className="animate-spin" />
           ) : (
-            <Send className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            <Icon icon={Send} size={20} />
           )}
           {status === 'sending' ? 'Sending' : 'Send inquiry'}
         </button>

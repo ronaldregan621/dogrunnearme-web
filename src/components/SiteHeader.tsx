@@ -2,6 +2,7 @@
 
 import { AnimatePresence, m } from 'motion/react';
 import { LocateFixed, Menu, X } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useState } from 'react';
@@ -75,7 +76,7 @@ export default function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Link href={NEAR_ME_HREF} className={buttonClass('primary', 'sm', 'hidden sm:inline-flex')}>
-            <LocateFixed className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+            <Icon icon={LocateFixed} size={20} />
             Find a run near me
           </Link>
           <button
@@ -85,7 +86,7 @@ export default function SiteHeader() {
             aria-controls={sheetId}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" /> : <Menu className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />}
+            <Icon icon={open ? X : Menu} size={24} />
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
           </button>
         </div>
@@ -118,7 +119,7 @@ export default function SiteHeader() {
                 ))}
               </ul>
               <Link href={NEAR_ME_HREF} onClick={() => setOpen(false)} className={buttonClass('primary', 'lg', 'mt-4 w-full')}>
-                <LocateFixed className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                <Icon icon={LocateFixed} size={20} />
                 Find a run near me
               </Link>
             </nav>

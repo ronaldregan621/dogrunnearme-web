@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, CircleSlash, CircleHelp, Info, ShieldCheck } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { IconTile } from '@/components/ui/FeatureBadge';
+import { ICONS } from '@/components/ui/icons';
+import { heroPhotos, runPhoto, type WestchesterPhoto } from '@/lib/westchesterPhotos';
 import {
   SITE_URL,
   cleanBody,
@@ -124,6 +129,8 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
   const nearest = nearestRuns(town.lat, town.lng, { limit: 5, excludeIds: all.map((r) => r.id) });
   const placesHere = nearestPlacesFor(town.slug);
   const verified = usable[0]?.verified_date || nearest[0]?.run.verified_date || '';
+  // Town with a run: the scene assigned to its first run. Town without one: the generic secondary hero scene.
+  const heroPhoto: WestchesterPhoto = (usable[0] && runPhoto(usable[0].id)) || heroPhotos.secondary;
 
   return (
     <div>
@@ -148,7 +155,9 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             </Suspense>
           ) : null}
 
-          <p className="eyebrow mt-8">Westchester County</p>
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+          <div>
+          <p className="eyebrow">Westchester County</p>
           {hasUsable ? (
             <>
               <h1 className="text-h1 mt-3 text-pine-900">Dog Runs in {town.name}, NY</h1>
@@ -184,10 +193,18 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
               </div>
             </>
           )}
-          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-pine-700 shadow-1">
-            <ShieldCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-sm font-semibold text-pine-700 shadow-1">
+            <Icon icon={ICONS.verified} size={16} />
             Last verified {formatDate(verified)}
           </p>
+          </div>
+          <figure data-town-hero className="relative hidden aspect-[4/3] overflow-hidden rounded-xl border-4 border-white bg-pine-100 shadow-3 lg:block">
+            <Image src={heroPhoto.src} alt={heroPhoto.alt} fill loading="eager" quality={70} sizes="360px" className="object-cover" />
+            <figcaption className="absolute bottom-3 right-3 rounded-full bg-pine-900/55 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
+              Illustrative photo
+            </figcaption>
+          </figure>
+          </div>
         </Container>
       </section>
 
@@ -236,7 +253,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
                       </p>
                       <Link href={r.path} className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-pine-700">
                         Hours, rules and directions for {r.name}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
+                        <Icon icon={ArrowRight} size={20} className="transition-transform group-hover:translate-x-1" />
                       </Link>
                     </div>
                   ),
@@ -258,7 +275,6 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             <ul className="mt-6 space-y-4">
               {others.map((r) => {
                 const closed = r.status === 'closed';
-                const Icon = closed ? CircleSlash : CircleHelp;
                 return (
                   <li
                     key={r.id}
@@ -268,7 +284,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
                         : 'flex gap-4 rounded-lg border border-line bg-cream p-5 shadow-1'
                     }
                   >
-                    <Icon className={closed ? 'mt-1 h-6 w-6 shrink-0 text-danger' : 'mt-1 h-6 w-6 shrink-0 text-ink-500'} strokeWidth={1.75} aria-hidden="true" />
+                    <IconTile icon={closed ? ICONS.closed : ICONS.uncertain} tone={closed ? 'danger' : 'white'} size="lg" />
                     <div>
                       <p className="text-h3 text-ink-900">
                         <Link href={r.path} className="underline-offset-4 hover:underline">
@@ -308,7 +324,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
 
       <Container className="py-10">
         <p className="flex items-start gap-2 text-sm text-ink-500">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          <Icon icon={ICONS.info} size={16} firstLine />
           <span>
             Last verified {formatDate(verified)}.{' '}
             <Link href="/westchester" className="font-semibold text-pine-700 underline underline-offset-4">

@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CircleHelp, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { IconTile } from '@/components/ui/FeatureBadge';
+import { ICONS } from '@/components/ui/icons';
 import {
   SITE_URL,
   allRuns,
@@ -67,8 +70,8 @@ export default function WestchesterHubPage() {
                 {smallDogCount} have a separate small dog area. Each listing shows hours, permit rules and costs as the
                 town or park operator publishes them, and we link to that source.
               </p>
-              <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-pine-700 shadow-1">
-                <ShieldCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-sm font-semibold text-pine-700 shadow-1">
+                <Icon icon={ICONS.verified} size={16} />
                 Last verified {formatDate(marketVerifiedDate)}
               </p>
             </div>
@@ -152,7 +155,7 @@ export default function WestchesterHubPage() {
               <li key={t.slug}>
                 <Link href={townPath(t.slug)} className={townPill}>
                   Near {t.name}
-                  <ArrowRight className="h-3.5 w-3.5 text-pine-600 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
+                  <Icon icon={ArrowRight} size={16} className="text-pine-600 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}
@@ -163,7 +166,7 @@ export default function WestchesterHubPage() {
       <Container className="py-12 md:py-16">
         {uncertainRuns.length > 0 ? (
           <section aria-labelledby="unconfirmed-heading" className="flex gap-4 rounded-lg border border-line bg-white p-6 shadow-2">
-            <CircleHelp className="mt-0.5 h-6 w-6 shrink-0 text-ink-500" strokeWidth={1.75} aria-hidden="true" />
+            <IconTile icon={ICONS.uncertain} tone="neutral" size="lg" />
             <div>
               <h2 id="unconfirmed-heading" className="text-h3 text-ink-900">
                 Not included in this list

@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import ParkPhotoGallery from '@/components/ParkPhotoGallery';
 
 type PageParams = { slug: string };
@@ -117,11 +119,13 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
             <p className="text-gray-700 mb-3">
               Looking for a place for your pup to cool off? Explore the dog-friendly water access inside Prospect Park.
             </p>
-            <Link href="/park/prospect-park-dog-run/dog-beach" className="inline-block text-blue-600 font-semibold hover:underline mr-4">
-              View Prospect Park Dog Beach →
+            <Link href="/park/prospect-park-dog-run/dog-beach" className="mr-4 inline-flex items-center gap-1.5 text-blue-600 font-semibold hover:underline">
+              View Prospect Park Dog Beach
+              <Icon icon={ArrowRight} size={20} />
             </Link>
-            <Link href="/guides/prospect-park-with-dogs.md" className="inline-block text-green-700 font-semibold hover:underline">
-              Prospect Park With Dogs Guide →
+            <Link href="/guides/prospect-park-with-dogs.md" className="inline-flex items-center gap-1.5 text-green-700 font-semibold hover:underline">
+              Prospect Park With Dogs Guide
+              <Icon icon={ArrowRight} size={20} />
             </Link>
           </div>
         )}

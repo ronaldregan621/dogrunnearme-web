@@ -1,6 +1,7 @@
 'use client';
 
-import { Info } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 import { useSearchParams } from 'next/navigation';
 import type { NearestPlace } from '@/lib/search';
 
@@ -13,7 +14,7 @@ export default function SearchedPlaceNotice({ townName, places }: { townName: st
   if (!place) return null;
   return (
     <p role="status" className="mt-5 flex items-start gap-3 rounded-lg border border-pine-100 bg-white px-4 py-3 text-ink-700 shadow-1">
-      <Info className="mt-0.5 h-5 w-5 shrink-0 text-pine-600" strokeWidth={1.75} aria-hidden="true" />
+      <Icon icon={ICONS.info} size={20} firstLine className="text-pine-600" />
       <span>
         You searched for {place.place}
         {place.zip ? ` (${place.zip})` : ''}. {place.place} does not have its own page yet, so here is {townName}, the closest

@@ -1,5 +1,7 @@
 import { dogParkQuestions } from '@/data/dogParkQuestions';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import { notFound } from 'next/navigation';
 
 export async function generateStaticParams() {
@@ -61,8 +63,9 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
       />
       
       <nav className="mb-6">
-        <Link href="/questions" className="text-blue-600 hover:underline">
-          ← Back to All Questions
+        <Link href="/questions" className="inline-flex items-center gap-1.5 text-blue-600 hover:underline">
+          <Icon icon={ArrowLeft} size={20} />
+          Back to All Questions
         </Link>
       </nav>
 

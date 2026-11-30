@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import Icon from './Icon';
 
 export interface AccordionItem {
   id: string;
@@ -24,8 +25,8 @@ export default function Accordion({ items, className, defaultOpen = 0 }: { items
               <span className="text-h3 block text-[1.05rem] text-ink-900">{it.title}</span>
               {it.meta ? <span className="mt-0.5 block text-sm text-ink-500">{it.meta}</span> : null}
             </span>
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-pine-50 text-pine-700">
-              <ChevronDown className="accordion-chevron h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            <span className="icon-tile grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-pine-50 text-pine-700 ring-1 ring-inset ring-pine-100">
+              <Icon icon={ChevronDown} size={20} className="accordion-chevron" />
             </span>
           </summary>
           <div className="px-5 pb-5 text-ink-700">{it.body}</div>

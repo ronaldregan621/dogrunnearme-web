@@ -1,4 +1,5 @@
-import { ArrowRight, Building2, CalendarCheck, MapPin, Mountain, ShieldCheck, Waves } from 'lucide-react';
+import { ArrowRight, Building2, Mountain, Waves } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { dogParks } from '@/data/dogParks';
@@ -10,7 +11,10 @@ import SponsorBlock from '@/components/westchester/SponsorBlock';
 import WestchesterExplorer from '@/components/westchester/WestchesterExplorer';
 import Container from '@/components/ui/Container';
 import CountUp from '@/components/ui/CountUp';
-import PhotoPlaceholder from '@/components/ui/PhotoPlaceholder';
+import Icon from '@/components/ui/Icon';
+import { IconTile } from '@/components/ui/FeatureBadge';
+import { ICONS } from '@/components/ui/icons';
+import { collagePhoto, heroPhotos } from '@/lib/westchesterPhotos';
 import Rating from '@/components/ui/Rating';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeader from '@/components/ui/SectionHeader';
@@ -78,8 +82,8 @@ export default function Home() {
 
         <Container className="relative grid items-center gap-12 pb-28 pt-12 md:pb-36 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-40 lg:pt-20">
           <div>
-            <p className="eyebrow hero-in-block inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 shadow-1">
-              <MapPin className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+            <p className="eyebrow hero-in-block inline-flex items-center gap-1.5 rounded-full bg-white py-1.5 pl-2.5 pr-3 shadow-1">
+              <Icon icon={ICONS.address} size={16} />
               Westchester County, NY
             </p>
             <h1 className="text-display-xl mt-5 max-w-[14ch] text-pine-900">
@@ -119,27 +123,45 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Illustrated collage. We have no Westchester photos yet, so no real park is shown. */}
-          <div className="relative hidden h-[480px] lg:block" aria-hidden="true">
-            <div className="hero-in-block absolute right-4 top-0 h-[300px] w-[78%] rotate-2 overflow-hidden rounded-xl border-4 border-white shadow-3" style={{ animationDelay: '300ms' }}>
-              <PhotoPlaceholder seed="hero-a" label="" />
+          {/* Photo collage: owner approved illustrative scenes (not photos of a specific park). On small screens
+              only the main photo shows, as a wide rounded image under the search. */}
+          <div data-hero-collage className="relative h-[240px] sm:h-[320px] lg:h-[480px]">
+            <div
+              className="hero-in-block absolute inset-0 overflow-hidden rounded-xl border-4 border-white bg-pine-100 shadow-3 lg:inset-auto lg:right-4 lg:top-0 lg:h-[300px] lg:w-[78%] lg:rotate-2"
+              style={{ animationDelay: '300ms' }}
+            >
+              <Image
+                src={heroPhotos.main.src}
+                alt={heroPhotos.main.alt}
+                fill
+                priority
+                quality={75}
+                sizes="(min-width: 1024px) 420px, (min-width: 768px) 720px, 100vw"
+                className="object-cover"
+              />
             </div>
-            <div className="hero-in-block absolute bottom-2 left-0 h-[230px] w-[56%] -rotate-2 overflow-hidden rounded-xl border-4 border-white shadow-3" style={{ animationDelay: '420ms' }}>
-              <PhotoPlaceholder seed="hero-bb" label="" />
+            <div
+              className="hero-in-block absolute bottom-2 left-0 hidden h-[230px] w-[56%] -rotate-2 overflow-hidden rounded-xl border-4 border-white bg-pine-100 shadow-3 lg:block"
+              style={{ animationDelay: '420ms' }}
+            >
+              <Image src={heroPhotos.secondary.src} alt={heroPhotos.secondary.alt} fill quality={70} sizes="300px" className="object-cover" />
             </div>
-            <div className="hero-in-block absolute bottom-16 right-0 h-[170px] w-[40%] rotate-[1.5deg] overflow-hidden rounded-xl border-4 border-white shadow-3" style={{ animationDelay: '540ms' }}>
-              <PhotoPlaceholder seed="hero-c3" label="" />
+            <div
+              className="hero-in-block absolute bottom-16 right-0 hidden h-[170px] w-[40%] rotate-[1.5deg] overflow-hidden rounded-xl border-4 border-white bg-pine-100 shadow-3 lg:block"
+              style={{ animationDelay: '540ms' }}
+            >
+              <Image src={collagePhoto.src} alt={collagePhoto.alt} fill quality={70} sizes="220px" className="object-cover" />
             </div>
             {top && topRating ? (
-              <div className="hero-in-block absolute left-6 top-24 w-64 rounded-lg border border-line bg-white/95 p-4 shadow-4 backdrop-blur" style={{ animationDelay: '700ms' }}>
+              <div className="hero-in-block absolute left-6 top-24 hidden w-64 rounded-lg border border-line bg-white/95 p-4 shadow-4 backdrop-blur lg:block" style={{ animationDelay: '700ms' }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-500">Most reviewed run</p>
                 <p className="mt-1 font-display text-lg font-bold leading-snug text-ink-900">{top.name}</p>
                 <p className="text-sm text-ink-500">{top.town}, NY</p>
                 <Rating value={topRating.rating} count={topRating.count} size="sm" className="mt-2" />
               </div>
             ) : null}
-            <div className="hero-in-block absolute right-8 top-[290px] inline-flex items-center gap-2 rounded-full bg-pine-800 px-4 py-2 text-sm font-semibold text-white shadow-3" style={{ animationDelay: '820ms' }}>
-              <ShieldCheck className="h-4 w-4 text-pine-300" strokeWidth={2} />
+            <div className="hero-in-block absolute right-8 top-[290px] hidden items-center gap-2 rounded-full bg-pine-800 py-2 pl-3 pr-4 text-sm font-semibold text-white shadow-3 lg:inline-flex" style={{ animationDelay: '820ms' }}>
+              <Icon icon={ICONS.verified} size={16} className="text-pine-300" />
               Verified {formatDate(marketVerifiedDate)}
             </div>
           </div>
@@ -171,7 +193,7 @@ export default function Home() {
             <div className="p-5 md:p-6">
               <dt className="text-sm font-medium text-ink-500">Last verified</dt>
               <dd className="mt-2 flex items-center gap-2 text-lg font-bold text-ink-900">
-                <CalendarCheck className="h-5 w-5 text-pine-600" strokeWidth={1.75} aria-hidden="true" />
+                <Icon icon={ICONS.lastChecked} size={20} className="text-pine-600" />
                 {formatDate(marketVerifiedDate)}
               </dd>
             </div>
@@ -268,7 +290,7 @@ export default function Home() {
             <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
               <div>
                 <p className="eyebrow inline-flex items-center gap-2 text-sun-400">
-                  <Building2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <Icon icon={Building2} size={16} />
                   Also covering New York City
                 </p>
                 <h2 id="nyc-heading" className="text-h2 mt-3 text-white">
@@ -284,14 +306,14 @@ export default function Home() {
                     className="motion-lift inline-flex min-h-12 items-center gap-2 rounded-md bg-sun-500 px-5 font-semibold text-pine-900 shadow-1 transition-[transform,box-shadow] duration-[250ms] ease-out-expo hover:-translate-y-px hover:shadow-sun focus-visible:outline-white"
                   >
                     All NYC dog parks
-                    <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                    <Icon icon={ArrowRight} size={20} />
                   </Link>
                   <Link href="/trails" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
-                    <Mountain className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    <Icon icon={Mountain} size={20} />
                     Trails
                   </Link>
                   <Link href="/swimming" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
-                    <Waves className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    <Icon icon={Waves} size={20} />
                     Swimming
                   </Link>
                 </div>
@@ -304,7 +326,7 @@ export default function Home() {
                       className="flex min-h-12 items-center justify-between gap-2 rounded-md bg-white/10 px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/15 transition-colors hover:bg-white/20 focus-visible:outline-white"
                     >
                       Dog parks in {b.name}
-                      <ArrowRight className="h-4 w-4 shrink-0 opacity-70" strokeWidth={2} aria-hidden="true" />
+                      <Icon icon={ArrowRight} size={16} className="opacity-70" />
                     </Link>
                   </li>
                 ))}
@@ -318,9 +340,7 @@ export default function Home() {
       <section id="about" aria-labelledby="about-heading" className="pb-16 md:pb-24">
         <Container>
           <Reveal className="grid gap-8 rounded-xl border border-line bg-white p-8 shadow-2 md:grid-cols-[auto_1fr] md:p-10">
-            <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full bg-pine-100 text-pine-700">
-              <ShieldCheck className="h-7 w-7" strokeWidth={1.75} />
-            </span>
+            <IconTile icon={ICONS.verified} tone="pine" size="lg" />
             <div>
               <h2 id="about-heading" className="text-h2">
                 How we check every listing

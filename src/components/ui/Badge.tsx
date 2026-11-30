@@ -1,6 +1,7 @@
-import { ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import Icon from './Icon';
+import { ICONS } from './icons';
 
 export type BadgeVariant = 'green' | 'sun' | 'neutral' | 'verified' | 'danger' | 'solid';
 
@@ -27,12 +28,13 @@ export default function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold leading-none',
+        'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold leading-none',
+        (variant === 'verified' || icon) && 'pl-2',
         variants[variant],
         className,
       )}
     >
-      {variant === 'verified' && !icon ? <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> : icon}
+      {variant === 'verified' && !icon ? <Icon icon={ICONS.verified} size={16} /> : icon}
       {children}
     </span>
   );

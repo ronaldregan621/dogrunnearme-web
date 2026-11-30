@@ -2,6 +2,7 @@
 
 import { AnimatePresence, m } from 'motion/react';
 import { ArrowRight, LoaderCircle, LocateFixed } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -82,9 +83,9 @@ export default function NearMe({
         )}
       >
         {busy ? (
-          <LoaderCircle className="h-5 w-5 animate-spin text-pine-600" strokeWidth={1.75} aria-hidden="true" />
+          <Icon icon={LoaderCircle} size={20} className="animate-spin text-pine-600" />
         ) : (
-          <LocateFixed className="h-5 w-5 text-pine-600" strokeWidth={1.75} aria-hidden="true" />
+          <Icon icon={LocateFixed} size={20} className="text-pine-600" />
         )}
         {busy ? 'Finding your location' : 'Use my location'}
       </button>
@@ -137,7 +138,7 @@ export default function NearMe({
                           </span>
                           <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-pine-700">
                             <span className="tabular">{formatMiles(miles)}</span>
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
+                            <Icon icon={ArrowRight} size={16} className="transition-transform group-hover:translate-x-0.5" />
                           </span>
                         </Link>
                       </li>

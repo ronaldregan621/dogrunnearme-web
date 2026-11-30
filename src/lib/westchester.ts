@@ -6,6 +6,7 @@ import runsFile from '../../data/westchester/westchester_dog_runs.json';
 import townsFile from '../../data/westchester/towns.json';
 import { formatMiles, haversineMiles } from './geo';
 import { classifyAll, type FeatureState, type FilterKey } from './filters';
+import { runPhoto } from './westchesterPhotos';
 
 export type RunStatus = 'open' | 'closed' | 'seasonal_currently_open' | 'uncertain';
 export type RunType =
@@ -401,6 +402,8 @@ export interface MapRun {
   statusText: string;
   typeText: string;
   features: Record<FilterKey, FeatureState>;
+  /** Path of the run's illustrative photo (public/images/westchester), or null. */
+  photo: string | null;
 }
 
 export function toMapRun(run: RunWithSlugs): MapRun {
@@ -416,6 +419,7 @@ export function toMapRun(run: RunWithSlugs): MapRun {
     statusText: season ? `${statusLabel(run.status)}: ${season}` : statusLabel(run.status),
     typeText: typeLabel(run.type),
     features: classifyAll(run),
+    photo: runPhoto(run.id)?.src ?? null,
   };
 }
 

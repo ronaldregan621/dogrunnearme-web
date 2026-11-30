@@ -1,28 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  ArrowRight,
-  BadgeDollarSign,
-  Car,
-  CircleHelp,
-  CircleSlash,
-  CalendarRange,
-  Clock,
-  Dog,
-  Droplets,
-  ExternalLink,
-  Fence,
-  Flag,
-  Layers,
-  MapPin,
-  Navigation,
-  ShieldCheck,
-  Star,
-  Trees,
-  Users,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, ExternalLink, Star, type LucideIcon } from 'lucide-react';
 import {
   SITE_URL,
   allRuns,
@@ -55,7 +34,10 @@ import { cn } from '@/lib/cn';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import StatusBadge from '@/components/westchester/StatusBadge';
 import RunCard from '@/components/westchester/RunCard';
-import RunIllustration from '@/components/westchester/RunIllustration';
+import RunPhoto from '@/components/westchester/RunPhoto';
+import Icon from '@/components/ui/Icon';
+import { IconTile, type TileTone } from '@/components/ui/FeatureBadge';
+import { ICONS } from '@/components/ui/icons';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
 import GearBlock from '@/components/westchester/GearBlock';
 import Badge from '@/components/ui/Badge';
@@ -123,14 +105,15 @@ function SourceLink({ value }: { value: string }) {
   );
 }
 
-function Row({ label, icon: Icon, children }: { label: string; icon?: LucideIcon; children: React.ReactNode }) {
+function Row({ label, icon, children }: { label: string; icon?: LucideIcon; children: React.ReactNode }) {
   return (
-    <div className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-      <dt className="flex items-center gap-2 font-semibold text-ink-900">
-        {Icon ? <Icon className="h-[18px] w-[18px] text-pine-600" strokeWidth={1.75} aria-hidden="true" /> : null}
+    <div className="icon-row grid gap-2 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+      <dt className="flex items-center gap-3 font-semibold text-ink-900">
+        {icon ? <IconTile icon={icon} tone="pine" size="sm" /> : null}
         {label}
       </dt>
-      <dd className="text-ink-700">{children}</dd>
+      {/* pt-1 puts the first line of the answer on the tile's center line. */}
+      <dd className="text-ink-700 sm:pt-1">{children}</dd>
     </div>
   );
 }
@@ -152,7 +135,7 @@ function Notice({ run, nearestOpen }: { run: RunWithSlugs; nearestOpen: ReturnTy
     const notes = publicNotes(run);
     return (
       <div role="note" className="flex gap-4 rounded-xl border border-[#f6c4ab] bg-[#fff6f1] p-6 shadow-2">
-        <CircleSlash className="mt-1 h-6 w-6 shrink-0 text-danger" strokeWidth={1.75} aria-hidden="true" />
+        <IconTile icon={ICONS.closed} tone="danger" size="lg" />
         <div className="text-[#7c2d12]">
           <p className="font-display text-xl font-bold text-[#7c2d12]">This dog park is closed</p>
           <p className="mt-2">{cleanBody(run.access)}</p>
@@ -179,7 +162,7 @@ function Notice({ run, nearestOpen }: { run: RunWithSlugs; nearestOpen: ReturnTy
   if (run.status === 'uncertain') {
     return (
       <div role="note" className="flex gap-4 rounded-xl border border-line bg-cream p-6 shadow-2">
-        <CircleHelp className="mt-1 h-6 w-6 shrink-0 text-ink-500" strokeWidth={1.75} aria-hidden="true" />
+        <IconTile icon={ICONS.uncertain} tone="white" size="lg" />
         <div>
           <p className="font-display text-xl font-bold text-ink-900">Not a confirmed off leash area</p>
           <p className="mt-2 text-ink-700">
@@ -204,7 +187,7 @@ function Notice({ run, nearestOpen }: { run: RunWithSlugs; nearestOpen: ReturnTy
     const season = seasonText(run);
     return (
       <div role="note" className="on-sun flex gap-4 rounded-xl border-[1.5px] border-sun-400 bg-sun-100 p-6 shadow-sun">
-        <CalendarRange className="mt-1 h-6 w-6 shrink-0 text-sun-800" strokeWidth={1.75} aria-hidden="true" />
+        <IconTile icon={ICONS.seasonal} tone="white" size="lg" className="text-sun-800" />
         <div>
           <p className="font-display text-xl font-bold text-pine-900">Seasonal{season ? `: ${season}` : ''}</p>
           <p className="mt-2 text-ink-700">
@@ -218,14 +201,22 @@ function Notice({ run, nearestOpen }: { run: RunWithSlugs; nearestOpen: ReturnTy
   return null;
 }
 
-const AMENITIES: { key: 'small_dog_section' | 'water' | 'shade' | 'surface' | 'parking' | 'fenced'; label: string; Icon: LucideIcon }[] = [
-  { key: 'small_dog_section', label: 'Small dog area', Icon: Dog },
-  { key: 'water', label: 'Water', Icon: Droplets },
-  { key: 'shade', label: 'Shade', Icon: Trees },
-  { key: 'fenced', label: 'Fenced', Icon: Fence },
-  { key: 'surface', label: 'Surface', Icon: Layers },
-  { key: 'parking', label: 'Parking', Icon: Car },
+const AMENITIES: { key: 'small_dog_section' | 'water' | 'shade' | 'surface' | 'parking' | 'fenced'; label: string; icon: LucideIcon }[] = [
+  { key: 'small_dog_section', label: 'Small dog area', icon: ICONS.small },
+  { key: 'water', label: 'Water', icon: ICONS.water },
+  { key: 'shade', label: 'Shade', icon: ICONS.shade },
+  { key: 'fenced', label: 'Fenced', icon: ICONS.fenced },
+  { key: 'surface', label: 'Surface', icon: ICONS.surface },
+  { key: 'parking', label: 'Parking', icon: ICONS.parking },
 ];
+
+// Yes is pine, a detail sentence is white on cream, and no or not listed stay neutral (the words say which).
+const AMENITY_TONE: Record<ReturnType<typeof amenityState>, TileTone> = {
+  yes: 'pine',
+  detail: 'white',
+  no: 'neutral',
+  unknown: 'neutral',
+};
 
 export default async function RunPage({ params }: { params: Promise<Params> }) {
   const { town: townSlug, slug } = await params;
@@ -244,15 +235,12 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
 
   return (
     <div className="pb-6">
-      {/* Hero: 16/9 illustration with rounded bottom corners. There is no photo of this run yet. */}
+      {/* Hero: 16/9 illustrative photo (an AI scene, not this park) with rounded bottom corners and a caption. */}
       <div className="relative md:px-3">
-        <div className="relative aspect-[4/3] max-h-[520px] w-full overflow-hidden rounded-b-xl sm:aspect-[16/9]">
-          <RunIllustration
-            className="h-full w-full"
-            label={`Illustration of a fenced dog run. We do not have a photo of ${run.name} yet.`}
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-pine-900/35 via-pine-900/5 to-transparent" />
-          <Container className="absolute inset-x-0 top-0 pt-5">
+        <figure data-run-hero className="relative aspect-[4/3] max-h-[520px] w-full overflow-hidden rounded-b-xl bg-pine-100 sm:aspect-[16/9]">
+          <RunPhoto runId={run.id} runName={run.name} sizes="100vw" priority />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-pine-900/40 via-pine-900/5 to-pine-900/20" />
+          <Container className="absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 pt-5">
             <div className="inline-flex max-w-full rounded-lg bg-white/90 px-3 py-1 shadow-1 backdrop-blur">
               <Breadcrumbs
                 items={[
@@ -263,8 +251,14 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                 ]}
               />
             </div>
+            <figcaption
+              data-illustrative-caption
+              className="ml-auto rounded-full bg-pine-900/55 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-sm"
+            >
+              Illustrative photo
+            </figcaption>
           </Container>
-        </div>
+        </figure>
       </div>
 
       {/* Title card overlapping the hero */}
@@ -277,7 +271,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           </div>
           <h1 className="text-h1 mt-4 text-pine-900">{run.name}</h1>
           <p className="mt-3 flex items-start gap-2 text-body-lg text-ink-700">
-            <MapPin className="mt-1 h-5 w-5 shrink-0 text-pine-600" strokeWidth={1.75} aria-hidden="true" />
+            <Icon icon={ICONS.address} size={20} firstLine className="text-pine-600" />
             <span>
               {cleanBody(run.address)}, {run.city_state_zip}
             </span>
@@ -286,12 +280,12 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           {rating ? <Rating value={rating.rating} count={rating.count} className="mt-4" /> : null}
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={directionsUrl(run)} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'md')}>
-              <Navigation className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+              <Icon icon={ICONS.directions} size={20} />
               Get directions
               <span className="sr-only">(opens Google Maps in a new tab)</span>
             </a>
             <a href="#report-heading" className={buttonClass('ghost', 'md', 'ring-1 ring-inset ring-line')}>
-              <Flag className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+              <Icon icon={ICONS.report} size={20} />
               Report a change
             </a>
           </div>
@@ -310,7 +304,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           <Reveal>
             <Panel id="facts-heading" eyebrow="About" title="Hours and location">
               <dl className="mt-3 divide-y divide-line">
-                <Row label="Hours" icon={Clock}>
+                <Row label="Hours" icon={ICONS.hours}>
                   {run.hours ? publicText(run.hours) : 'Not listed'}
                   {run.hours_source ? (
                     <span className="mt-1 block text-sm">
@@ -318,14 +312,14 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                     </span>
                   ) : null}
                 </Row>
-                <Row label="Address" icon={MapPin}>
+                <Row label="Address" icon={ICONS.address}>
                   {cleanBody(run.address)}, {run.city_state_zip}
                   {run.address_notes ? <span className="mt-1 block text-sm text-ink-500">{publicText(run.address_notes)}</span> : null}
                 </Row>
-                <Row label="Run by" icon={Users}>
+                <Row label="Run by" icon={ICONS.operator}>
                   {run.operator ? cleanBody(run.operator) : 'Not listed'}
                 </Row>
-                {run.size ? <Row label="Size" icon={Layers}>{cleanBody(run.size)}</Row> : null}
+                {run.size ? <Row label="Size" icon={ICONS.size}>{cleanBody(run.size)}</Row> : null}
               </dl>
             </Panel>
           </Reveal>
@@ -333,10 +327,10 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           <Reveal>
             <Panel id="access-heading" eyebrow="Permit" title="Access and permits">
               <dl className="mt-3 divide-y divide-line">
-                <Row label="Who can use it" icon={Users}>
+                <Row label="Who can use it" icon={ICONS.access}>
                   {run.access ? publicText(run.access) : 'Not listed'}
                 </Row>
-                <Row label="Permit cost" icon={BadgeDollarSign}>
+                <Row label="Permit cost" icon={ICONS.permit}>
                   {run.permit_cost ? publicText(run.permit_cost) : 'Not listed'}
                   {run.permit_cost_source ? (
                     <span className="mt-1 block text-sm">
@@ -368,7 +362,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           <Reveal>
             <Panel id="amenities-heading" eyebrow="What is there" title="Amenities">
               <dl className="mt-6 grid gap-3 sm:grid-cols-2">
-                {AMENITIES.map(({ key, label, Icon }) => {
+                {AMENITIES.map(({ key, label, icon }) => {
                   const value = run[key];
                   const state = amenityState(value);
                   const notesForSmall = key === 'small_dog_section' ? run.small_dog_section_notes : '';
@@ -376,20 +370,13 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                     <div
                       key={key}
                       className={cn(
-                        'flex gap-3 rounded-lg p-4 ring-1 ring-inset',
-                        state === 'yes' ? 'bg-pine-50 ring-pine-100' : 'bg-cream ring-line',
+                        'icon-row flex items-start gap-4 rounded-lg p-4 ring-1 ring-inset',
+                        state === 'yes' ? 'bg-white ring-pine-100' : 'bg-cream ring-line',
                       )}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'grid h-10 w-10 shrink-0 place-items-center rounded-md',
-                          state === 'yes' ? 'bg-white text-pine-600 shadow-1' : 'bg-white/70 text-ink-500',
-                        )}
-                      >
-                        <Icon className="h-5 w-5" strokeWidth={1.75} />
-                      </span>
-                      <div className="min-w-0">
+                      <IconTile icon={icon} tone={AMENITY_TONE[state]} size="md" />
+                      {/* pt-1.5 centers the label's first line on the 40px tile. */}
+                      <div className="min-w-0 pt-1.5">
                         <dt className="font-semibold text-ink-900">{label}</dt>
                         <dd className={cn('text-sm', state === 'unknown' ? 'text-ink-500' : 'text-ink-700')}>
                           {amenityText(value)}
@@ -407,9 +394,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
             <Reveal>
               <Panel id="reviews-heading" eyebrow="Reviews summary" title="Google rating">
                 <div className="mt-5 flex flex-wrap items-center gap-5 rounded-lg bg-sun-100 p-5 ring-1 ring-inset ring-sun-200">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-sun-500 shadow-1" aria-hidden="true">
-                    <Star className="h-7 w-7" fill="currentColor" strokeWidth={0} />
-                  </span>
+                  <IconTile icon={Star} tone="white" size="lg" className="text-sun-500" />
                   <div>
                     <Rating value={rating.rating} count={rating.count} />
                     <p className="mt-1 text-sm text-ink-700">
@@ -440,9 +425,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           <Reveal>
             <section aria-labelledby="sources-heading" className="rounded-xl border border-pine-100 bg-pine-50 p-6 md:p-8">
               <div className="flex items-start gap-4">
-                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-pine-600 shadow-1">
-                  <ShieldCheck className="h-6 w-6" strokeWidth={1.75} />
-                </span>
+                <IconTile icon={ICONS.verified} tone="white" size="lg" />
                 <div className="min-w-0">
                   <h2 id="sources-heading" className="text-h3 text-ink-900">
                     Sources
@@ -480,9 +463,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
 
           <section aria-labelledby="report-heading" data-report-change className="scroll-mt-28 rounded-xl border border-line bg-white p-6 shadow-2 md:p-8">
             <div className="flex items-start gap-4">
-              <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun-100 text-sun-800">
-                <Flag className="h-5 w-5" strokeWidth={1.75} />
-              </span>
+              <IconTile icon={ICONS.report} tone="sun" size="lg" />
               <div>
                 <h2 id="report-heading" className="text-h3 text-ink-900">
                   Report a change
@@ -517,12 +498,12 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a href={directionsUrl(run)} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'sm')}>
-                  <Navigation className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <Icon icon={ICONS.directions} size={16} />
                   Get directions
                 </a>
                 <a href={osmLinkUrl(run.latitude, run.longitude)} target="_blank" rel="noopener noreferrer" className={buttonClass('outline', 'sm')}>
                   Open larger map
-                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                  <Icon icon={ExternalLink} size={16} />
                 </a>
               </div>
               <p className="mt-3 text-xs text-ink-500">Map data from OpenStreetMap contributors. The pin is approximate.</p>
@@ -538,14 +519,17 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
             <ol className="mt-3 divide-y divide-line">
               {nearby.map((n) => (
                 <li key={n.run.id}>
-                  <Link href={n.run.path} className="group flex min-h-14 items-center justify-between gap-3 py-2.5">
-                    <span className="min-w-0">
+                  <Link href={n.run.path} className="group flex min-h-14 items-center gap-3 py-2.5">
+                    <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[12px] bg-pine-100">
+                      <RunPhoto runId={n.run.id} runName={n.run.name} sizes="48px" decorative />
+                    </span>
+                    <span className="min-w-0 flex-1">
                       <span className="block font-semibold leading-snug text-ink-900 group-hover:text-pine-700">{n.run.name}</span>
                       <span className="block text-xs text-ink-500">{n.run.town}</span>
                     </span>
-                    <span className="tabular inline-flex shrink-0 items-center gap-1 rounded-full bg-pine-50 px-2.5 py-1 text-xs font-semibold text-pine-700">
+                    <span className="tabular inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-pine-50 pl-2.5 pr-2 text-xs font-semibold text-pine-700">
                       {formatMiles(n.miles)}
-                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" strokeWidth={2} aria-hidden="true" />
+                      <Icon icon={ArrowRight} size={16} className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </Link>
                 </li>
@@ -553,7 +537,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
             </ol>
             <Link href={`/westchester/${run.townSlug}`} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-pine-700 hover:text-pine-900">
               More dog runs near {run.town}
-              <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              <Icon icon={ArrowRight} size={16} />
             </Link>
           </section>
         </aside>

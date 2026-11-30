@@ -1,6 +1,8 @@
 import { dogSwimmingSpots } from '@/data/dogSwimmingSpots';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 
 export const metadata: Metadata = {
   title: 'Doggie Paddles: NYC\'s Top Dog-Friendly Swimming Spots',
@@ -51,8 +53,9 @@ export default function SwimmingPage() {
                   {spot.description}
                 </p>
                 <div className="mt-6">
-                  <Link href={`/swimming/${spot.slug}`} className="text-blue-600 hover:text-blue-700 font-semibold">
-                    View Swimming Rules &rarr;
+                  <Link href={`/swimming/${spot.slug}`} className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold">
+                    View Swimming Rules
+                    <Icon icon={ArrowRight} size={20} />
                   </Link>
                 </div>
               </div>

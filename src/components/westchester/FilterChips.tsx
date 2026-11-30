@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'motion/react';
 import { Check } from 'lucide-react';
 import { FILTERS, type FilterKey } from '@/lib/filters';
 import { cn } from '@/lib/cn';
+import Icon from '@/components/ui/Icon';
 import { FEATURE_META } from './features';
 
 /**
@@ -32,7 +33,7 @@ export default function FilterChips({
       >
         {FILTERS.map((f) => {
           const on = active.includes(f.key);
-          const { Icon, label } = FEATURE_META[f.key];
+          const { Icon: Glyph, label } = FEATURE_META[f.key];
           return (
             <m.button
               key={f.key}
@@ -61,11 +62,11 @@ export default function FilterChips({
                     className="-mr-1 inline-flex overflow-hidden"
                     aria-hidden="true"
                   >
-                    <Check className="h-4 w-4" strokeWidth={2.5} />
+                    <Icon icon={Check} size={16} />
                   </m.span>
                 ) : null}
               </AnimatePresence>
-              <Icon className={cn('h-[18px] w-[18px]', on ? 'text-white' : 'text-pine-600')} strokeWidth={1.75} aria-hidden="true" />
+              <Icon icon={Glyph} size={20} className={on ? 'text-white' : 'text-pine-600'} />
               {label}
               <span
                 className={cn(

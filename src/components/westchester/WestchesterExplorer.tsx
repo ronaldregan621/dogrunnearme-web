@@ -1,7 +1,9 @@
 'use client';
 
 import { m } from 'motion/react';
-import { ArrowRight, Info, List, Map as MapIcon } from 'lucide-react';
+import { ArrowRight, List, Map as MapIcon } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FILTERS, passesFilters, type FilterKey } from '@/lib/filters';
@@ -89,7 +91,7 @@ export default function WestchesterExplorer({
 
   const note = (
     <p className="mt-2 flex items-start gap-1.5 text-xs text-ink-500">
-      <Info className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+      <Icon icon={ICONS.info} size={16} firstLine />
       <span>
         A filter only shows runs where our sources confirm that feature. When a feature is not listed, or only a directory
         site mentions it, we count it as unknown, not as a no, so a hidden run may still have it.
@@ -118,7 +120,7 @@ export default function WestchesterExplorer({
           {note}
           <Link href="/westchester" className={buttonClass('primary', 'md', 'shrink-0')}>
             Open full map
-            <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            <Icon icon={ArrowRight} size={16} />
           </Link>
         </div>
       </div>
@@ -255,12 +257,12 @@ function Split({
       >
         {mapInView ? (
           <>
-            <List className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+            <Icon icon={List} size={20} />
             List
           </>
         ) : (
           <>
-            <MapIcon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+            <Icon icon={MapIcon} size={20} />
             Map
           </>
         )}

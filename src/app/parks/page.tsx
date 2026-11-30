@@ -5,6 +5,8 @@ import { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { dogParks } from '@/data/dogParks';
 import ParkCard from '@/components/ParkCard';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 import { DogPark } from '@/types/dogPark';
 
 const ALL_AMENITIES: { key: keyof DogPark['features']; label: string }[] = [
@@ -131,8 +133,9 @@ function ParksContent() {
             Find the perfect dog park for you and your furry friend
           </p>
           {nearParam && (
-            <p className="text-blue-600 mt-2">
-              📍 Showing parks sorted by distance from your location
+            <p className="mt-2 flex items-center gap-1.5 text-blue-600">
+              <Icon icon={ICONS.address} size={20} />
+              Showing parks sorted by distance from your location
             </p>
           )}
         </div>

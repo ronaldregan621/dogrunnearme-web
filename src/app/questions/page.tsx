@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import { dogParkQuestions } from '@/data/dogParkQuestions';
 
 export const metadata = {
@@ -29,8 +31,9 @@ export default function QuestionsHub() {
             <p className="text-gray-600">
               {question.quickAnswer}
             </p>
-            <span className="inline-block mt-3 text-sm text-blue-500 hover:underline">
-              Read full answer →
+            <span className="mt-3 inline-flex items-center gap-1 text-sm text-blue-500 hover:underline">
+              Read full answer
+              <Icon icon={ArrowRight} size={16} />
             </span>
           </Link>
         ))}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ShieldCheck } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 import { formatDate, listedRuns, marketVerifiedDate, townPath, towns } from '@/lib/westchester';
 import { CONTACT_EMAIL } from '@/lib/site';
 import Logo from '@/components/Logo';
@@ -104,7 +105,7 @@ export default function Footer() {
           <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-cream/65 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {new Date().getFullYear()} DogRunNearMe. All rights reserved.</p>
             <p className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-pine-300" strokeWidth={1.75} aria-hidden="true" />
+              <Icon icon={ICONS.verified} size={16} className="text-pine-300" />
               Westchester data last verified {formatDate(marketVerifiedDate)}
             </p>
           </div>

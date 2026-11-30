@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { DogFriendlyTrail } from '@/types/dogFriendlyTrail';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 
 interface TrailCardProps {
   trail: DogFriendlyTrail;
@@ -56,9 +58,10 @@ export default function TrailCard({ trail }: TrailCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Directions to ${trail.name}`}
-            className="flex-1 border border-gray-300 text-gray-800 text-center py-2 rounded hover:bg-gray-50 transition-colors"
+            className="flex flex-1 items-center justify-center gap-1.5 border border-gray-300 text-gray-800 text-center py-2 rounded hover:bg-gray-50 transition-colors"
           >
-            📍 Directions
+            <Icon icon={ICONS.directions} size={16} />
+            Directions
           </a>
         </div>
       </div>

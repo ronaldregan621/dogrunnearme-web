@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, Footprints, Home, Mail, MapPinned, Tag, Truck } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { IconTile } from '@/components/ui/FeatureBadge';
 import { SITE_URL, recommendableRuns, towns } from '@/lib/westchester';
 import { dogParks } from '@/data/dogParks';
 import { CONTACT_EMAIL, FORMSPREE_ENDPOINT } from '@/lib/site';
@@ -78,13 +80,13 @@ export default function AdvertisePage() {
             <div className="hero-in-block mt-8 flex flex-wrap gap-3" style={{ animationDelay: '220ms' }}>
               <a href="#inquiry" className={buttonClass('accent', 'lg')}>
                 Send an inquiry
-                <ArrowDown className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                <Icon icon={ArrowDown} size={20} />
               </a>
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Sponsor inquiry')}`}
                 className="inline-flex min-h-14 items-center gap-2 rounded-md px-6 font-semibold text-white ring-1 ring-inset ring-white/30 transition-colors hover:bg-white/10 focus-visible:outline-white"
               >
-                <Mail className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                <Icon icon={Mail} size={20} />
                 Email us
               </a>
             </div>
@@ -120,11 +122,9 @@ export default function AdvertisePage() {
             <SectionHeader id="who-heading" eyebrow="Audience" title="Who visits" />
           </Reveal>
           <Reveal as="ul" stagger className="mt-8 grid gap-6 sm:grid-cols-3">
-            {audiences.map(({ Icon, title, body }) => (
-              <div key={title} className="h-full rounded-lg border border-line bg-white p-6 shadow-2">
-                <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-pine-100 text-pine-700">
-                  <Icon className="h-6 w-6" strokeWidth={1.75} />
-                </span>
+            {audiences.map(({ Icon: Glyph, title, body }) => (
+              <div key={title} className="icon-row h-full rounded-lg border border-line bg-white p-6 shadow-2">
+                <IconTile icon={Glyph} tone="pine" size="lg" />
                 <h3 className="text-h3 mt-4 text-ink-900">{title}</h3>
                 <p className="mt-2 text-ink-700">{body}</p>
               </div>
@@ -178,19 +178,15 @@ export default function AdvertisePage() {
           </div>
 
           <Reveal as="ul" stagger className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="h-full rounded-lg border border-line bg-white p-6 shadow-2">
-              <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-md bg-sun-100 text-sun-800">
-                <MapPinned className="h-5 w-5" strokeWidth={1.75} />
-              </span>
+            <div className="icon-row h-full rounded-lg border border-line bg-white p-6 shadow-2">
+              <IconTile icon={MapPinned} tone="sun" size="lg" />
               <h3 className="text-h3 mt-4 text-ink-900">Town page spot</h3>
               <p className="mt-2 text-ink-700">
                 Sits in the list of runs on your town page, after the first few cards, where people compare the runs near them.
               </p>
             </div>
-            <div className="h-full rounded-lg border border-line bg-white p-6 shadow-2">
-              <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-md bg-sun-100 text-sun-800">
-                <Tag className="h-5 w-5" strokeWidth={1.75} />
-              </span>
+            <div className="icon-row h-full rounded-lg border border-line bg-white p-6 shadow-2">
+              <IconTile icon={Tag} tone="sun" size="lg" />
               <h3 className="text-h3 mt-4 text-ink-900">Run page spot</h3>
               <p className="mt-2 text-ink-700">
                 Sits in the sidebar of every dog run page in your town, next to the map and directions.
@@ -230,7 +226,7 @@ export default function AdvertisePage() {
           />
           <div className="space-y-4 lg:pt-2">
             <div className="rounded-lg border border-line bg-cream p-6">
-              <Mail className="h-6 w-6 text-pine-600" strokeWidth={1.75} aria-hidden="true" />
+              <IconTile icon={Mail} tone="white" size="lg" />
               <p className="mt-3 text-ink-700">
                 Prefer email? Write to{' '}
                 <a
@@ -247,7 +243,7 @@ export default function AdvertisePage() {
             </p>
             <Link href="/westchester" className="group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-pine-700">
               See every Westchester dog run
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
+              <Icon icon={ArrowRight} size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </Container>

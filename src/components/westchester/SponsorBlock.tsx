@@ -1,4 +1,6 @@
-import { ArrowUpRight, Megaphone } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 import Link from 'next/link';
 import sponsorsFile from '../../../data/sponsors.json';
 import { cn } from '@/lib/cn';
@@ -50,7 +52,7 @@ const shell =
 function Eyebrow() {
   return (
     <p className="relative z-[2] flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-sun-800">
-      <Megaphone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+      <Icon icon={ICONS.sponsor} size={16} />
       Featured local sponsor
     </p>
   );
@@ -126,7 +128,7 @@ export default function SponsorBlock({
                       className={buttonClass('primary', 'sm', 'mt-3')}
                     >
                       Visit {s.name}
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                      <Icon icon={ArrowUpRight} size={16} />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
                   ) : null}
