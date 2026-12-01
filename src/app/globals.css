@@ -1,112 +1,549 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------------------------------------
+   DogRunNearMe design tokens (design/DESIGN.md). Tailwind v4 turns these into utilities:
+   bg-pine-700, text-sun-700, rounded-xl, shadow-3, shadow-sun, font-display, ease-out-expo ...
+   ------------------------------------------------------------------------------------------------ */
+@theme {
+  --color-pine-900: #123524;
+  --color-pine-800: #1b4332;
+  --color-pine-700: #24573f;
+  --color-pine-600: #2d6a4f;
+  --color-pine-500: #40916c;
+  --color-pine-300: #95d5b2;
+  --color-pine-100: #d8f3dc;
+  --color-pine-50: #eef8f0;
+
+  --color-sun-800: #8a5a14; /* added: small text on sun-100 (sun-700 is 3.3:1 there, below AA) */
+  --color-sun-700: #b7791f;
+  --color-sun-500: #f4b63f;
+  --color-sun-400: #f8c95e;
+  --color-sun-200: #fde7b0;
+  --color-sun-100: #fff4d6;
+
+  --color-cream: #fbf8f1;
+  --color-paper: #ffffff;
+  --color-ink-900: #1c1f1a;
+  --color-ink-700: #3b4038;
+  --color-ink-500: #6b7166;
+  --color-line: #e8e4da;
+  --color-danger: #c2410c;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-1: 0 1px 2px rgba(18, 53, 36, 0.06), 0 1px 3px rgba(18, 53, 36, 0.08);
+  --shadow-2: 0 2px 4px rgba(18, 53, 36, 0.05), 0 6px 16px -2px rgba(18, 53, 36, 0.1);
+  --shadow-3: 0 4px 8px rgba(18, 53, 36, 0.06), 0 16px 32px -8px rgba(18, 53, 36, 0.18);
+  --shadow-4: 0 8px 16px rgba(18, 53, 36, 0.08), 0 32px 64px -16px rgba(18, 53, 36, 0.28);
+  --shadow-sun: 0 8px 24px -6px rgba(244, 182, 63, 0.45);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Older component code used these names. They now point at the DESIGN.md tokens. */
+:root {
+  --wc-green: var(--color-pine-600);
+  --wc-green-dark: var(--color-pine-800);
+  --wc-green-soft: var(--color-pine-50);
+  --wc-sun: var(--color-sun-500);
+  --wc-sun-soft: var(--color-sun-100);
+  --wc-ink: var(--color-ink-900);
+  --wc-body: var(--color-ink-700);
+  --wc-muted: var(--color-ink-500);
+  --wc-line: var(--color-line);
+  --header-h: 4rem;
+}
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --header-h: 4.5rem;
   }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink-700);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
 }
 
-.park-card, .featured-park-item {
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "opsz" 72;
+  color: var(--color-ink-900);
+}
+
+/* Type scale */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.text-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.text-h2 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.text-h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--color-pine-600);
+}
+.prose-width {
+  max-width: 68ch;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings: 2px pine-600, offset 2px. On yellow surfaces, pine-900. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-pine-600);
+  outline-offset: 2px;
+}
+.on-sun :where(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--color-pine-900);
+}
+
+::selection {
+  background: var(--color-sun-200);
+  color: var(--color-pine-900);
+}
+
+/* Patterns */
+.bg-dots {
+  background-image: radial-gradient(rgba(45, 106, 79, 0.16) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+.bg-dots-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Horizontal chip rail with fade edges on small screens */
+.chip-rail {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+}
+.chip-rail::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .chip-rail {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Skeleton shimmer: cream to white to cream */
+.skeleton {
+  background: linear-gradient(100deg, var(--color-cream) 30%, #ffffff 50%, var(--color-cream) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.6s var(--ease-out-expo) infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Hero load in: words and the search panel rise a few pixels, staggered 80ms. Transform only, never
+   opacity, so the hero is fully visible at first paint, in screenshots, and with animations paused. */
+.hero-in {
+  display: inline-block;
+  animation: hero-in 600ms var(--ease-out-expo) backwards;
+}
+.hero-in-block {
+  animation: hero-in 600ms var(--ease-out-expo) backwards;
+}
+@keyframes hero-in {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Scroll reveal (see Reveal.tsx). Server HTML is visible. Only blocks that start below the fold get
+   reveal-armed after hydration, then reveal-in when they scroll into view. */
+[data-reveal].reveal-armed:not([data-reveal-stagger]),
+[data-reveal].reveal-armed > [data-reveal-item] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].reveal-armed.reveal-in:not([data-reveal-stagger]),
+[data-reveal].reveal-armed.reveal-in > [data-reveal-item] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Floating hero shapes, 20s loop */
+.float-slow {
+  animation: float-slow 20s ease-in-out infinite;
+}
+.float-slow-alt {
+  animation: float-slow 24s ease-in-out infinite reverse;
+}
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(18px, -14px, 0) rotate(6deg);
+  }
+  66% {
+    transform: translate3d(-12px, 10px, 0) rotate(-4deg);
+  }
+}
+
+/* Sponsor card sheen: a gradient sweep on hover, 700ms */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  transform: translateX(0) rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.sheen:hover::after {
+  opacity: 1;
+  transform: translateX(420%) rotate(18deg);
+  transition:
+    transform 700ms var(--ease-out-expo),
+    opacity 200ms;
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Map (Leaflet). Pins are a pine teardrop with a white paw. They drop in on mount, staggered.
+   ------------------------------------------------------------------------------------------------ */
+.dr-pin {
+  display: block;
+  width: 34px;
+  height: 42px;
+  transform-origin: 50% 100%;
+  animation: pin-drop 520ms var(--ease-out-expo) backwards;
+  animation-delay: var(--pin-delay, 0ms);
+  transition: transform 200ms var(--ease-out-expo);
+  filter: drop-shadow(0 3px 4px rgba(18, 53, 36, 0.28));
+}
+.dr-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dr-pin .dr-pin-body {
+  fill: var(--color-pine-700);
+  transition: fill 200ms;
+}
+.dr-pin-seasonal .dr-pin-body {
+  fill: var(--color-sun-700);
+}
+.dr-pin.is-active,
+.leaflet-marker-icon:hover .dr-pin,
+.leaflet-marker-icon:focus-visible .dr-pin {
+  transform: scale(1.15);
+}
+.dr-pin.is-active .dr-pin-body,
+.leaflet-marker-icon:hover .dr-pin-body,
+.leaflet-marker-icon:focus-visible .dr-pin-body {
+  fill: var(--color-sun-500);
+}
+.dr-pin.is-active .dr-pin-paw,
+.leaflet-marker-icon:hover .dr-pin-paw,
+.leaflet-marker-icon:focus-visible .dr-pin-paw {
+  fill: var(--color-pine-900);
+}
+.leaflet-marker-icon.dr-pin-wrap.is-active {
+  z-index: 1000 !important;
+}
+.leaflet-marker-icon:focus-visible {
+  outline: 2px solid var(--color-pine-900);
+  outline-offset: 2px;
+  border-radius: 9999px;
+}
+@keyframes pin-drop {
+  0% {
+    transform: translateY(-12px);
+  }
+  60% {
+    transform: translateY(2px);
+  }
+  80% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+  padding: 0;
+  overflow: hidden;
+}
+.leaflet-popup-content {
+  margin: 0;
+  width: 240px !important;
+}
+.leaflet-popup-tip {
+  box-shadow: var(--shadow-1);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--color-ink-700);
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  z-index: 2;
+}
+.dr-popup-thumb {
+  height: 96px;
+  background-color: var(--color-pine-100);
+  overflow: hidden;
+}
+.dr-popup-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dr-popup-body {
+  padding: 12px 14px 14px;
+}
+.dr-popup-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--color-ink-900);
+}
+.dr-popup-meta {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--color-ink-500);
+}
+.leaflet-container a.dr-popup-link {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--color-pine-700);
+  text-decoration: none;
+}
+.leaflet-container a.dr-popup-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
+/* Icon tiles (DESIGN.md section 7, Icons): a soft lift on hover, on the tile or on a row that holds one. */
+.icon-tile {
+  transition:
+    background-color 150ms var(--ease-out-expo),
+    box-shadow 150ms var(--ease-out-expo),
+    transform 150ms var(--ease-out-expo);
+}
+.icon-tile:hover,
+.icon-row:hover .icon-tile {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-1);
+}
+
+/* Accordion: native details, so answers are always in the served HTML. */
+.accordion summary {
+  list-style: none;
+}
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+.accordion .accordion-chevron {
+  transition: transform 250ms var(--ease-out-expo);
+}
+.accordion[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+@supports (interpolate-size: allow-keywords) {
+  .accordion {
+    interpolate-size: allow-keywords;
+  }
+  .accordion::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 300ms var(--ease-out-expo),
+      content-visibility 300ms allow-discrete;
+  }
+  .accordion[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Ball game (kept from the original site), restyled to the new tokens.
+   ------------------------------------------------------------------------------------------------ */
+#gameCanvas {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom, #e6f4ea 0%, var(--color-pine-100) 70%, var(--color-pine-300) 100%);
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+/* ------------------------------------------------------------------------------------------------
+   NYC era classes still used by the NYC pages. Retuned to the new tokens.
+   ------------------------------------------------------------------------------------------------ */
+.park-card,
+.featured-park-item {
   padding: 24px 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-  transition: transform 0.15s ease;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: #fff;
+  box-shadow: var(--shadow-2);
+  transition:
+    transform 250ms var(--ease-out-expo),
+    box-shadow 250ms var(--ease-out-expo);
   margin-bottom: 16px;
 }
-
 .park-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-3);
 }
-
-/* Make park names much bigger and bolder */
-.park-name, .featured-park h3 {
+.park-name,
+.featured-park h3 {
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 8px;
-  color: #1f2937;
+  color: var(--color-ink-900);
 }
-
-/* Better spacing for descriptions */
 .park-description {
   font-size: 1rem;
-  line-height: 1.5;
-  color: #4b5563;
+  line-height: 1.6;
+  color: var(--color-ink-700);
 }
-
-@media (max-width: 768px) {
-  body {
-    padding: 0 16px;
-  }
-  
-  .featured-parks, .trails-section, .swimming-section {
-    margin-bottom: 24px;
-  }
-  
-  .park-card {
-    margin-bottom: 20px;
-  }
+.status.open {
+  color: var(--color-pine-600);
 }
-
-.status.open { color: #059669; }
-.status.busy { color: #d97706; }
-.status.closed { color: #6b7280; }
-
+.status.busy {
+  color: var(--color-sun-700);
+}
+.status.closed {
+  color: var(--color-ink-500);
+}
 .distance {
-  background: #f3f4f6;
+  background: var(--color-cream);
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: 9999px;
   font-size: 0.85rem;
 }
-
 .park-actions a {
-  background: linear-gradient(135deg, #059669, #047857);
+  background: var(--color-pine-700);
   color: white;
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   display: inline-block;
-  transition: transform 0.2s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    transform 250ms var(--ease-out-expo),
+    background 250ms;
 }
-
 .park-actions a:hover {
   transform: translateY(-1px);
+  background: var(--color-pine-800);
 }
-
 .hero {
-  background: linear-gradient(135deg, #111827, #1f2937);
+  background: var(--color-pine-800);
   color: white;
   padding: 48px 0;
   margin-bottom: 24px;
 }
 .hero h1 {
+  color: white;
   font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.15;
 }
 .hero .hero-subtitle {
   margin-top: 8px;
-  color: #d1d5db;
+  color: var(--color-pine-100);
 }
 .browse-hooks {
   margin-top: 16px;
@@ -115,37 +552,64 @@ body {
   gap: 8px 12px;
 }
 .browse-hooks .hook {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 6px 10px;
   border-radius: 9999px;
   font-size: 0.9rem;
 }
-
 @media (min-width: 640px) {
-  .hero h1 { font-size: 2.5rem; }
+  .hero h1 {
+    font-size: 2.5rem;
+  }
 }
 @media (min-width: 1024px) {
-  .hero h1 { font-size: 3rem; }
+  .hero h1 {
+    font-size: 3rem;
+  }
 }
 
-.hero-game-section {
-  background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
-  padding: 60px 20px;
-  text-align: center;
-  margin-bottom: 40px;
+/* ------------------------------------------------------------------------------------------------
+   Reduced motion: no transforms, reveals, pin drops, count ups or floating shapes.
+   ------------------------------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .float-slow,
+  .float-slow-alt,
+  .hero-in,
+  .hero-in-block,
+  .skeleton {
+    animation: none !important;
+  }
+  .dr-pin {
+    animation: none !important;
+  }
+  [data-reveal].reveal-armed,
+  [data-reveal].reveal-armed > [data-reveal-item] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .sheen::after {
+    display: none;
+  }
+  .motion-lift:hover,
+  .motion-lift:focus-within,
+  .motion-lift:active {
+    transform: none !important;
+  }
+  .motion-zoom {
+    transform: none !important;
+  }
+  .icon-tile:hover,
+  .icon-row:hover .icon-tile {
+    transform: none !important;
+  }
 }
-.hero-content { max-width: 1200px; margin: 0 auto; }
-.hero-title { color: #2c3e50; font-size: 2.5em; margin-bottom: 20px; font-weight: bold; }
-.hero-subtitle { color: #34495e; font-size: 1.3em; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
-.game-container { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); margin: 30px auto; max-width: 700px; }
-.game-title { color: #2c3e50; font-size: 1.8em; margin-bottom: 15px; }
-.game-instructions { color: #7f8c8d; margin-bottom: 25px; font-size: 1.1em; }
-#gameCanvas { border: 3px solid #34495e; border-radius: 15px; background: linear-gradient(to bottom, #87CEEB 0%, #90EE90 70%, #228B22 100%); display: block; margin: 0 auto 20px auto; max-width: 100%; height: auto; }
-.score-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-.score { font-size: 1.3em; font-weight: bold; color: #2c3e50; }
-.cta-section { margin-top: 40px; padding-top: 30px; border-top: 2px solid rgba(255,255,255,0.3); }
-.cta-text { color: #2c3e50; font-size: 1.2em; margin-bottom: 20px; }
-.cta-button { background: linear-gradient(45deg, #3498db, #2980b9); color: white; padding: 15px 30px; font-size: 1.2em; border: none; border-radius: 30px; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.3s, box-shadow 0.3s; }
-.cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3); }
-@media (max-width: 768px) { .hero-title { font-size: 2em; } .hero-subtitle { font-size: 1.1em; } .game-container { padding: 20px; margin: 20px 10px; } #gameCanvas { width: 100%; max-width: 500px; } .score-container { justify-content: center; text-align: center; } .score { font-size: 1.1em; } }

@@ -1,0 +1,7 @@
+{
+  "name": "DogRunNearMe",
+  "base_url": "https://www.dogrunnearme.com",
+  "formspree_endpoint": "FORMSPREE_ENDPOINT_HERE",
+  "contact_email": "hello@dogrunnearme.com",
+  "contact_email_note": "Taken from the existing footer Contact link. The owner should confirm this inbox receives mail before launch."
+}

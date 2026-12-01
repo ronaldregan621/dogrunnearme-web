@@ -3,19 +3,24 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
+import { pageMeta } from '@/lib/seo';
+import { TRAIL_SEO } from '@/lib/nycSeo';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+
 type PageParams = { slug: string };
+
+export const dynamicParams = false;
+
+export function generateStaticParams(): PageParams[] {
+  return dogFriendlyTrails.map((t) => ({ slug: t.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
   const { slug } = await params;
   const trail = dogFriendlyTrails.find((t) => t.slug === slug);
-  if (!trail) {
-    return { title: 'Trail Not Found' } as any;
-  }
-  return {
-    title: trail.seo.title,
-    description: trail.seo.description,
-    keywords: trail.seo.keywords.join(', '),
-  } as any;
+  if (!trail) return {};
+  const seo = TRAIL_SEO[trail.slug] ?? { title: trail.seo.title, description: trail.seo.description };
+  return pageMeta({ ...seo, path: `/trails/${trail.slug}` });
 }
 
 export default async function TrailDetailsPage({ params }: { params: Promise<PageParams> }) {
@@ -28,6 +33,11 @@ export default async function TrailDetailsPage({ params }: { params: Promise<Pag
   return (
     <div className="bg-gray-50 py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          path={`/trails/${trail.slug}`}
+          className="mb-6"
+          items={[{ name: 'Home', href: '/' }, { name: 'Trails', href: '/trails' }, { name: trail.name }]}
+        />
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900">{trail.name}</h1>
           <p className="mt-2 text-lg text-gray-600">{trail.location.area}</p>

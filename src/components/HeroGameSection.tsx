@@ -180,6 +180,7 @@ export default function HeroGameSection() {
     }
 
     function spawnBall() {
+      if (!canvasEl) return;
       balls.push({
         x: canvasEl.width,
         y: Math.random() * 100 + 120,
@@ -189,6 +190,7 @@ export default function HeroGameSection() {
     }
 
     function spawnLog() {
+      if (!canvasEl) return;
       const height = Math.random() * 15 + 20; // 20-35
       const width = Math.random() * 30 + 40; // 40-70
       logs.push({
@@ -235,7 +237,7 @@ export default function HeroGameSection() {
         const overlapY = dog.y < logs[i].y + logs[i].height && dog.y + dog.height > logs[i].y;
         if (overlapX && overlapY) {
           gameRunning = false;
-          if (gameStatusElement) gameStatusElement.textContent = 'Game Over — Press SPACE to restart';
+          if (gameStatusElement) gameStatusElement.textContent = 'Game over. Press space or tap to play again.';
           return;
         }
         if (logs[i].x + logs[i].width < 0) {
@@ -277,6 +279,9 @@ export default function HeroGameSection() {
     };
 
     function handleKeyDown(e: KeyboardEvent) {
+      // Never take the space bar from a form field, link or button (it broke typing "White Plains" in search).
+      const t = e.target as HTMLElement | null;
+      if (t && (t.closest('input, textarea, select, button, a, summary, [contenteditable="true"]') || t.isContentEditable)) return;
       if (e.code === 'Space') {
         e.preventDefault();
         if (!gameRunning) {
@@ -322,26 +327,34 @@ export default function HeroGameSection() {
     };
   }, []);
 
+  // Restyled in M2.5 as a playful card lower on the homepage. The game logic above is unchanged.
   return (
-    <section className="hero-game-section" style={{ padding: '40px 16px', marginBottom: 24 }}>
-      <div className="hero-content">
-        <h1 className="hero-title" style={{ fontSize: '2rem' }}>NYC&apos;s Ultimate Dog Park Directory</h1>
-        <p className="hero-subtitle">Discover the perfect park for you and your furry friend across all five boroughs</p>
-        <div className="game-container" style={{ maxWidth: 600, padding: 24 }}>
-          <h2 className="game-title">🐕 Jump to Catch the Ball — Avoid the Logs! 🎾</h2>
-          <p className="game-instructions">Press SPACEBAR or tap to jump. Catch balls for points. Hitting a log ends the game. A special shoutout to Fernando&apos;s Doghouse!</p>
-          <canvas ref={canvasRef} id="gameCanvas" width={520} height={260} />
-          <div className="score-container">
-            <div className="score">Score: <span id="score">0</span></div>
-            <div id="gameStatus"></div>
-            <div className="score">High Score: <span id="highScore">0</span></div>
+    <div className="relative overflow-hidden rounded-xl border border-line bg-gradient-to-br from-sun-100 via-white to-pine-50 p-6 shadow-2 md:p-10">
+      <div aria-hidden="true" className="bg-dots pointer-events-none absolute inset-0 opacity-40" />
+      <div className="relative grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p className="eyebrow">Take a break</p>
+          <h2 id="game-heading" className="text-h2 mt-2">
+            Jump to catch the ball, and avoid the logs
+          </h2>
+          <p className="mt-3 text-ink-700">
+            Press the space bar or tap the field to jump. Catch balls for points. Hitting a log ends the game. A special
+            shoutout to Fernando&apos;s Doghouse.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+            <span className="tabular inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-ink-900 shadow-1">
+              Score <span id="score" className="text-pine-700">0</span>
+            </span>
+            <span className="tabular inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-ink-900 shadow-1">
+              High score <span id="highScore" className="text-pine-700">0</span>
+            </span>
           </div>
+          <div id="gameStatus" aria-live="polite" className="mt-3 min-h-6 text-sm font-semibold text-pine-800"></div>
         </div>
-        <div className="cta-section">
-          <p className="cta-text">Ready to find the perfect park for your pup?</p>
-          <a href="#directory" className="cta-button">Explore Dog Parks</a>
+        <div className="rounded-lg bg-white p-3 shadow-3">
+          <canvas ref={canvasRef} id="gameCanvas" width={520} height={260} aria-label="Ball catching game" className="w-full" />
         </div>
       </div>
-    </section>
+    </div>
   );
 } 

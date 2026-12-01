@@ -1,24 +1,48 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 import { dogParks } from '@/data/dogParks';
+import { dogFriendlyTrails } from '@/data/dogFriendlyTrails';
+import { dogSwimmingSpots } from '@/data/dogSwimmingSpots';
+import { dogParkQuestions } from '@/data/dogParkQuestions';
+import { allRuns, marketVerifiedDate, townPath, towns } from '@/lib/westchester';
+import { BOROUGHS } from '@/lib/nycSeo';
+import { absUrl } from '@/lib/seo';
+
+// Every prerendered page, and nothing else. scripts/verify-m4.mjs checks this list against the build output,
+// so a page that is added without a sitemap entry (or an entry that would 404) fails the done tests.
+type Entry = MetadataRoute.Sitemap[number];
+const page = (path: string, priority: number, changeFrequency: Entry['changeFrequency'], lastModified?: string): Entry => ({
+  url: absUrl(path),
+  changeFrequency,
+  priority,
+  ...(lastModified ? { lastModified } : {}),
+});
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.dogrunnearme.com';
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, changeFrequency: 'weekly', priority: 1 },
-    { url: `${baseUrl}/parks`, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/dog-rules`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/questions`, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/trails`, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${baseUrl}/swimming`, changeFrequency: 'weekly', priority: 0.6 },
+  const westchester: MetadataRoute.Sitemap = [
+    page('/westchester', 0.9, 'weekly', marketVerifiedDate),
+    page('/westchester/best-dog-runs', 0.9, 'weekly', marketVerifiedDate),
+    ...towns.map((t) => page(townPath(t.slug), 0.7, 'weekly', marketVerifiedDate)),
+    ...allRuns.map((r) => page(r.path, 0.8, 'weekly', r.verified_date)),
   ];
 
-  const parkRoutes: MetadataRoute.Sitemap = dogParks.map((p) => ({
-    url: `${baseUrl}/park/${p.slug}`,
-    changeFrequency: 'weekly',
-    priority: 0.8,
-    lastModified: new Date().toISOString(),
-  }));
+  const nyc: MetadataRoute.Sitemap = [
+    page('/parks', 0.8, 'weekly'),
+    ...dogParks.map((p) => page(`/park/${p.slug}`, 0.7, 'monthly')),
+    page('/park/prospect-park-dog-run/dog-beach', 0.5, 'monthly'),
+    ...BOROUGHS.map((b) => page(`/nyc/${b.slug}`, 0.6, 'monthly')),
+    page('/trails', 0.5, 'monthly'),
+    ...dogFriendlyTrails.map((t) => page(`/trails/${t.slug}`, 0.4, 'monthly')),
+    page('/swimming', 0.5, 'monthly'),
+    ...dogSwimmingSpots.map((s) => page(`/swimming/${s.slug}`, 0.4, 'monthly')),
+    page('/dog-rules', 0.5, 'monthly'),
+  ];
 
-  return [...staticRoutes, ...parkRoutes];
-} 
+  const guides: MetadataRoute.Sitemap = [
+    page('/questions', 0.5, 'monthly'),
+    ...dogParkQuestions.map((q) => page(`/questions/${q.slug}`, 0.4, 'monthly')),
+    page('/faq', 0.4, 'monthly'),
+    page('/advertise', 0.4, 'monthly'),
+  ];
+
+  return [page('/', 1, 'weekly', marketVerifiedDate), ...westchester, ...nyc, ...guides];
+}

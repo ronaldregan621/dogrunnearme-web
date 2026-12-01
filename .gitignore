@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sales prospects never belong in this repo
+sponsors_westchester*.csv
+.env*

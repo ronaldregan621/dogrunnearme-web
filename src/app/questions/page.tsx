@@ -1,14 +1,20 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import { dogParkQuestions } from '@/data/dogParkQuestions';
+import type { Metadata } from 'next';
+import { itemListJsonLd, pageMeta } from '@/lib/seo';
+import { NYC_STATIC } from '@/lib/nycSeo';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import JsonLd from '@/components/seo/JsonLd';
 
-export const metadata = {
-  title: 'Dog Park Questions & Answers - Complete Guide',
-  description: 'Find answers to the most common dog park questions. Learn about safety, alternatives, socialization, and whether dog parks are right for your dog.',
-};
+export const metadata: Metadata = pageMeta({ ...NYC_STATIC['/questions'], path: '/questions' });
 
 export default function QuestionsHub() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
+      <JsonLd data={itemListJsonLd('Dog park questions and answers', dogParkQuestions.map((q) => ({ name: q.title, path: `/questions/${q.slug}` })))} />
+      <Breadcrumbs path="/questions" className="mb-6" items={[{ name: 'Home', href: '/' }, { name: 'Questions' }]} />
       <h1 className="text-4xl font-bold mb-4 text-gray-900">
         Dog Park Questions & Answers
       </h1>
@@ -29,8 +35,9 @@ export default function QuestionsHub() {
             <p className="text-gray-600">
               {question.quickAnswer}
             </p>
-            <span className="inline-block mt-3 text-sm text-blue-500 hover:underline">
-              Read full answer →
+            <span className="mt-3 inline-flex items-center gap-1 text-sm text-blue-500 hover:underline">
+              Read full answer
+              <Icon icon={ArrowRight} size={16} />
             </span>
           </Link>
         ))}

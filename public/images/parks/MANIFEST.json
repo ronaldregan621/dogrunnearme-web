@@ -1,0 +1,78 @@
+{
+  "note": "Each photo shows only the park in its folder. Use a photo only on that park page. Westchester has no photos.",
+  "parks": {
+    "chelsea-waterside-dog-park": [
+      {
+        "src": "/images/parks/chelsea-waterside-dog-park/chelsea-waterside-dog-park-1.webp",
+        "alt": "Chelsea Waterside Dog Park photo 1"
+      },
+      {
+        "src": "/images/parks/chelsea-waterside-dog-park/chelsea-waterside-dog-park-2.webp",
+        "alt": "Chelsea Waterside Dog Park photo 2"
+      },
+      {
+        "src": "/images/parks/chelsea-waterside-dog-park/chelsea-waterside-dog-park-3.webp",
+        "alt": "Chelsea Waterside Dog Park photo 3"
+      },
+      {
+        "src": "/images/parks/chelsea-waterside-dog-park/chelsea-waterside-dog-park-4.webp",
+        "alt": "Chelsea Waterside Dog Park photo 4"
+      }
+    ],
+    "corlears-hook-dog-run": [
+      {
+        "src": "/images/parks/corlears-hook-dog-run/corlears-hook-park-1.webp",
+        "alt": "Corlears Hook Park photo 1"
+      },
+      {
+        "src": "/images/parks/corlears-hook-dog-run/corlears-hook-park-2.webp",
+        "alt": "Corlears Hook Park photo 2"
+      },
+      {
+        "src": "/images/parks/corlears-hook-dog-run/corlears-hook-park-3.webp",
+        "alt": "Corlears Hook Park photo 3"
+      },
+      {
+        "src": "/images/parks/corlears-hook-dog-run/corlears-hook-park-4.webp",
+        "alt": "Corlears Hook Park photo 4"
+      }
+    ],
+    "gantry-plaza-state-park-dog-run": [
+      {
+        "src": "/images/parks/gantry-plaza-state-park-dog-run/gantry-plaza-state-park-dog-run-1.jpg",
+        "alt": "Gantry Plaza State Park dog run photo 1"
+      },
+      {
+        "src": "/images/parks/gantry-plaza-state-park-dog-run/gantry-plaza-state-park-dog-run-2.jpg",
+        "alt": "Gantry Plaza State Park dog run photo 2"
+      },
+      {
+        "src": "/images/parks/gantry-plaza-state-park-dog-run/gantry-plaza-state-park-dog-run-3.jpg",
+        "alt": "Gantry Plaza State Park dog run photo 3"
+      }
+    ],
+    "prospect-park-dog-beach": [
+      {
+        "src": "/images/parks/prospect-park-dog-beach/prospect-park-dog-beach-1.webp",
+        "alt": "Prospect Park Dog Beach photo 1"
+      },
+      {
+        "src": "/images/parks/prospect-park-dog-beach/prospect-park-dog-beach-2.webp",
+        "alt": "Prospect Park Dog Beach photo 2"
+      }
+    ],
+    "prospect-park-dog-run": [
+      {
+        "src": "/images/parks/prospect-park-dog-run/prospect-park-dog-run-1.webp",
+        "alt": "Prospect Park dog run photo 1"
+      }
+    ]
+  },
+  "guides": {
+    "dog-park-etiquette-header": {
+      "src": "/images/guides/dog-park-etiquette-header.jpg",
+      "alt": "Dogs playing at a dog park",
+      "use": "dog park etiquette guide or /dog-rules"
+    }
+  }
+}

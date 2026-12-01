@@ -1,6 +1,15 @@
 import { dogParkQuestions } from '@/data/dogParkQuestions';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { faqJsonLd, pageMeta } from '@/lib/seo';
+import { QUESTION_SEO } from '@/lib/nycSeo';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import JsonLd from '@/components/seo/JsonLd';
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return dogParkQuestions.map((question) => ({
@@ -8,24 +17,13 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const question = dogParkQuestions.find(q => q.slug === slug);
   
-  if (!question) {
-    return {
-      title: 'Question Not Found',
-    } as any;
-  }
-
-  return {
-    title: question.title,
-    description: question.metaDescription,
-    openGraph: {
-      title: question.title,
-      description: question.metaDescription,
-    },
-  } as any;
+  if (!question) return {};
+  const seo = QUESTION_SEO[question.slug] ?? { title: question.title, description: question.metaDescription };
+  return pageMeta({ ...seo, path: `/questions/${question.slug}`, type: 'article' });
 }
 
 export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -40,29 +38,22 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
     question.relatedQuestions.includes(q.slug)
   );
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: {
-      '@type': 'Question',
-      name: question.title,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: question.fullAnswer,
-      },
-    },
-  };
+  // The question and its full answer are both visible on the page, so FAQPage is allowed here.
+  const jsonLd = faqJsonLd([{ q: question.title, a: question.fullAnswer }]);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        path={`/questions/${question.slug}`}
+        className="mb-4"
+        items={[{ name: 'Home', href: '/' }, { name: 'Questions', href: '/questions' }, { name: question.title }]}
       />
-      
-      <nav className="mb-6">
-        <Link href="/questions" className="text-blue-600 hover:underline">
-          ← Back to All Questions
+
+      <nav aria-label="Back" className="mb-6">
+        <Link href="/questions" className="inline-flex items-center gap-1.5 text-blue-600 hover:underline">
+          <Icon icon={ArrowLeft} size={20} />
+          Back to All Questions
         </Link>
       </nav>
 

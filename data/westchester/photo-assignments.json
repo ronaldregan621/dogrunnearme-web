@@ -1,0 +1,280 @@
+{
+  "market": "Westchester County, NY",
+  "notes": [
+    "Photos are AI-generated lifestyle scenes, not photographs of the named parks.",
+    "Alt text describes the generic scene only and never names a specific park.",
+    "Hero images are for site-wide use (homepage and similar), not tied to a single run.",
+    "card-small-dogs-fountain.jpg and card-hudson-river.jpg are the previously approved stills; all other finals were generated in the same style, with no fences, no toys, and no city skylines."
+  ],
+  "images": [
+    {
+      "file": "hero-1.jpg",
+      "role": "hero",
+      "aspect": "16:9",
+      "scene": "park-path",
+      "alt": "A golden retriever and a beagle walk side by side toward the camera on a sunlit gravel path through a suburban park lined with mature trees."
+    },
+    {
+      "file": "hero-2.jpg",
+      "role": "hero",
+      "aspect": "16:9",
+      "scene": "park-path-alt",
+      "alt": "A cream goldendoodle and a German shepherd walk toward the camera on a dirt path through a grassy suburban park at golden hour."
+    },
+    {
+      "file": "card-wooded.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "wooded-trail",
+      "alt": "A liver-and-white English springer spaniel stands on a leaf-strewn woodland trail under tall trees in warm dappled light."
+    },
+    {
+      "file": "card-lakeside.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "lakeside-reservoir",
+      "alt": "A copper-red Irish setter stands in tall grass above a calm reservoir surrounded by wooded hills."
+    },
+    {
+      "file": "card-sound-shore.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "sound-shoreline",
+      "alt": "A yellow Labrador retriever stands on a sandy, pebble beach along a calm shoreline with beach grass and pines at late afternoon."
+    },
+    {
+      "file": "card-winter.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "winter-snow",
+      "alt": "A black-and-white Siberian husky stands in fresh snow in a park, with evergreens and bare trees in the background."
+    },
+    {
+      "file": "card-spring.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "spring-blossoms",
+      "alt": "A red-and-white Welsh corgi sits on a green lawn under pink cherry blossoms and yellow forsythia."
+    },
+    {
+      "file": "card-meadow.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "open-meadow",
+      "alt": "A brindle-and-white pit bull mix trots through a wide grassy meadow with trees along the horizon."
+    },
+    {
+      "file": "card-small-dogs.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "small-dogs-area",
+      "alt": "A black-and-tan dachshund and a ruby Cavalier King Charles spaniel play together on a leafy lawn under shade trees."
+    },
+    {
+      "file": "card-small-dogs-fountain.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "small-dogs-fountain",
+      "alt": "A French bulldog and a small terrier play on a leaf-covered lawn beside a stone drinking fountain under shade trees."
+    },
+    {
+      "file": "card-big-dogs.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "big-dogs-running",
+      "alt": "A German shepherd and a chocolate Labrador run together across a green park lawn in warm evening light."
+    },
+    {
+      "file": "card-village-green.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "village-green",
+      "alt": "A cream goldendoodle stands on a village green near a modest white wooden gazebo and a gravel path."
+    },
+    {
+      "file": "card-picnic-grove.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "shaded-picnic-grove",
+      "alt": "A blue merle Australian shepherd stands on a shady lawn near wooden picnic tables under large oak trees."
+    },
+    {
+      "file": "card-golden-hour.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "evening-golden-hour",
+      "alt": "A German shepherd stands in a grassy park at sunset, lit by warm side light with trees in the background."
+    },
+    {
+      "file": "card-hudson-river.jpg",
+      "role": "card",
+      "aspect": "4:3",
+      "scene": "hudson-river",
+      "alt": "A black Labrador retriever runs across a green lawn toward the camera, with a wide river and forested hills behind."
+    }
+  ],
+  "assignments": {
+    "wp-bark-park": {
+      "file": "card-small-dogs-fountain.jpg",
+      "setting": "small-dog section with an official water fountain",
+      "reason": "The run has a separate small-or-young-dog section and an official water fountain, which matches the fountain scene.",
+      "alt": "A French bulldog and a small terrier play on a leaf-covered lawn beside a stone drinking fountain under shade trees."
+    },
+    "wp-battle-hill": {
+      "file": "card-winter.jpg",
+      "setting": "inland town park",
+      "reason": "No distinctive waterfront or woodland setting is documented, so a seasonal winter park scene is a good general match.",
+      "alt": "A black-and-white Siberian husky stands in fresh snow in a park, with evergreens and bare trees in the background."
+    },
+    "greenburgh-east-rumbrook": {
+      "file": "card-meadow.jpg",
+      "setting": "one-acre park run with nearby trails",
+      "reason": "The official one-acre run sits in a larger park with trail walking beyond the run, so an open meadow scene fits better than a shoreline.",
+      "alt": "A brindle-and-white pit bull mix trots through a wide grassy meadow with trees along the horizon."
+    },
+    "yonkers-trevor-park": {
+      "file": "card-big-dogs.jpg",
+      "setting": "large dedicated run with separate small and large areas",
+      "reason": "Described as the largest dedicated dog park in Yonkers, with separate play areas for small and large dogs.",
+      "alt": "A German shepherd and a chocolate Labrador run together across a green park lawn in warm evening light."
+    },
+    "yonkers-ridge-hill": {
+      "file": "card-golden-hour.jpg",
+      "setting": "landscaped lawn at a lifestyle center",
+      "reason": "The run sits on a landscaped south lawn, so a golden-hour lawn portrait fits better than a woodland or waterfront scene.",
+      "alt": "A German shepherd stands in a grassy park at sunset, lit by warm side light with trees in the background."
+    },
+    "new-rochelle-paws-place": {
+      "file": "card-wooded.jpg",
+      "setting": "shaded woodland park",
+      "reason": "Paws Place is in Ward Acres, which is documented as having shaded, woodsy runs.",
+      "alt": "A liver-and-white English springer spaniel stands on a leaf-strewn woodland trail under tall trees in warm dappled light."
+    },
+    "mamaroneck-harbor-island": {
+      "file": "card-sound-shore.jpg",
+      "setting": "harbor and Long Island Sound waterfront",
+      "reason": "Harbor Island Park sits on the Sound, so a shoreline scene is the closest setting match.",
+      "alt": "A yellow Labrador retriever stands on a sandy, pebble beach along a calm shoreline with beach grass and pines at late afternoon."
+    },
+    "port-chester-abendroth": {
+      "file": "card-small-dogs.jpg",
+      "setting": "village park with a small-dog section",
+      "reason": "The park has a documented small-dog section, so the small-dog lawn scene is the best fit.",
+      "alt": "A black-and-tan dachshund and a ruby Cavalier King Charles spaniel play together on a leafy lawn under shade trees."
+    },
+    "harrison-dog-park": {
+      "file": "card-spring.jpg",
+      "setting": "town park",
+      "reason": "No distinctive waterfront or woodland setting is documented, so a landscaped spring park scene is used.",
+      "alt": "A red-and-white Welsh corgi sits on a green lawn under pink cherry blossoms and yellow forsythia."
+    },
+    "sleepy-hollow-kingsland-point": {
+      "file": "card-hudson-river.jpg",
+      "setting": "Hudson River waterfront",
+      "reason": "Kingsland Point is a scenic Hudson River park, which matches the river-and-hills scene.",
+      "alt": "A black Labrador retriever runs across a green lawn toward the camera, with a wide river and forested hills behind."
+    },
+    "croton-black-rock": {
+      "file": "card-picnic-grove.jpg",
+      "setting": "park with picnic tables and benches",
+      "reason": "Official notes mention picnic tables and benches at the park, which matches the shaded picnic-grove scene.",
+      "alt": "A blue merle Australian shepherd stands on a shady lawn near wooden picnic tables under large oak trees."
+    },
+    "ossining-cedar-lane": {
+      "file": "card-wooded.jpg",
+      "setting": "woodsy, shaded park",
+      "reason": "Secondary sources describe extra shade and a woodsy enclosed area.",
+      "alt": "A liver-and-white English springer spaniel stands on a leaf-strewn woodland trail under tall trees in warm dappled light."
+    },
+    "ossining-ryder-park": {
+      "file": "card-picnic-grove.jpg",
+      "setting": "recreation park with a pavilion and fields",
+      "reason": "Ryder Park is a broader recreation park with a pavilion and fields, so a picnic-grove scene is the closest fit.",
+      "alt": "A blue merle Australian shepherd stands on a shady lawn near wooden picnic tables under large oak trees."
+    },
+    "peekskill-dog-park": {
+      "file": "card-hudson-river.jpg",
+      "setting": "Hudson River city",
+      "reason": "Peekskill sits on the Hudson, so the river-and-hills scene is the best geographic match.",
+      "alt": "A black Labrador retriever runs across a green lawn toward the camera, with a wide river and forested hills behind."
+    },
+    "pleasantville-dog-park": {
+      "file": "card-village-green.jpg",
+      "setting": "village park",
+      "reason": "A village-green gazebo scene matches a small inland village park.",
+      "alt": "A cream goldendoodle stands on a village green near a modest white wooden gazebo and a gravel path."
+    },
+    "elmsford-dog-park": {
+      "file": "card-small-dogs.jpg",
+      "setting": "modest village run with a small-dog section",
+      "reason": "The park has a small-dog section and only modest tree cover, so the small-dog lawn scene fits.",
+      "alt": "A black-and-tan dachshund and a ruby Cavalier King Charles spaniel play together on a leafy lawn under shade trees."
+    },
+    "bedford-canine-commons": {
+      "file": "card-meadow.jpg",
+      "setting": "rural inland park",
+      "reason": "Beaver Dam Park in Bedford Hills has a rural, open-park character that fits an open meadow scene.",
+      "alt": "A brindle-and-white pit bull mix trots through a wide grassy meadow with trees along the horizon."
+    },
+    "cortlandt-sprout-brook": {
+      "file": "card-lakeside.jpg",
+      "setting": "northern inland park near reservoir country",
+      "reason": "Sprout Brook sits in northern Westchester near reservoir landscapes, so the lakeside scene is the closest setting match.",
+      "alt": "A copper-red Irish setter stands in tall grass above a calm reservoir surrounded by wooded hills."
+    },
+    "yorktown-paw-park": {
+      "file": "card-big-dogs.jpg",
+      "setting": "large split run",
+      "reason": "Official size is about 1.3 acres, including a 0.9-acre large-dog area, which fits the big-dogs running scene.",
+      "alt": "A German shepherd and a chocolate Labrador run together across a green park lawn in warm evening light."
+    },
+    "somers-dog-park": {
+      "file": "card-lakeside.jpg",
+      "setting": "rural northern town near reservoirs",
+      "reason": "Somers is a rural northern town in reservoir country, so the lakeside scene is the best setting match.",
+      "alt": "A copper-red Irish setter stands in tall grass above a calm reservoir surrounded by wooded hills."
+    },
+    "north-castle-armonk": {
+      "file": "card-spring.jpg",
+      "setting": "landscaped community park",
+      "reason": "The run is in a community park, so a landscaped spring scene fits better than a shoreline or woodland trail.",
+      "alt": "A red-and-white Welsh corgi sits on a green lawn under pink cherry blossoms and yellow forsythia."
+    },
+    "ardsley-mcdowell": {
+      "file": "card-village-green.jpg",
+      "setting": "village park",
+      "reason": "McDowell Park is a village park, which matches the village-green scene.",
+      "alt": "A cream goldendoodle stands on a village green near a modest white wooden gazebo and a gravel path."
+    },
+    "bronxville-dog-park": {
+      "file": "card-village-green.jpg",
+      "setting": "village park",
+      "reason": "Crawford Park is a village setting, which matches the village-green scene. The area is currently closed, but the photo is generic and does not depict the park itself.",
+      "alt": "A cream goldendoodle stands on a village green near a modest white wooden gazebo and a gravel path."
+    },
+    "playland-dog-beach": {
+      "file": "card-sound-shore.jpg",
+      "setting": "seasonal Long Island Sound dog beach",
+      "reason": "This is a Sound shoreline beach, not an inland run, so the shoreline scene is the correct setting.",
+      "alt": "A yellow Labrador retriever stands on a sandy, pebble beach along a calm shoreline with beach grass and pines at late afternoon."
+    },
+    "rye-town-park-north-end-hill": {
+      "file": "card-meadow.jpg",
+      "setting": "grassy off-leash hill in a waterfront park",
+      "reason": "The off-leash area is a designated grassy hill, not the beach, so an open meadow scene is a better match than the shoreline photo.",
+      "alt": "A brindle-and-white pit bull mix trots through a wide grassy meadow with trees along the horizon."
+    },
+    "new-castle-gedney-park": {
+      "file": "card-wooded.jpg",
+      "setting": "woodland trail off-leash area",
+      "reason": "This is a documented trail off-leash opportunity in a woodland park, which matches the wooded-trail scene.",
+      "alt": "A liver-and-white English springer spaniel stands on a leaf-strewn woodland trail under tall trees in warm dappled light."
+    },
+    "larchmont-dog-beach": {
+      "file": "card-sound-shore.jpg",
+      "setting": "possible coastal dog beach, unverified",
+      "reason": "Sources conflict, but the reported setting is a coastal beach, so the shoreline scene is used. Alt text does not name a specific beach.",
+      "alt": "A yellow Labrador retriever stands on a sandy, pebble beach along a calm shoreline with beach grass and pines at late afternoon."
+    }
+  }
+}

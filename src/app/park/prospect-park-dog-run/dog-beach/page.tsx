@@ -2,27 +2,18 @@ import { dogParks } from '@/data/dogParks';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import ParkPhotoGallery from '@/components/ParkPhotoGallery';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import { pageMeta } from '@/lib/seo';
+import { NYC_STATIC } from '@/lib/nycSeo';
 
 const prospectPark = dogParks.find(p => p.slug === 'prospect-park-dog-run');
 
-export const metadata: Metadata = {
-  title: 'Prospect Park Dog Beach - Off-Leash Dog Swimming in Brooklyn | DogRunNearMe',
-  description: 'Prospect Park Dog Beach offers a safe spot for dogs to cool off in Brooklyn. See rules, hours, nearby dog runs, and directions.',
-  keywords: [
-    'prospect park dog beach',
-    'dog beach brooklyn',
-    'dog swimming brooklyn',
-    'prospect park dogs',
-    'off-leash dog beach nyc',
-    'dog friendly beach brooklyn',
-    'long meadow dog beach',
-  ].join(', '),
-  openGraph: {
-    title: 'Prospect Park Dog Beach - Off-Leash Dog Swimming in Brooklyn',
-    description:
-      'Find Prospect Park Dog Beach details: location, guidelines, and nearby Prospect Park Dog Run amenities.',
-  },
-};
+const PATH = '/park/prospect-park-dog-run/dog-beach';
+
+export const metadata: Metadata = pageMeta({ ...NYC_STATIC[PATH], path: PATH });
 
 export default function ProspectParkDogBeachPage() {
   // Fallback coordinates if data is unavailable
@@ -33,9 +24,21 @@ export default function ProspectParkDogBeachPage() {
   return (
     <div className="bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <nav className="mb-6">
-          <Link href="/park/prospect-park-dog-run" className="text-blue-600 hover:underline">
-            ← Back to Prospect Park Dog Run
+        <Breadcrumbs
+          path={PATH}
+          className="mb-4"
+          items={[
+            { name: 'Home', href: '/' },
+            { name: 'NYC Dog Parks', href: '/parks' },
+            { name: 'Brooklyn', href: '/nyc/brooklyn' },
+            { name: 'Prospect Park', href: '/park/prospect-park-dog-run' },
+            { name: 'Dog Beach' },
+          ]}
+        />
+        <nav aria-label="Back" className="mb-6">
+          <Link href="/park/prospect-park-dog-run" className="inline-flex items-center gap-1.5 text-blue-600 hover:underline">
+            <Icon icon={ArrowLeft} size={20} />
+            Back to Prospect Park Dog Run
           </Link>
         </nav>
 
@@ -45,6 +48,8 @@ export default function ProspectParkDogBeachPage() {
         <p className="text-gray-600 mb-6">
           Off-leash dog-friendly water access located within Prospect Park, Brooklyn.
         </p>
+
+        <ParkPhotoGallery photoKey="prospect-park-dog-beach" placeName="Prospect Park Dog Beach in Brooklyn" />
 
         <Image
           src={staticMapUrl}
@@ -78,9 +83,10 @@ export default function ProspectParkDogBeachPage() {
               href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-block mt-3 text-blue-600 hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-blue-600 hover:underline"
             >
-              Open in Google Maps →
+              Open in Google Maps
+              <Icon icon={ArrowRight} size={20} />
             </Link>
           </div>
         </section>

@@ -1,11 +1,14 @@
 import { dogSwimmingSpots } from '@/data/dogSwimmingSpots';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { itemListJsonLd, pageMeta } from '@/lib/seo';
+import { NYC_STATIC } from '@/lib/nycSeo';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import JsonLd from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Doggie Paddles: NYC\'s Top Dog-Friendly Swimming Spots',
-  description: 'Discover the best dog-friendly beaches, lakes, and swimming holes in and around NYC where your pup can cool off.',
-};
+export const metadata: Metadata = pageMeta({ ...NYC_STATIC['/swimming'], path: '/swimming' });
 
 export default function SwimmingPage() {
   const getWaterQualityColor = (quality: string) => {
@@ -20,9 +23,11 @@ export default function SwimmingPage() {
   return (
     <div className="bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <JsonLd data={itemListJsonLd('Dog swimming spots in and around NYC', dogSwimmingSpots.map((s) => ({ name: s.name, path: `/swimming/${s.slug}` })))} />
+        <Breadcrumbs path="/swimming" className="mb-6" items={[{ name: 'Home', href: '/' }, { name: 'NYC Dog Parks', href: '/parks' }, { name: 'Swimming' }]} />
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-            Doggie Paddles
+            Doggie Paddles: Where Dogs Can Swim Near NYC
           </h1>
           <p className="mt-4 text-xl text-gray-600">
             Dive into the best dog-friendly swimming spots in and around NYC.
@@ -51,8 +56,9 @@ export default function SwimmingPage() {
                   {spot.description}
                 </p>
                 <div className="mt-6">
-                  <Link href={`/swimming/${spot.slug}`} className="text-blue-600 hover:text-blue-700 font-semibold">
-                    View Swimming Rules &rarr;
+                  <Link href={`/swimming/${spot.slug}`} className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold">
+                    View Swimming Rules
+                    <Icon icon={ArrowRight} size={20} />
                   </Link>
                 </div>
               </div>

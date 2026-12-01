@@ -1,0 +1,625 @@
+{
+  "source": "USPS preferred city name for each ZIP code (USPS ZIP Code lookup, tools.usps.com). Entered from reference knowledge in M2 because live fetches needed approval in a non interactive session; every ZIP that appears in westchester_dog_runs.json addresses matches this list. Recheck against USPS or the Census ZCTA relationship files before launch.",
+  "mapping_note": "towns lists the towns.json slugs a ZIP covers. Where the USPS city is a hamlet, it points to the town that contains it: Hartsdale is in the Town of Greenburgh; Purchase is in the Town of Harrison; Mohegan Lake, Shrub Oak and Yorktown Heights are in the Town of Yorktown; Cortlandt Manor is in the Town of Cortlandt. 10591 (Tarrytown) also serves Sleepy Hollow, and 10607 (White Plains) is in unincorporated Greenburgh. Only standard delivery ZIPs are listed; PO box and single company ZIPs are left out. Places with no town page of their own (for example Chappaqua, Katonah, Valhalla, Hawthorne, Thornwood, Pound Ridge and the Lewisboro and North Salem hamlets) have routing nearest_town: towns holds the town page whose center is closest in a straight line to the place center (place_lat and place_lng), and miles is that distance rounded to 0.1. Jefferson Valley has routing in_town because it is a hamlet in the Town of Yorktown, which has a page.",
+  "verified_date": "2026-11-29",
+  "aliases": [
+    {
+      "name": "North Castle",
+      "town": "armonk",
+      "note": "Armonk is a hamlet in the Town of North Castle, which runs the North Castle Community Park Dog Park."
+    },
+    {
+      "name": "New Castle",
+      "town": "millwood",
+      "note": "Millwood is a hamlet in the Town of New Castle, which runs Gedney Park."
+    },
+    {
+      "name": "Bedford",
+      "town": "bedford-hills",
+      "note": "Bedford Hills is a hamlet in the Town of Bedford, which runs Canine Commons."
+    },
+    {
+      "name": "North Tarrytown",
+      "town": "sleepy-hollow",
+      "note": "The former name of Sleepy Hollow."
+    },
+    {
+      "name": "Rye Brook",
+      "town": "port-chester",
+      "routing": "nearest_town",
+      "miles": 1.3,
+      "place_lat": 41.0193,
+      "place_lng": -73.6835,
+      "note": "Rye Brook is a village in the Town of Rye with no page of its own; it shares ZIP 10573 with Port Chester, the closest town page."
+    }
+  ],
+  "zips": [
+    {
+      "zip": "10501",
+      "place": "Amawalk",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 2,
+      "place_lat": 41.2865,
+      "place_lng": -73.7535
+    },
+    {
+      "zip": "10502",
+      "place": "Ardsley",
+      "towns": [
+        "ardsley"
+      ]
+    },
+    {
+      "zip": "10504",
+      "place": "Armonk",
+      "towns": [
+        "armonk"
+      ]
+    },
+    {
+      "zip": "10505",
+      "place": "Baldwin Place",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 3,
+      "place_lat": 41.3426,
+      "place_lng": -73.7493
+    },
+    {
+      "zip": "10506",
+      "place": "Bedford",
+      "towns": [
+        "bedford-hills"
+      ],
+      "routing": "nearest_town",
+      "miles": 3.4,
+      "place_lat": 41.2042,
+      "place_lng": -73.6437
+    },
+    {
+      "zip": "10507",
+      "place": "Bedford Hills",
+      "towns": [
+        "bedford-hills"
+      ]
+    },
+    {
+      "zip": "10510",
+      "place": "Briarcliff Manor",
+      "towns": [
+        "briarcliff-manor"
+      ]
+    },
+    {
+      "zip": "10511",
+      "place": "Buchanan",
+      "towns": [
+        "cortlandt"
+      ],
+      "routing": "nearest_town",
+      "miles": 1.8,
+      "place_lat": 41.262,
+      "place_lng": -73.9382
+    },
+    {
+      "zip": "10514",
+      "place": "Chappaqua",
+      "towns": [
+        "pleasantville"
+      ],
+      "routing": "nearest_town",
+      "miles": 2,
+      "place_lat": 41.1595,
+      "place_lng": -73.7649
+    },
+    {
+      "zip": "10518",
+      "place": "Cross River",
+      "towns": [
+        "bedford-hills"
+      ],
+      "routing": "nearest_town",
+      "miles": 4.7,
+      "place_lat": 41.2626,
+      "place_lng": -73.6018
+    },
+    {
+      "zip": "10519",
+      "place": "Croton Falls",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 4.3,
+      "place_lat": 41.3476,
+      "place_lng": -73.6643
+    },
+    {
+      "zip": "10520",
+      "place": "Croton-on-Hudson",
+      "towns": [
+        "croton-on-hudson"
+      ]
+    },
+    {
+      "zip": "10522",
+      "place": "Dobbs Ferry",
+      "towns": [
+        "dobbs-ferry"
+      ]
+    },
+    {
+      "zip": "10523",
+      "place": "Elmsford",
+      "towns": [
+        "elmsford"
+      ]
+    },
+    {
+      "zip": "10526",
+      "place": "Goldens Bridge",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 2.5,
+      "place_lat": 41.2937,
+      "place_lng": -73.6774
+    },
+    {
+      "zip": "10527",
+      "place": "Granite Springs",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 3.3,
+      "place_lat": 41.3134,
+      "place_lng": -73.7843
+    },
+    {
+      "zip": "10528",
+      "place": "Harrison",
+      "towns": [
+        "harrison"
+      ]
+    },
+    {
+      "zip": "10530",
+      "place": "Hartsdale",
+      "towns": [
+        "greenburgh"
+      ]
+    },
+    {
+      "zip": "10532",
+      "place": "Hawthorne",
+      "towns": [
+        "pleasantville"
+      ],
+      "routing": "nearest_town",
+      "miles": 1.9,
+      "place_lat": 41.1073,
+      "place_lng": -73.7957
+    },
+    {
+      "zip": "10533",
+      "place": "Irvington",
+      "towns": [
+        "irvington"
+      ]
+    },
+    {
+      "zip": "10535",
+      "place": "Jefferson Valley",
+      "towns": [
+        "yorktown"
+      ],
+      "routing": "in_town",
+      "place_lat": 41.3317,
+      "place_lng": -73.7943
+    },
+    {
+      "zip": "10536",
+      "place": "Katonah",
+      "towns": [
+        "bedford-hills"
+      ],
+      "routing": "nearest_town",
+      "miles": 1.3,
+      "place_lat": 41.259,
+      "place_lng": -73.6854
+    },
+    {
+      "zip": "10538",
+      "place": "Larchmont",
+      "towns": [
+        "larchmont"
+      ]
+    },
+    {
+      "zip": "10540",
+      "place": "Lincolndale",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 1.3,
+      "place_lat": 41.3226,
+      "place_lng": -73.7182
+    },
+    {
+      "zip": "10543",
+      "place": "Mamaroneck",
+      "towns": [
+        "mamaroneck"
+      ]
+    },
+    {
+      "zip": "10546",
+      "place": "Millwood",
+      "towns": [
+        "millwood"
+      ]
+    },
+    {
+      "zip": "10547",
+      "place": "Mohegan Lake",
+      "towns": [
+        "yorktown"
+      ]
+    },
+    {
+      "zip": "10548",
+      "place": "Montrose",
+      "towns": [
+        "cortlandt"
+      ],
+      "routing": "nearest_town",
+      "miles": 1.3,
+      "place_lat": 41.2523,
+      "place_lng": -73.9318
+    },
+    {
+      "zip": "10549",
+      "place": "Mount Kisco",
+      "towns": [
+        "mount-kisco"
+      ]
+    },
+    {
+      "zip": "10550",
+      "place": "Mount Vernon",
+      "towns": [
+        "mount-vernon"
+      ]
+    },
+    {
+      "zip": "10552",
+      "place": "Mount Vernon",
+      "towns": [
+        "mount-vernon"
+      ]
+    },
+    {
+      "zip": "10553",
+      "place": "Mount Vernon",
+      "towns": [
+        "mount-vernon"
+      ]
+    },
+    {
+      "zip": "10560",
+      "place": "North Salem",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 6.9,
+      "place_lat": 41.3359,
+      "place_lng": -73.596
+    },
+    {
+      "zip": "10562",
+      "place": "Ossining",
+      "towns": [
+        "ossining"
+      ]
+    },
+    {
+      "zip": "10566",
+      "place": "Peekskill",
+      "towns": [
+        "peekskill"
+      ]
+    },
+    {
+      "zip": "10567",
+      "place": "Cortlandt Manor",
+      "towns": [
+        "cortlandt"
+      ]
+    },
+    {
+      "zip": "10570",
+      "place": "Pleasantville",
+      "towns": [
+        "pleasantville"
+      ]
+    },
+    {
+      "zip": "10573",
+      "place": "Port Chester",
+      "towns": [
+        "port-chester"
+      ]
+    },
+    {
+      "zip": "10576",
+      "place": "Pound Ridge",
+      "towns": [
+        "bedford-hills"
+      ],
+      "routing": "nearest_town",
+      "miles": 6.3,
+      "place_lat": 41.2087,
+      "place_lng": -73.5749
+    },
+    {
+      "zip": "10577",
+      "place": "Purchase",
+      "towns": [
+        "harrison"
+      ]
+    },
+    {
+      "zip": "10578",
+      "place": "Purdys",
+      "towns": [
+        "somers"
+      ],
+      "routing": "nearest_town",
+      "miles": 3.7,
+      "place_lat": 41.3268,
+      "place_lng": -73.6582
+    },
+    {
+      "zip": "10580",
+      "place": "Rye",
+      "towns": [
+        "rye"
+      ]
+    },
+    {
+      "zip": "10583",
+      "place": "Scarsdale",
+      "towns": [
+        "scarsdale"
+      ]
+    },
+    {
+      "zip": "10588",
+      "place": "Shrub Oak",
+      "towns": [
+        "yorktown"
+      ]
+    },
+    {
+      "zip": "10589",
+      "place": "Somers",
+      "towns": [
+        "somers"
+      ]
+    },
+    {
+      "zip": "10590",
+      "place": "South Salem",
+      "towns": [
+        "bedford-hills"
+      ],
+      "routing": "nearest_town",
+      "miles": 7,
+      "place_lat": 41.2526,
+      "place_lng": -73.5537
+    },
+    {
+      "zip": "10591",
+      "place": "Tarrytown",
+      "towns": [
+        "tarrytown",
+        "sleepy-hollow"
+      ]
+    },
+    {
+      "zip": "10594",
+      "place": "Thornwood",
+      "towns": [
+        "pleasantville"
+      ],
+      "routing": "nearest_town",
+      "miles": 0.8,
+      "place_lat": 41.1234,
+      "place_lng": -73.779
+    },
+    {
+      "zip": "10595",
+      "place": "Valhalla",
+      "towns": [
+        "elmsford"
+      ],
+      "routing": "nearest_town",
+      "miles": 2.5,
+      "place_lat": 41.0748,
+      "place_lng": -73.7754
+    },
+    {
+      "zip": "10596",
+      "place": "Verplanck",
+      "towns": [
+        "cortlandt"
+      ],
+      "routing": "nearest_town",
+      "miles": 2.8,
+      "place_lat": 41.2534,
+      "place_lng": -73.9599
+    },
+    {
+      "zip": "10597",
+      "place": "Waccabuc",
+      "towns": [
+        "bedford-hills"
+      ],
+      "routing": "nearest_town",
+      "miles": 5.7,
+      "place_lat": 41.294,
+      "place_lng": -73.604
+    },
+    {
+      "zip": "10598",
+      "place": "Yorktown Heights",
+      "towns": [
+        "yorktown"
+      ]
+    },
+    {
+      "zip": "10601",
+      "place": "White Plains",
+      "towns": [
+        "white-plains"
+      ]
+    },
+    {
+      "zip": "10603",
+      "place": "White Plains",
+      "towns": [
+        "white-plains"
+      ]
+    },
+    {
+      "zip": "10604",
+      "place": "White Plains",
+      "towns": [
+        "white-plains"
+      ]
+    },
+    {
+      "zip": "10605",
+      "place": "White Plains",
+      "towns": [
+        "white-plains"
+      ]
+    },
+    {
+      "zip": "10606",
+      "place": "White Plains",
+      "towns": [
+        "white-plains"
+      ]
+    },
+    {
+      "zip": "10607",
+      "place": "White Plains",
+      "towns": [
+        "greenburgh",
+        "white-plains"
+      ]
+    },
+    {
+      "zip": "10701",
+      "place": "Yonkers",
+      "towns": [
+        "yonkers"
+      ]
+    },
+    {
+      "zip": "10703",
+      "place": "Yonkers",
+      "towns": [
+        "yonkers"
+      ]
+    },
+    {
+      "zip": "10704",
+      "place": "Yonkers",
+      "towns": [
+        "yonkers"
+      ]
+    },
+    {
+      "zip": "10705",
+      "place": "Yonkers",
+      "towns": [
+        "yonkers"
+      ]
+    },
+    {
+      "zip": "10706",
+      "place": "Hastings-on-Hudson",
+      "towns": [
+        "hastings-on-hudson"
+      ]
+    },
+    {
+      "zip": "10707",
+      "place": "Tuckahoe",
+      "towns": [
+        "tuckahoe"
+      ]
+    },
+    {
+      "zip": "10708",
+      "place": "Bronxville",
+      "towns": [
+        "bronxville"
+      ]
+    },
+    {
+      "zip": "10709",
+      "place": "Eastchester",
+      "towns": [
+        "eastchester"
+      ]
+    },
+    {
+      "zip": "10710",
+      "place": "Yonkers",
+      "towns": [
+        "yonkers"
+      ]
+    },
+    {
+      "zip": "10801",
+      "place": "New Rochelle",
+      "towns": [
+        "new-rochelle"
+      ]
+    },
+    {
+      "zip": "10803",
+      "place": "Pelham",
+      "towns": [
+        "pelham"
+      ]
+    },
+    {
+      "zip": "10804",
+      "place": "New Rochelle",
+      "towns": [
+        "new-rochelle"
+      ]
+    },
+    {
+      "zip": "10805",
+      "place": "New Rochelle",
+      "towns": [
+        "new-rochelle"
+      ]
+    }
+  ],
+  "place_coord_source": "place_lat and place_lng are the hamlet or village center coordinates as published on each place article on Wikipedia (from USGS GNIS), entered from reference knowledge because live fetches were not available in this session. Recheck before launch; a small error can only change which town page is closest when two are within about half a mile, and the verify script prints the runner up distance for each."
+}

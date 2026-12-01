@@ -11,6 +11,7 @@ export default function NavBar() {
         </div>
         <div className="hidden sm:block sm:ml-6">
           <div className="flex space-x-4">
+            <Link href="/westchester" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Westchester</Link>
             <Link href="/parks" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Find Parks Near Me</Link>
             <Link href="/size-options" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Small & Large Dogs</Link>
             <Link href="/hours" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Open Late Tonight</Link>

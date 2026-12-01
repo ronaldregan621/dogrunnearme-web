@@ -3,38 +3,25 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import ParkPhotoGallery from '@/components/ParkPhotoGallery';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import JsonLd from '@/components/seo/JsonLd';
+import { pageMeta } from '@/lib/seo';
+import { boroughSlug, nycParkDescription, nycParkJsonLd, nycParkTitle } from '@/lib/nycSeo';
 
 type PageParams = { slug: string };
+
+export function generateStaticParams(): PageParams[] {
+  return dogParks.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
   const { slug } = await params;
   const park = dogParks.find((p) => p.slug === slug);
-  if (!park) {
-    return {
-      title: 'Park Not Found',
-    };
-  }
-
-  const title = `${park.name} - ${park.location.borough} | DogRunNearMe`;
-  const description = `Find details for ${park.name}, a dog-friendly park in ${park.location.borough}. View off-leash hours, amenities, safety ratings, and user photos.`;
-  const keywords = `dog park ${park.location.borough}, ${park.name}, dog runs ${park.location.borough}, ${park.location.address}`;
-
-  return {
-    title,
-    description,
-    keywords,
-    openGraph: {
-      title,
-      description,
-      images: [
-        {
-          url: `https://www.dogrunnearme.com/api/og?title=${encodeURIComponent(park.name)}`,
-          width: 1200,
-          height: 630,
-        },
-      ],
-    },
-  };
+  if (!park) return {};
+  return pageMeta({ title: nycParkTitle(park), description: nycParkDescription(park), path: `/park/${park.slug}` });
 }
 
 export default async function Page({ params }: { params: Promise<PageParams> }) {
@@ -47,6 +34,17 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <JsonLd data={nycParkJsonLd(park)} />
+        <Breadcrumbs
+          path={`/park/${park.slug}`}
+          className="mb-6"
+          items={[
+            { name: 'Home', href: '/' },
+            { name: 'NYC Dog Parks', href: '/parks' },
+            { name: park.location.borough, href: `/nyc/${boroughSlug(park.location.borough)}` },
+            { name: park.name },
+          ]}
+        />
         <h1 className="text-3xl font-bold text-gray-900 mb-2">{park.name}</h1>
         <p className="text-gray-600 mb-4">
           {park.location.address} · {park.location.borough}
@@ -60,6 +58,8 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
           className="w-full rounded-lg mb-4"
         />
 
+        <ParkPhotoGallery photoKey={park.slug} placeName={`${park.name} in ${park.location.borough}`} />
+
         <div className="mb-8">
           <a
             href={`https://maps.google.com/maps?q=${encodeURIComponent(`${park.name}, ${park.location.address}`)}`}
@@ -68,7 +68,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
             aria-label={`Directions to ${park.name}`}
             className="inline-block border border-gray-300 text-gray-800 px-4 py-2 rounded hover:bg-gray-50 transition-colors"
           >
-            📍 Directions
+            Directions
           </a>
         </div>
 
@@ -110,11 +110,13 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
             <p className="text-gray-700 mb-3">
               Looking for a place for your pup to cool off? Explore the dog-friendly water access inside Prospect Park.
             </p>
-            <Link href="/park/prospect-park-dog-run/dog-beach" className="inline-block text-blue-600 font-semibold hover:underline mr-4">
-              View Prospect Park Dog Beach →
+            <Link href="/park/prospect-park-dog-run/dog-beach" className="mr-4 inline-flex items-center gap-1.5 text-blue-600 font-semibold hover:underline">
+              View Prospect Park Dog Beach
+              <Icon icon={ArrowRight} size={20} />
             </Link>
-            <Link href="/guides/prospect-park-with-dogs.md" className="inline-block text-green-700 font-semibold hover:underline">
-              Prospect Park With Dogs Guide →
+            <Link href="/guides/prospect-park-with-dogs.md" className="inline-flex items-center gap-1.5 text-green-700 font-semibold hover:underline">
+              Prospect Park With Dogs Guide
+              <Icon icon={ArrowRight} size={20} />
             </Link>
           </div>
         )}

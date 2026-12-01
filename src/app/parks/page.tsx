@@ -3,8 +3,11 @@ export const dynamic = 'force-dynamic';
 
 import { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { dogParks } from '@/data/dogParks';
 import ParkCard from '@/components/ParkCard';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 import { DogPark } from '@/types/dogPark';
 
 const ALL_AMENITIES: { key: keyof DogPark['features']; label: string }[] = [
@@ -108,21 +111,7 @@ function ParksContent() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'ItemList',
-              itemListElement: filteredParks.map((park, index) => ({
-                '@type': 'ListItem',
-                position: index + 1,
-                url: `https://www.dogrunnearme.com/park/${park.slug}`,
-                name: park.name,
-              })),
-            }),
-          }}
-        />
+        {/* ItemList JSON-LD is server rendered in parks/layout.tsx, so it is in the HTML crawlers read. */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             NYC Dog Parks Directory
@@ -131,8 +120,9 @@ function ParksContent() {
             Find the perfect dog park for you and your furry friend
           </p>
           {nearParam && (
-            <p className="text-blue-600 mt-2">
-              📍 Showing parks sorted by distance from your location
+            <p className="mt-2 flex items-center gap-1.5 text-blue-600">
+              <Icon icon={ICONS.address} size={20} />
+              Showing parks sorted by distance from your location
             </p>
           )}
         </div>
@@ -222,14 +212,36 @@ function ParksContent() {
   );
 }
 
+// Served HTML for crawlers and for visitors before JavaScript runs: the same heading and every park as a link.
+// useSearchParams makes the interactive directory render on the client only, so without this the HTML was a spinner.
+function ParksFallback() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">NYC Dog Parks Directory</h1>
+          <p className="text-gray-600">Find the perfect dog park for you and your furry friend</p>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {dogParks.map((park) => (
+            <li key={park.id} className="rounded-lg border border-gray-200 bg-white p-4">
+              <Link href={`/park/${park.slug}`} className="text-lg font-semibold text-gray-900 hover:underline">
+                {park.name}
+              </Link>
+              <p className="mt-1 text-sm text-gray-600">
+                {park.location.address}, {park.location.borough}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function ParksPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <div className="text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-        <p className="text-gray-600">Loading parks...</p>
-      </div>
-    </div>}>
+    <Suspense fallback={<ParksFallback />}>
       <ParksContent />
     </Suspense>
   );

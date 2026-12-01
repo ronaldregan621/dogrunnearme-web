@@ -8,6 +8,9 @@ import Image from 'next/image';
 // import 'swiper/css';
 // import 'swiper/css/pagination';
 import { DogPark } from '@/types/dogPark';
+import { TriangleAlert } from 'lucide-react';
+import Icon from '@/components/ui/Icon';
+import { ICONS } from '@/components/ui/icons';
 
 interface ParkCardProps {
   park: DogPark;
@@ -48,8 +51,9 @@ export default function ParkCard({ park }: ParkCardProps) {
 
       <div className="p-4">
         <div className="flex items-center mb-3 text-sm">
-          <span className={`font-medium ${park.status === 'open' ? 'text-green-600' : park.status === 'maintenance' ? 'text-yellow-600' : 'text-red-600'}`}>
-            {park.status === 'open' ? '🟢 Open Now' : park.status === 'maintenance' ? '⚠️ Maintenance' : '🔴 Closed'}
+          <span className={`inline-flex items-center gap-1.5 font-medium ${park.status === 'open' ? 'text-green-600' : park.status === 'maintenance' ? 'text-yellow-600' : 'text-red-600'}`}>
+            <Icon icon={park.status === 'open' ? ICONS.open : park.status === 'maintenance' ? TriangleAlert : ICONS.closed} size={16} />
+            {park.status === 'open' ? 'Open Now' : park.status === 'maintenance' ? 'Maintenance' : 'Closed'}
           </span>
           {Number.isFinite((park as any).distance) && (
             <span className="text-gray-700 ml-3">{(park as any).distance.toFixed(1)} mi away</span>
@@ -108,9 +112,10 @@ export default function ParkCard({ park }: ParkCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Directions to ${park.name}`}
-            className="flex-1 border border-gray-300 text-gray-800 text-center py-2 rounded hover:bg-gray-50 transition-colors"
+            className="flex flex-1 items-center justify-center gap-1.5 border border-gray-300 text-gray-800 text-center py-2 rounded hover:bg-gray-50 transition-colors"
           >
-            📍 Directions
+            <Icon icon={ICONS.directions} size={16} />
+            Directions
           </a>
         </div>
       </div>

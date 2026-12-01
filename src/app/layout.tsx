@@ -1,16 +1,44 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
-import NavBar from "@/components/NavBar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import MotionProvider from "@/components/ui/MotionProvider";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
+// Display: Fraunces (variable, opsz and SOFT axes). Body and UI: Plus Jakarta Sans. Both self hosted by next/font.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
+
+// Every page sets its own title, description, canonical, Open Graph and Twitter tags through pageMeta() in
+// src/lib/seo.ts. These are fallbacks only. The share image comes from app/opengraph-image.tsx (OG_IMAGE in seo.ts).
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: '%s | DogRunNearMe',
-    default: 'DogRunNearMe - The Best NYC Dog Parks, Voted by Redditors',
+    default: 'Dog Runs Near Me in Westchester County, NY | DogRunNearMe',
   },
-  description: "Find the best dog parks in NYC with off-leash hours, user photos, and safety reviews. Your guide to dog-friendly parks in Manhattan, Brooklyn, Queens, and more.",
-  keywords: "dog park near me, dog parks NYC, dog parks within 5 mi, NYC off-leash hours, best dog parks Brooklyn, dog-friendly parks Manhattan, dog park reviews, local dog parks",
+  description:
+    'Find a dog run near you in Westchester County or New York City. Search by town or ZIP, see hours, permit costs, small dog areas and directions for each run.',
+  openGraph: { siteName: SITE_NAME, type: 'website', locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#24573F",
 };
 
 export default function RootLayout({
@@ -21,42 +49,38 @@ export default function RootLayout({
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "DogRunNearMe",
-    url: "https://www.dogrunnearme.com",
-    logo: "https://www.dogrunnearme.com/favicon.ico",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/favicon.ico`,
   };
 
+  // No SearchAction: the site has no URL that runs a text search, so it would point at nothing.
   const siteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "DogRunNearMe",
-    url: "https://www.dogrunnearme.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.dogrunnearme.com/parks?query={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
+    name: SITE_NAME,
+    url: SITE_URL,
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <meta property="og:title" content="Best Dog Parks in NYC 2025 | Voted by r/AskNYC" />
-        <meta property="og:description" content="The ultimate guide to NYC's top dog runs, featuring off-leash hours, safety ratings, and user-submitted photos." />
-        <meta property="og:image" content="https://www.dogrunnearme.com/og-image.png" />
-        <meta property="og:url" content="https://www.dogrunnearme.com" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
+        <JsonLd data={orgJsonLd} />
+        <JsonLd data={siteJsonLd} />
       </head>
-      <body className="antialiased font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-blue-600 text-white px-3 py-2 rounded">Skip to content</a>
-        <NavBar />
-        <main id="main" role="main">
-          {children}
-        </main>
-        <Footer />
+      <body className="min-h-screen bg-white font-sans text-ink-700 antialiased">
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-pine-700 px-4 py-3 font-semibold text-white shadow-3 focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100]"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>
