@@ -189,16 +189,8 @@ export function runJsonLd(run: RunWithSlugs) {
     if (free === 'no') data.isAccessibleForFree = false;
   }
   if (isUrl(run.official_source_url)) data.sameAs = run.official_source_url;
-  const rating = isRecommendable(run) ? showableRating(run) : null;
-  if (rating) {
-    data.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: rating.rating,
-      reviewCount: rating.count,
-      bestRating: 5,
-      worstRating: 1,
-    };
-  }
+  // No AggregateRating: Google's review snippet rules forbid marking up ratings collected on other sites (Google reviews).
+  // The Google rating stays visible on the page as plain text.
   return data;
 }
 

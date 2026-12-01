@@ -320,8 +320,7 @@ for (const r of runs) {
   check(`run JSON-LD has no openingHours from guesses: ${r.path}`, place.openingHours === undefined);
   const shouldRate = recommendable(r) && showable(r);
   if (shouldRate) {
-    check(`run JSON-LD AggregateRating matches the data: ${r.path}`,
-      place.aggregateRating?.ratingValue === r.google_rating && place.aggregateRating?.reviewCount === r.google_review_count);
+    check(`run JSON-LD has no third party AggregateRating: ${r.path}`, place.aggregateRating === undefined);
     check(`run page shows the rating it marks up: ${r.path}`, visibleText(p.html).includes(`${r.google_rating.toFixed(1)} out of 5 from ${r.google_review_count} reviews`));
   } else {
     check(`run JSON-LD has no AggregateRating without a real rating: ${r.path}`, place.aggregateRating === undefined);
