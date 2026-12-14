@@ -426,6 +426,79 @@ export function unratedOpenRuns(): RunWithSlugs[] {
   return listedRuns.filter((r) => isRecommendable(r) && !ranked.has(r.id)).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/**
+ * Visible FAQ for a single run page. Only asks questions the run's own fields can answer.
+ * Answers stay in the 40 to 80 word band and name the run (not "it").
+ */
+export function runFaqs(run: RunWithSlugs): Faq[] {
+  const n = displayName(run);
+  const t = run.town;
+  const faqs: Faq[] = [];
+  const push = (q: string, required: string[], optional: string[]) => {
+    const a = fitWords(required, optional);
+    if (a) faqs.push({ q, a });
+  };
+
+  if (run.status === 'closed') {
+    push(
+      `Is ${n} in ${t} open?`,
+      [`${n} in ${t} is closed.`, firstSentence(run.access) || 'See the nearest open runs listed on this page.'],
+      groupFacts([run], 0),
+    );
+    return faqs;
+  }
+
+  if (run.status === 'uncertain') {
+    push(
+      `Is ${n} in ${t} an off leash dog run?`,
+      [
+        `Official Larchmont Manor Park rules say dogs must be leashed, so we do not list ${n} as an off leash dog run.`,
+        'Keep your dog on a leash and pick up waste.',
+      ],
+      groupFacts([run], 1),
+    );
+    return faqs;
+  }
+
+  if (run.access && !/secondary/i.test(firstSentence(run.access))) {
+    push(`Do I need a permit for ${n} in ${t}?`, [`${n}: ${lead(run.access)}.`], [
+      run.permit_cost && !/secondary/i.test(firstSentence(run.permit_cost)) ? `Cost: ${lead(run.permit_cost)}.` : '',
+      ...groupFacts([run], 0),
+    ]);
+  }
+
+  if (hoursKnown(run)) {
+    push(`What are the hours at ${n}?`, [`${n} hours: ${lead(run.hours)}.`], groupFacts([run], 3));
+  }
+
+  if (run.rules_summary) {
+    push(
+      `What are the rules at ${n} in ${t}?`,
+      [`Posted rules for ${n}: ${lead(run.rules_summary)}.`],
+      [
+        'Read the full list on this page and confirm on the official source before you go.',
+        ...groupFacts([run], 2),
+      ],
+    );
+  }
+
+  const small = amenityState(run.small_dog_section);
+  if (small === 'yes' || small === 'no') {
+    push(
+      `Does ${n} have a small dog area?`,
+      [
+        small === 'yes'
+          ? `${n} has a separate small dog area.`
+          : `${n} does not list a separate small dog area.`,
+        run.small_dog_section_notes ? lead(run.small_dog_section_notes) + '.' : '',
+      ],
+      groupFacts([run], 1),
+    );
+  }
+
+  return faqs;
+}
+
 export function bestFaqs(): Faq[] {
   const ranked = bestRuns();
   const faqs: Faq[] = [];

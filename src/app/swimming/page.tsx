@@ -25,7 +25,7 @@ export default function SwimmingPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <JsonLd data={itemListJsonLd('Dog swimming spots in and around NYC', dogSwimmingSpots.map((s) => ({ name: s.name, path: `/swimming/${s.slug}` })))} />
         <Breadcrumbs path="/swimming" className="mb-6" items={[{ name: 'Home', href: '/' }, { name: 'NYC Dog Parks', href: '/parks' }, { name: 'Swimming' }]} />
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             Doggie Paddles: Where Dogs Can Swim Near NYC
           </h1>
@@ -33,6 +33,40 @@ export default function SwimmingPage() {
             Dive into the best dog-friendly swimming spots in and around NYC.
           </p>
         </div>
+
+        <section className="max-w-3xl mx-auto mb-12 text-gray-700 space-y-4 text-left">
+          <p>
+            This hub lists {dogSwimmingSpots.length} dog swimming spots from our directory: lakes, ocean beaches, and other water access where dogs are allowed under the rules we store for each place.
+            Every card below shows the area, water quality label, and a short description taken from the same swimming data file. Open a spot page for the full rule text and map.
+          </p>
+          <ul className="list-disc list-inside space-y-2">
+            {dogSwimmingSpots.map((spot) => (
+              <li key={spot.id}>
+                <Link href={`/swimming/${spot.slug}`} className="font-semibold text-pine-700 hover:underline">
+                  {spot.name}
+                </Link>
+                {' '}in {spot.location.area}
+                {spot.location.address ? ` (${spot.location.address})` : ''}: type {spot.type}, water quality {spot.water_quality}. Rule: {spot.rules}
+              </li>
+            ))}
+          </ul>
+          <p>
+            Seasonal ocean access often uses windows such as October 1 to May 1 when that is what the source data records.
+            For Westchester beaches and seasonal dog runs, read{' '}
+            <Link href="/westchester/seasonal-conditions" className="text-pine-700 font-semibold hover:underline">
+              seasonal conditions
+            </Link>
+            {' '}and the{' '}
+            <Link href="/westchester" className="text-pine-700 font-semibold hover:underline">
+              Westchester dog runs
+            </Link>
+            {' '}hub. Pair a swim with a fenced run from the{' '}
+            <Link href="/parks" className="text-pine-700 font-semibold hover:underline">
+              NYC dog parks directory
+            </Link>
+            {' '}when you need dry land play after the water.
+          </p>
+        </section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {dogSwimmingSpots.map((spot) => (
@@ -68,4 +102,4 @@ export default function SwimmingPage() {
       </div>
     </div>
   );
-} 
+}

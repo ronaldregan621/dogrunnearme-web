@@ -1,0 +1,58 @@
+{
+  "market": "Fairfield County, CT",
+  "verified_date": "2026-12-14",
+  "note": "Guide only. These are not full DogRunNearMe run pages. Facts below were taken from the official town pages listed as source_url. Hours and fees change; confirm on the official page before you go. Stamford Courtland community reports of a 2026 renovation closure are noted as unverified status and must not be shown as a confirmed open listing without a city update.",
+  "county_leash_note": "Connecticut and town rules vary. Always carry a leash and read the posted park rules.",
+  "runs": [
+    {
+      "id": "stamford-courtland",
+      "name": "Stamford Dog Park",
+      "town": "Stamford",
+      "address": "53 Courtland Avenue, Stamford, CT 06902",
+      "summary": "Nonprofit volunteer dog park in Courtland Park with two enclosed areas: one for larger dogs and one for dogs under 25 pounds, timid dogs, or older dogs.",
+      "status_note": "Confirm open status on the City of Stamford facility page before you go. Local discussion in 2026 described a long renovation closure.",
+      "source_name": "City of Stamford Parks and Recreation Sites",
+      "source_url": "https://www.stamfordct.gov/Home/Components/FacilityDirectory/FacilityDirectory/134/507?npage=2"
+    },
+    {
+      "id": "greenwich-grass-island",
+      "name": "Grass Island Dog Park",
+      "town": "Greenwich",
+      "address": "101 Field Point Road area, Greenwich, CT (Grass Island Park)",
+      "summary": "About three quarters of an acre, fenced, with a small dog area and a large dog area, a dog walking trail, and a waste bag dispenser. The wider park has harbor views, benches, and restrooms.",
+      "status_note": "",
+      "source_name": "Town of Greenwich Parks and Recreation",
+      "source_url": "https://www.greenwichct.gov/2177/Grass-Island-Dog-Park"
+    },
+    {
+      "id": "norwalk-taylor-farm",
+      "name": "Taylor Farm Dog Park",
+      "town": "Norwalk",
+      "address": "Near Calf Pasture Beach, Norwalk, CT",
+      "summary": "Two off leash areas separated by a wooded section on about 4.5 acres. Areas are unfenced; owners must carry a leash. A current Norwalk Resident Pass is required. Parking fees at Taylor Farm and other listed regional parks run May 15 to October 15.",
+      "status_note": "",
+      "source_name": "City of Norwalk Recreation and Parks",
+      "source_url": "https://www.norwalkct.org/2163/Taylor-Farm-Dog-Park"
+    },
+    {
+      "id": "norwalk-oyster-shell",
+      "name": "Oyster Shell Park dog area",
+      "town": "Norwalk",
+      "address": "Oyster Shell Park, Norwalk, CT",
+      "summary": "Dogs must be leashed in Oyster Shell Park except inside the designated enclosed dog area. After the gate is closed, dogs may be off leash inside that enclosure. Dogs are not allowed on the playground. Pick up waste.",
+      "status_note": "",
+      "source_name": "City of Norwalk Recreation and Parks (provisional dog rule change page)",
+      "source_url": "https://www.norwalkct.org/2162/Oyster-Shell-Park"
+    },
+    {
+      "id": "norwalk-cranbury",
+      "name": "Cranbury Park dog area",
+      "town": "Norwalk",
+      "address": "Cranbury Park, Norwalk, CT",
+      "summary": "Dogs may use Cranbury Park trails on leash or under voice control that does not bother other visitors. Inside the dog park area, dogs may be off leash while under command. Dogs are not allowed on the Great Lawn, playground, tea garden, patios, or pavilion.",
+      "status_note": "",
+      "source_name": "City of Norwalk Recreation and Parks (provisional dog rule change page)",
+      "source_url": "https://www.norwalkct.org/2162/Oyster-Shell-Park"
+    }
+  ]
+}

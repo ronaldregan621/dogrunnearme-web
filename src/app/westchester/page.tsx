@@ -195,7 +195,19 @@ export default function WestchesterHubPage() {
           <Link href="/westchester/best-dog-runs" className="font-semibold text-pine-700 underline underline-offset-4">
             best dog runs in Westchester
           </Link>
-          , ranked by Google reviews. Looking for New York City? See our{' '}
+          , ranked by Google reviews. For permits and posted rules, read{' '}
+          <Link href="/westchester/dog-park-rules" className="font-semibold text-pine-700 underline underline-offset-4">
+            dog park rules by town
+          </Link>
+          . For Playland dates and closed listings, see{' '}
+          <Link href="/westchester/seasonal-conditions" className="font-semibold text-pine-700 underline underline-offset-4">
+            seasonal conditions
+          </Link>
+          . Driving into Connecticut? Start with the{' '}
+          <Link href="/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield County dog park guide
+          </Link>
+          . Looking for New York City? See our{' '}
           <Link href="/parks" className="font-semibold text-pine-700 underline underline-offset-4">
             NYC dog parks
           </Link>

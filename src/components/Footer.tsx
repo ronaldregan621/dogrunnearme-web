@@ -16,10 +16,13 @@ const topTowns = towns
 const explore = [
   { href: '/westchester', label: 'Westchester dog runs' },
   { href: '/westchester/best-dog-runs', label: 'Best dog runs in Westchester' },
+  { href: '/westchester/dog-park-rules', label: 'Westchester rules by town' },
+  { href: '/westchester/seasonal-conditions', label: 'Seasonal conditions' },
+  { href: '/fairfield-county', label: 'Fairfield County, CT guide' },
   { href: '/nyc', label: 'NYC dog parks' },
   { href: '/trails', label: 'Dog friendly trails' },
   { href: '/swimming', label: 'Dog swimming spots' },
-  { href: '/dog-rules', label: 'Dog park rules' },
+  { href: '/dog-rules', label: 'NYC dog park rules' },
   { href: '/questions', label: 'Questions and answers' },
   { href: '/faq', label: 'FAQ' },
 ];

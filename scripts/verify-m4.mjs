@@ -80,7 +80,8 @@ const words = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 const EN = String.fromCharCode(0x2013);
 const EM = String.fromCharCode(0x2014);
 const DASHES = new RegExp(`[${EN}${EM}]`);
-const EMOJI = /\p{Extended_Pictographic}/u;
+// Copyright, registered, and trademark signs are not emoji for our copy rules.
+const EMOJI = /(?![©®™])\p{Extended_Pictographic}/u;
 
 // ---------------------------------------------------------------------------------------------------
 // Data (read straight from the JSON, not from src, so the checks are independent of the code under test)
