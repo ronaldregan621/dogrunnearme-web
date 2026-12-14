@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import {
   cleanBody,
+  displayHours,
   firstSentence,
   formatDate,
+  hoursSourceLabel,
   marketVerifiedDate,
   townPath,
 } from '@/lib/westchester';
@@ -58,12 +60,12 @@ function RankedCard({ item, rank }: { item: RankedRun; rank: number }) {
   return (
     <article
       className={cn(
-        'group motion-lift relative grid overflow-hidden rounded-lg border border-line bg-white shadow-2 md:grid-cols-[300px_minmax(0,1fr)]',
+        'group motion-lift relative grid min-w-0 overflow-hidden rounded-lg border border-line bg-white shadow-2 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)]',
         'transition-[transform,box-shadow,border-color] duration-[250ms] ease-out-expo',
         'hover:-translate-y-1 hover:shadow-3 focus-within:-translate-y-1 focus-within:border-pine-300 focus-within:shadow-3',
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-pine-100 md:aspect-auto md:min-h-full">
+      <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-pine-100 md:aspect-auto md:min-h-full">
         <div className="motion-zoom relative h-full w-full transition-transform duration-[250ms] ease-out-expo group-hover:scale-[1.04]">
           <RunPhoto runId={r.id} runName={r.name} sizes="(min-width: 768px) 300px, 100vw" />
         </div>
@@ -76,20 +78,20 @@ function RankedCard({ item, rank }: { item: RankedRun; rank: number }) {
         </span>
       </div>
 
-      <div className="flex flex-col p-5 md:p-6">
+      <div className="flex min-w-0 flex-col p-5 md:p-6">
         <h3 className="text-h3 text-ink-900">
           <Link href={r.path} className="rounded-sm after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none">
             <span className="sr-only">Number {rank}: </span>
             {r.name}
           </Link>
         </h3>
-        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-ink-500">
+        <p className="mt-1.5 flex min-w-0 items-center gap-1.5 text-sm text-ink-500">
           <Icon icon={ICONS.address} size={16} />
           <Link href={townPath(r.townSlug)} className="relative z-20 underline-offset-4 hover:text-pine-700 hover:underline">
             {r.town}, NY
           </Link>
         </p>
-        <Rating value={item.rating.rating} count={item.rating.count} className="mt-3" />
+        <Rating value={item.rating.rating} count={item.rating.count} className="mt-3 flex-wrap" />
 
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <div className="icon-row flex items-start gap-3">
@@ -103,7 +105,12 @@ function RankedCard({ item, rank }: { item: RankedRun; rank: number }) {
             <IconTile icon={ICONS.hours} tone="pine" size="sm" />
             <div className="min-w-0 pt-1">
               <dt className="font-semibold text-ink-900">Hours</dt>
-              <dd className="text-ink-700">{r.hours ? firstSentence(r.hours) : 'Not listed'}</dd>
+              <dd className="text-ink-700">
+                {r.hours ? displayHours(r.hours) || 'Not listed' : 'Not listed'}
+                {r.hours_source && hoursSourceLabel(r.hours_source) ? (
+                  <span className="mt-0.5 block text-xs text-ink-500">Source: {hoursSourceLabel(r.hours_source)}</span>
+                ) : null}
+              </dd>
             </div>
           </div>
           {r.operator ? (
@@ -119,8 +126,8 @@ function RankedCard({ item, rank }: { item: RankedRun; rank: number }) {
 
         <div className="mt-auto pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-            <div className="flex items-center gap-3">
-              <ul className="relative z-20 flex items-center gap-2" aria-label="Amenities">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
+              <ul className="relative z-20 flex flex-wrap items-center gap-2" aria-label="Amenities">
                 {FEATURE_ROW.map((k) => (
                   <li key={k}>
                     <FeatureBadge icon={FEATURE_META[k].Icon} label={featureStateText(k, features[k])} state={features[k]} />
@@ -191,7 +198,7 @@ export default function BestDogRunsPage() {
             <figure className="relative hidden aspect-[4/3] overflow-hidden rounded-xl border-4 border-white bg-pine-100 shadow-3 lg:block">
               <Image src={photo.src} alt={photo.alt} fill loading="eager" quality={70} sizes="360px" className="object-cover" />
               <figcaption className="absolute bottom-3 right-3 rounded-full bg-pine-900/55 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
-                Illustrative photo
+                Illustrative photo, not this park
               </figcaption>
             </figure>
           </div>

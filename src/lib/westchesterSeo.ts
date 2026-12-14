@@ -5,6 +5,7 @@
 import {
   amenityState,
   cleanBody,
+  displayHours,
   firstSentence,
   formatDate,
   formatMiles,
@@ -44,7 +45,7 @@ export const operatorName = (r: RunWithSlugs) => cleanBody(r.operator.replace(/\
  */
 function hoursSentence(run: RunWithSlugs): string {
   if (!run.hours) return '';
-  const h = stripDot(firstSentence(run.hours));
+  const h = stripDot(displayHours(run.hours) || firstSentence(run.hours));
   if (h.length > 40 || /listed as|not confirmed|not found|not separately|secondary|closed/i.test(h)) return '';
   if (/^open\b/i.test(h)) return `${h}.`;
   if (/^(dawn|sunrise|\d|daily|every day|monday|seven days)/i.test(h)) return `Open ${lowerFirst(h)}.`;

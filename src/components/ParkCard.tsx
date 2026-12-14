@@ -13,7 +13,7 @@ import Icon from '@/components/ui/Icon';
 import { ICONS } from '@/components/ui/icons';
 
 interface ParkCardProps {
-  park: DogPark;
+  park: DogPark & { distance?: number };
 }
 
 export default function ParkCard({ park }: ParkCardProps) {
@@ -55,9 +55,9 @@ export default function ParkCard({ park }: ParkCardProps) {
             <Icon icon={park.status === 'open' ? ICONS.open : park.status === 'maintenance' ? TriangleAlert : ICONS.closed} size={16} />
             {park.status === 'open' ? 'Open Now' : park.status === 'maintenance' ? 'Maintenance' : 'Closed'}
           </span>
-          {Number.isFinite((park as any).distance) && (
-            <span className="text-gray-700 ml-3">{(park as any).distance.toFixed(1)} mi away</span>
-          )}
+          {typeof park.distance === 'number' && Number.isFinite(park.distance) ? (
+            <span className="ml-3 text-gray-700">{park.distance.toFixed(1)} mi away</span>
+          ) : null}
         </div>
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-lg font-semibold text-gray-900 line-clamp-2">
@@ -95,9 +95,10 @@ export default function ParkCard({ park }: ParkCardProps) {
           )}
         </div>
 
-        <div className="flex justify-between items-center text-sm text-gray-600 mb-3">
-          <span>Safety: {park.safety.rating}/5</span>
-          <span>{park.hours.open} - {park.hours.close}</span>
+        <div className="mb-3 flex justify-between items-center text-sm text-gray-600">
+          <span>
+            Hours {park.hours.open} to {park.hours.close}
+          </span>
         </div>
 
         <div className="flex gap-2">

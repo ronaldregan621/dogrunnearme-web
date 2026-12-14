@@ -36,7 +36,6 @@ function haversine(lat1: number, lon1: number, lat2: number, lon2: number): numb
 function ParksContent() {
   const searchParams = useSearchParams();
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
-  const [selectedRating, setSelectedRating] = useState<string>('all');
 
   const nearParam = searchParams.get('near');
 
@@ -48,12 +47,6 @@ function ParksContent() {
           park.features[amenity as keyof DogPark['features']]
         );
         if (!hasAllAmenities) return false;
-      }
-
-      // Rating filter (using safety rating)
-      if (selectedRating !== 'all') {
-        const minRating = parseFloat(selectedRating);
-        if (park.safety.rating < minRating) return false;
       }
 
       return true;
@@ -79,7 +72,7 @@ function ParksContent() {
     }
 
     return filtered;
-  }, [selectedAmenities, selectedRating, nearParam]);
+  }, [selectedAmenities, nearParam]);
 
   // Scroll to closest park if nearParam is present
   useEffect(() => {
@@ -102,11 +95,9 @@ function ParksContent() {
 
   const clearFilters = () => {
     setSelectedAmenities([]);
-    setSelectedRating('all');
   };
 
-  const activeFiltersCount = selectedAmenities.length + 
-    (selectedRating !== 'all' ? 1 : 0);
+  const activeFiltersCount = selectedAmenities.length;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -161,23 +152,6 @@ function ParksContent() {
             </div>
           </div>
 
-          {/* Rating Filter */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Minimum Safety Rating
-              </label>
-              <select
-                value={selectedRating}
-                onChange={(e) => setSelectedRating(e.target.value)}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option value="all">Any Rating</option>
-                <option value="4.0">4.0+ Stars</option>
-                <option value="4.5">4.5+ Stars</option>
-              </select>
-            </div>
-          </div>
         </div>
 
         {/* Results */}

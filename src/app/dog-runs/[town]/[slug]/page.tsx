@@ -10,12 +10,14 @@ import {
   cleanBody,
   cleanText,
   directionsUrl,
+  displayHours,
   extractUrls,
   formatDate,
   formatMiles,
   getRun,
   getTown,
   hostOf,
+  hoursSourceLabel,
   isUrl,
   nearestRuns,
   osmEmbedUrl,
@@ -23,7 +25,6 @@ import {
   publicNotes,
   publicText,
   seasonText,
-  sourceLabel,
   showableRating,
   splitList,
   typeLabel,
@@ -90,13 +91,13 @@ function SourceLink({ value }: { value: string }) {
 
 function Row({ label, icon, children }: { label: string; icon?: LucideIcon; children: React.ReactNode }) {
   return (
-    <div className="icon-row grid gap-2 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
+    <div className="icon-row grid gap-2 py-4 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-6">
       <dt className="flex items-center gap-3 font-semibold text-ink-900">
         {icon ? <IconTile icon={icon} tone="pine" size="sm" /> : null}
         {label}
       </dt>
       {/* pt-1 puts the first line of the answer on the tile's center line. */}
-      <dd className="text-ink-700 sm:pt-1">{children}</dd>
+      <dd className="min-w-0 break-words text-ink-700 sm:pt-1">{children}</dd>
     </div>
   );
 }
@@ -240,7 +241,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
               data-illustrative-caption
               className="ml-auto rounded-full bg-pine-900/55 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-sm"
             >
-              Illustrative photo
+              Illustrative photo, not this park
             </figcaption>
           </Container>
         </figure>
@@ -284,16 +285,31 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
       </Container>
 
       {/* Two columns: main and sticky sidebar */}
-      <Container className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="space-y-6">
+      <Container className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 space-y-6">
           <Reveal>
             <Panel id="facts-heading" eyebrow="About" title="Hours and location">
               <dl className="mt-3 divide-y divide-line">
                 <Row label="Hours" icon={ICONS.hours}>
-                  {run.hours ? publicText(run.hours) : 'Not listed'}
+                  {run.hours ? displayHours(run.hours) || 'Not listed' : 'Not listed'}
                   {run.hours_source ? (
-                    <span className="mt-1 block text-sm">
-                      <SourceLink value={run.hours_source} />
+                    <span className="mt-1 block text-sm text-ink-500">
+                      {(() => {
+                        const label = hoursSourceLabel(run.hours_source);
+                        const urls = extractUrls(run.hours_source);
+                        if (!label) return null;
+                        if (urls.length > 0) {
+                          return (
+                            <>
+                              Source:{' '}
+                              <a href={urls[0]} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-pine-700">
+                                {label}
+                              </a>
+                            </>
+                          );
+                        }
+                        return <>Source: {label}</>;
+                      })()}
                     </span>
                   ) : null}
                 </Row>
@@ -429,13 +445,18 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                     </p>
                   )}
                   {extraSources.length > 0 ? (
-                    <p className="mt-2 break-words text-sm text-ink-500">
+                    <p className="mt-2 text-sm text-ink-500">
                       Other sources:{' '}
                       {extraSources.map((u, i) => (
-                        <span key={u}>
+                        <span key={u} className="inline">
                           {i > 0 ? ', ' : ''}
-                          <a href={u} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-pine-700">
-                            {sourceLabel(u)}
+                          <a
+                            href={u}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-all underline underline-offset-2 hover:text-pine-700"
+                          >
+                            {hostOf(u)}
                           </a>
                         </span>
                       ))}
@@ -466,7 +487,7 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
         </div>
 
         {/* Sidebar */}
-        <aside aria-label="Map, sponsor and nearby runs" className="space-y-6 lg:sticky lg:top-[calc(var(--header-h)+16px)] lg:self-start">
+        <aside aria-label="Map, sponsor and nearby runs" className="min-w-0 space-y-6 lg:sticky lg:top-[calc(var(--header-h)+16px)] lg:self-start">
           <section aria-labelledby="map-heading" className="overflow-hidden rounded-xl border border-line bg-white shadow-4">
             <div className="relative h-56 bg-cream">
               <div aria-hidden="true" className="skeleton absolute inset-0" />

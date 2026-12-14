@@ -1,11 +1,10 @@
 import { dogFriendlyTrails } from '@/data/dogFriendlyTrails';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Image from 'next/image';
-
 import { pageMeta } from '@/lib/seo';
 import { TRAIL_SEO } from '@/lib/nycSeo';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import SimplePlaceMap from '@/components/westchester/SimplePlaceMap';
 
 type PageParams = { slug: string };
 
@@ -28,40 +27,36 @@ export default async function TrailDetailsPage({ params }: { params: Promise<Pag
   const trail = dogFriendlyTrails.find((t) => t.slug === slug);
   if (!trail) return notFound();
 
-  const staticMapUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${trail.location.coordinates.lat},${trail.location.coordinates.lng}&zoom=13&size=800x400&maptype=roadmap&markers=color:blue%7Clabel:P%7C${trail.location.coordinates.lat},${trail.location.coordinates.lng}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`;
+  const { lat, lng } = trail.location.coordinates;
 
   return (
     <div className="bg-gray-50 py-12">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           path={`/trails/${trail.slug}`}
           className="mb-6"
           items={[{ name: 'Home', href: '/' }, { name: 'Trails', href: '/trails' }, { name: trail.name }]}
         />
-        <div className="text-center mb-8">
+        <div className="mb-8 text-center">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900">{trail.name}</h1>
           <p className="mt-2 text-lg text-gray-600">{trail.location.area}</p>
         </div>
 
-        <Image
-          src={staticMapUrl}
-          alt={`Map showing the location of ${trail.name}`}
-          width={800}
-          height={400}
-          className="w-full rounded-lg shadow-lg mb-8"
-        />
+        {Number.isFinite(lat) && Number.isFinite(lng) ? (
+          <SimplePlaceMap lat={lat} lng={lng} label={`Map of ${trail.name}`} className="mb-8" />
+        ) : null}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-8">
+        <div className="mb-8 grid grid-cols-1 gap-8 text-center md:grid-cols-3">
           <div>
-            <div className="text-sm font-semibold text-gray-500 uppercase">Length</div>
+            <div className="text-sm font-semibold uppercase text-gray-500">Length</div>
             <div className="text-2xl font-bold text-gray-900">{trail.length}</div>
           </div>
           <div>
-            <div className="text-sm font-semibold text-gray-500 uppercase">Difficulty</div>
+            <div className="text-sm font-semibold uppercase text-gray-500">Difficulty</div>
             <div className="text-2xl font-bold text-gray-900">{trail.difficulty}</div>
           </div>
           <div>
-            <div className="text-sm font-semibold text-gray-500 uppercase">Leash Rules</div>
+            <div className="text-sm font-semibold uppercase text-gray-500">Leash Rules</div>
             <div className="text-lg text-gray-900">{trail.leash_rules}</div>
           </div>
         </div>
@@ -72,4 +67,4 @@ export default async function TrailDetailsPage({ params }: { params: Promise<Pag
       </div>
     </div>
   );
-} 
+}

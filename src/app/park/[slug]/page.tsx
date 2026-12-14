@@ -40,14 +40,14 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
           className="mb-6"
           items={[
             { name: 'Home', href: '/' },
-            { name: 'NYC Dog Parks', href: '/parks' },
+            { name: 'NYC Dog Parks', href: '/nyc' },
             { name: park.location.borough, href: `/nyc/${boroughSlug(park.location.borough)}` },
             { name: park.name },
           ]}
         />
         <h1 className="text-3xl font-bold text-gray-900 mb-2">{park.name}</h1>
         <p className="text-gray-600 mb-4">
-          {park.location.address} · {park.location.borough}
+          {park.location.address}, {park.location.borough}
         </p>
 
         <Image
@@ -84,24 +84,17 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
             ))}
         </ul>
 
-        {/* Safety & Accessibility */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">Safety Rating</h3>
-            <p className="text-green-600 font-bold text-2xl">{park.safety.rating.toFixed(1)} / 5</p>
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">Accessibility</h3>
-            <ul className="list-disc list-inside text-sm text-gray-700">
-              {Object.entries(park.accessibility)
-                .filter(([, val]) => val)
-                .map(([key]) => (
-                  <li key={key} className="capitalize">
-                    {key.replace(/([A-Z])/g, ' $1')}
-                  </li>
-                ))}
-            </ul>
-          </div>
+        <div>
+          <h3 className="mb-2 text-xl font-semibold text-gray-900">Accessibility</h3>
+          <ul className="list-inside list-disc text-sm text-gray-700">
+            {Object.entries(park.accessibility)
+              .filter(([, val]) => val)
+              .map(([key]) => (
+                <li key={key} className="capitalize">
+                  {key.replace(/([A-Z])/g, ' $1')}
+                </li>
+              ))}
+          </ul>
         </div>
 
         {park.slug === 'prospect-park-dog-run' && (

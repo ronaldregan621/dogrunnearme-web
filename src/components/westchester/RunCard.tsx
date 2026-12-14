@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { RunWithSlugs } from '@/lib/westchester';
-import { firstSentence, formatMiles, isRecommendable, showableRating, typeLabel } from '@/lib/westchester';
+import { displayHours, formatMiles, isRecommendable, showableRating, typeLabel } from '@/lib/westchester';
 import { classifyAll, type FilterKey } from '@/lib/filters';
 import { cn } from '@/lib/cn';
 import FeatureBadge from '@/components/ui/FeatureBadge';
@@ -36,7 +36,7 @@ export default function RunCard({
   const shownBadges = confirmed.slice(0, slots);
   const extra = confirmed.length - shownBadges.length;
   const rating = isRecommendable(run) ? showableRating(run) : null;
-  const hours = run.hours ? firstSentence(run.hours) : 'Hours not listed';
+  const hours = run.hours ? displayHours(run.hours) || 'Hours not listed' : 'Hours not listed';
 
   return (
     <article

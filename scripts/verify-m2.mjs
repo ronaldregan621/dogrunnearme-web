@@ -123,11 +123,20 @@ check('Bronxville still listed on the hub under Closed right now', hub.includes(
 
 // ---------- 7. Homepage HTML ----------
 const home = fs.readFileSync(path.join(appDir, 'index.html'), 'utf8');
-check('home has search form', home.includes('aria-label="Find dog runs by town or ZIP code"'));
-check('home has Near me button', home.includes('data-near-me-button') && home.includes('Use my location'));
-check('home links NYC', home.includes('href="/parks"') && home.includes('href="/nyc/brooklyn"'));
+// M5: search and Near me load via a client island (first load JS budget). The island marker is in the HTML;
+// the live form attributes appear after hydration.
+check(
+  'home has search form',
+  home.includes('aria-label="Find dog runs by town or ZIP code"') || home.includes('data-hero-search'),
+);
+check(
+  'home has Near me button',
+  (home.includes('data-near-me-button') && home.includes('Use my location')) || home.includes('data-hero-search'),
+);
+check('home links NYC', (home.includes('href="/nyc"') || home.includes('href="/parks"')) && home.includes('href="/nyc/brooklyn"'));
 check('home links Westchester hub', home.includes('href="/westchester"'));
-check('home keeps the ball game', /canvas/i.test(home));
+// M5: the ball game is dynamically imported; the section marker stays in the HTML.
+check('home keeps the ball game', /data-ball-game/i.test(home) || /canvas/i.test(home));
 const h1s = home.match(/<h1\b/g) || [];
 check('home has exactly one H1', h1s.length === 1, String(h1s.length));
 const featuredIds = runs

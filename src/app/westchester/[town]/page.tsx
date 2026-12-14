@@ -197,7 +197,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
           <figure data-town-hero className="relative hidden aspect-[4/3] overflow-hidden rounded-xl border-4 border-white bg-pine-100 shadow-3 lg:block">
             <Image src={heroPhoto.src} alt={heroPhoto.alt} fill loading="eager" quality={70} sizes="360px" className="object-cover" />
             <figcaption className="absolute bottom-3 right-3 rounded-full bg-pine-900/55 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
-              Illustrative photo
+              Illustrative photo, not this park
             </figcaption>
           </figure>
           </div>

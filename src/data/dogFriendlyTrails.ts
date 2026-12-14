@@ -16,14 +16,14 @@ export const dogFriendlyTrails: DogFriendlyTrail[] = [
     leash_rules: 'Dogs must be on a leash at all times.',
     photos: [],
     seo: {
-      title: 'Prospect Park Bridle Path | Dog-Friendly Trails in Brooklyn',
-      description: 'Explore the 3.5-mile Bridle Path in Prospect Park, a top-rated dog-friendly trail in Brooklyn. Leash required.',
-      keywords: ['dog-friendly trail Brooklyn', 'Prospect Park', 'easy hiking trail NYC'],
+      title: 'Prospect Park Bridle Path | Dog Friendly Trails in Brooklyn',
+      description: 'Explore the 3.5-mile Bridle Path in Prospect Park, a top-rated dog friendly trail in Brooklyn. Leash required.',
+      keywords: ['dog friendly trail Brooklyn', 'Prospect Park', 'easy hiking trail NYC'],
     }
   },
   {
     id: 'van-cortlandt-park-john-muir-trail',
-    name: 'Van Cortlandt Park - John Muir Trail',
+    name: 'Van Cortlandt Park, John Muir Trail',
     slug: 'van-cortlandt-park-john-muir-trail',
     location: {
       area: 'The Bronx',
@@ -36,9 +36,9 @@ export const dogFriendlyTrails: DogFriendlyTrail[] = [
     leash_rules: 'Dogs must be on a leash no longer than 6 feet.',
     photos: [],
     seo: {
-      title: 'John Muir Trail in Van Cortlandt Park | Dog-Friendly Hiking NYC',
-      description: 'A moderate, 1.5-mile dog-friendly hiking trail in the Bronx. Discover a scenic and natural escape for you and your leashed dog.',
-      keywords: ['dog-friendly trail Bronx', 'Van Cortlandt Park', 'moderate hiking trail NYC'],
+      title: 'John Muir Trail in Van Cortlandt Park | Dog Friendly Hiking NYC',
+      description: 'A moderate, 1.5-mile dog friendly hiking trail in the Bronx. Discover a scenic and natural escape for you and your leashed dog.',
+      keywords: ['dog friendly trail Bronx', 'Van Cortlandt Park', 'moderate hiking trail NYC'],
     }
   },
   {
@@ -56,9 +56,9 @@ export const dogFriendlyTrails: DogFriendlyTrail[] = [
     leash_rules: 'Leash required. Off-leash hours are available in designated areas before 9 a.m. and after 9 p.m.',
     photos: [],
     seo: {
-      title: 'Inwood Hill Park Hiking Trail | Dog-Friendly Trails Manhattan',
+      title: 'Inwood Hill Park Hiking Trail | Dog Friendly Trails Manhattan',
       description: 'A beautiful 2-mile loop trail in Manhattan\'s last natural forest. A perfect urban escape for you and your dog.',
-      keywords: ['dog-friendly trail Manhattan', 'Inwood Hill Park', 'off-leash hours hiking'],
+      keywords: ['dog friendly trail Manhattan', 'Inwood Hill Park', 'off-leash hours hiking'],
     }
   },
 ]; 

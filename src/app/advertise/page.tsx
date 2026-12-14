@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Footprints, Home, Mail, MapPinned, Tag, Truck } from 'lucide-react';
+import { ArrowDown, ArrowRight, Footprints, Home, Mail, Megaphone, Store, Truck } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { IconTile } from '@/components/ui/FeatureBadge';
 import { recommendableRuns, towns } from '@/lib/westchester';
-import { fitTitle, pageMeta } from '@/lib/seo';
+import { fitDescriptionVariants, fitTitle, pageMeta } from '@/lib/seo';
 import { dogParks } from '@/data/dogParks';
 import { CONTACT_EMAIL, FORMSPREE_ENDPOINT } from '@/lib/site';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
-import AdvertiseForm from '@/components/AdvertiseForm';
+import AdvertiseForm, { SPONSOR_TIERS } from '@/components/AdvertiseForm';
 import { buttonClass } from '@/components/ui/Button';
 import Container from '@/components/ui/Container';
 import CountUp from '@/components/ui/CountUp';
@@ -19,16 +19,50 @@ import SectionHeader from '@/components/ui/SectionHeader';
 const openRunTowns = new Set(recommendableRuns.map((r) => r.town)).size;
 
 export const metadata: Metadata = pageMeta({
-  title: fitTitle(['Advertise to Westchester Dog Owners']),
-  description:
-    'Put your groomer, vet, trainer or daycare in front of dog owners looking up Westchester dog runs. Ask about a featured local sponsor spot on a town page.',
+  title: fitTitle(['Sponsor a Dog Run Page in Westchester, NY', 'Sponsor a Dog Run Page | DogRunNearMe', 'Sponsor a Dog Run Page']),
+  description: fitDescriptionVariants([
+    [
+      ['Local groomers, vets, trainers, pet stores and daycares can sponsor a featured slot on Westchester town and dog run pages.'],
+      [['Town Spotlight, Featured Partner and Exclusive Town tiers.', 'Three monthly sponsor tiers.'], 'Ask about a spot near you.'],
+    ],
+  ]),
   path: '/advertise',
 });
+
+const tiers = [
+  {
+    ...SPONSOR_TIERS[0],
+    Icon: Store,
+    benefits: [
+      'A featured local sponsor card on one Westchester town page.',
+      'Your name, one short line about what you do, and a link to your site.',
+      'A clear sponsor label so visitors know it is paid placement.',
+    ],
+  },
+  {
+    ...SPONSOR_TIERS[1],
+    Icon: Megaphone,
+    benefits: [
+      'Your card on the town page plus the dog run pages in that town.',
+      'Sits near the map and directions, where people plan a visit.',
+      'Good for businesses that serve the whole town, not just one park.',
+    ],
+  },
+  {
+    ...SPONSOR_TIERS[2],
+    Icon: Home,
+    benefits: [
+      'One exclusive sponsor per town. No other paid cards share that town.',
+      'Town page and every dog run page in the town carry your card.',
+      'Sponsorship never changes how we rank or describe dog runs.',
+    ],
+  },
+];
 
 const steps = [
   {
     title: 'Tell us your town',
-    body: 'Send the form below with your business name and the town you serve. We reply by email.',
+    body: 'Send the form below with your business name, the town you serve, and the tier you want. We reply by email.',
   },
   {
     title: 'We confirm the spot',
@@ -36,7 +70,7 @@ const steps = [
   },
   {
     title: 'Your card goes up',
-    body: 'Your business appears on that town page and on the dog run pages in that town, labeled as a featured local sponsor.',
+    body: 'Your business appears on the pages for that town, labeled as a featured local sponsor.',
   },
 ];
 
@@ -61,7 +95,6 @@ const audiences = [
 export default function AdvertisePage() {
   return (
     <div>
-      {/* Hero */}
       <section className="relative overflow-hidden bg-pine-800 text-white">
         <div aria-hidden="true" className="bg-dots-light pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="float-slow pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-pine-600/60 blur-3xl" />
@@ -70,16 +103,15 @@ export default function AdvertisePage() {
           <Breadcrumbs tone="light" path="/advertise" items={[{ name: 'Home', href: '/' }, { name: 'Advertise' }]} />
           <div className="mt-10 max-w-3xl">
             <p className="eyebrow text-sun-400">For local pet businesses</p>
-            <h1 className="text-display-xl hero-in-block mt-4 text-white">Put your business in front of Westchester dog owners</h1>
+            <h1 className="text-display-xl hero-in-block mt-4 text-white">Sponsor a dog run page</h1>
             <p className="text-body-lg hero-in-block mt-5 max-w-2xl text-pine-100" style={{ animationDelay: '120ms' }}>
-              DogRunNearMe lists {recommendableRuns.length} open dog runs across {openRunTowns} Westchester towns, with a page
-              for each of {towns.length} towns and {dogParks.length} New York City dog parks. If you groom, train, treat or
-              care for dogs near one of them, a featured local sponsor spot puts your business on the pages your neighbors
-              read before they head out.
+              Local groomers, vets, trainers, pet stores and daycares get a featured slot on Westchester town and dog run pages.
+              DogRunNearMe lists {recommendableRuns.length} open dog runs across {openRunTowns} towns, with a page for each of{' '}
+              {towns.length} towns and {dogParks.length} New York City dog parks.
             </p>
             <div className="hero-in-block mt-8 flex flex-wrap gap-3" style={{ animationDelay: '220ms' }}>
-              <a href="#inquiry" className={buttonClass('accent', 'lg')}>
-                Send an inquiry
+              <a href="#tiers" className={buttonClass('accent', 'lg')}>
+                See sponsor tiers
                 <Icon icon={ArrowDown} size={20} />
               </a>
               <a
@@ -94,7 +126,6 @@ export default function AdvertisePage() {
         </Container>
       </section>
 
-      {/* Stat tiles, overlapping the hero */}
       <Container className="relative z-10 -mt-16">
         <Reveal as="ul" stagger className="grid gap-4 sm:grid-cols-3">
           {[
@@ -115,7 +146,6 @@ export default function AdvertisePage() {
         </p>
       </Container>
 
-      {/* Who visits */}
       <section aria-labelledby="who-heading" className="py-16 md:py-24">
         <Container>
           <Reveal>
@@ -130,73 +160,51 @@ export default function AdvertisePage() {
               </div>
             ))}
           </Reveal>
-          <p className="mt-6 text-sm text-ink-500">
-            We are a new directory and do not publish visitor numbers yet. Ask us and we will share what we have.
-          </p>
         </Container>
       </section>
 
-      {/* What a spot is, with placement cards and a live preview */}
-      <section aria-labelledby="slot-heading" className="bg-cream py-16 md:py-24">
+      <section id="tiers" aria-labelledby="tiers-heading" className="scroll-mt-24 bg-cream py-16 md:py-24">
         <Container>
           <Reveal>
-            <SectionHeader id="slot-heading" eyebrow="Placement" title="What a featured local sponsor spot is" />
+            <SectionHeader
+              id="tiers-heading"
+              eyebrow="Pricing"
+              title="What a featured local sponsor spot is"
+              intro="Three monthly tiers. Prices are listed below. Sponsorship never changes the dog run listings or the order they appear in."
+            />
           </Reveal>
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
-            <Reveal as="ul" stagger className="space-y-4 text-ink-700">
-              <div className="flex gap-3">
-                <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-sun-500" />
-                <span>A card with your business name, one short line about what you do, and a link to your website.</span>
+          <Reveal as="ul" stagger className="mt-10 grid gap-6 lg:grid-cols-3">
+            {tiers.map((t) => (
+              <div
+                key={t.value}
+                data-sponsor-tier={t.value}
+                className="flex h-full flex-col rounded-xl border border-line bg-white p-6 shadow-2"
+              >
+                <IconTile icon={t.Icon} tone="sun" size="lg" />
+                <h3 className="text-h3 mt-4 text-ink-900">{t.label}</h3>
+                <p className="mt-2 font-display text-3xl font-bold text-pine-800">{t.price}</p>
+                <ul className="mt-4 flex-1 space-y-3 text-ink-700">
+                  {t.benefits.map((b) => (
+                    <li key={b} className="flex gap-2">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sun-500" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a href="#inquiry" className={buttonClass('primary', 'md', 'mt-6')}>
+                  Ask about {t.label}
+                </a>
               </div>
-              <div className="flex gap-3">
-                <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-sun-500" />
-                <span>
-                  It shows on one town page, for example{' '}
-                  <Link href="/westchester/white-plains" className="font-semibold text-pine-700 underline underline-offset-4">
-                    dog runs in White Plains
-                  </Link>
-                  , and on every dog run page in that town.
-                </span>
-              </div>
-              <div className="flex gap-3">
-                <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-sun-500" />
-                <span>Groomers, vets, trainers and daycares. We keep it to a small number of sponsors per town.</span>
-              </div>
-              <div className="flex gap-3">
-                <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-sun-500" />
-                <span>
-                  Every card is clearly labeled &ldquo;Featured local sponsor&rdquo;. Sponsorship never changes the dog run
-                  listings, the order they appear in, or what we say about them.
-                </span>
-              </div>
-            </Reveal>
+            ))}
+          </Reveal>
 
-            <Reveal className="rounded-xl border border-dashed border-sun-400 bg-white/70 p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-500">Preview of the card as it looks today</p>
-              <SponsorBlock townName="White Plains" className="mt-3" />
-            </Reveal>
-          </div>
-
-          <Reveal as="ul" stagger className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="icon-row h-full rounded-lg border border-line bg-white p-6 shadow-2">
-              <IconTile icon={MapPinned} tone="sun" size="lg" />
-              <h3 className="text-h3 mt-4 text-ink-900">Town page spot</h3>
-              <p className="mt-2 text-ink-700">
-                Sits in the list of runs on your town page, after the first few cards, where people compare the runs near them.
-              </p>
-            </div>
-            <div className="icon-row h-full rounded-lg border border-line bg-white p-6 shadow-2">
-              <IconTile icon={Tag} tone="sun" size="lg" />
-              <h3 className="text-h3 mt-4 text-ink-900">Run page spot</h3>
-              <p className="mt-2 text-ink-700">
-                Sits in the sidebar of every dog run page in your town, next to the map and directions.
-              </p>
-            </div>
+          <Reveal className="mt-12 rounded-xl border border-dashed border-sun-400 bg-white/70 p-5">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-500">Preview of the card as it looks today</p>
+            <SponsorBlock townName="White Plains" className="mt-3" />
           </Reveal>
         </Container>
       </section>
 
-      {/* How it works */}
       <section aria-labelledby="how-heading" className="py-16 md:py-24">
         <Container>
           <Reveal>
@@ -216,7 +224,6 @@ export default function AdvertisePage() {
         </Container>
       </section>
 
-      {/* Inquiry form */}
       <section id="inquiry" aria-label="Sponsor inquiry" className="scroll-mt-24 pb-16 md:pb-24">
         <Container className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <AdvertiseForm
@@ -235,7 +242,7 @@ export default function AdvertisePage() {
                 >
                   {CONTACT_EMAIL}
                 </a>{' '}
-                with your business name and town.
+                with your business name, town and preferred tier.
               </p>
             </div>
             <p className="text-sm text-ink-500">

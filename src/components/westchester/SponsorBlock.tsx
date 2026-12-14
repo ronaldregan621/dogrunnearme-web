@@ -90,6 +90,12 @@ export default function SponsorBlock({
               Groomers, vets, trainers and daycares in {where} can feature their business in this spot for dog owners
               looking at runs nearby.
             </p>
+            <p className="mt-3 text-sm font-semibold text-pine-800" data-sponsor-callout>
+              Own a local pet business?{' '}
+              <Link href="/advertise" className="underline underline-offset-2 hover:text-pine-900">
+                Sponsor this page.
+              </Link>
+            </p>
           </div>
           <Link href="/advertise" className={buttonClass('primary', 'sm', cn('mt-5', layout === 'wide' && 'md:mt-0 md:shrink-0'))}>
             Advertise with us

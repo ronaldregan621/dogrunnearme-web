@@ -3,12 +3,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { dogParks } from '@/data/dogParks';
-import HeroGameSection from '@/components/HeroGameSection';
-import TownSearch from '@/components/westchester/TownSearch';
-import NearMe from '@/components/westchester/NearMe';
 import RunCard from '@/components/westchester/RunCard';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
-import WestchesterExplorer from '@/components/westchester/WestchesterExplorer';
+import { HomeBallGame, HomeMapPreview } from '@/components/HomeClientIslands';
+import HeroSearchIsland from '@/components/HeroSearchIsland';
 import Container from '@/components/ui/Container';
 import CountUp from '@/components/ui/CountUp';
 import Icon from '@/components/ui/Icon';
@@ -102,10 +100,12 @@ export default function Home() {
             </p>
 
             <div className="hero-in-block mt-8 max-w-2xl" style={{ animationDelay: '560ms' }}>
-              <TownSearch towns={searchTowns} zips={searchZips} aliases={searchAliases} />
-              <div className="mt-4 flex flex-wrap items-start gap-3">
-                <NearMe runs={nearMePoints()} className="w-full sm:w-auto" />
-              </div>
+              <HeroSearchIsland
+                towns={searchTowns}
+                zips={searchZips}
+                aliases={searchAliases}
+                nearMeRuns={nearMePoints()}
+              />
             </div>
 
             <div className="hero-in-block mt-7" style={{ animationDelay: '640ms' }}>
@@ -215,7 +215,7 @@ export default function Home() {
             />
           </Reveal>
           <Reveal className="mt-8">
-            <WestchesterExplorer items={mapItems} mode="preview" />
+            <HomeMapPreview items={mapItems} />
           </Reveal>
         </Container>
       </section>
@@ -304,7 +304,7 @@ export default function Home() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/parks"
+                    href="/nyc"
                     className="motion-lift inline-flex min-h-12 items-center gap-2 rounded-md bg-sun-500 px-5 font-semibold text-pine-900 shadow-1 transition-[transform,box-shadow] duration-[250ms] ease-out-expo hover:-translate-y-px hover:shadow-sun focus-visible:outline-white"
                   >
                     All NYC dog parks
@@ -359,9 +359,9 @@ export default function Home() {
       </section>
 
       {/* 9. The ball game, kept from the original site */}
-      <section aria-labelledby="game-heading" data-ball-game className="pb-4">
+      <section aria-labelledby="game-heading" data-ball-game className="overflow-x-clip pb-4">
         <Container>
-          <HeroGameSection />
+          <HomeBallGame />
         </Container>
       </section>
     </div>

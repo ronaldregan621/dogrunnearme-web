@@ -44,7 +44,7 @@ export default function FilterChips({
               whileTap={{ scale: 0.96 }}
               transition={{ duration: 0.15 }}
               className={cn(
-                'inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border pl-3.5 pr-2 text-sm font-semibold',
+                'relative inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border pl-3.5 pr-2 text-sm font-semibold',
                 'transition-[background-color,color,border-color,box-shadow] duration-150 ease-out-expo',
                 on
                   ? 'border-pine-600 bg-pine-600 text-white shadow-2'
@@ -70,7 +70,7 @@ export default function FilterChips({
               {label}
               <span
                 className={cn(
-                  'tabular grid min-w-6 place-items-center rounded-full px-1.5 py-0.5 text-xs font-bold',
+                  'relative tabular grid min-w-6 place-items-center rounded-full px-1.5 py-0.5 text-xs font-bold',
                   on ? 'bg-white/20 text-white' : 'bg-pine-50 text-pine-700',
                 )}
               >

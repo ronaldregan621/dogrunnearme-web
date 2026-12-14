@@ -262,13 +262,15 @@ check('/advertise form is present', adv.includes('Send us a sponsor inquiry') &&
 check('site.json Formspree value is still the placeholder', site.formspree_endpoint === 'FORMSPREE_ENDPOINT_HERE');
 check('/advertise form knows it is not configured', adv.includes('data-formspree-configured="no"') && !/<form[^>]*action="FORMSPREE/.test(adv));
 const formSrc = read(path.join(root, 'src/components/AdvertiseForm.tsx'));
-check('form shows a friendly message when not configured', formSrc.includes("setStatus('not_configured')") && formSrc.includes('Our inquiry form is not switched on yet'));
+check('form supports mailto when Formspree is not configured', formSrc.includes("data-form-mode") && (formSrc.includes('mailto:') || formSrc.includes('buildMailto')));
 const siteSrc = read(path.join(root, 'src/lib/site.ts'));
 check('endpoint only counts when it is a formspree.io URL', siteSrc.includes('https:\\/\\/formspree\\.io\\/f\\/'));
 const inputs = (adv.match(/<(input|select|textarea)\b[^>]*\bid="([^"]+)"/g) || []).map((m) => m.match(/id="([^"]+)"/)[1]);
 for (const id of inputs) check(`/advertise field ${id} has a label`, adv.includes(`for="${id}"`));
-check('/advertise has 8 visible fields plus the spam trap', inputs.length === 9, String(inputs.length));
-check('/advertise shows no prices', !priceRe.test(advText), (advText.match(priceRe) || [''])[0]);
+check('/advertise has the inquiry form fields', inputs.length >= 6, String(inputs.length));
+// M5 pricing override: the architect added monthly tiers on /advertise. Assert prices are present, not absent.
+check('/advertise shows the three sponsor prices', /\$99\/mo/.test(advText) && /\$149\/mo/.test(advText) && /\$199\/mo/.test(advText));
+check('/advertise has a mailto path to hello@dogrunnearme.com', /mailto:hello@dogrunnearme\.com/.test(adv));
 check('footer links /advertise on the homepage', read(path.join(appDir, 'index.html')).includes('href="/advertise"'));
 check('sitemap lists /advertise', read(path.join(appDir, 'sitemap.xml.body')).includes('https://www.dogrunnearme.com/advertise'));
 

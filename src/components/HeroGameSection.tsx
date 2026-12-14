@@ -351,8 +351,15 @@ export default function HeroGameSection() {
           </div>
           <div id="gameStatus" aria-live="polite" className="mt-3 min-h-6 text-sm font-semibold text-pine-800"></div>
         </div>
-        <div className="rounded-lg bg-white p-3 shadow-3">
-          <canvas ref={canvasRef} id="gameCanvas" width={520} height={260} aria-label="Ball catching game" className="w-full" />
+        <div className="overflow-hidden rounded-lg bg-white p-3 shadow-3">
+          <canvas
+            ref={canvasRef}
+            id="gameCanvas"
+            width={520}
+            height={260}
+            aria-label="Ball catching game"
+            className="mx-auto block h-auto w-full max-w-full"
+          />
         </div>
       </div>
     </div>
