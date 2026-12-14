@@ -52,14 +52,22 @@ export default function RootLayout({
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.ico`,
+    description:
+      "Local directory of public dog runs in Westchester County, New York, with a New York City guide and a Fairfield County, CT overview.",
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Westchester County, NY" },
+      { "@type": "City", name: "New York, NY" },
+      { "@type": "AdministrativeArea", name: "Fairfield County, CT" },
+    ],
   };
 
-  // No SearchAction: the site has no URL that runs a text search, so it would point at nothing.
+  // No SearchAction: town and ZIP lookup is client side navigation to town pages, not a searchable URL template.
   const siteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
 
   return (

@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const westchester: MetadataRoute.Sitemap = [
     page('/westchester', 0.9, 'weekly', marketVerifiedDate),
     page('/westchester/best-dog-runs', 0.9, 'weekly', marketVerifiedDate),
+    page('/westchester/dog-park-rules', 0.8, 'weekly', marketVerifiedDate),
+    page('/westchester/seasonal-conditions', 0.8, 'weekly', marketVerifiedDate),
     ...towns.map((t) => page(townPath(t.slug), 0.7, 'weekly', marketVerifiedDate)),
     ...allRuns.map((r) => page(r.path, 0.8, 'weekly', r.verified_date)),
   ];
@@ -39,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const guides: MetadataRoute.Sitemap = [
+    page('/fairfield-county', 0.7, 'monthly'),
     page('/questions', 0.5, 'monthly'),
     ...dogParkQuestions.map((q) => page(`/questions/${q.slug}`, 0.4, 'monthly')),
     page('/faq', 0.4, 'monthly'),

@@ -1,0 +1,1040 @@
+{
+  "generated_at": "2026-12-14T11:40:34.731Z",
+  "page_count": 114,
+  "min_words": 250,
+  "min_distinctive_unique": 70,
+  "overlap_threshold": 0.92,
+  "common_df": 0.35,
+  "common_token_count": 118,
+  "issue_count": 0,
+  "issues": [],
+  "overlaps": [],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Dog Runs Near Me in Westchester County, NY | DogRunNearMe",
+      "description": "Find a dog run near you in Westchester County or New York City. Search by town or ZIP, see hours, permit costs, small dog areas and directions for each run.",
+      "h1": "Find the best dog run near you",
+      "canon": "https://www.dogrunnearme.com",
+      "wordCount": 738,
+      "distinctiveUnique": 212
+    },
+    {
+      "route": "/advertise",
+      "title": "Advertise to Westchester Dog Owners | DogRunNearMe",
+      "description": "Put your groomer, vet, trainer or daycare in front of dog owners looking up Westchester dog runs. Ask about a featured local sponsor spot on a town page.",
+      "h1": "Put your business in front of Westchester dog owners",
+      "canon": "https://www.dogrunnearme.com/advertise",
+      "wordCount": 504,
+      "distinctiveUnique": 178
+    },
+    {
+      "route": "/dog-rules",
+      "title": "NYC Dog Rules: Leash Hours and Park Rules | DogRunNearMe",
+      "description": "New York City dog rules in one place: city wide park regulations, Central Park off leash hours, and the Central Park areas where dogs must stay on a leash.",
+      "h1": "2025 Guide to NYC Dog Rules",
+      "canon": "https://www.dogrunnearme.com/dog-rules",
+      "wordCount": 294,
+      "distinctiveUnique": 123
+    },
+    {
+      "route": "/dog-runs/ardsley/ardsley-dog-park",
+      "title": "Ardsley Dog Park, Ardsley NY: Hours, Permits and Rules",
+      "description": "Ardsley Dog Park in Ardsley, NY. Run by Village of Ardsley. Hours, permits, rules and directions. Last verified November 27, 2026. Plus the three nearest runs.",
+      "h1": "Ardsley Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/ardsley/ardsley-dog-park",
+      "wordCount": 677,
+      "distinctiveUnique": 174
+    },
+    {
+      "route": "/dog-runs/armonk/north-castle-community-park-dog-park",
+      "title": "North Castle Community Park Dog Park in Armonk, NY",
+      "description": "North Castle Community Park Dog Park in Armonk, NY. Open dawn to dusk, seven days a week. No permit fee listed. Directions and map. Plus the three nearest runs.",
+      "h1": "North Castle Community Park Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/armonk/north-castle-community-park-dog-park",
+      "wordCount": 1035,
+      "distinctiveUnique": 231
+    },
+    {
+      "route": "/dog-runs/bedford-hills/canine-commons-at-beaver-dam-park",
+      "title": "Canine Commons at Beaver Dam Park, Bedford Hills NY",
+      "description": "Canine Commons at Beaver Dam Park in Bedford Hills, NY. Open dawn to dusk, seven days per week. Permit fees listed. At 115 Beaver Dam Road. Directions and map.",
+      "h1": "Canine Commons at Beaver Dam Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/bedford-hills/canine-commons-at-beaver-dam-park",
+      "wordCount": 966,
+      "distinctiveUnique": 231
+    },
+    {
+      "route": "/dog-runs/bronxville/bronxville-dog-park",
+      "title": "Bronxville Dog Park (Closed): Nearest Open Dog Runs",
+      "description": "Bronxville Dog Park in Bronxville, NY is closed. Closed to the public during flood mitigation construction. See the nearest open dog runs with distances.",
+      "h1": "Bronxville Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/bronxville/bronxville-dog-park",
+      "wordCount": 730,
+      "distinctiveUnique": 207
+    },
+    {
+      "route": "/dog-runs/cortlandt/cortlandt-dog-park",
+      "title": "Cortlandt Dog Park, Cortlandt NY: Hours and Permits",
+      "description": "Cortlandt Dog Park in Cortlandt, NY. Fenced, with a small dog area. Rules, amenities and a map. Last verified November 27, 2026. Plus the three nearest runs.",
+      "h1": "Cortlandt Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/cortlandt/cortlandt-dog-park",
+      "wordCount": 1032,
+      "distinctiveUnique": 235
+    },
+    {
+      "route": "/dog-runs/croton-on-hudson/black-rock-park-dog-park",
+      "title": "Black Rock Park Dog Park, Croton-on-Hudson NY | DogRunNearMe",
+      "description": "Black Rock Park Dog Park in Croton-on-Hudson, NY. Fenced. Permit fees listed. Directions and map. Last verified November 27, 2026. Plus the three nearest runs.",
+      "h1": "Black Rock Park Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/croton-on-hudson/black-rock-park-dog-park",
+      "wordCount": 946,
+      "distinctiveUnique": 220
+    },
+    {
+      "route": "/dog-runs/elmsford/elmsford-dog-park",
+      "title": "Elmsford Dog Park, Elmsford NY: Hours, Permits and Rules",
+      "description": "Elmsford Dog Park in Elmsford, NY. Fenced, with a small dog area. Run by Village of Elmsford. Hours, permits, rules and directions. Plus the three nearest runs.",
+      "h1": "Elmsford Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/elmsford/elmsford-dog-park",
+      "wordCount": 727,
+      "distinctiveUnique": 178
+    },
+    {
+      "route": "/dog-runs/greenburgh/east-rumbrook-dog-park",
+      "title": "East Rumbrook Dog Park, Greenburgh NY: Hours and Permits",
+      "description": "East Rumbrook Dog Park in Greenburgh, NY. Fenced, with a small dog area and water. Run by Town of Greenburgh Parks & Recreation. Rules, amenities and a map.",
+      "h1": "East Rumbrook Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/greenburgh/east-rumbrook-dog-park",
+      "wordCount": 1034,
+      "distinctiveUnique": 222
+    },
+    {
+      "route": "/dog-runs/harrison/harrison-dog-park",
+      "title": "Harrison Dog Park, Harrison NY: Hours, Permits and Rules",
+      "description": "Harrison Dog Park in Harrison, NY. Fenced, with a small dog area. Run by Town/Village of Harrison. At 1 Heineman Place. Hours, permits, rules and directions.",
+      "h1": "Harrison Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/harrison/harrison-dog-park",
+      "wordCount": 709,
+      "distinctiveUnique": 190
+    },
+    {
+      "route": "/dog-runs/larchmont/larchmont-dog-beach-unverified",
+      "title": "Larchmont Dog Beach: Leash Rules and Nearby Dog Runs",
+      "description": "Official Larchmont Manor Park rules say dogs must be leashed, so we do not list Larchmont Dog Beach as an off leash run. See the nearest open dog runs.",
+      "h1": "Larchmont Dog Beach (unverified)",
+      "canon": "https://www.dogrunnearme.com/dog-runs/larchmont/larchmont-dog-beach-unverified",
+      "wordCount": 778,
+      "distinctiveUnique": 191
+    },
+    {
+      "route": "/dog-runs/mamaroneck/bark-park-at-harbor-island-park",
+      "title": "Bark Park at Harbor Island Park, Mamaroneck | DogRunNearMe",
+      "description": "Bark Park at Harbor Island Park in Mamaroneck, NY. Fenced. Permit fees listed. Run by Village of Mamaroneck. Directions and map. Plus the three nearest runs.",
+      "h1": "Bark Park at Harbor Island Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/mamaroneck/bark-park-at-harbor-island-park",
+      "wordCount": 937,
+      "distinctiveUnique": 217
+    },
+    {
+      "route": "/dog-runs/millwood/gedney-park-trail-off-leash",
+      "title": "Gedney Park (trail off leash), Millwood NY: Hours and Rules",
+      "description": "Gedney Park (trail off leash) in Millwood, NY. Run by Town of New Castle. At 155 Millwood Road. Rules, amenities and a map. Last verified November 27, 2026.",
+      "h1": "Gedney Park (trail off-leash)",
+      "canon": "https://www.dogrunnearme.com/dog-runs/millwood/gedney-park-trail-off-leash",
+      "wordCount": 832,
+      "distinctiveUnique": 183
+    },
+    {
+      "route": "/dog-runs/new-rochelle/paws-place-dog-park-at-ward-acres",
+      "title": "Paws Place Dog Park at Ward Acres, New Rochelle NY",
+      "description": "Paws Place Dog Park at Ward Acres in New Rochelle, NY. Fenced, with a small dog area and shade. Permit fees listed. At 300 Broadfield Rd. Directions and map.",
+      "h1": "Paws Place Dog Park at Ward Acres",
+      "canon": "https://www.dogrunnearme.com/dog-runs/new-rochelle/paws-place-dog-park-at-ward-acres",
+      "wordCount": 1013,
+      "distinctiveUnique": 242
+    },
+    {
+      "route": "/dog-runs/ossining/cedar-lane-dog-park",
+      "title": "Cedar Lane Dog Park, Ossining NY: Hours and Permits",
+      "description": "Cedar Lane Dog Park in Ossining, NY. Fenced, with a small dog area. Permit fees listed. Run by Town of Ossining. Hours, permits, rules and directions.",
+      "h1": "Cedar Lane Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/ossining/cedar-lane-dog-park",
+      "wordCount": 981,
+      "distinctiveUnique": 238
+    },
+    {
+      "route": "/dog-runs/ossining/ryder-park-dog-run",
+      "title": "Ryder Park Dog Run, Ossining NY: Hours and Permits",
+      "description": "Ryder Park Dog Run in Ossining, NY. Permit fees listed. Run by Town of Ossining. At Morningside Drive (Ryder Park). Hours, permits, rules and directions.",
+      "h1": "Ryder Park Dog Run",
+      "canon": "https://www.dogrunnearme.com/dog-runs/ossining/ryder-park-dog-run",
+      "wordCount": 765,
+      "distinctiveUnique": 180
+    },
+    {
+      "route": "/dog-runs/peekskill/peekskill-dog-park",
+      "title": "Peekskill Dog Park, Peekskill NY: Hours and Permits",
+      "description": "Peekskill Dog Park in Peekskill, NY. Open dawn to dusk. Fenced, with a small dog area. Run by City of Peekskill. At 1795 Main Street. Directions and map.",
+      "h1": "Peekskill Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/peekskill/peekskill-dog-park",
+      "wordCount": 824,
+      "distinctiveUnique": 186
+    },
+    {
+      "route": "/dog-runs/pleasantville/pleasantville-dog-park",
+      "title": "Pleasantville Dog Park, Pleasantville NY: Hours and Permits",
+      "description": "Pleasantville Dog Park in Pleasantville, NY. Fenced. Run by Village of Pleasantville. At 123 Castleton Street. Directions and map. Plus the three nearest runs.",
+      "h1": "Pleasantville Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/pleasantville/pleasantville-dog-park",
+      "wordCount": 658,
+      "distinctiveUnique": 169
+    },
+    {
+      "route": "/dog-runs/port-chester/abendroth-dog-park",
+      "title": "Abendroth Dog Park, Port Chester NY: Hours and Permits",
+      "description": "Abendroth Dog Park in Port Chester, NY. Open daily from dawn to dusk, year round. Fenced, with a small dog area. At 139 Touraine Avenue. Directions and map.",
+      "h1": "Abendroth Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/port-chester/abendroth-dog-park",
+      "wordCount": 918,
+      "distinctiveUnique": 216
+    },
+    {
+      "route": "/dog-runs/rye/playland-dog-beach",
+      "title": "Playland Dog Beach, Rye NY: Season and Hours | DogRunNearMe",
+      "description": "Playland Dog Beach in Rye, NY. Seasonal dog beach, open now. No permit fee listed. Run by Westchester County Parks. At 1 Playland Parkway. Directions and map.",
+      "h1": "Playland Dog Beach",
+      "canon": "https://www.dogrunnearme.com/dog-runs/rye/playland-dog-beach",
+      "wordCount": 952,
+      "distinctiveUnique": 196
+    },
+    {
+      "route": "/dog-runs/rye/rye-town-park-off-leash-area-north-end-hill",
+      "title": "Rye Town Park Off Leash Area (North End Hill), Rye NY",
+      "description": "Rye Town Park Off Leash Area (North End Hill) in Rye, NY. Permit fees listed. Directions and map. Last verified November 27, 2026. Plus the three nearest runs.",
+      "h1": "Rye Town Park Off-Leash Area (North End Hill)",
+      "canon": "https://www.dogrunnearme.com/dog-runs/rye/rye-town-park-off-leash-area-north-end-hill",
+      "wordCount": 1136,
+      "distinctiveUnique": 229
+    },
+    {
+      "route": "/dog-runs/sleepy-hollow/kingsland-point-park-dog-park",
+      "title": "Kingsland Point Park Dog Park in Sleepy Hollow, NY",
+      "description": "Kingsland Point Park Dog Park in Sleepy Hollow, NY. Fenced, with a small dog area. Permit fees listed. Run by Village of Sleepy Hollow. Directions and map.",
+      "h1": "Kingsland Point Park Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/sleepy-hollow/kingsland-point-park-dog-park",
+      "wordCount": 1058,
+      "distinctiveUnique": 230
+    },
+    {
+      "route": "/dog-runs/somers/somers-dog-park",
+      "title": "Somers Dog Park, Somers NY: Hours and Permits | DogRunNearMe",
+      "description": "Somers Dog Park in Somers, NY. Fenced. Run by Town of Somers. At 335 Route 202. Hours, permits, rules and directions. Last verified November 27, 2026.",
+      "h1": "Somers Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/somers/somers-dog-park",
+      "wordCount": 763,
+      "distinctiveUnique": 177
+    },
+    {
+      "route": "/dog-runs/white-plains/bark-dog-park",
+      "title": "Bark Dog Park, White Plains NY: Hours, Permits and Rules",
+      "description": "Bark Dog Park in White Plains, NY. Open dawn to dusk. Permit fees listed. Directions and map. Last verified November 27, 2026. Plus the three nearest runs.",
+      "h1": "Bark Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/white-plains/bark-dog-park",
+      "wordCount": 932,
+      "distinctiveUnique": 200
+    },
+    {
+      "route": "/dog-runs/white-plains/battle-hill-park-dog-park",
+      "title": "Battle Hill Park Dog Park, White Plains NY: Hours and Rules",
+      "description": "Battle Hill Park Dog Park in White Plains, NY. Permit fees listed. At Battle Avenue and McKinley Avenue. Directions and map. Last verified November 27, 2026.",
+      "h1": "Battle Hill Park Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/white-plains/battle-hill-park-dog-park",
+      "wordCount": 852,
+      "distinctiveUnique": 183
+    },
+    {
+      "route": "/dog-runs/yonkers/ridge-hill-dog-park",
+      "title": "Ridge Hill Dog Park, Yonkers NY: Hours and Permits",
+      "description": "Ridge Hill Dog Park in Yonkers, NY. Open dawn until dusk. Fenced. No permit fee listed. Run by Ridge Hill. Directions and map. Last verified November 27, 2026.",
+      "h1": "Ridge Hill Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/yonkers/ridge-hill-dog-park",
+      "wordCount": 839,
+      "distinctiveUnique": 184
+    },
+    {
+      "route": "/dog-runs/yonkers/trevor-park-dog-park",
+      "title": "Trevor Park Dog Park, Yonkers NY: Hours and Permits",
+      "description": "Trevor Park Dog Park in Yonkers, NY. Run by City of Yonkers. At Ravine Avenue. Directions and map. Last verified November 27, 2026. Plus the three nearest runs.",
+      "h1": "Trevor Park Dog Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/yonkers/trevor-park-dog-park",
+      "wordCount": 763,
+      "distinctiveUnique": 185
+    },
+    {
+      "route": "/dog-runs/yorktown/yorktown-paw-park",
+      "title": "Yorktown Paw Park, Yorktown NY: Hours, Permits and Rules",
+      "description": "Yorktown Paw Park in Yorktown, NY. Fenced, with a small dog area. Run by Town of Yorktown. Hours, permits, rules and directions. Plus the three nearest runs.",
+      "h1": "Yorktown Paw Park",
+      "canon": "https://www.dogrunnearme.com/dog-runs/yorktown/yorktown-paw-park",
+      "wordCount": 985,
+      "distinctiveUnique": 223
+    },
+    {
+      "route": "/fairfield-county",
+      "title": "Fairfield County CT Dog Parks: Official Guide | DogRunNearMe",
+      "description": "Fairfield County, CT dog parks we can verify from official town pages in Stamford, Greenwich, and Norwalk. Confirm open status on each official source.",
+      "h1": "Fairfield County, CT dog parks",
+      "canon": "https://www.dogrunnearme.com/fairfield-county",
+      "wordCount": 615,
+      "distinctiveUnique": 140
+    },
+    {
+      "route": "/faq",
+      "title": "Dog Park FAQ: Finding a Dog Run Near You | DogRunNearMe",
+      "description": "Answers about finding a dog park near you, the difference between a dog park and a dog run, indoor dog parks in NYC, and what makes a park good for dogs.",
+      "h1": "Frequently Asked Questions",
+      "canon": "https://www.dogrunnearme.com/faq",
+      "wordCount": 328,
+      "distinctiveUnique": 131
+    },
+    {
+      "route": "/nyc/bronx",
+      "title": "Dog Parks Bronx: NYC Dog Runs Near You | DogRunNearMe",
+      "description": "Dog parks in the Bronx, New York City: Pelham Bay Park. See features and directions. Part of our NYC dog park guide. Plus links to every other borough.",
+      "h1": "Dog Parks in Bronx",
+      "canon": "https://www.dogrunnearme.com/nyc/bronx",
+      "wordCount": 282,
+      "distinctiveUnique": 24
+    },
+    {
+      "route": "/nyc/brooklyn",
+      "title": "Dog Parks in Brooklyn, NYC: Dog Runs Near You | DogRunNearMe",
+      "description": "Dog parks in Brooklyn, New York City: Prospect Park. See features and directions. Plus links to every other borough. Also see our Westchester dog runs.",
+      "h1": "Dog Parks in Brooklyn",
+      "canon": "https://www.dogrunnearme.com/nyc/brooklyn",
+      "wordCount": 280,
+      "distinctiveUnique": 25
+    },
+    {
+      "route": "/nyc/manhattan",
+      "title": "Dog Parks Manhattan: NYC Dog Runs Near You | DogRunNearMe",
+      "description": "Dog parks in Manhattan, New York City. We list the dog runs in Manhattan with their features and directions. See the features and directions for each dog run.",
+      "h1": "Dog Parks in Manhattan",
+      "canon": "https://www.dogrunnearme.com/nyc/manhattan",
+      "wordCount": 685,
+      "distinctiveUnique": 54
+    },
+    {
+      "route": "/nyc/queens",
+      "title": "Dog Parks in Queens, NYC: Dog Runs Near You | DogRunNearMe",
+      "description": "Dog parks in Queens, New York City: Gantry Plaza State Park Dog Run. Directions included. Part of our NYC dog park guide. Plus links to every other borough.",
+      "h1": "Dog Parks in Queens",
+      "canon": "https://www.dogrunnearme.com/nyc/queens",
+      "wordCount": 298,
+      "distinctiveUnique": 27
+    },
+    {
+      "route": "/nyc/staten-island",
+      "title": "Dog Parks in Staten Island, NYC: Dog Runs Near You",
+      "description": "Dog parks in Staten Island, New York City: Clove Lakes Dog Run. See features and directions. Part of our NYC dog park guide. Plus links to every other borough.",
+      "h1": "Dog Parks in Staten Island",
+      "canon": "https://www.dogrunnearme.com/nyc/staten-island",
+      "wordCount": 293,
+      "distinctiveUnique": 25
+    },
+    {
+      "route": "/park/bull-moose-dog-run",
+      "title": "Bull Moose Dog Run (Central Park), Manhattan: Amenities",
+      "description": "Bull Moose Dog Run (Central Park) in Manhattan, New York City. It has separate areas for small and large dogs, a water fountain, seating and double gates.",
+      "h1": "Bull Moose Dog Run (Central Park)",
+      "canon": "https://www.dogrunnearme.com/park/bull-moose-dog-run",
+      "wordCount": 314,
+      "distinctiveUnique": 67
+    },
+    {
+      "route": "/park/carl-schurz-dog-run",
+      "title": "Carl Schurz Park Dog Run in Manhattan, NYC: Amenities",
+      "description": "Carl Schurz Park Dog Run in Manhattan, New York City. It has separate areas for small and large dogs, a water fountain, shade, seating and double gates.",
+      "h1": "Carl Schurz Park",
+      "canon": "https://www.dogrunnearme.com/park/carl-schurz-dog-run",
+      "wordCount": 308,
+      "distinctiveUnique": 67
+    },
+    {
+      "route": "/park/central-park-dog-run",
+      "title": "Central Park Dog Run, Manhattan: Amenities and Directions",
+      "description": "Central Park Dog Run in Manhattan, New York City. It has separate areas for small and large dogs, a water fountain, shade and seating. With directions.",
+      "h1": "Central Park",
+      "canon": "https://www.dogrunnearme.com/park/central-park-dog-run",
+      "wordCount": 306,
+      "distinctiveUnique": 65
+    },
+    {
+      "route": "/park/chelsea-waterside-dog-park",
+      "title": "Chelsea Waterside Park Dog Run in Manhattan, NYC: Amenities",
+      "description": "Chelsea Waterside Park Dog Run in Manhattan, New York City. It has separate areas for small and large dogs, a water fountain, shade, seating and double gates.",
+      "h1": "Chelsea Waterside Park",
+      "canon": "https://www.dogrunnearme.com/park/chelsea-waterside-dog-park",
+      "wordCount": 319,
+      "distinctiveUnique": 66
+    },
+    {
+      "route": "/park/clove-lakes-dog-run",
+      "title": "Clove Lakes Dog Run, Staten Island: Amenities and Directions",
+      "description": "Clove Lakes Dog Run in Staten Island, New York City. It has separate areas for small and large dogs, a water fountain, shade, seating and double gates.",
+      "h1": "Clove Lakes Dog Run",
+      "canon": "https://www.dogrunnearme.com/park/clove-lakes-dog-run",
+      "wordCount": 300,
+      "distinctiveUnique": 65
+    },
+    {
+      "route": "/park/corlears-hook-dog-run",
+      "title": "Corlears Hook Park Dog Run in Manhattan, NYC: Amenities",
+      "description": "Corlears Hook Park Dog Run in Manhattan, New York City. It has separate areas for small and large dogs, a water fountain, shade, seating and double gates.",
+      "h1": "Corlears Hook Park",
+      "canon": "https://www.dogrunnearme.com/park/corlears-hook-dog-run",
+      "wordCount": 310,
+      "distinctiveUnique": 64
+    },
+    {
+      "route": "/park/gantry-plaza-state-park-dog-run",
+      "title": "Gantry Plaza State Park Dog Run in Queens, NYC: Amenities",
+      "description": "Gantry Plaza State Park Dog Run in Queens, New York City. It has separate areas for small and large dogs, a water fountain, shade, seating and double gates.",
+      "h1": "Gantry Plaza State Park Dog Run",
+      "canon": "https://www.dogrunnearme.com/park/gantry-plaza-state-park-dog-run",
+      "wordCount": 310,
+      "distinctiveUnique": 65
+    },
+    {
+      "route": "/park/pelham-bay-dog-run",
+      "title": "Pelham Bay Park Dog Run, Bronx: Amenities and Directions",
+      "description": "Pelham Bay Park Dog Run in the Bronx, New York City. It has separate areas for small and large dogs, a water fountain, shade, seating and double gates.",
+      "h1": "Pelham Bay Park",
+      "canon": "https://www.dogrunnearme.com/park/pelham-bay-dog-run",
+      "wordCount": 288,
+      "distinctiveUnique": 64
+    },
+    {
+      "route": "/park/prospect-park-dog-run",
+      "title": "Prospect Park Dog Run, Brooklyn: Amenities and Directions",
+      "description": "Prospect Park Dog Run in Brooklyn, New York City. It has separate areas for small and large dogs, a water fountain, shade and seating. With directions.",
+      "h1": "Prospect Park",
+      "canon": "https://www.dogrunnearme.com/park/prospect-park-dog-run",
+      "wordCount": 326,
+      "distinctiveUnique": 63
+    },
+    {
+      "route": "/park/prospect-park-dog-run/dog-beach",
+      "title": "Prospect Park Dog Beach in Brooklyn: Rules and Tips",
+      "description": "Prospect Park Dog Beach in Brooklyn is a popular spot for dogs to cool off. See what to know before you go, the nearby Prospect Park Dog Run and directions.",
+      "h1": "Prospect Park Dog Beach",
+      "canon": "https://www.dogrunnearme.com/park/prospect-park-dog-run/dog-beach",
+      "wordCount": 297,
+      "distinctiveUnique": 95
+    },
+    {
+      "route": "/park/washington-square-dog-run",
+      "title": "Washington Square Park Dog Run in Manhattan, NYC: Amenities",
+      "description": "Washington Square Park Dog Run in Manhattan, New York City. It has separate areas for small and large dogs, a water fountain, seating and double gates.",
+      "h1": "Washington Square Park",
+      "canon": "https://www.dogrunnearme.com/park/washington-square-dog-run",
+      "wordCount": 320,
+      "distinctiveUnique": 68
+    },
+    {
+      "route": "/parks",
+      "title": "NYC Dog Parks: Find a Dog Park Near Me | DogRunNearMe",
+      "description": "Browse our New York City dog parks in Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Sort by distance with Find Near Me and filter by amenities.",
+      "h1": "NYC Dog Parks Directory",
+      "canon": "https://www.dogrunnearme.com/parks",
+      "wordCount": 582,
+      "distinctiveUnique": 92
+    },
+    {
+      "route": "/questions",
+      "title": "Dog Park Questions and Answers for Owners | DogRunNearMe",
+      "description": "Plain answers to common dog park questions: whether dog parks are a good idea, how long to stay, how to socialize your dog without one, and what trainers say.",
+      "h1": "Dog Park Questions & Answers",
+      "canon": "https://www.dogrunnearme.com/questions",
+      "wordCount": 548,
+      "distinctiveUnique": 176
+    },
+    {
+      "route": "/questions/are-dog-parks-okay",
+      "title": "Are Dog Parks Okay for Dogs? How to Decide | DogRunNearMe",
+      "description": "Dog parks suit confident, well socialized dogs with good recall and a friendly play style. Learn the signs that a dog park is or is not right for your dog.",
+      "h1": "Are dog parks okay for dogs?",
+      "canon": "https://www.dogrunnearme.com/questions/are-dog-parks-okay",
+      "wordCount": 352,
+      "distinctiveUnique": 114
+    },
+    {
+      "route": "/questions/can-my-dog-play-with-others",
+      "title": "Can My Dog Play With Other Dogs? What to Check First",
+      "description": "Most dogs can play with other dogs when they are socialized, vaccinated and matched with the right playmates. Learn the signs of good play and when to stop.",
+      "h1": "Can my dog play with other dogs?",
+      "canon": "https://www.dogrunnearme.com/questions/can-my-dog-play-with-others",
+      "wordCount": 302,
+      "distinctiveUnique": 91
+    },
+    {
+      "route": "/questions/dog-friendly-public-places",
+      "title": "Can You Take Your Dog to Public Places? | DogRunNearMe",
+      "description": "Many public places welcome dogs, including pet stores, restaurant patios and farmers markets. Learn what to check before you bring your dog somewhere new.",
+      "h1": "Can you take your dog to public places?",
+      "canon": "https://www.dogrunnearme.com/questions/dog-friendly-public-places",
+      "wordCount": 333,
+      "distinctiveUnique": 105
+    },
+    {
+      "route": "/questions/dog-park-downsides",
+      "title": "What Are the Downsides of Dog Parks? | DogRunNearMe",
+      "description": "The main downsides of dog parks: exposure to disease, the risk of dog fights, and bad behaviors learned from other dogs. Learn how to lower the risk if you go.",
+      "h1": "What are the downsides of dog parks?",
+      "canon": "https://www.dogrunnearme.com/questions/dog-park-downsides",
+      "wordCount": 341,
+      "distinctiveUnique": 123
+    },
+    {
+      "route": "/questions/how-long-at-dog-park",
+      "title": "How Long Should a Dog Spend at the Dog Park? | DogRunNearMe",
+      "description": "Most dogs do well with a visit of 30 to 45 minutes at the dog park. Learn how age and energy level change that, and the signs that your dog has had enough.",
+      "h1": "How long should a dog spend at the dog park?",
+      "canon": "https://www.dogrunnearme.com/questions/how-long-at-dog-park",
+      "wordCount": 314,
+      "distinctiveUnique": 107
+    },
+    {
+      "route": "/questions/is-dog-park-good-idea",
+      "title": "Is a Dog Park a Good Idea for Your Dog? | DogRunNearMe",
+      "description": "Whether a dog park is a good idea depends on your dog. See which dogs do well, the benefits of exercise and play, and why a quiet first visit helps you decide.",
+      "h1": "Is a dog park a good idea?",
+      "canon": "https://www.dogrunnearme.com/questions/is-dog-park-good-idea",
+      "wordCount": 395,
+      "distinctiveUnique": 120
+    },
+    {
+      "route": "/questions/is-it-good-for-dogs-to-go-to-parks",
+      "title": "Is It Good for Dogs to Go to Dog Parks? | DogRunNearMe",
+      "description": "Dog parks are good for confident, social dogs that need off leash exercise and enjoy other dogs. See which dogs do well there and which ones should skip it.",
+      "h1": "Is it good for dogs to go to dog parks?",
+      "canon": "https://www.dogrunnearme.com/questions/is-it-good-for-dogs-to-go-to-parks",
+      "wordCount": 318,
+      "distinctiveUnique": 97
+    },
+    {
+      "route": "/questions/play-with-shelter-dogs",
+      "title": "Can You Go to Shelters to Play With Dogs? | DogRunNearMe",
+      "description": "Many animal shelters welcome volunteers who walk, play with and help train dogs. Learn how shelter volunteering works and what to expect on your first visit.",
+      "h1": "Can you go to shelters to play with dogs?",
+      "canon": "https://www.dogrunnearme.com/questions/play-with-shelter-dogs",
+      "wordCount": 317,
+      "distinctiveUnique": 108
+    },
+    {
+      "route": "/questions/socialize-without-dog-park",
+      "title": "How to Socialize Your Dog Without a Dog Park | DogRunNearMe",
+      "description": "Ways to socialize your dog without a dog park, from puppy classes and structured training groups to calm one on one playdates with dogs you already know well.",
+      "h1": "How to socialize your dog without dog park?",
+      "canon": "https://www.dogrunnearme.com/questions/socialize-without-dog-park",
+      "wordCount": 384,
+      "distinctiveUnique": 117
+    },
+    {
+      "route": "/questions/what-is-3-3-3-rule",
+      "title": "What Is the 3 3 3 Rule for Adopted Dogs? | DogRunNearMe",
+      "description": "The 3 3 3 rule describes how a newly adopted dog settles in: the first 3 days, the first 3 weeks and the first 3 months. Learn what to expect at each stage.",
+      "h1": "What is the 3-3-3 rule for dogs?",
+      "canon": "https://www.dogrunnearme.com/questions/what-is-3-3-3-rule",
+      "wordCount": 358,
+      "distinctiveUnique": 124
+    },
+    {
+      "route": "/questions/what-is-7-7-7-rule",
+      "title": "What Is the 7 7 7 Rule for Puppies? | DogRunNearMe",
+      "description": "The 7 7 7 rule suggests a puppy meets 7 new surfaces, 7 new places and 7 kinds of people early on. Learn how this kind of variety helps a puppy grow confident.",
+      "h1": "What is the 7 7 7 rule for dogs?",
+      "canon": "https://www.dogrunnearme.com/questions/what-is-7-7-7-rule",
+      "wordCount": 313,
+      "distinctiveUnique": 114
+    },
+    {
+      "route": "/questions/where-dogs-play-with-others",
+      "title": "Where Can My Dog Play With Other Dogs? | DogRunNearMe",
+      "description": "Safe places for your dog to play with other dogs: supervised daycares, playdates in fenced yards, training classes with play time, meetup groups and dog gyms.",
+      "h1": "Where can my dog play with other dogs?",
+      "canon": "https://www.dogrunnearme.com/questions/where-dogs-play-with-others",
+      "wordCount": 300,
+      "distinctiveUnique": 92
+    },
+    {
+      "route": "/questions/where-to-bring-dogs-to-play",
+      "title": "Where to Bring Dogs to Play: Options Beyond Dog Parks",
+      "description": "Places to bring your dog to play besides a dog park, including daycares, playgroups, beaches, trails, rentable private yards and dog friendly cafes and shops.",
+      "h1": "Where to bring dogs to play?",
+      "canon": "https://www.dogrunnearme.com/questions/where-to-bring-dogs-to-play",
+      "wordCount": 365,
+      "distinctiveUnique": 117
+    },
+    {
+      "route": "/questions/where-to-socialize-with-people",
+      "title": "Where Can I Take My Dog to Meet People? | DogRunNearMe",
+      "description": "Good places to help your dog meet people in a calm and positive way, including pet stores, outdoor cafes and farmers markets, with tips for a relaxed visit.",
+      "h1": "Where can I take my dog to socialize with people?",
+      "canon": "https://www.dogrunnearme.com/questions/where-to-socialize-with-people",
+      "wordCount": 387,
+      "distinctiveUnique": 120
+    },
+    {
+      "route": "/questions/why-people-say-dog-parks-bad",
+      "title": "Why Do People Say Dog Parks Are Bad? | DogRunNearMe",
+      "description": "The common criticisms of dog parks explained: dog fights, disease, bad habits learned from other dogs and owners who do not watch closely, and how to judge it.",
+      "h1": "Why do people say dog parks are bad?",
+      "canon": "https://www.dogrunnearme.com/questions/why-people-say-dog-parks-bad",
+      "wordCount": 370,
+      "distinctiveUnique": 132
+    },
+    {
+      "route": "/questions/why-say-no-to-dog-parks",
+      "title": "Why Say No to Dog Parks? The Main Concerns Explained",
+      "description": "Why some dog owners avoid dog parks: worries about aggressive dogs, disease, and little supervision, plus how a busy park can affect puppies and anxious dogs.",
+      "h1": "Why say no to dog parks?",
+      "canon": "https://www.dogrunnearme.com/questions/why-say-no-to-dog-parks",
+      "wordCount": 319,
+      "distinctiveUnique": 112
+    },
+    {
+      "route": "/questions/why-trainers-dont-recommend-parks",
+      "title": "Why Trainers Do Not Recommend Dog Parks | DogRunNearMe",
+      "description": "Why many dog trainers steer owners away from dog parks: dogs can pick up bad habits, play gets rough, and a crowded park makes training hard to keep up with.",
+      "h1": "Why don't dog trainers recommend dog parks?",
+      "canon": "https://www.dogrunnearme.com/questions/why-trainers-dont-recommend-parks",
+      "wordCount": 331,
+      "distinctiveUnique": 124
+    },
+    {
+      "route": "/questions/why-vets-not-recommend-dog-parks",
+      "title": "Why Do Vets Not Recommend Dog Parks? | DogRunNearMe",
+      "description": "Why some veterinarians are wary of dog parks: the spread of disease and parasites, and injuries from fights and rough play. Learn how to keep your dog safer.",
+      "h1": "Why do vets not recommend dog parks?",
+      "canon": "https://www.dogrunnearme.com/questions/why-vets-not-recommend-dog-parks",
+      "wordCount": 347,
+      "distinctiveUnique": 127
+    },
+    {
+      "route": "/swimming",
+      "title": "Where Dogs Can Swim in and Around NYC | DogRunNearMe",
+      "description": "Spots where dogs can swim in and around New York City, from Prospect Park Dog Beach to Plumb Beach and Montauk, with the posted rules and seasons for each spot.",
+      "h1": "Doggie Paddles: Where Dogs Can Swim Near NYC",
+      "canon": "https://www.dogrunnearme.com/swimming",
+      "wordCount": 315,
+      "distinctiveUnique": 91
+    },
+    {
+      "route": "/swimming/montauk-beaches",
+      "title": "Montauk Beaches With Dogs: Off Season Rules | DogRunNearMe",
+      "description": "Montauk beaches are well known for welcoming dogs. Rules vary by beach, and dogs are generally allowed off leash on ocean beaches from October 1 to May 1.",
+      "h1": "Montauk Beaches",
+      "canon": "https://www.dogrunnearme.com/swimming/montauk-beaches",
+      "wordCount": 266,
+      "distinctiveUnique": 81
+    },
+    {
+      "route": "/swimming/plumb-beach",
+      "title": "Plumb Beach With Dogs: Brooklyn Beach Rules | DogRunNearMe",
+      "description": "Plumb Beach in Brooklyn is a calm, shallow shoreline on the Rockaway Inlet. Dogs are allowed on the sand and in the water from October 1 to May 1, on a leash.",
+      "h1": "Plumb Beach",
+      "canon": "https://www.dogrunnearme.com/swimming/plumb-beach",
+      "wordCount": 268,
+      "distinctiveUnique": 80
+    },
+    {
+      "route": "/swimming/prospect-park-dog-beach",
+      "title": "Prospect Park Dog Beach: Where Dogs Swim in Brooklyn",
+      "description": "Prospect Park Dog Beach is a swimming area for dogs by the Long Meadow in Brooklyn. Dogs can be off leash in the Long Meadow before 9 a.m. and after 9 p.m.",
+      "h1": "Swim at Prospect Park Dog Beach",
+      "canon": "https://www.dogrunnearme.com/swimming/prospect-park-dog-beach",
+      "wordCount": 279,
+      "distinctiveUnique": 70
+    },
+    {
+      "route": "/trails",
+      "title": "Dog Friendly Trails in and Around NYC | DogRunNearMe",
+      "description": "Dog friendly hiking trails in and around New York City, from the Prospect Park Bridle Path to Inwood Hill Park, with length, difficulty and leash rules.",
+      "h1": "Paws on the Path: Dog Friendly Trails Near NYC",
+      "canon": "https://www.dogrunnearme.com/trails",
+      "wordCount": 256,
+      "distinctiveUnique": 54
+    },
+    {
+      "route": "/trails/inwood-hill-park-hiking-trail",
+      "title": "Inwood Hill Park Hiking Trail With Dogs, Manhattan",
+      "description": "A 2 mile moderate loop through the last natural forest in Manhattan, with views of the Hudson River. Leash required, with off leash hours in designated areas.",
+      "h1": "Inwood Hill Park Hiking Trail",
+      "canon": "https://www.dogrunnearme.com/trails/inwood-hill-park-hiking-trail",
+      "wordCount": 274,
+      "distinctiveUnique": 86
+    },
+    {
+      "route": "/trails/prospect-park-bridle-path",
+      "title": "Prospect Park Bridle Path With Dogs, Brooklyn | DogRunNearMe",
+      "description": "The Prospect Park Bridle Path is a 3.5 mile easy loop in Brooklyn, mostly flat with paved and unpaved sections. Dogs must stay on a leash at all times.",
+      "h1": "Prospect Park Bridle Path",
+      "canon": "https://www.dogrunnearme.com/trails/prospect-park-bridle-path",
+      "wordCount": 255,
+      "distinctiveUnique": 80
+    },
+    {
+      "route": "/trails/van-cortlandt-park-john-muir-trail",
+      "title": "John Muir Trail in Van Cortlandt Park With Your Dog",
+      "description": "The John Muir Trail in Van Cortlandt Park is a 1.5 mile moderate loop in the Bronx with hills and rocky paths. Dogs must be on a leash no longer than 6 feet.",
+      "h1": "Van Cortlandt Park - John Muir Trail",
+      "canon": "https://www.dogrunnearme.com/trails/van-cortlandt-park-john-muir-trail",
+      "wordCount": 268,
+      "distinctiveUnique": 87
+    },
+    {
+      "route": "/westchester",
+      "title": "Dog Runs in Westchester County, NY: Map and Permits",
+      "description": "Every public dog run and dog park we have verified in Westchester County, NY: 26 runs in 22 towns. Hours, permits and a map. Last checked November 27, 2026.",
+      "h1": "Dog Runs in Westchester County, NY",
+      "canon": "https://www.dogrunnearme.com/westchester",
+      "wordCount": 1342,
+      "distinctiveUnique": 273
+    },
+    {
+      "route": "/westchester/ardsley",
+      "title": "Dog Runs in Ardsley, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Ardsley, NY: Ardsley Dog Park. Hours, permit costs, small dog areas and directions. With links to official sources. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Ardsley , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/ardsley",
+      "wordCount": 561,
+      "distinctiveUnique": 18
+    },
+    {
+      "route": "/westchester/armonk",
+      "title": "Dog Runs in Armonk, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Armonk, NY: North Castle Community Park Dog Park. Hours, permits and directions. With links to official sources. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Armonk , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/armonk",
+      "wordCount": 858,
+      "distinctiveUnique": 36
+    },
+    {
+      "route": "/westchester/bedford-hills",
+      "title": "Dog Runs in Bedford Hills, NY: Hours, Permits and Map",
+      "description": "Dog runs in Bedford Hills, NY: Canine Commons at Beaver Dam Park. Hours, permit costs, small dog areas and directions. With links to official sources.",
+      "h1": "Dog Runs in Bedford Hills , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/bedford-hills",
+      "wordCount": 856,
+      "distinctiveUnique": 55
+    },
+    {
+      "route": "/westchester/best-dog-runs",
+      "title": "Best Dog Parks in Westchester, NY: Most Reviewed Runs",
+      "description": "The best dog parks in Westchester, ranked by Google reviews, with Paws Place Dog Park at Ward Acres and Peekskill Dog Park at the top. With permits and hours.",
+      "h1": "Best Dog Parks and Dog Runs in Westchester, NY",
+      "canon": "https://www.dogrunnearme.com/westchester/best-dog-runs",
+      "wordCount": 1022,
+      "distinctiveUnique": 178
+    },
+    {
+      "route": "/westchester/briarcliff-manor",
+      "title": "Nearest Dog Runs to Briarcliff Manor, NY: Closest Dog Parks",
+      "description": "Briarcliff Manor has no public fenced dog run we can list. The closest open run is Ryder Park Dog Run (about 2.7 miles). Last verified November 27, 2026.",
+      "h1": "Nearest Dog Runs to Briarcliff Manor , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/briarcliff-manor",
+      "wordCount": 1153,
+      "distinctiveUnique": 149
+    },
+    {
+      "route": "/westchester/bronxville",
+      "title": "Nearest Dog Runs to Bronxville, NY: Closest Dog Parks",
+      "description": "Bronxville has no open dog run right now. The closest open run is Ridge Hill Dog Park (about 2.1 miles). Distances are straight line. See hours and permits.",
+      "h1": "Nearest Dog Runs to Bronxville , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/bronxville",
+      "wordCount": 1111,
+      "distinctiveUnique": 148
+    },
+    {
+      "route": "/westchester/cortlandt",
+      "title": "Dog Runs in Cortlandt, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Cortlandt, NY: Cortlandt Dog Park. With links to official sources. Plus the closest runs in nearby towns. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Cortlandt , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/cortlandt",
+      "wordCount": 772,
+      "distinctiveUnique": 37
+    },
+    {
+      "route": "/westchester/croton-on-hudson",
+      "title": "Dog Runs in Croton-on-Hudson, NY: Hours, Permits and Map",
+      "description": "Dog runs in Croton-on-Hudson, NY: Black Rock Park Dog Park. Hours, permits and directions. With links to official sources. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Croton-on-Hudson , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/croton-on-hudson",
+      "wordCount": 901,
+      "distinctiveUnique": 55
+    },
+    {
+      "route": "/westchester/dobbs-ferry",
+      "title": "Nearest Dog Runs to Dobbs Ferry, NY: Closest Dog Parks",
+      "description": "Dobbs Ferry has no public fenced dog run we can list. The closest open runs are Ardsley Dog Park (about 2.2 miles) and East Rumbrook Dog Park (about 3.3 miles).",
+      "h1": "Nearest Dog Runs to Dobbs Ferry , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/dobbs-ferry",
+      "wordCount": 933,
+      "distinctiveUnique": 107
+    },
+    {
+      "route": "/westchester/dog-park-rules",
+      "title": "Westchester Dog Park Rules by Town: Permits and Leashes",
+      "description": "Dog park rules by Westchester town: permits, leash rules, and who can enter each run we list. From town and county sources. Checked November 27, 2026.",
+      "h1": "Westchester dog park rules by town",
+      "canon": "https://www.dogrunnearme.com/westchester/dog-park-rules",
+      "wordCount": 3030,
+      "distinctiveUnique": 675
+    },
+    {
+      "route": "/westchester/eastchester",
+      "title": "Nearest Dog Runs to Eastchester, NY: Closest Dog Parks",
+      "description": "Eastchester has no public fenced dog run we can list. The closest open run is Paws Place Dog Park at Ward Acres (about 1.7 miles). Distances are straight line.",
+      "h1": "Nearest Dog Runs to Eastchester , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/eastchester",
+      "wordCount": 1092,
+      "distinctiveUnique": 145
+    },
+    {
+      "route": "/westchester/elmsford",
+      "title": "Dog Runs in Elmsford, NY: Hours and Permits | DogRunNearMe",
+      "description": "Elmsford, NY has 1 dog run we list: Elmsford Dog Park. Hours, permits and directions. With links to official sources. Plus the closest runs in nearby towns.",
+      "h1": "Dog Runs in Elmsford , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/elmsford",
+      "wordCount": 596,
+      "distinctiveUnique": 13
+    },
+    {
+      "route": "/westchester/greenburgh",
+      "title": "Dog Runs in Greenburgh, NY: Hours, Permits and Map",
+      "description": "Dog runs in Greenburgh, NY: East Rumbrook Dog Park. Hours, permits and directions. With links to official sources. Plus the closest runs in nearby towns.",
+      "h1": "Dog Runs in Greenburgh , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/greenburgh",
+      "wordCount": 805,
+      "distinctiveUnique": 50
+    },
+    {
+      "route": "/westchester/harrison",
+      "title": "Dog Runs in Harrison, NY: Hours and Permits | DogRunNearMe",
+      "description": "Harrison, NY has 1 dog run we list: Harrison Dog Park. Hours, permits and directions. Plus the closest runs in nearby towns. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Harrison , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/harrison",
+      "wordCount": 593,
+      "distinctiveUnique": 39
+    },
+    {
+      "route": "/westchester/hastings-on-hudson",
+      "title": "Nearest Dog Runs to Hastings-on-Hudson, NY: Distances",
+      "description": "Hastings-on-Hudson has no public fenced dog run we can list. The closest open run is Ridge Hill Dog Park (about 2.3 miles). Distances are straight line.",
+      "h1": "Nearest Dog Runs to Hastings-on-Hudson , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/hastings-on-hudson",
+      "wordCount": 1108,
+      "distinctiveUnique": 157
+    },
+    {
+      "route": "/westchester/irvington",
+      "title": "Nearest Dog Runs to Irvington, NY: Closest Dog Parks",
+      "description": "Irvington has no public fenced dog run we can list. The closest open runs are Ardsley Dog Park (about 2.4 miles) and East Rumbrook Dog Park (about 2.5 miles).",
+      "h1": "Nearest Dog Runs to Irvington , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/irvington",
+      "wordCount": 1088,
+      "distinctiveUnique": 136
+    },
+    {
+      "route": "/westchester/larchmont",
+      "title": "Nearest Dog Runs to Larchmont, NY: Closest Dog Parks",
+      "description": "Larchmont has no open dog run right now. The closest open run is Bark Park at Harbor Island Park (about 1.7 miles). Straight line distances. With permit rules.",
+      "h1": "Nearest Dog Runs to Larchmont , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/larchmont",
+      "wordCount": 1330,
+      "distinctiveUnique": 194
+    },
+    {
+      "route": "/westchester/mamaroneck",
+      "title": "Dog Runs in Mamaroneck, NY: Hours, Permits and Map",
+      "description": "Dog runs in Mamaroneck, NY: Bark Park at Harbor Island Park. Hours, permits and directions. With links to official sources. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Mamaroneck , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/mamaroneck",
+      "wordCount": 862,
+      "distinctiveUnique": 43
+    },
+    {
+      "route": "/westchester/millwood",
+      "title": "Dog Runs in Millwood, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Millwood, NY: Gedney Park (trail off leash). Hours, permits and directions. With links to official sources. Plus the closest runs in nearby towns.",
+      "h1": "Dog Runs in Millwood , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/millwood",
+      "wordCount": 698,
+      "distinctiveUnique": 36
+    },
+    {
+      "route": "/westchester/mount-kisco",
+      "title": "Nearest Dog Runs to Mount Kisco, NY: Closest Dog Parks",
+      "description": "Mount Kisco has no public fenced dog run we can list. The closest open run is Gedney Park (trail off leash) (about 3.8 miles). Distances are straight line.",
+      "h1": "Nearest Dog Runs to Mount Kisco , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/mount-kisco",
+      "wordCount": 1053,
+      "distinctiveUnique": 148
+    },
+    {
+      "route": "/westchester/mount-vernon",
+      "title": "Nearest Dog Runs to Mount Vernon, NY: Closest Dog Parks",
+      "description": "Mount Vernon has no public fenced dog run we can list. The closest open run is Ridge Hill Dog Park (about 3.6 miles). Last verified November 27, 2026.",
+      "h1": "Nearest Dog Runs to Mount Vernon , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/mount-vernon",
+      "wordCount": 1113,
+      "distinctiveUnique": 146
+    },
+    {
+      "route": "/westchester/new-rochelle",
+      "title": "Dog Runs in New Rochelle, NY: Hours, Permits and Map",
+      "description": "Dog runs in New Rochelle, NY: Paws Place Dog Park at Ward Acres. Hours, permits and directions. With links to official sources. Last verified November 27, 2026.",
+      "h1": "Dog Runs in New Rochelle , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/new-rochelle",
+      "wordCount": 939,
+      "distinctiveUnique": 67
+    },
+    {
+      "route": "/westchester/ossining",
+      "title": "Dog Runs in Ossining, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Ossining, NY: Cedar Lane Dog Park and Ryder Park Dog Run. Hours, permit costs, small dog areas and directions. With links to official sources.",
+      "h1": "Dog Runs in Ossining , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/ossining",
+      "wordCount": 1053,
+      "distinctiveUnique": 55
+    },
+    {
+      "route": "/westchester/peekskill",
+      "title": "Dog Runs in Peekskill, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Peekskill, NY: Peekskill Dog Park. With links to official sources. Plus the closest runs in nearby towns. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Peekskill , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/peekskill",
+      "wordCount": 655,
+      "distinctiveUnique": 13
+    },
+    {
+      "route": "/westchester/pelham",
+      "title": "Nearest Dog Runs to Pelham, NY: Distances | DogRunNearMe",
+      "description": "Pelham has no public fenced dog run we can list. The closest open run is Paws Place Dog Park at Ward Acres (about 3.4 miles). Distances are straight line.",
+      "h1": "Nearest Dog Runs to Pelham , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/pelham",
+      "wordCount": 1114,
+      "distinctiveUnique": 156
+    },
+    {
+      "route": "/westchester/pleasantville",
+      "title": "Dog Runs in Pleasantville, NY: Hours, Permits and Map",
+      "description": "Dog runs in Pleasantville, NY: Pleasantville Dog Park. Hours, permits and directions. With links to official sources. Plus the closest runs in nearby towns.",
+      "h1": "Dog Runs in Pleasantville , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/pleasantville",
+      "wordCount": 527,
+      "distinctiveUnique": 16
+    },
+    {
+      "route": "/westchester/port-chester",
+      "title": "Dog Runs in Port Chester, NY: Hours, Permits and Map",
+      "description": "Dog runs in Port Chester, NY: Abendroth Dog Park. Hours, permits and directions. With links to official sources. Plus the closest runs in nearby towns.",
+      "h1": "Dog Runs in Port Chester , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/port-chester",
+      "wordCount": 699,
+      "distinctiveUnique": 27
+    },
+    {
+      "route": "/westchester/rye",
+      "title": "Dog Runs in Rye, NY: Hours, Permits and Map | DogRunNearMe",
+      "description": "Dog runs in Rye, NY: Rye Town Park Off Leash Area (North End Hill) and Playland Dog Beach. Hours, permits and directions. With links to official sources.",
+      "h1": "Dog Runs in Rye , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/rye",
+      "wordCount": 1227,
+      "distinctiveUnique": 89
+    },
+    {
+      "route": "/westchester/scarsdale",
+      "title": "Nearest Dog Runs to Scarsdale, NY: Closest Dog Parks",
+      "description": "Scarsdale has no public fenced dog run we can list. The closest open run is Paws Place Dog Park at Ward Acres (about 2.6 miles). Distances are straight line.",
+      "h1": "Nearest Dog Runs to Scarsdale , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/scarsdale",
+      "wordCount": 1090,
+      "distinctiveUnique": 136
+    },
+    {
+      "route": "/westchester/seasonal-conditions",
+      "title": "Westchester Dog Park Seasons: Beach Dates and Closures",
+      "description": "Seasonal dog park conditions in Westchester, including Playland Dog Beach dates and closed runs. From the operators we checked. Verified November 27, 2026.",
+      "h1": "Seasonal dog park conditions in Westchester",
+      "canon": "https://www.dogrunnearme.com/westchester/seasonal-conditions",
+      "wordCount": 566,
+      "distinctiveUnique": 171
+    },
+    {
+      "route": "/westchester/sleepy-hollow",
+      "title": "Dog Runs in Sleepy Hollow, NY: Hours, Permits and Map",
+      "description": "Dog runs in Sleepy Hollow, NY: Kingsland Point Park Dog Park. Hours, permits and directions. With links to official sources. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Sleepy Hollow , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/sleepy-hollow",
+      "wordCount": 1010,
+      "distinctiveUnique": 61
+    },
+    {
+      "route": "/westchester/somers",
+      "title": "Dog Runs in Somers, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Somers, NY: Somers Dog Park. Hours, permit costs, small dog areas and directions. With links to official sources. Last verified November 27, 2026.",
+      "h1": "Dog Runs in Somers , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/somers",
+      "wordCount": 609,
+      "distinctiveUnique": 26
+    },
+    {
+      "route": "/westchester/tarrytown",
+      "title": "Nearest Dog Runs to Tarrytown, NY: Closest Dog Parks",
+      "description": "Tarrytown has no public fenced dog run we can list. The closest open run is Kingsland Point Park Dog Park (about 1.6 miles). Distances are straight line.",
+      "h1": "Nearest Dog Runs to Tarrytown , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/tarrytown",
+      "wordCount": 1105,
+      "distinctiveUnique": 135
+    },
+    {
+      "route": "/westchester/tuckahoe",
+      "title": "Nearest Dog Runs to Tuckahoe, NY: Closest Dog Parks",
+      "description": "Tuckahoe has no public fenced dog run we can list. The closest open run is Ridge Hill Dog Park (about 1.8 miles). Straight line distances. With permit rules.",
+      "h1": "Nearest Dog Runs to Tuckahoe , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/tuckahoe",
+      "wordCount": 1093,
+      "distinctiveUnique": 145
+    },
+    {
+      "route": "/westchester/white-plains",
+      "title": "Dog Runs in White Plains, NY: Hours, Permits and Map",
+      "description": "Dog runs in White Plains, NY: Bark Dog Park and Battle Hill Park Dog Park. Hours, permit costs, small dog areas and directions. With links to official sources.",
+      "h1": "Dog Runs in White Plains , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/white-plains",
+      "wordCount": 1024,
+      "distinctiveUnique": 38
+    },
+    {
+      "route": "/westchester/yonkers",
+      "title": "Dog Runs in Yonkers, NY: Hours and Permits | DogRunNearMe",
+      "description": "Dog runs in Yonkers, NY: Ridge Hill Dog Park and Trevor Park Dog Park. Hours, permit costs, small dog areas and directions. With links to official sources.",
+      "h1": "Dog Runs in Yonkers , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/yonkers",
+      "wordCount": 911,
+      "distinctiveUnique": 39
+    },
+    {
+      "route": "/westchester/yorktown",
+      "title": "Dog Runs in Yorktown, NY: Hours and Permits | DogRunNearMe",
+      "description": "Yorktown, NY has 1 dog run we list: Yorktown Paw Park. Hours, permits and directions. With links to official sources. Plus the closest runs in nearby towns.",
+      "h1": "Dog Runs in Yorktown , NY",
+      "canon": "https://www.dogrunnearme.com/westchester/yorktown",
+      "wordCount": 774,
+      "distinctiveUnique": 31
+    }
+  ]
+}

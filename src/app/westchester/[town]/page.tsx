@@ -72,13 +72,34 @@ function joinNames(names: string[]): string {
 
 function TownIntro({ town, all, usable }: { town: Town; all: RunWithSlugs[]; usable: RunWithSlugs[] }) {
   const operators = Array.from(new Set(usable.map((r) => cleanBody(r.operator))));
+  const streets = usable
+    .map((r) => cleanBody(r.address))
+    .filter(Boolean)
+    .slice(0, 3);
+  const permitBits = usable
+    .filter((r) => r.permit_cost)
+    .slice(0, 2)
+    .map((r) => `${r.name}: ${publicText(r.permit_cost)}`);
   return (
     <div className="prose-width mt-4 space-y-3 text-ink-700">
       <p className="text-body-lg">
         {town.name} has {usable.length} {plural(usable.length, 'dog run', 'dog runs')} we list:{' '}
         {joinNames(usable.map((r) => r.name))}.{' '}
-        {operators.length === 1 ? `It is run by ${operators[0]}.` : `They are run by ${joinNames(operators)}.`}
+        {operators.length === 1 ? `Run by ${operators[0]}.` : `Run by ${joinNames(operators)}.`}
+        {streets.length === 1
+          ? ` Address on file: ${streets[0]}.`
+          : streets.length > 1
+            ? ` Addresses on file include ${joinNames(streets)}.`
+            : ''}
       </p>
+      {permitBits.length > 0 ? (
+        <p>
+          Permit notes from the operators: {permitBits.join(' ')} Confirm on the official source linked on each run page
+          before you pay.
+        </p>
+      ) : (
+        <p>Open the run cards below for hours, access rules, and whether a small dog area is listed.</p>
+      )}
       {all.length > usable.length ? (
         <p>
           We also track{' '}
@@ -155,14 +176,14 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
           <div>
           <p className="eyebrow">Westchester County</p>
           {hasUsable ? (
-            <>
+            <div data-page-unique>
               <h1 className="text-h1 mt-3 text-pine-900">Dog Runs in {town.name}, NY</h1>
               <TownIntro town={town} all={all} usable={usable} />
-            </>
+            </div>
           ) : (
             <>
               <h1 className="text-h1 mt-3 text-pine-900">Nearest Dog Runs to {town.name}, NY</h1>
-              <div className="prose-width mt-4 space-y-3 text-ink-700">
+              <div data-page-unique className="prose-width mt-4 space-y-3 text-ink-700">
                 {others.length === 0 ? (
                   <p className="text-body-lg">
                     We have not found a public fenced dog run in {town.name}. These are the {nearest.length} closest open
@@ -183,8 +204,19 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
                   </p>
                 )}
                 <p>
+                  Ranked from the {town.name} center ({town.lat.toFixed(5)}, {town.lng.toFixed(5)}):{' '}
+                  {nearest
+                    .map(
+                      (n, i) =>
+                        `${i + 1}. ${n.run.name} in ${n.run.town} at ${cleanBody(n.run.address)}, ${formatMiles(n.miles)}${
+                          n.run.permit_cost ? `, cost note: ${publicText(n.run.permit_cost)}` : ''
+                        }`,
+                    )
+                    .join(' ')}
+                </p>
+                <p>
                   Many Westchester runs need a permit, and some are for residents only. Check the permit line on each listing
-                  before you go.
+                  before you go. Source for this center point: {town.coord_source}.
                 </p>
               </div>
             </>
@@ -192,6 +224,10 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
           <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-sm font-semibold text-pine-700 shadow-1">
             <Icon icon={ICONS.verified} size={16} />
             Last verified {formatDate(verified)}
+          </p>
+          <p className="mt-4 max-w-2xl text-sm text-ink-500">
+            Distances on this page are measured from the {town.name} center point at {town.lat.toFixed(5)}, {town.lng.toFixed(5)} (
+            {town.coord_source}). They are straight line miles, labeled about X miles, not driving time.
           </p>
           </div>
           <figure data-town-hero className="relative hidden aspect-[4/3] overflow-hidden rounded-xl border-4 border-white bg-pine-100 shadow-3 lg:block">
@@ -303,6 +339,49 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
           </Container>
         </section>
       ) : null}
+
+      <section aria-labelledby="local-detail-heading" className="pb-4" data-page-unique>
+        <Container>
+          <SectionHeader
+            id="local-detail-heading"
+            eyebrow="Local detail"
+            title={hasUsable ? `What the ${town.name} listings say` : `Closest options if you live in ${town.name}`}
+            intro="Straight from each run's address, access, and cost fields. Distances below are straight line from the town center."
+          />
+          <ol className="mt-8 space-y-4">
+            {(hasUsable ? usable : nearest.map((n) => n.run)).map((r, i) => {
+              const miles = hasUsable ? null : nearest[i]?.miles;
+              return (
+                <li key={r.id} className="rounded-xl border border-line bg-white p-5 shadow-1">
+                  <p className="font-display text-lg font-bold text-ink-900">
+                    <Link href={r.path} className="hover:text-pine-700">
+                      {r.name}
+                    </Link>
+                    {typeof miles === 'number' ? (
+                      <span className="ml-2 text-sm font-semibold text-pine-700">{formatMiles(miles)}</span>
+                    ) : null}
+                  </p>
+                  <p className="mt-1 text-sm text-ink-500">
+                    {cleanBody(r.address)}, {r.city_state_zip}
+                  </p>
+                  <p className="mt-2 text-ink-700">{r.access ? publicText(r.access) : 'Access rules are not listed.'}</p>
+                  <p className="mt-1 text-ink-700">
+                    <span className="font-semibold text-ink-900">Cost: </span>
+                    {r.permit_cost ? publicText(r.permit_cost) : 'Not listed'}
+                    {r.hours ? (
+                      <>
+                        {' '}
+                        <span className="font-semibold text-ink-900">Hours: </span>
+                        {publicText(r.hours)}
+                      </>
+                    ) : null}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </Container>
+      </section>
 
       <NearestList
         items={hasUsable ? nearest.slice(0, 3) : nearest}
