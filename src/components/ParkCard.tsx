@@ -1,12 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-// Swiper imports kept for now but not used while Street View is default
-// import { Swiper, SwiperSlide } from 'swiper/react';
-// import { Pagination, Autoplay } from 'swiper/modules';
-// import 'swiper/css';
-// import 'swiper/css/pagination';
 import { DogPark } from '@/types/dogPark';
 import { TriangleAlert } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
@@ -35,20 +29,8 @@ export default function ParkCard({ park }: ParkCardProps) {
     }
   };
 
-  const streetViewUrl = `https://maps.googleapis.com/maps/api/streetview?size=800x400&location=${park.location.coordinates.lat},${park.location.coordinates.lng}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`;
-
   return (
     <div id={park.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-      <div className="h-40 w-full bg-gray-200 relative">
-        <Image
-          src={streetViewUrl}
-          alt={`Street View of ${park.name} at ${park.location.address}`}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-      </div>
-
       <div className="p-4">
         <div className="flex items-center mb-3 text-sm">
           <span className={`inline-flex items-center gap-1.5 font-medium ${park.status === 'open' ? 'text-green-600' : park.status === 'maintenance' ? 'text-yellow-600' : 'text-red-600'}`}>

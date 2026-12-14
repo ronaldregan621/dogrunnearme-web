@@ -1,5 +1,4 @@
 import { dogParks } from '@/data/dogParks';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -29,8 +28,6 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
   const park = dogParks.find((p) => p.slug === slug);
   if (!park) return notFound();
 
-  const streetViewUrl = `https://maps.googleapis.com/maps/api/streetview?size=800x400&location=${park.location.coordinates.lat},${park.location.coordinates.lng}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`;
-
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,14 +46,6 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
         <p className="text-gray-600 mb-4">
           {park.location.address}, {park.location.borough}
         </p>
-
-        <Image
-          src={streetViewUrl}
-          alt={`A street view image of ${park.name} in ${park.location.borough}, a popular dog run near me.`}
-          width={800}
-          height={400}
-          className="w-full rounded-lg mb-4"
-        />
 
         <ParkPhotoGallery photoKey={park.slug} placeName={`${park.name} in ${park.location.borough}`} />
 
