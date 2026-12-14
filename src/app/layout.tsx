@@ -69,7 +69,7 @@ export default function RootLayout({
         <JsonLd data={orgJsonLd} />
         <JsonLd data={siteJsonLd} />
       </head>
-      <body className="min-h-screen bg-white font-sans text-ink-700 antialiased">
+      <body className="min-h-screen overflow-x-clip bg-white font-sans text-ink-700 antialiased">
         <a
           href="#main"
           className="sr-only rounded-md bg-pine-700 px-4 py-3 font-semibold text-white shadow-3 focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100]"

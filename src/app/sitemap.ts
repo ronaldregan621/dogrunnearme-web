@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const nyc: MetadataRoute.Sitemap = [
+    page('/nyc', 0.8, 'weekly'),
     page('/parks', 0.8, 'weekly'),
     ...dogParks.map((p) => page(`/park/${p.slug}`, 0.7, 'monthly')),
     page('/park/prospect-park-dog-run/dog-beach', 0.5, 'monthly'),

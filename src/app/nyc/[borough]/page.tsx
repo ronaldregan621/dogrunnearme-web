@@ -44,19 +44,19 @@ export default async function BoroughParksPage({ params }: { params: Promise<{ b
         className="mb-6"
         items={[
           { name: 'Home', href: '/' },
-          { name: 'NYC Dog Parks', href: '/parks' },
+          { name: 'NYC Dog Parks', href: '/nyc' },
           { name: label },
         ]}
       />
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">Dog Parks in {label}</h1>
-      <p className="text-gray-600 mb-6">Find the top dog parks in {label}. Click any park for details, directions, and amenities.</p>
+      <h1 className="mb-2 text-3xl font-bold text-gray-900">Dog Parks in {label}</h1>
+      <p className="mb-6 text-gray-600">Find the top dog parks in {label}. Click any park for details, directions, and amenities.</p>
       <h2 className="sr-only">Dog parks and dog runs in {label}</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {parks.map((park) => (
-          <Link key={park.id} href={`/park/${park.slug}`} className="block p-4 bg-white rounded shadow hover:shadow-md transition">
+          <Link key={park.id} href={`/park/${park.slug}`} className="block rounded bg-white p-4 shadow transition hover:shadow-md">
             <div className="text-sm text-gray-500">{park.location.address}</div>
             <div className="text-lg font-semibold text-gray-900">{park.name}</div>
-            <div className="text-sm text-gray-600 mt-1">Safety {park.safety.rating}/5 · {park.features.separateAreas ? 'Separate areas' : 'Single area'}</div>
+            <div className="mt-1 text-sm text-gray-600">{park.features.separateAreas ? 'Separate areas' : 'Single area'}</div>
           </Link>
         ))}
       </div>

@@ -115,7 +115,8 @@ for (const file of all) {
 {
   const home = stripNonVisual(mainOf(fs.readFileSync(path.join(appDir, 'index.html'), 'utf8')));
   check('homepage <main> has an h1 with text', /<h1\b[^>]*>[\s\S]*?\w[\s\S]*?<\/h1>/.test(home));
-  check('homepage <main> has the search input', /<input\b[^>]*(type="search"|role="combobox")/.test(home) || /<form\b/.test(home));
+  // M5: the live combobox hydrates from a client island; the SSR fallback is a search input in a labeled form.
+  check('homepage <main> has the search input', /<input\b[^>]*(type="search"|role="combobox")/.test(home) || /data-hero-search/.test(home) || /<form\b/.test(home));
   const hub = stripNonVisual(mainOf(fs.readFileSync(path.join(appDir, 'westchester.html'), 'utf8')));
   const listed = runs.filter((r) => r.status !== 'uncertain');
   const named = listed.filter((r) => hub.includes(r.name.replace(/&/g, '&amp;'))).length;

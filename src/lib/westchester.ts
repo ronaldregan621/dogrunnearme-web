@@ -232,6 +232,8 @@ export function cleanText(input: string): string {
     .replace(RANGE_NEXT, ' to ')
     .replace(OTHER_EN, ' ')
     .replace(ANY_EM, ', ')
+    // ASCII hyphen used as a dash (with spaces), for example "Park - North End".
+    .replace(/\s+-\s+/g, ', ')
     .replace(/,\s*,/g, ',')
     .replace(/\s{2,}/g, ' ')
     .trim();
@@ -376,6 +378,35 @@ export function firstSentence(input: string): string {
   const s = cleanBody(input);
   const m = s.match(/^(.+?[.])(\s+[A-Z(]|$)/);
   return (m ? m[1] : s).trim();
+}
+
+/**
+ * Plain visitor hours: the clock or dawn to dusk line, without research attribution
+ * such as "is listed as park hours by Westchester Magazine".
+ */
+export function displayHours(input: string): string {
+  if (!input) return '';
+  let s = firstSentence(input);
+  s = s.replace(/\s+is listed as (?:park|dog park|operating) hours by\b[\s\S]*$/i, '');
+  const listedAs = s.match(/^Listed as\s+(.+?)(?:\s+in secondary|\s*;|\.|$)/i);
+  if (listedAs) s = listedAs[1].trim();
+  s = s.replace(/\s*\(listed hours for [^)]+\)\s*/i, ' ');
+  s = s.replace(/\s*;\s*not confirmed[\s\S]*$/i, '');
+  return s.replace(/[.;,\s]+$/g, '').trim();
+}
+
+/** Short muted source label for hours_source (host or plain text). */
+export function hoursSourceLabel(hoursSource: string): string | null {
+  if (!hoursSource?.trim()) return null;
+  const urls = extractUrls(hoursSource);
+  if (urls.length > 0) {
+    const host = hostOf(urls[0]);
+    if (/westchestermagazine/i.test(host)) return 'Westchester Magazine';
+    return host;
+  }
+  const cleaned = cleanBody(hoursSource);
+  if (/secondary/i.test(cleaned)) return 'Secondary listings';
+  return cleaned.length > 48 ? `${cleaned.slice(0, 45)}...` : cleaned;
 }
 
 export function directionsUrl(run: WestchesterRun): string {

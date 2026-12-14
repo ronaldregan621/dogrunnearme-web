@@ -1,19 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-// Swiper imports kept for now but not used while Street View is default
-// import { Swiper, SwiperSlide } from 'swiper/react';
-// import { Pagination, Autoplay } from 'swiper/modules';
-// import 'swiper/css';
-// import 'swiper/css/pagination';
 import { DogPark } from '@/types/dogPark';
 import { TriangleAlert } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { ICONS } from '@/components/ui/icons';
 
 interface ParkCardProps {
-  park: DogPark;
+  park: DogPark & { distance?: number };
 }
 
 export default function ParkCard({ park }: ParkCardProps) {
@@ -35,29 +29,17 @@ export default function ParkCard({ park }: ParkCardProps) {
     }
   };
 
-  const streetViewUrl = `https://maps.googleapis.com/maps/api/streetview?size=800x400&location=${park.location.coordinates.lat},${park.location.coordinates.lng}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}`;
-
   return (
     <div id={park.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-      <div className="h-40 w-full bg-gray-200 relative">
-        <Image
-          src={streetViewUrl}
-          alt={`Street View of ${park.name} at ${park.location.address}`}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-      </div>
-
       <div className="p-4">
         <div className="flex items-center mb-3 text-sm">
           <span className={`inline-flex items-center gap-1.5 font-medium ${park.status === 'open' ? 'text-green-600' : park.status === 'maintenance' ? 'text-yellow-600' : 'text-red-600'}`}>
             <Icon icon={park.status === 'open' ? ICONS.open : park.status === 'maintenance' ? TriangleAlert : ICONS.closed} size={16} />
             {park.status === 'open' ? 'Open Now' : park.status === 'maintenance' ? 'Maintenance' : 'Closed'}
           </span>
-          {Number.isFinite((park as any).distance) && (
-            <span className="text-gray-700 ml-3">{(park as any).distance.toFixed(1)} mi away</span>
-          )}
+          {typeof park.distance === 'number' && Number.isFinite(park.distance) ? (
+            <span className="ml-3 text-gray-700">{park.distance.toFixed(1)} mi away</span>
+          ) : null}
         </div>
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-lg font-semibold text-gray-900 line-clamp-2">
@@ -95,9 +77,10 @@ export default function ParkCard({ park }: ParkCardProps) {
           )}
         </div>
 
-        <div className="flex justify-between items-center text-sm text-gray-600 mb-3">
-          <span>Safety: {park.safety.rating}/5</span>
-          <span>{park.hours.open} - {park.hours.close}</span>
+        <div className="mb-3 flex justify-between items-center text-sm text-gray-600">
+          <span>
+            Hours {park.hours.open} to {park.hours.close}
+          </span>
         </div>
 
         <div className="flex gap-2">

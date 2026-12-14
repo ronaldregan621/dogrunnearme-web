@@ -251,7 +251,7 @@ check('every sitemap URL is a built page (nothing that 404s)', notBuilt.length =
 check('every sitemap URL is on https://www.dogrunnearme.com', locs.every((u) => u.startsWith(`${SITE}/`)));
 for (const r of runs) check(`sitemap has run page ${r.path}`, locs.includes(`${SITE}${r.path}`));
 for (const t of towns) check(`sitemap has town page /westchester/${t.slug}`, locs.includes(`${SITE}/westchester/${t.slug}`));
-for (const p of ['/', '/westchester', '/westchester/best-dog-runs', '/advertise', '/parks', '/trails', '/swimming', '/questions', '/faq', '/dog-rules']) {
+for (const p of ['/', '/westchester', '/westchester/best-dog-runs', '/advertise', '/nyc', '/parks', '/trails', '/swimming', '/questions', '/faq', '/dog-rules']) {
   check(`sitemap has ${p}`, locs.includes(p === '/' ? `${SITE}/` : `${SITE}${p}`));
 }
 
@@ -408,7 +408,7 @@ for (const t of towns) check(`town page links to the guide: ${t.slug}`, (page(`/
 for (const r of runs) check(`run page links to the guide: ${r.path}`, (page(r.path)?.html || '').includes('href="/westchester/best-dog-runs"'));
 
 // NYC pages keep working
-for (const route of ['/parks', '/park/central-park-dog-run','/park/prospect-park-dog-run/dog-beach', '/nyc/manhattan', '/nyc/brooklyn', '/trails', '/swimming', '/questions', '/faq', '/dog-rules']) {
+for (const route of ['/nyc', '/parks', '/park/central-park-dog-run','/park/prospect-park-dog-run/dog-beach', '/nyc/manhattan', '/nyc/brooklyn', '/trails', '/swimming', '/questions', '/faq', '/dog-rules']) {
   check(`NYC page still builds: ${route}`, Boolean(page(route)));
 }
 check('NYC park pages use Park JSON-LD', pages.filter((p) => /^\/park\/[^/]+$/.test(p.route)).every((p) => (ldByRoute.get(p.route) || []).some((j) => j['@type'] === 'Park')));

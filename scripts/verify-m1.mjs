@@ -166,7 +166,7 @@ for (const r of runsJson.dog_runs) {
   const hero = (html.split('data-run-hero')[1] || '').split('</figure>')[0];
   const assigned = photoFile.assignments[r.id].file;
   const okPhoto = hasWcPhoto(hero, assigned);
-  const okCaption = /data-illustrative-caption[^>]*>\s*Illustrative photo\s*</.test(hero);
+  const okCaption = /data-illustrative-caption[^>]*>\s*Illustrative photo(?:, not this park)?\s*</.test(hero);
   const altMatch = hero.match(/<img[^>]*\balt="([^"]*)"/);
   const okAlt = Boolean(altMatch && altMatch[1].length > 20 && !altMatch[1].includes(r.name));
   if (!okPhoto || !okCaption || !okAlt) {
@@ -174,7 +174,7 @@ for (const r of runsJson.dog_runs) {
     console.log(`   run hero on ${r.id}: photo=${okPhoto} caption=${okCaption} alt=${okAlt}`);
   }
 }
-check(heroBad === 0, 'every run page hero shows its assigned photo, a generic alt that does not name the park, and the "Illustrative photo" caption');
+check(heroBad === 0, 'every run page hero shows its assigned photo, a generic alt that does not name the park, and the illustrative photo caption');
 
 const nycPages = [
   ...listHtml(path.join(APP, 'park')),

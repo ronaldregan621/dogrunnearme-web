@@ -36,8 +36,8 @@ export const dogSwimmingSpots: DogSwimmingSpot[] = [
     rules: 'Dogs are allowed on the sand and in the water from October 1 to May 1. Leash required.',
     photos: [],
     seo: {
-      title: 'Plumb Beach | Dog-Friendly Beach in Brooklyn',
-      description: 'Plumb Beach is a dog-friendly beach in Brooklyn, perfect for a calm ocean swim with your leashed dog during the offseason (Oct 1 - May 1).',
+      title: 'Plumb Beach | Dog Friendly Beach in Brooklyn',
+      description: 'Plumb Beach is a dog friendly beach in Brooklyn, perfect for a calm ocean swim with your leashed dog during the offseason (Oct 1 to May 1).',
       keywords: ['dog friendly beach Brooklyn', 'Plumb Beach', 'dog swimming NYC'],
     }
   },
@@ -52,12 +52,12 @@ export const dogSwimmingSpots: DogSwimmingSpot[] = [
     },
     type: 'Beach',
     water_quality: 'Good',
-    description: 'While a bit of a trip from NYC, the beaches in Montauk are famously dog-friendly. Many areas allow dogs off-leash during the offseason, offering miles of sand for them to run and swim.',
+    description: 'While a bit of a trip from NYC, the beaches in Montauk are famously dog friendly. Many areas allow dogs off-leash during the offseason, offering miles of sand for them to run and swim.',
     rules: 'Rules vary by beach. Generally, dogs are allowed off-leash on ocean beaches from Oct 1 to May 1.',
     photos: [],
     seo: {
-      title: 'Montauk Beaches | Off-Leash Dog-Friendly Beaches Near NYC',
-      description: 'Planning a trip? The beaches of Montauk are very dog-friendly, with many allowing off-leash swimming during the offseason.',
+      title: 'Montauk Beaches | Off-Leash Dog Friendly Beaches Near NYC',
+      description: 'Planning a trip? The beaches of Montauk are very dog friendly, with many allowing off-leash swimming during the offseason.',
       keywords: ['dog friendly beach Long Island', 'Montauk', 'off-leash dog beach'],
     }
   },

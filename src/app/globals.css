@@ -160,8 +160,10 @@ h2,
   background-size: 18px 18px;
 }
 
-/* Horizontal chip rail with fade edges on small screens */
+/* Horizontal chip rail with fade edges on small screens.
+   position: relative keeps absolute sr-only labels inside the rail so they do not widen the page. */
 .chip-rail {
+  position: relative;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);

@@ -28,7 +28,6 @@ export interface DogPark {
     easyEntry: boolean;
   };
   safety: {
-    rating: number;
     separateSmallDogArea: boolean;
     regularMaintenance: boolean;
     emergencyContact: boolean;
@@ -38,7 +37,6 @@ export interface DogPark {
     close: string;
     extendedHours: boolean;
   };
-  crowdLevel: 'light' | 'moderate' | 'busy';
   reviews: Review[];
   photos: string[];
   seo: {
