@@ -30,12 +30,6 @@ const ACCESS_LABELS: { key: keyof DogPark['accessibility']; label: string }[] = 
   { key: 'easyEntry', label: 'easy entry' },
 ];
 
-const CROWD_LABEL: Record<DogPark['crowdLevel'], string> = {
-  light: 'light',
-  moderate: 'moderate',
-  busy: 'busy',
-};
-
 function joinList(items: string[]): string {
   if (items.length === 0) return '';
   if (items.length === 1) return items[0];
@@ -121,12 +115,11 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
             Map coordinates in our directory: {park.location.coordinates.lat}, {park.location.coordinates.lng}.
           </p>
           <p>
-            {featureSentence(park)} {accessSentence(park)} The crowd level listed for this park is {CROWD_LABEL[park.crowdLevel]}.
-            Our directory also records a safety rating of {park.safety.rating.toFixed(1)} out of 5
-            {park.safety.separateSmallDogArea ? ', with a separate small dog area marked as present' : ', without a separate small dog area flag'}
-            {park.safety.regularMaintenance ? ', and regular maintenance marked as true' : ''}
-            {park.safety.emergencyContact ? ', plus an emergency contact flag in the data' : ''}.
-            Those values come from the NYC park records on this site. This page does not quote visitor reviews.
+            {featureSentence(park)} {accessSentence(park)} Safety flags in our data
+            {park.safety.separateSmallDogArea ? ' include a separate small dog area' : ' do not mark a separate small dog area'}
+            {park.safety.regularMaintenance ? ', regular maintenance as true' : ''}
+            {park.safety.emergencyContact ? ', and an emergency contact flag' : ''}.
+            Those values come from the NYC park records on this site. This page does not invent crowd scores or quote visitor reviews.
           </p>
           <p>
             Amenity checklist for {park.name} from our data:{' '}
@@ -140,12 +133,11 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
           </p>
           <p>
             Directory id for this listing: {park.id}. Slug: {park.slug}. Borough label: {park.location.borough}.
-            Status value: {park.status}. Crowd level value: {park.crowdLevel}.
+            Status value: {park.status}.
             Open time value: {park.hours.open}. Close time value: {park.hours.close}.
-            Safety rating value: {park.safety.rating.toFixed(1)}. Separate small dog area flag:{' '}
-            {park.safety.separateSmallDogArea ? 'yes' : 'no'}. Regular maintenance flag:{' '}
-            {park.safety.regularMaintenance ? 'yes' : 'no'}. Emergency contact flag:{' '}
-            {park.safety.emergencyContact ? 'yes' : 'no'}.
+            Separate small dog area flag: {park.safety.separateSmallDogArea ? 'yes' : 'no'}.
+            Regular maintenance flag: {park.safety.regularMaintenance ? 'yes' : 'no'}.
+            Emergency contact flag: {park.safety.emergencyContact ? 'yes' : 'no'}.
             Wheelchair accessible: {park.accessibility.wheelchairAccessible ? 'yes' : 'no'}. Paved paths:{' '}
             {park.accessibility.pavedPaths ? 'yes' : 'no'}. Easy entry: {park.accessibility.easyEntry ? 'yes' : 'no'}.
           </p>

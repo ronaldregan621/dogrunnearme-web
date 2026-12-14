@@ -53,20 +53,25 @@ All three are in `sitemap.ts` / built sitemap.
 | --- | --- |
 | `npx tsc --noEmit` | PASS |
 | `npm run lint` | PASS |
-| `npm run build` | PASS (122 routes, 114 HTML pages) |
+| `npm run build` | PASS (includes `/nyc` from M5 plus 3 SEO guides) |
 | `node scripts/verify-m1.mjs` | PASS |
 | `node scripts/verify-m2.mjs` | PASS (1103 checks) |
-| `node scripts/verify-m3.mjs` | PASS (739 checks) |
-| `node scripts/verify-m4.mjs` | PASS (6243 checks, 114 pages, 114 sitemap URLs) |
-| `node scripts/verify-m25.mjs` | PASS (132 checks) |
-| `node scripts/audit-uniqueness.mjs` | PASS (114 pages, 0 issues) |
-| `node scripts/verify-seo.mjs` | PASS (3212 checks) |
+| `node scripts/verify-m3.mjs` | PASS (738 checks) |
+| `node scripts/verify-m4.mjs` | PASS (6282 checks, 115 pages, 115 sitemap URLs) |
+| `node scripts/verify-m5.mjs` | PASS (1300 checks) |
+| `node scripts/verify-m25.mjs` | PASS (133 checks) |
+| `node scripts/audit-uniqueness.mjs` | PASS (115 pages, 0 issues) |
+| `node scripts/verify-seo.mjs` | PASS (3234 checks) |
 
 ## Page counts
 
-- Before (main, HTML pages in sitemap): 111
-- After (this branch): 114
+- Before this SEO branch (main after M5 merge, HTML pages in sitemap): 112 (includes `/nyc`)
+- After (this branch rebased onto M5 main): 115
 - Delta: +3 guide pages (`/westchester/dog-park-rules`, `/westchester/seasonal-conditions`, `/fairfield-county`)
+
+## Rebase note
+
+Rebased onto `00a5132` (M5 polish). Kept SimplePlaceMap, HeroSearchIsland / HomeClientIslands, `/nyc` hub and sitemap entry, advertise tier prices in the form, and Street View / maps.googleapis removal. SEO nearby business names sanitize spaced hyphens from OSM.
 
 ## Known gaps / questions for architect
 

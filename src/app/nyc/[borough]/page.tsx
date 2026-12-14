@@ -85,7 +85,7 @@ export default async function BoroughParksPage({ params }: { params: Promise<{ b
                   {park.name}
                 </Link>
                 {' '}at {park.location.address} is open {park.hours.open} to {park.hours.close}. {featureSentence(park)}
-                {' '}Coordinates: {park.location.coordinates.lat}, {park.location.coordinates.lng}. Crowd level in our data: {park.crowdLevel}.
+                {' '}Coordinates: {park.location.coordinates.lat}, {park.location.coordinates.lng}.
               </p>
             ))}
           </div>
@@ -129,8 +129,7 @@ export default async function BoroughParksPage({ params }: { params: Promise<{ b
           <h2 className="text-xl font-semibold text-gray-900 mb-3">Hours and amenities</h2>
           <p className="text-gray-700 mb-4">
             The definition list below repeats each {label} park with the open hours and true feature flags from our directory.
-            Crowd level and status are taken from the same source and are not visitor reviews.
-            Safety ratings shown on the cards above also come from the NYC park records in this site, not from quoted comments.
+            Status and amenity flags are taken from the same source and are not visitor reviews.
           </p>
           <dl className="space-y-6">
             {parks.map((park) => {
@@ -150,7 +149,11 @@ export default async function BoroughParksPage({ params }: { params: Promise<{ b
                   <dd className="mt-2 text-gray-700 space-y-1">
                     <p>Address: {park.location.address}</p>
                     <p>Hours: {park.hours.open} to {park.hours.close}{park.hours.extendedHours ? ' (extended hours flagged)' : ''}</p>
-                    <p>Status: {park.status}. Crowd level: {park.crowdLevel}. Safety rating: {park.safety.rating.toFixed(1)} out of 5.</p>
+                    <p>
+                      Status: {park.status}. Separate small dog area:{' '}
+                      {park.safety.separateSmallDogArea ? 'yes' : 'no'}. Regular maintenance:{' '}
+                      {park.safety.regularMaintenance ? 'yes' : 'no'}.
+                    </p>
                     <p>
                       Amenities:{' '}
                       {amenities.length > 0 ? amenities.join(', ') : 'none marked true in our data'}.

@@ -93,7 +93,7 @@ export default function ParksLayout({
             ))}
           </ul>
           <p>
-            Use the filters and map style cards below to sort by amenities or safety rating, or open a park page for hours, accessibility notes, and directions.
+            Use the filters and map style cards below to sort by amenities, or open a park page for hours, accessibility notes, and directions.
             Hours and features shown here match what is stored in our directory for each park and are not invented visitor reviews.
             Related guides on this site include{' '}
             <Link href="/dog-rules" className="text-pine-700 font-semibold hover:underline">

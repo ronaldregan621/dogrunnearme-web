@@ -58,14 +58,43 @@ export default function NycIndexPage() {
           <div className="mt-8 max-w-3xl">
             <p className="eyebrow">New York City</p>
             <h1 className="text-h1 mt-3 text-pine-900">Dog parks in New York City</h1>
-            <p className="text-body-lg mt-4 text-ink-700">
-              Our NYC guide lists {dogParks.length} dog parks across five boroughs. Pick a borough below, or jump straight to a
-              park page for amenities and directions. For dog runs north of the city, see our{' '}
-              <Link href="/westchester" className="font-semibold text-pine-700 underline underline-offset-4">
-                Westchester dog runs
-              </Link>
-              .
-            </p>
+            <div data-page-unique className="mt-4 space-y-4 text-ink-700">
+              <p className="text-body-lg">
+                Our NYC guide lists {dogParks.length} dog parks across five boroughs. Pick a borough below, or jump straight to a
+                park page for amenities and directions. For dog runs north of the city, see our{' '}
+                <Link href="/westchester" className="font-semibold text-pine-700 underline underline-offset-4">
+                  Westchester dog runs
+                </Link>
+                .
+              </p>
+              <p>
+                Borough counts in this directory:{' '}
+                {boroughLists
+                  .map((b) => `${b.name} (${b.parks.length} ${b.parks.length === 1 ? 'park' : 'parks'})`)
+                  .join('; ')}
+                . Each borough page repeats that list with street addresses, open hours, and amenity flags from the same data
+                file. We do not invent crowd scores, visitor reviews, or made up safety scores.
+              </p>
+              <p>
+                Citywide leash hour basics live on{' '}
+                <Link href="/dog-rules" className="font-semibold text-pine-700 underline underline-offset-4">
+                  NYC dog rules
+                </Link>
+                . Trails and swimming spots that are not fenced runs are on{' '}
+                <Link href="/trails" className="font-semibold text-pine-700 underline underline-offset-4">
+                  dog friendly trails
+                </Link>
+                {' '}and{' '}
+                <Link href="/swimming" className="font-semibold text-pine-700 underline underline-offset-4">
+                  dog swimming spots
+                </Link>
+                . Permit and leash rules for towns north of the city are collected on{' '}
+                <Link href="/westchester/dog-park-rules" className="font-semibold text-pine-700 underline underline-offset-4">
+                  Westchester dog park rules
+                </Link>
+                .
+              </p>
+            </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/parks"
@@ -138,8 +167,11 @@ export default function NycIndexPage() {
                   <span className="min-w-0">
                     <span className="block font-semibold leading-snug text-ink-900 group-hover:text-pine-700">{park.name}</span>
                     <span className="block text-xs text-ink-500">
-                      {park.location.borough}
+                      {park.location.address}, {park.location.borough}
+                      {`. Hours ${park.hours.open} to ${park.hours.close}`}
                       {park.features.separateAreas ? ', separate areas' : ''}
+                      {park.features.waterFountain ? ', water fountain' : ''}
+                      {park.features.shade ? ', shade' : ''}
                     </span>
                   </span>
                   <Icon icon={ArrowRight} size={16} className="shrink-0 text-pine-600 transition-transform group-hover:translate-x-0.5" />

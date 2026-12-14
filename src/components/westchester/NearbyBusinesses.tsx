@@ -9,11 +9,12 @@ import {
   NEARBY_SOURCE_URL,
   nearbyForRun,
   nearbyKindLabel,
+  nearbyPublicText,
   type NearbyBusiness,
 } from '@/lib/nearbyBusinesses';
 
 function placeLine(b: NearbyBusiness): string {
-  const bits = [b.address, b.town].filter(Boolean);
+  const bits = [b.address, b.town].filter(Boolean).map((x) => nearbyPublicText(String(x)));
   return bits.join(', ');
 }
 
@@ -53,7 +54,7 @@ export default function NearbyBusinesses({ runId, runName }: { runId: string; ru
                   <ul className="mt-3 divide-y divide-line">
                     {list.map((b) => (
                       <li key={b.osm_id} className="py-3">
-                        <p className="font-semibold text-ink-900">{b.name}</p>
+                        <p className="font-semibold text-ink-900">{nearbyPublicText(b.name)}</p>
                         <p className="mt-0.5 text-sm text-ink-500">
                           {nearbyKindLabel(b.kind)}
                           {placeLine(b) ? ` · ${placeLine(b)}` : ''}

@@ -65,7 +65,7 @@ export default function ProspectParkDogBeachPage() {
             </Link>
             {' '}listing
             {prospectPark
-              ? `, which is recorded as open ${prospectPark.hours.open} to ${prospectPark.hours.close} with a ${prospectPark.crowdLevel} crowd level in our NYC park data`
+              ? `, which is recorded as open ${prospectPark.hours.open} to ${prospectPark.hours.close} in our NYC park data`
               : ''}
             .
             {parkFeatures.length > 0

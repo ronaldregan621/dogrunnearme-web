@@ -37,3 +37,12 @@ export function nearbyForRun(runId: string): NearbyBusiness[] {
 export function nearbyKindLabel(kind: NearbyKind): string {
   return kind === 'pet_store' ? 'Pet store' : 'Veterinary';
 }
+
+/** Customer facing OSM text: no spaced hyphens used as dashes. */
+export function nearbyPublicText(input: string): string {
+  return input
+    .replace(/\s+-\s+/g, ', ')
+    .replace(/[\u2013\u2014]/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}

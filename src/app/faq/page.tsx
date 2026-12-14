@@ -29,7 +29,7 @@ export default function FAQPage() {
           <p>
             DogRunNearMe lists {dogParks.length} NYC dog parks in this directory, grouped by borough
             ({Object.entries(boroughCounts).map(([b, n]) => `${n} in ${b}`).join(', ')}).
-            Park pages show hours, amenity flags, accessibility notes, and a safety rating from our NYC data.
+            Park pages show hours, amenity flags, and accessibility notes from our NYC data.
             For county runs, open the{' '}
             <Link href="/westchester" className="text-pine-700 font-semibold hover:underline">
               Westchester dog runs
