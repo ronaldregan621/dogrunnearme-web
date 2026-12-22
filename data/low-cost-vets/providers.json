@@ -28,19 +28,19 @@
       "services": [
         "low_cost_spay_neuter",
         "vaccine_clinic",
-        "wellness_care",
-        "help_paying_vet_bills"
+        "rabies_clinic",
+        "wellness_care"
       ],
-      "eligibility_stated": "Open low cost clinic by appointment. Community Care Program is for Westchester County residents who receive qualifying government assistance and can show residency proof. Community Care appointments cannot be made by phone.",
-      "price_notes": "As of December 22, 2026, Community Care dog spay fees range from $175 to $250 by weight, dog neuter from $150 to $225, with a mandatory office visit fee of $22.50. Community Care rabies vaccine is $20 to $25. Standard clinic spay and neuter deposits are $50. Dogs over 100 lbs are not available for Community Care surgery. Confirm current fees on the clinic pages.",
-      "hours_text": "Clinic appointments Monday to Friday. Appointment booking in person Monday to Friday 9am to 4pm. Shelter front desk hours on the site are seven days a week 12pm to 4pm, and Thursdays and Fridays 12pm to 6pm.",
+      "eligibility_stated": "Cody's Clinic is open by appointment for affordable spay and neuter, vaccines, and wellness visits. The clinic does not treat sick or injured animals. The Community Care Program is only for Westchester County residents who receive qualifying government assistance and can show proof of residency. Community Care appointments are made online, by email, or in person Monday to Friday 9am to 4pm. They cannot be made by phone. Confirm booking steps with the clinic before you go.",
+      "price_notes": "Regular clinic fees are not the Community Care prices. As of December 22, 2026, spay and neuter appointments need a $50 deposit. Community Care prices apply only to people who qualify for that program. Community Care dog spay is $175 to $250 by weight, and dog neuter is $150 to $225 by weight, plus a required $22.50 office visit. Community Care dog rabies is $20 to $25. Community Care deposits are $50 for surgery and $25 for wellness. Dogs over 100 pounds are not accepted for Community Care surgery. Prices checked December 22, 2026. Confirm current fees with the clinic.",
+      "hours_text": "Clinic visits are by appointment. Community Care booking is online, by email, or in person Monday to Friday 9am to 4pm, not by phone. Shelter front desk hours are 12pm to 4pm, and 12pm to 6pm on Thursdays and Fridays.",
       "services_stated": [
         "Affordable spay and neuter by appointment",
         "Vaccinations and wellness exams",
-        "Community Care extra discount for qualifying Westchester residents",
+        "Community Care discount for qualifying Westchester residents on government assistance",
         "Does not treat sick or injured animals"
       ],
-      "summary": "SPCA Westchester runs Cody's Clinic in Briarcliff Manor for affordable spay and neuter, vaccines, and wellness visits by appointment. Westchester residents on qualifying government assistance can apply for the Community Care Program for deeper discounts.",
+      "summary": "SPCA Westchester runs Cody's Clinic in Briarcliff Manor for affordable spay and neuter, vaccines, and wellness visits by appointment. Community Care prices are only for Westchester residents on qualifying government assistance. Book Community Care online, by email, or in person, not by phone.",
       "official_source_url": "https://spcawestchester.org/programs-and-services/low-cost-clinic",
       "source_name": "SPCA Westchester Cody's Clinic page",
       "additional_sources": [
@@ -70,33 +70,34 @@
       "address": null,
       "latitude": null,
       "longitude": null,
-      "phone": "(914) 941-2896",
-      "phone_digits": "9149412896",
-      "phone_ext": "110",
+      "phone": "(914) 864-7359",
+      "phone_digits": "9148647359",
+      "phone_ext": null,
       "services": [
         "rabies_clinic",
         "vaccine_clinic"
       ],
-      "eligibility_stated": "Free rabies vaccination clinics for dogs, cats, and ferrets. County pages state pets four months and older that live in Westchester County must be vaccinated against rabies. Check the official clinic page for the next date and host location.",
+      "eligibility_stated": "Free rabies vaccination clinics for dogs, cats, and ferrets. Pets four months and older that live in Westchester County must be vaccinated against rabies. Host sites and booking numbers change. Check the county clinic page for the next date, location, and how to book.",
       "price_notes": "As of December 22, 2026, the county lists these clinics as free. No examination is given at the clinic.",
-      "hours_text": null,
+      "hours_text": "Health Department Animal Vector hours are Monday to Friday 8:30am to 4:30pm.",
       "services_stated": [
         "Free rabies vaccine clinics sponsored by the county",
         "Dogs on leash, aggressive dogs muzzled",
         "Cats and ferrets in carriers",
         "Adult must supervise each pet"
       ],
-      "summary": "Westchester County sponsors free rabies vaccination clinics for dogs, cats, and ferrets several times a year. Host sites change, so check the county page for the next date and location before you go.",
+      "summary": "Westchester County sponsors free rabies vaccination clinics for dogs, cats, and ferrets. Host sites change, so check the county page for the next date and location. Call the Health Department Animal Vector program at (914) 864-7359.",
       "official_source_url": "https://health.westchestercountyny.gov/rabies/rabies-clinic",
       "source_name": "Westchester County Health Department Rabies Clinic page",
       "additional_sources": [
-        "https://health.westchestercountyny.gov/rabies/rabies-and-pets"
+        "https://health.westchestercountyny.gov/rabies/rabies-and-pets",
+        "https://health.westchestercountyny.gov/rabies/rabies-services"
       ],
       "website_url": "https://health.westchestercountyny.gov/rabies/rabies-clinic",
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": null,
-      "notes": "Past 2026 clinic dates on the county page were omitted from public copy."
+      "notes": null
     },
     {
       "id": "lcv-003",
@@ -122,15 +123,15 @@
         "vaccine_clinic",
         "rabies_clinic"
       ],
-      "eligibility_stated": "Pop up vaccine clinic hosted at PetSmart. Check ShotVet Save a Spot for the next event at this store. Not an emergency hospital.",
-      "price_notes": "As of December 22, 2026, ShotVet adult dog packages start at $155 for Four Paws. One year rabies is listed at $39 a la carte, with a $6 biohazard fee per pet. Confirm prices on the ShotVet packages page before you go.",
-      "hours_text": null,
+      "eligibility_stated": "Pop up vaccine clinic hosted at PetSmart. Check ShotVet for the next event at this store. Not an emergency hospital.",
+      "price_notes": "Dog rabies shot $39, plus a $6 biohazard fee per pet. Four Paws package starts at $155. Prices checked December 22, 2026. Confirm prices on the ShotVet packages page before you go.",
+      "hours_text": "Pop up clinic. Check ShotVet for the next date.",
       "services_stated": [
         "Pop up vaccines at PetSmart",
         "Rabies and other preventive vaccines",
         "Check ShotVet for the next clinic date"
       ],
-      "summary": "ShotVet runs pop up vaccine clinics at the PetSmart on Central Park Avenue in Yonkers. Check ShotVet for the next date and current package prices before you visit.",
+      "summary": "ShotVet runs pop up vaccine clinics at the PetSmart on Central Park Avenue in Yonkers. Dog rabies shot $39, plus a $6 biohazard fee. Check ShotVet for the next date.",
       "official_source_url": "https://saveaspot.shotvet.com/save-a-spot/PS1558",
       "source_name": "ShotVet Save a Spot for PetSmart Yonkers",
       "additional_sources": [
@@ -166,10 +167,11 @@
       "services": [
         "low_cost_spay_neuter",
         "vaccine_clinic",
+        "rabies_clinic",
         "wellness_care"
       ],
       "eligibility_stated": "Reduced cost spay and neuter and wellness care for cats and dogs. Accepts Connecticut Animal Population Control Program vouchers after you have the voucher in hand. Pets must be at least 3 months and 3 pounds.",
-      "price_notes": "As of December 22, 2026, dog spay fees range from $350 to $575 by weight for females, with male fees listed from $325 to $550. Pit bull special rates are listed as male $325 and female $350. Rabies vaccine at surgery is $25 if no current certificate is provided. APCP voucher co pays at booking are listed as $50 for pit bulls, $75 for other dogs, and $35 for cats.",
+      "price_notes": "Dog spay $350 to $575 by weight. Dog neuter $325 to $550 by weight. Pit bull rates are $325 for males and $350 for females. Rabies vaccine at surgery is $25 if no current certificate is provided. APCP voucher co pays are $50 for pit bulls, $75 for other dogs, and $35 for cats. Prices checked December 22, 2026.",
       "hours_text": null,
       "services_stated": [
         "Reduced cost spay and neuter",
@@ -211,20 +213,19 @@
       "phone_ext": null,
       "services": [
         "low_cost_spay_neuter",
-        "vaccine_clinic",
         "help_paying_vet_bills"
       ],
-      "eligibility_stated": "For Connecticut residents on SNAP, Husky A C or D, SAGA, TFA, or State Supplement at the time of application. Low income vouchers are limited and open only while funds remain. As of December 22, 2026, the department says the low income voucher program will open in mid January 2027. Municipal pound adopters get a separate voucher at adoption for a $45 fee.",
-      "price_notes": "As of December 22, 2026, vouchers cover two vaccinations plus sterilization benefits of $200 for a female dog, $180 for a male dog, $120 for a female cat, and $80 for a male cat. If the vet fee is higher, the owner pays the difference. Vouchers are valid for 60 days.",
+      "eligibility_stated": "The low income voucher window reopens in mid January 2027. Qualifying Connecticut residents must receive SNAP, Husky A, C, or D, SAGA, TFA, or State Supplement at the time of application. Vouchers are limited and available only while funds remain. People who adopt a dog or cat from a municipal pound pay a $45 fee and receive a separate voucher. This is a voucher program. Redeem it at a participating veterinarian.",
+      "price_notes": "The Department of Agriculture lists a sterilization benefit of $200 for a female dog, $180 for a male dog, $120 for a female cat, and $80 for a male cat, plus two vaccinations. If the vet fee is higher, the owner pays the difference. Vouchers are valid for 60 days. Amounts checked December 22, 2026.",
       "hours_text": "Program phone hours Monday to Friday 8am to 4pm.",
       "services_stated": [
         "State spay and neuter vouchers",
         "Two vaccines with the voucher",
         "Redeem only at participating veterinarians"
       ],
-      "summary": "Connecticut's state voucher program helps qualifying residents pay for spay or neuter and vaccines at participating clinics. Fairfield County residents apply through the Department of Agriculture when the low income window is open.",
+      "summary": "Connecticut low income spay and neuter vouchers reopen in mid January 2027. The voucher covers two vaccines and a set sterilization benefit at a participating clinic. Fairfield County residents apply through the Department of Agriculture when the window is open.",
       "official_source_url": "https://portal.ct.gov/doag/regulatory/regulatory/animal-population-control-program",
-      "source_name": "Connecticut Department of Agriculture APCP page",
+      "source_name": "Connecticut Department of Agriculture Animal Population Control Program",
       "additional_sources": [
         "https://portal.ct.gov/doag/knowledge-base/articles/public-resources/pet-spay-and-neuter-program-in-connecticut",
         "https://portal.ct.gov/doag/-/media/doag/apcp/2026/participating-veterinarinan-practice-111425.pdf"
@@ -257,18 +258,17 @@
       "phone_ext": null,
       "services": [
         "low_cost_spay_neuter",
-        "vaccine_clinic",
         "help_paying_vet_bills"
       ],
       "eligibility_stated": "Low income subsidy for Connecticut residents living in Greenwich, Stamford, Darien, New Canaan, or Norwalk. Proof of residency and financial need is required. Not available to rescue groups, shelters, or foster homes.",
-      "price_notes": "Sliding scale co pay. The site says the co pay is especially low for pit bulls, pit mixes, and cats. Other dog breeds may have a higher co pay. Confirm your amount after you apply.",
+      "price_notes": "Sliding scale co pay. The co pay is especially low for pit bulls, pit mixes, and cats. Other dog breeds may have a higher co pay. Confirm your amount after you apply. Checked December 22, 2026.",
       "hours_text": null,
       "services_stated": [
         "Subsidized spay and neuter",
         "Rabies and distemper vaccines included for qualifying pets",
         "HomeAgain microchip with lifetime enrollment"
       ],
-      "summary": "OPIN's SNIP program subsidizes spay and neuter, vaccines, and a microchip for qualifying low income pet owners in Greenwich, Stamford, Darien, New Canaan, and Norwalk. Apply on the OPIN site and wait for a reply about your co pay.",
+      "summary": "OPIN SNIP subsidizes spay and neuter, and includes rabies and distemper vaccines, for qualifying low income pet owners in Greenwich, Stamford, Darien, New Canaan, and Norwalk. Apply on the OPIN site and wait for a reply about your co pay.",
       "official_source_url": "https://www.opinpets.org/snip",
       "source_name": "OPIN SNIP page",
       "additional_sources": [
@@ -306,8 +306,8 @@
         "vaccine_clinic",
         "low_cost_spay_neuter"
       ],
-      "eligibility_stated": "Reduced fee public clinic. Fees are typically 20 to 30 percent lower than many local clinics and are not based on a sliding income scale. Appointment availability is extremely limited. Spay and neuter is currently limited to existing clients. Clinics accept new patients who need medical attention. Fox Memorial Clinic in Newington is not currently accepting new patients for routine wellness.",
-      "price_notes": "As of December 22, 2026, CHS states fees are typically 20 to 30 percent lower than many local veterinary clinics. Exact dollar fees are not printed on the clinic basics page.",
+      "eligibility_stated": "Reduced fee public clinic. Fees are not based on income. Appointment availability is extremely limited. Spay and neuter is currently limited to existing clients. New patients are accepted when they need medical attention. Walk in visits are not accepted.",
+      "price_notes": "Fees are typically 20 to 30 percent lower than many local veterinary clinics. Fees checked December 22, 2026. Call the clinic for current amounts.",
       "hours_text": "Wilton clinic Tuesday to Saturday by appointment. Closed for lunch 12pm to 1pm. Appointments begin at 9am, last appointment at 4pm. Closed New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day.",
       "services_stated": [
         "Reduced fee wellness exams and vaccines",
@@ -351,15 +351,15 @@
         "wellness_care"
       ],
       "eligibility_stated": "Walk in and pre register vaccine clinics at Choice Pet. Not equipped for medical emergencies. Check the VIP Petcare location page for the next clinic date.",
-      "price_notes": "As of December 22, 2026, the Fairfield location page lists rabies vaccine at $40 a la carte, or $31 as a package add on. Adult Essential Health Package is listed at $88. Confirm current prices on the VIP page.",
-      "hours_text": null,
+      "price_notes": "Dog rabies shot $40, or $31 as a package add on. Adult Essential Health Package $88. Prices checked December 22, 2026. Confirm current prices on the VIP page.",
+      "hours_text": "Pop up clinic. Check the VIP Petcare location page for the next date.",
       "services_stated": [
         "Recurring in store vaccine clinics",
         "Rabies and other preventive vaccines",
         "Walk ins welcome",
         "Check VIP Petcare for the next date"
       ],
-      "summary": "VIP Petcare holds vaccine clinics at Choice Pet in Fairfield. Walk ins are welcome. Check the VIP location page for the next date and current package prices.",
+      "summary": "VIP Petcare holds vaccine clinics at Choice Pet in Fairfield. Walk ins are welcome. Dog rabies shot $40. Check the VIP location page for the next date.",
       "official_source_url": "https://locations.vippetcare.com/ct/fairfield/1947-black-rock-turnpike/571/",
       "source_name": "VIP Petcare Fairfield Choice Pet location page",
       "additional_sources": [],
@@ -367,7 +367,7 @@
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": null,
-      "notes": "Past 2026 clinic dates on the page were omitted from public copy."
+      "notes": null
     },
     {
       "id": "lcv-009",
@@ -394,7 +394,7 @@
         "vaccine_clinic"
       ],
       "eligibility_stated": "Limited to Greenwich residents and town employees. Dogs must be leashed and cats in carriers. Written proof of a prior rabies vaccine is required for a three year vaccine. State assistance ID card holders receive a free vaccine for their own pet.",
-      "price_notes": "As of December 22, 2026, the town calendar lists $20 cash or check per pet for a one year or three year rabies vaccine, with free vaccine for people presenting a state assistance ID card for their own pet. Confirm the next date and fee on the town calendar.",
+      "price_notes": "As of December 22, 2026, a one year or three year rabies vaccine is $20 cash or check per pet. People who show a state assistance ID card receive a free vaccine for their own pet. Confirm the next date and fee on the town calendar.",
       "hours_text": null,
       "services_stated": [
         "Town low cost rabies clinic",
@@ -411,7 +411,7 @@
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": null,
-      "notes": "Past June 2026 clinic date omitted from public copy."
+      "notes": "Past June 2026 clinic date omitted."
     },
     {
       "id": "lcv-010",
@@ -434,11 +434,9 @@
       "phone_digits": null,
       "phone_ext": null,
       "services": [
-        "help_paying_vet_bills",
-        "low_cost_spay_neuter",
-        "vaccine_clinic"
+        "help_paying_vet_bills"
       ],
-      "eligibility_stated": "Applicants must show financial need, complete the application with a vet estimate and pet photo, and usually show the pet is already spayed or neutered unless applying for a spay or neuter grant. Grants are not guaranteed. Funds go to the veterinarian, not the pet owner. Does not pay bills for care already done.",
+      "eligibility_stated": "Applicants need proof of financial need, a vet estimate, and a pet photo. The pet is usually already spayed or neutered unless the grant is for that surgery. Grants are not guaranteed. Funds go to the veterinarian, not the pet owner. The grant does not pay bills for care already done.",
       "price_notes": "As of December 22, 2026, grants typically run between $100 and $500.",
       "hours_text": null,
       "services_stated": [
@@ -446,7 +444,7 @@
         "Spay and neuter assistance",
         "Emergency boarding and foster help"
       ],
-      "summary": "STARelief in Stamford offers Home For Life grants that pay a veterinarian directly when a family cannot cover needed care. Apply online with proof of hardship and a vet estimate.",
+      "summary": "STARelief in Stamford offers Home For Life grants that pay a veterinarian directly when a family cannot cover needed care, including some spay, vaccine, and emergency bills. Apply online with proof of hardship and a vet estimate.",
       "official_source_url": "https://starelief.org/aid-a-pet-grant/",
       "source_name": "STARelief Home For Life Grant page",
       "additional_sources": [
@@ -480,8 +478,7 @@
       "phone_digits": "8606357770",
       "phone_ext": null,
       "services": [
-        "help_paying_vet_bills",
-        "wellness_care"
+        "help_paying_vet_bills"
       ],
       "eligibility_stated": "For Connecticut resident pet owners who receive some form of public assistance. Proof of eligibility is required. Only two pets per household, one voucher per pet per year. Not intended for emergency care. Redeem only at participating hospitals listed on the CVMF page.",
       "price_notes": "As of December 22, 2026, each voucher is worth $125 of care and is valid for 60 days. Only 10 vouchers are distributed each month.",
@@ -491,7 +488,7 @@
         "Redeem at participating CVMA member hospitals",
         "Not for emergency care"
       ],
-      "summary": "The Connecticut Veterinary Medical Foundation issues limited $125 vouchers for qualifying Connecticut pet owners on public assistance. Check the CVMF page for participating hospitals before you apply.",
+      "summary": "The Connecticut Veterinary Medical Foundation issues limited $125 vouchers for qualifying Connecticut pet owners on public assistance. This is a voucher for care at a participating hospital, not a clinic. Check the CVMF page for participating hospitals before you apply.",
       "official_source_url": "https://petsafetyct.org/cap/",
       "source_name": "Connecticut Veterinary Medical Foundation Companions Assistance page",
       "additional_sources": [],
@@ -499,7 +496,7 @@
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": "Wethersfield, CT. Statewide voucher program for Connecticut residents.",
-      "notes": "As of the check date, the published participating hospital list did not include a Fairfield County hospital. Fairfield residents may need to travel to a listed hospital."
+      "notes": "The participating hospital list checked on December 22, 2026 did not include a Fairfield County hospital."
     },
     {
       "id": "lcv-012",
@@ -524,10 +521,11 @@
       "phone_ext": null,
       "services": [
         "low_cost_spay_neuter",
-        "vaccine_clinic"
+        "vaccine_clinic",
+        "rabies_clinic"
       ],
       "eligibility_stated": "Open to the public by appointment. Accepts Connecticut APCP vouchers. Does not typically see dogs over 8 years of age.",
-      "price_notes": "As of December 22, 2026, dog packages for dogs under 1 year range from $275 to $325 by weight. Dogs 1 to 8 years range from $325 to $400 by weight. Pit bull reduced rates are listed at $200 to $225 by weight. Packages include surgery, pain medication given at the clinic, rabies and distemper vaccines, nail trim, and an e collar. A $100 deposit is required for dog appointments.",
+      "price_notes": "Dogs under 1 year $275 to $325 by weight. Dogs 1 to 8 years $325 to $400 by weight. Pit bull rates $200 to $225 by weight. Packages include surgery, pain medication given at the clinic, rabies and distemper vaccines, nail trim, and an e collar. A $100 deposit is required. Prices checked December 22, 2026.",
       "hours_text": null,
       "services_stated": [
         "Reduced cost dog spay and neuter packages",
@@ -579,7 +577,7 @@
         "Helps fill a small funding gap",
         "Check RedRover for open application dates"
       ],
-      "summary": "RedRover Relief offers small urgent care grants for United States pet owners facing economic hardship when a pet needs life saving treatment. Applications reopen on the date stated on the RedRover site.",
+      "summary": "RedRover Relief offers small urgent care grants for United States pet owners when a pet needs life saving treatment. New applications reopen February 1, 2027.",
       "official_source_url": "https://redrover.org/relief/urgent-care-grants/",
       "source_name": "RedRover Relief Urgent Care grants page",
       "additional_sources": [
@@ -616,15 +614,15 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic at this store. Pre registration does not reserve a place in line.",
-      "price_notes": "As of December 22, 2026, official VIP Petcare page: dog rabies a la carte $42; Essential Health Package $92.",
-      "hours_text": "Pop up clinic. Check the official page for the next date.",
+      "eligibility_stated": "Walk in vaccine clinic at this store. Pre registration does not reserve a place in line. Check the VIP Petcare location page for the next clinic date.",
+      "price_notes": "Dog rabies shot $42, or $31 as a package add on. Adult Essential Health Package $92. Prices checked December 22, 2026. Confirm current prices on the VIP page.",
+      "hours_text": "Pop up clinic. Check the VIP Petcare location page for the next date.",
       "services_stated": [
-        "Vaccine clinic",
-        "Rabies clinic",
-        "Wellness care"
+        "Recurring in store vaccine clinics",
+        "Rabies and other preventive vaccines",
+        "Walk ins welcome"
       ],
-      "summary": "VIP Petcare holds vaccination clinics at Pet Supplies Plus in Yorktown Heights for rabies and other preventive care. Check the official page for the next clinic date.",
+      "summary": "VIP Petcare holds vaccination clinics at Pet Supplies Plus in Yorktown Heights. Dog rabies shot $42. Check the VIP location page for the next clinic date.",
       "official_source_url": "https://locations.vippetcare.com/ny/yorktown-heights/3333-crompond-rd/4695/",
       "source_name": "VIP Petcare location page, Yorktown Heights",
       "additional_sources": [],
@@ -632,7 +630,7 @@
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": null,
-      "notes": "No local phone was printed on the location page opened. Future dates may be listed in notes, but public copy should say check the official page."
+      "notes": null
     },
     {
       "id": "lcv-015",
@@ -660,23 +658,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $45; dog distemper and parvo 5 in 1 $51; Complete dog package for dogs due for distemper and rabies $165; microchip $41. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $45, distemper and parvo $51. Complete dog package $165. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Yonkers store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Yonkers. Appointment only. Dog rabies shot $45, distemper and parvo $51. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ny/yonkers/vaccinations-yonkers-ny-1714.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Yonkers",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ny/yonkers/vaccinations-yonkers-ny-1714.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-016",
@@ -704,23 +702,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $45; dog distemper and parvo 5 in 1 $51; Complete dog package for dogs due for distemper and rabies $165; microchip $41. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $45, distemper and parvo $51. Complete dog package $165. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Mount Vernon store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Mount Vernon. Appointment only. Dog rabies shot $45, distemper and parvo $51. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ny/mt-vernon/vaccinations-mtvernon-ny-1781.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Mount Vernon",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ny/mt-vernon/vaccinations-mtvernon-ny-1781.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-017",
@@ -748,23 +746,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Hartsdale store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Hartsdale. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ny/hartsdale/vaccinations-hartsdale-ny-787.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Hartsdale",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ny/hartsdale/vaccinations-hartsdale-ny-787.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-018",
@@ -792,23 +790,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $45; dog distemper and parvo 5 in 1 $51; Complete dog package for dogs due for distemper and rabies $165; microchip $41. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $45, distemper and parvo $51. Complete dog package $165. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Larchmont store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Larchmont. Appointment only. Dog rabies shot $45, distemper and parvo $51. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ny/larchmont/vaccinations-larchmont-ny-3719.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Larchmont",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ny/larchmont/vaccinations-larchmont-ny-3719.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-019",
@@ -836,23 +834,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Mount Kisco store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Mount Kisco. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ny/mount-kisco/vaccinations-mountkisco-ny-3720.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Mount Kisco",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ny/mount-kisco/vaccinations-mountkisco-ny-3720.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-020",
@@ -880,23 +878,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Fairfield store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Fairfield. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ct/fairfield/vaccinations-fairfield-ct-3727.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Fairfield",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ct/fairfield/vaccinations-fairfield-ct-3727.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-021",
@@ -924,23 +922,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Bridgeport store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Bridgeport. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ct/bridgeport/vaccinations-bridgeport-ct-3778.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Bridgeport",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ct/bridgeport/vaccinations-bridgeport-ct-3778.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-022",
@@ -968,23 +966,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Brookfield store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Brookfield. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ct/brookfield/vaccinations-brookfield-ct-784.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Brookfield",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ct/brookfield/vaccinations-brookfield-ct-784.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-023",
@@ -1012,23 +1010,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Danbury store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Danbury. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ct/danbury/vaccinations-danbury-ct-3743.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Danbury",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ct/danbury/vaccinations-danbury-ct-3743.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-024",
@@ -1056,23 +1054,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Norwalk store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Norwalk. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ct/norwalk/vaccinations-norwalk-ct-752.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Norwalk",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ct/norwalk/vaccinations-norwalk-ct-752.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-025",
@@ -1100,23 +1098,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Stratford store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Stratford. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ct/stratford/vaccinations-stratford-ct-728.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Stratford",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ct/stratford/vaccinations-stratford-ct-728.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-026",
@@ -1144,23 +1142,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic availability varies from store hours.",
-      "price_notes": "As of December 22, 2026 on the official Petco store page: dog rabies $43; dog distemper and parvo 5 in 1 $49; Complete dog package for dogs due for distemper and rabies $159; microchip $40. Page notes rabies license fees and/or tax may apply. FAQ says vaccinations are by appointment only.",
-      "hours_text": "By appointment only. Clinic hours may vary from store hours. Check the Petco page before you go.",
+      "eligibility_stated": "Public vaccination clinic. Appointment required. Clinic hours can differ from store hours.",
+      "price_notes": "Dog rabies shot $43, distemper and parvo $49. Complete dog package $159. Prices checked December 22, 2026. Rabies license fees or tax may apply.",
+      "hours_text": "By appointment only. Check the Petco page before you go.",
       "services_stated": [
         "Vaccine clinic",
         "Rabies clinic",
-        "Wellness care"
+        "Wellness vaccines and preventive tests"
       ],
-      "summary": "Petco lists a Vetco vaccination clinic inside this Westport store for routine dog vaccines, including rabies. Book an appointment, because clinic hours can differ from store hours.",
+      "summary": "Vetco vaccination clinic inside the Petco store in Westport. Appointment only. Dog rabies shot $43, distemper and parvo $49. Prices checked December 22, 2026.",
       "official_source_url": "https://stores.petco.com/ct/westport/vaccinations-westport-ct-3787.html",
       "source_name": "Petco store page, Vetco Vaccination Clinic in Westport",
       "additional_sources": [],
       "website_url": "https://stores.petco.com/ct/westport/vaccinations-westport-ct-3787.html",
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "Some welcome copy on Petco pages says walk in or no appointment. The FAQ on the same page says appointment only. Use the FAQ. Store hours are not clinic hours."
+      "notes": null
     },
     {
       "id": "lcv-027",
@@ -1179,7 +1177,7 @@
       "address": "17 Park Street, Norwalk, CT 06851",
       "latitude": 41.1204851,
       "longitude": -73.4087341,
-      "phone": "203-939-9590",
+      "phone": "(203) 939-9590",
       "phone_digits": "2039399590",
       "phone_ext": null,
       "services": [
@@ -1188,23 +1186,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Full service hospital. New patients welcome. No income test stated.",
-      "price_notes": "As of December 22, 2026, official ValuePetVet home page example wellness prices: annual wellness exam $69; first visit annual wellness exam $79; canine rabies 1 year $31; canine rabies 3 year $62. Page says prices may vary and change without notice. Spay and neuter dollar amounts were not listed.",
-      "hours_text": "Hours vary per location. Contact the hospital. Latest pickup 3:30pm and must be prearranged.",
+      "eligibility_stated": "Full service hospital. New patients welcome. No income test is stated.",
+      "price_notes": "Annual wellness exam $69. First visit exam $79. Dog rabies 1 year $31, 3 year $62. Prices may change. Call the location for spay and neuter fees. Prices checked December 22, 2026.",
+      "hours_text": "Tuesday, Thursday, and Friday 8:15am to 4pm. Every other Saturday 9:30am to 2:30pm, alternating with the Monroe location. Latest pickup is 3:30pm and must be arranged before drop off.",
       "services_stated": [
-        "Low cost spay and neuter stated on the hospital site",
-        "Wellness exams and vaccines with published sample prices",
+        "Low cost spay and neuter",
+        "Wellness exams and vaccines",
         "Call the location for surgery scheduling"
       ],
-      "summary": "ValuePetVet in Norwalk describes itself as a full service hospital with low cost spay and neuter, wellness exams, and vaccines. Call the location for current hours and surgery prices.",
-      "official_source_url": "https://www.valuepetvet.com/",
-      "source_name": "ValuePetVet official site",
+      "summary": "ValuePetVet in Norwalk is a full service hospital with low cost spay and neuter, wellness exams, and vaccines. Hours are Tuesday, Thursday, Friday, and every other Saturday.",
+      "official_source_url": "https://valuepetvet.com/locations/norwalk/",
+      "source_name": "ValuePetVet Norwalk location page",
       "additional_sources": [],
-      "website_url": "https://www.valuepetvet.com/",
+      "website_url": "https://valuepetvet.com/locations/norwalk/",
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": null,
-      "notes": "The page also shows a shared tel link +12039399590 next to several Connecticut locations. Use the displayed location phone. Dayville and Chicago locations are not included."
+      "notes": null
     },
     {
       "id": "lcv-028",
@@ -1223,7 +1221,7 @@
       "address": "506 Main Street, Monroe, CT 06468",
       "latitude": 41.3266687,
       "longitude": -73.2671341,
-      "phone": "203-939-9591",
+      "phone": "(203) 939-9591",
       "phone_digits": "2039399591",
       "phone_ext": null,
       "services": [
@@ -1232,23 +1230,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Full service hospital. New patients welcome. No income test stated.",
-      "price_notes": "As of December 22, 2026, official ValuePetVet home page example wellness prices: annual wellness exam $69; first visit annual wellness exam $79; canine rabies 1 year $31; canine rabies 3 year $62. Page says prices may vary and change without notice. Spay and neuter dollar amounts were not listed.",
-      "hours_text": "Hours vary per location. Contact the hospital. Latest pickup 3:30pm and must be prearranged.",
+      "eligibility_stated": "Full service hospital. New patients welcome. No income test is stated.",
+      "price_notes": "Annual wellness exam $69. First visit exam $79. Dog rabies 1 year $31, 3 year $62. Prices may change. Call the location for spay and neuter fees. Prices checked December 22, 2026.",
+      "hours_text": "Monday, Wednesday, and Friday 8:15am to 4pm. Every other Saturday 9:30am to 2:30pm, alternating with the Norwalk location. Latest pickup is 3:30pm and must be arranged before drop off.",
       "services_stated": [
-        "Low cost spay and neuter stated on the hospital site",
-        "Wellness exams and vaccines with published sample prices",
+        "Low cost spay and neuter",
+        "Wellness exams and vaccines",
         "Call the location for surgery scheduling"
       ],
-      "summary": "ValuePetVet in Monroe describes itself as a full service hospital with low cost spay and neuter, wellness exams, and vaccines. Call the location for current hours and surgery prices.",
-      "official_source_url": "https://www.valuepetvet.com/",
-      "source_name": "ValuePetVet official site",
+      "summary": "ValuePetVet in Monroe is a full service hospital with low cost spay and neuter, wellness exams, and vaccines. Hours are Monday, Wednesday, Friday, and every other Saturday.",
+      "official_source_url": "https://valuepetvet.com/locations/monroe/",
+      "source_name": "ValuePetVet Monroe location page",
       "additional_sources": [],
-      "website_url": "https://www.valuepetvet.com/",
+      "website_url": "https://valuepetvet.com/locations/monroe/",
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": null,
-      "notes": "The page also shows a shared tel link +12039399590 next to several Connecticut locations. Use the displayed location phone. Dayville and Chicago locations are not included."
+      "notes": null
     },
     {
       "id": "lcv-029",
@@ -1267,7 +1265,7 @@
       "address": "345 Main St., Danbury, CT 06810",
       "latitude": 41.3986438,
       "longitude": -73.4564514,
-      "phone": "203-939-9592",
+      "phone": "(203) 939-9592",
       "phone_digits": "2039399592",
       "phone_ext": null,
       "services": [
@@ -1276,23 +1274,23 @@
         "rabies_clinic",
         "wellness_care"
       ],
-      "eligibility_stated": "Full service hospital. New patients welcome. No income test stated.",
-      "price_notes": "As of December 22, 2026, official ValuePetVet home page example wellness prices: annual wellness exam $69; first visit annual wellness exam $79; canine rabies 1 year $31; canine rabies 3 year $62. Page says prices may vary and change without notice. Spay and neuter dollar amounts were not listed.",
-      "hours_text": "Hours vary per location. Contact the hospital. Latest pickup 3:30pm and must be prearranged.",
+      "eligibility_stated": "Full service hospital. New patients welcome. No income test is stated.",
+      "price_notes": "Annual wellness exam $69. First visit exam $79. Dog rabies 1 year $31, 3 year $62. Prices may change. Call the location for spay and neuter fees. Prices checked December 22, 2026.",
+      "hours_text": "Monday, Tuesday, and Friday 8:15am to 4pm. Latest pickup is 3:30pm and must be arranged before drop off.",
       "services_stated": [
-        "Low cost spay and neuter stated on the hospital site",
-        "Wellness exams and vaccines with published sample prices",
+        "Low cost spay and neuter",
+        "Wellness exams and vaccines",
         "Call the location for surgery scheduling"
       ],
-      "summary": "ValuePetVet in Danbury describes itself as a full service hospital with low cost spay and neuter, wellness exams, and vaccines. Call the location for current hours and surgery prices.",
-      "official_source_url": "https://www.valuepetvet.com/",
-      "source_name": "ValuePetVet official site",
+      "summary": "ValuePetVet in Danbury is a full service hospital with low cost spay and neuter, wellness exams, and vaccines. Hours are Monday, Tuesday, and Friday.",
+      "official_source_url": "https://valuepetvet.com/locations/danbury/",
+      "source_name": "ValuePetVet Danbury location page",
       "additional_sources": [],
-      "website_url": "https://www.valuepetvet.com/",
+      "website_url": "https://valuepetvet.com/locations/danbury/",
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": null,
-      "notes": "The page also shows a shared tel link +12039399590 next to several Connecticut locations. Use the displayed location phone. Dayville and Chicago locations are not included."
+      "notes": null
     },
     {
       "id": "lcv-030",
@@ -1318,13 +1316,13 @@
       "services": [
         "low_cost_spay_neuter"
       ],
-      "eligibility_stated": "Primarily serves Danbury and surrounding communities. Foster based rescue. No income rules or current prices were on the pages opened.",
+      "eligibility_stated": "Serves the Greater Danbury area. Foster based rescue. Call for current help.",
       "price_notes": null,
       "hours_text": null,
       "services_stated": [
         "Low cost spay and neuter"
       ],
-      "summary": "HELP for Pets is a Danbury nonprofit that offers low cost spay and neuter assistance for the Greater Danbury area. Call for current help, because prices and clinic dates are not posted on the homepage.",
+      "summary": "HELP for Pets is a Danbury nonprofit that offers low cost spay and neuter help for the Greater Danbury area. Call for current prices and clinic dates.",
       "official_source_url": "https://www.helpforpetsinc.org/",
       "source_name": "HELP for Pets Inc.",
       "additional_sources": [
@@ -1336,7 +1334,7 @@
       "checked_date": "2026-12-22",
       "has_detail_page": false,
       "outside_market_label": null,
-      "notes": "No current prices, clinic address, or application steps were on the official pages opened. Do not use older third party prices."
+      "notes": null
     },
     {
       "id": "lcv-031",
@@ -1374,7 +1372,263 @@
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": "National fund for United States residents.",
-      "notes": "No phone or street address on the page opened. Application is through the fund website."
+      "notes": null
+    },
+    {
+      "id": "lcv-032",
+      "slug": "vip-petcare-choice-pet-ridgefield",
+      "name": "VIP Petcare at Choice Pet Ridgefield",
+      "aka": [],
+      "region": "fairfield",
+      "markets": [
+        "fairfield"
+      ],
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Ridgefield",
+      "address": "125 Danbury Road, Ridgefield, CT 06877",
+      "latitude": 41.2944905,
+      "longitude": -73.4954262,
+      "phone": null,
+      "phone_digits": null,
+      "phone_ext": null,
+      "services": [
+        "vaccine_clinic",
+        "rabies_clinic",
+        "wellness_care"
+      ],
+      "eligibility_stated": "Walk in vaccine clinic. Pre registration does not reserve a place in line. Check the location page for the next clinic date.",
+      "price_notes": "Dog rabies shot $42, or $31 as a package add on. Adult Essential Health Package $92. Prices checked December 22, 2026. Confirm current prices on the VIP page.",
+      "hours_text": "Pop up clinic. Check the location page for the next date.",
+      "services_stated": [
+        "Vaccine clinic",
+        "Rabies shots",
+        "Preventive packages"
+      ],
+      "summary": "VIP Petcare holds vaccine clinics at Choice Pet on Danbury Road in Ridgefield. Walk ins are welcome. Dog rabies shot $42. Check the VIP location page for the next date.",
+      "official_source_url": "https://locations.vippetcare.com/ct/ridgefield/125-danbury-rd./823/",
+      "source_name": "VIP Petcare Ridgefield Choice Pet location page",
+      "additional_sources": [],
+      "website_url": "https://locations.vippetcare.com/ct/ridgefield/125-danbury-rd./823/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "outside_market_label": null,
+      "notes": null
+    },
+    {
+      "id": "lcv-033",
+      "slug": "vip-petcare-choice-pet-trumbull",
+      "name": "VIP Petcare at Choice Pet Trumbull",
+      "aka": [],
+      "region": "fairfield",
+      "markets": [
+        "fairfield"
+      ],
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Trumbull",
+      "address": "37 Monroe Turnpike, Trumbull, CT 06825",
+      "latitude": 41.2902459,
+      "longitude": -73.2347479,
+      "phone": null,
+      "phone_digits": null,
+      "phone_ext": null,
+      "services": [
+        "vaccine_clinic",
+        "rabies_clinic",
+        "wellness_care"
+      ],
+      "eligibility_stated": "Walk in vaccine clinic. Pre registration does not reserve a place in line. Check the location page for the next clinic date.",
+      "price_notes": "Dog rabies shot $40, or $31 as a package add on. Adult Essential Health Package $88. Prices checked December 22, 2026. Confirm current prices on the VIP page.",
+      "hours_text": "Pop up clinic. Check the location page for the next date.",
+      "services_stated": [
+        "Vaccine clinic",
+        "Rabies shots",
+        "Preventive packages"
+      ],
+      "summary": "VIP Petcare holds vaccine clinics at Choice Pet on Monroe Turnpike in Trumbull. Walk ins are welcome. Dog rabies shot $40. Check the VIP location page for the next date.",
+      "official_source_url": "https://locations.vippetcare.com/ct/trumbull/37-monroe-turnpike/573/",
+      "source_name": "VIP Petcare Trumbull Choice Pet location page",
+      "additional_sources": [],
+      "website_url": "https://locations.vippetcare.com/ct/trumbull/37-monroe-turnpike/573/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "outside_market_label": null,
+      "notes": null
+    },
+    {
+      "id": "lcv-034",
+      "slug": "vip-petcare-h3-pet-supply-stratford",
+      "name": "VIP Petcare at H3 Pet Supply Stratford",
+      "aka": [],
+      "region": "fairfield",
+      "markets": [
+        "fairfield"
+      ],
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Stratford",
+      "address": "3540 Main Street, Stratford, CT 06614",
+      "latitude": 41.2086828,
+      "longitude": -73.130497,
+      "phone": null,
+      "phone_digits": null,
+      "phone_ext": null,
+      "services": [
+        "vaccine_clinic",
+        "rabies_clinic",
+        "wellness_care"
+      ],
+      "eligibility_stated": "Walk in vaccine clinic. Pre registration does not reserve a place in line. Check the location page for the next clinic date.",
+      "price_notes": "Dog rabies shot $40, or $31 as a package add on. Adult Essential Health Package $88. Prices checked December 22, 2026. Confirm current prices on the VIP page.",
+      "hours_text": "Pop up clinic. Check the location page for the next date.",
+      "services_stated": [
+        "Vaccine clinic",
+        "Rabies shots",
+        "Preventive packages"
+      ],
+      "summary": "VIP Petcare holds vaccine clinics at H3 Pet Supply on Main Street in Stratford. Walk ins are welcome. Dog rabies shot $40. Check the VIP location page for the next date.",
+      "official_source_url": "https://locations.vippetcare.com/ct/stratford/3540-main-st/6453/",
+      "source_name": "VIP Petcare Stratford H3 Pet Supply location page",
+      "additional_sources": [],
+      "website_url": "https://locations.vippetcare.com/ct/stratford/3540-main-st/6453/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "outside_market_label": null,
+      "notes": null
+    },
+    {
+      "id": "lcv-035",
+      "slug": "petvet-tractor-supply-newtown",
+      "name": "PetVet at Tractor Supply Newtown",
+      "aka": [
+        "VIP Petcare",
+        "PetVet"
+      ],
+      "region": "fairfield",
+      "markets": [
+        "fairfield"
+      ],
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Newtown",
+      "address": "116 South Main Street, Newtown, CT 06470",
+      "latitude": 41.3892628,
+      "longitude": -73.2893573,
+      "phone": null,
+      "phone_digits": null,
+      "phone_ext": null,
+      "services": [
+        "vaccine_clinic",
+        "rabies_clinic",
+        "wellness_care"
+      ],
+      "eligibility_stated": "Walk in vaccine clinic. Pre registration does not reserve a place in line. Check the location page for the next clinic date.",
+      "price_notes": "Dog rabies shot $42, or $31 as a package add on. Adult Essential Health Package $92. Prices checked December 22, 2026. Confirm current prices on the PetVet page.",
+      "hours_text": "Pop up clinic. Check the location page for the next date.",
+      "services_stated": [
+        "Vaccine clinic",
+        "Rabies shots",
+        "Preventive packages"
+      ],
+      "summary": "PetVet holds vaccine clinics at Tractor Supply on South Main Street in Newtown. Walk ins are welcome. Dog rabies shot $42. Check the PetVet location page for the next date.",
+      "official_source_url": "https://locations.petvet.vippetcare.com/ct/newtown/116-s-main-st/3949/",
+      "source_name": "PetVet Newtown Tractor Supply location page",
+      "additional_sources": [],
+      "website_url": "https://locations.petvet.vippetcare.com/ct/newtown/116-s-main-st/3949/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "outside_market_label": null,
+      "notes": null
+    },
+    {
+      "id": "lcv-036",
+      "slug": "putnam-animal-wellness-brewster",
+      "name": "Putnam Animal Wellness",
+      "aka": [
+        "Animal Kingdom Spay/Neuter Clinic"
+      ],
+      "region": "nearby",
+      "markets": [
+        "westchester"
+      ],
+      "county": "Putnam",
+      "state": "NY",
+      "town": "Brewster",
+      "address": "100-A Independent Way, Brewster, NY",
+      "latitude": 41.4168288,
+      "longitude": -73.6294707,
+      "phone": "(845) 278-7729",
+      "phone_digits": "8452787729",
+      "phone_ext": null,
+      "services": [
+        "low_cost_spay_neuter",
+        "vaccine_clinic",
+        "rabies_clinic",
+        "wellness_care"
+      ],
+      "eligibility_stated": "Low cost clinic by appointment. Located in Brewster, just outside Westchester County. Confirm current fees and appointment times before you go.",
+      "price_notes": "Exam $62. Dog rabies shot $45. Dog spay for pets under 1 year $400 to $600 by weight. Dog neuter for pets under 1 year $375 to $575 by weight. Prices checked December 22, 2026.",
+      "hours_text": "Monday 12pm to 4pm. Wednesday 12pm to 6pm. Thursday 9am to 4pm. Friday 9am to 2pm. Sunday by appointment. Closed Tuesday and Saturday. All services are by appointment.",
+      "services_stated": [
+        "Low cost spay and neuter",
+        "Vaccine clinics",
+        "Wellness exams"
+      ],
+      "summary": "Putnam Animal Wellness is a low cost clinic in Brewster, just outside Westchester. Spay and neuter, vaccines, and wellness visits are by appointment. Dog rabies shot $45. Exam $62. Prices checked December 22, 2026.",
+      "official_source_url": "https://putnamanimalwellness.com/about-us",
+      "source_name": "Putnam Animal Wellness about page",
+      "additional_sources": [
+        "https://putnamanimalwellness.com/contact-us-1",
+        "https://putnamanimalwellness.com/common-services-1",
+        "https://putnamanimalwellness.com/routine-surgery-1"
+      ],
+      "website_url": "https://putnamanimalwellness.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "outside_market_label": "Brewster, NY. Putnam County, just outside Westchester.",
+      "notes": null
+    },
+    {
+      "id": "lcv-037",
+      "slug": "cvma-spring-rabies-clinics",
+      "name": "CVMA spring rabies clinics",
+      "aka": [
+        "Connecticut Veterinary Medical Association rabies clinics"
+      ],
+      "region": "nearby",
+      "markets": [
+        "fairfield"
+      ],
+      "county": "Providence",
+      "state": "RI",
+      "town": "Providence",
+      "address": "14 Imperial Place, Unit 202, Providence, RI 02903",
+      "latitude": 41.8171198,
+      "longitude": -71.41161,
+      "phone": "(860) 635-7770",
+      "phone_digits": "8606357770",
+      "phone_ext": null,
+      "services": [
+        "rabies_clinic",
+        "vaccine_clinic"
+      ],
+      "eligibility_stated": "Low cost rabies clinics held in cities and towns across Connecticut each spring, with local animal control and town staff. Spring 2027 dates will be announced in early 2027. Check the CVMA page for the next clinic in your town.",
+      "price_notes": "These are low cost rabies clinics. Confirm the fee when spring 2027 dates are announced. Checked December 22, 2026.",
+      "hours_text": null,
+      "services_stated": [
+        "Spring low cost rabies clinics across Connecticut",
+        "Dates announced each year"
+      ],
+      "summary": "The Connecticut Veterinary Medical Association holds low cost rabies clinics across the state each spring. The 2026 clinics have ended. Spring 2027 dates will be announced in early 2027. The association office is in Providence, Rhode Island.",
+      "official_source_url": "https://ctvet.org/page/rabies-clinics",
+      "source_name": "Connecticut Veterinary Medical Association rabies clinics page",
+      "additional_sources": [],
+      "website_url": "https://ctvet.org/page/rabies-clinics",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "outside_market_label": "Providence, RI. Statewide spring clinics for Connecticut towns.",
+      "notes": null
     }
   ],
   "left_out": [
@@ -1475,16 +1729,6 @@
       ]
     },
     {
-      "name": "The Pet Fund",
-      "address": null,
-      "phone": null,
-      "reason": "Official site did not load during verification, so services and eligibility could not be confirmed from a primary source.",
-      "source_urls": [
-        "https://thepetfund.org/",
-        "https://www.petfund.org/"
-      ]
-    },
-    {
       "name": "Luv-My-Pet Petco vaccine clinics",
       "address": null,
       "phone": "(860) 793-9162",
@@ -1528,6 +1772,78 @@
       "reason": "Mobile clinics mentioned for Fairfield County, but schedule, prices, and a clear dog service page were not confirmed well enough in this pass.",
       "source_urls": [
         "https://www.vetcareeverywhere.org/"
+      ]
+    },
+    {
+      "name": "Humane Society of Westchester spay and neuter certificates",
+      "address": "70 Portman Road, New Rochelle, NY 10801",
+      "phone": "(914) 632-2925",
+      "reason": "Older directories mention a certificate program, but the certificate URL returned 404 on December 22, 2026, and the current services page does not describe a certificate program for owned pets.",
+      "source_urls": [
+        "https://humanesocietyofwestchester.org/animal-services/",
+        "https://humanesocietyofwestchester.org/low-cost-spayneuter-certificates/"
+      ]
+    },
+    {
+      "name": "The Toby Project owned pet clinics",
+      "address": null,
+      "phone": null,
+      "reason": "Toby Project pages require New York City residency for owned pet surgery. Yonkers events found in this pass were for feral, abandoned, or homeless cats, not owned dogs.",
+      "source_urls": [
+        "https://www.tobyproject.org/services",
+        "https://www.tobyproject.org/spay-neuter/preparing-your-pet-be-spayed-or-neutered",
+        "https://yonkerstimes.com/city-of-yonkers-and-the-toby-project-offering-free-mobile-spray-and-neuter-clinic-nov-21/"
+      ]
+    },
+    {
+      "name": "Bridgeport Animal Control free rabies clinic",
+      "address": null,
+      "phone": "(203) 576-7727",
+      "reason": "A June 2026 clinic appeared on event listings tied to Bridgeport Animal Control, but the city Animal Control page and city rabies page do not publish a yearly clinic. No official city page confirmed a current clinic.",
+      "source_urls": [
+        "https://www.bridgeportct.gov/government/departments/police-department/animal-control",
+        "https://www.bridgeportct.gov/government/departments/health-social-services/community-health-education/health-education/rabies"
+      ]
+    },
+    {
+      "name": "Norwalk low cost rabies clinic",
+      "address": "13 South Smith Street, Norwalk, CT 06851",
+      "phone": "(203) 854-3240",
+      "reason": "The city licensing page still shows the annual clinic notice marked cancelled, with no replacement date.",
+      "source_urls": [
+        "https://norwalkct.gov/141/Licensing-Vaccination-Information"
+      ]
+    },
+    {
+      "name": "Stamford, Danbury, Newtown, Trumbull, and Stratford town rabies clinics",
+      "address": null,
+      "phone": null,
+      "reason": "Official town or city pages checked on December 22, 2026 did not publish a current recurring rabies clinic date. Stratford lists low cost vaccine options but no town clinic schedule.",
+      "source_urls": [
+        "https://www.stamfordct.gov/government/public-safety-health-welfare/police-department/animal-control",
+        "https://www.stratfordct.gov/page/low-cost-veterinarian-care",
+        "https://trumbull-ct.gov/154/Animal-Control-Shelter",
+        "https://www.newtown-ct.gov/animal-control"
+      ]
+    },
+    {
+      "name": "ShotVet at Choice Pet Westport and Shelton",
+      "address": null,
+      "phone": "(407) 792-0384",
+      "reason": "Choice Pet event listings showed ShotVet clinics on December 20, 2026. Those dates are past, and ShotVet own clinic pages for those stores were not confirmed in this pass.",
+      "source_urls": [
+        "https://choicepet.com/events",
+        "https://www.shotvet.com/find-a-clinic/"
+      ]
+    },
+    {
+      "name": "VIP Petcare Danbury Choice Pet",
+      "address": "67 Newtown Road, Danbury, CT 06810",
+      "phone": null,
+      "reason": "An older VIP URL for Danbury no longer shows a clinic. Danbury is not on the current Connecticut location list.",
+      "source_urls": [
+        "https://locations.vippetcare.com/ct/",
+        "https://locations.vippetcare.com/ct/danbury/67-newtown-rd/572/"
       ]
     }
   ],

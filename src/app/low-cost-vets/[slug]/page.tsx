@@ -222,7 +222,7 @@ export default async function LowCostVetDetailPage({ params }: { params: Promise
           ) : null}
           {p.services_stated.length ? (
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">What the source lists</dt>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Services listed</dt>
               <dd className="mt-1 text-ink-900">
                 <ul className="list-disc space-y-1 pl-5">
                   {p.services_stated.map((item) => (
@@ -242,7 +242,9 @@ export default async function LowCostVetDetailPage({ params }: { params: Promise
           </div>
         ) : (
           <p className="mt-8 rounded-md bg-cream px-4 py-3 text-sm text-ink-700 ring-1 ring-inset ring-line">
-            {p.town}, {p.state}. Call for the address before you visit. There is no map pin on this page.
+            {p.address
+              ? 'There is no map pin on this page.'
+              : `${p.town}, ${p.state}. Call for the address before you visit. There is no map pin on this page.`}
           </p>
         )}
 

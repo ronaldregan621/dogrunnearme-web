@@ -65,6 +65,9 @@ export default function FairfieldLowCostVetsPage() {
           {providers.length} listing{providers.length === 1 ? '' : 's'} for clinics, state vouchers, town rabies
           clinics, and funds that serve Fairfield County dog owners. Checked {checked}.
         </p>
+        <p className="mt-3 text-ink-700">
+          Connecticut low income spay and neuter vouchers reopen in mid January 2027. Funding is limited.
+        </p>
 
         <div className="mt-10">
           <LowCostVetExplorer

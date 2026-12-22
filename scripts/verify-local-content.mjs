@@ -42,6 +42,19 @@ const PHRASES = [
   'official fee pages we checked',
 ];
 
+const LOW_COST_PHRASES = [
+  'official vip petcare page',
+  'faq says',
+  'page notes',
+  'on the official petco store page',
+  'official valuepetvet home page example',
+  'were not listed',
+  'are not printed',
+  'the site says',
+  'what the source lists',
+  'example wellness prices',
+];
+
 const DAYCARE_PHRASES = [
   'per about page',
   'search summary',
@@ -168,6 +181,30 @@ const FILES = [
       return sections.flatMap((section) => [section.intro, ...(section.ask_about || [])]).filter(Boolean);
     },
   },
+  {
+    path: 'data/low-cost-vets/providers.json',
+    listKey: 'providers',
+    fields: [
+      'summary',
+      'eligibility_stated',
+      'price_notes',
+      'hours_text',
+      'notes',
+      'address',
+      'outside_market_label',
+      'services_stated',
+    ],
+    extra: (data) => [data.notice].filter(Boolean),
+  },
+  {
+    path: 'data/low-cost-vets/guidance.json',
+    listKey: 'unused',
+    fields: [],
+    extra: (data) => {
+      const how = data.how_to_use || {};
+      return [how.intro, ...(how.points || []), data.emergency?.body, data.license_note?.body].filter(Boolean);
+    },
+  },
 ];
 
 const PAGE_GLOBS = [
@@ -181,6 +218,7 @@ const PAGE_GLOBS = [
   'src/app/dog-daycare',
   'src/app/dog-boarding',
   'src/app/dog-training',
+  'src/app/low-cost-vets',
 ];
 
 const hits = [];
@@ -196,7 +234,9 @@ for (const file of FILES) {
       const text = String(value);
       const phrases = file.path.startsWith('data/dog-daycare/')
         ? [...PHRASES, ...DAYCARE_PHRASES]
-        : PHRASES;
+        : file.path.startsWith('data/low-cost-vets/')
+          ? [...PHRASES, ...LOW_COST_PHRASES]
+          : PHRASES;
       for (const phrase of phrases) {
         if (text.toLowerCase().includes(phrase.toLowerCase())) {
           hits.push(`${file.path} ${id}.${field}: contains "${phrase}"`);
@@ -207,7 +247,9 @@ for (const file of FILES) {
   if (file.extra) {
     const phrases = file.path.startsWith('data/dog-daycare/')
       ? [...PHRASES, ...DAYCARE_PHRASES]
-      : PHRASES;
+      : file.path.startsWith('data/low-cost-vets/')
+        ? [...PHRASES, ...LOW_COST_PHRASES]
+        : PHRASES;
     for (const text of file.extra(data)) {
       for (const phrase of phrases) {
         if (String(text).toLowerCase().includes(phrase.toLowerCase())) {
@@ -233,7 +275,11 @@ function walkTsx(dir) {
       dir.startsWith('src/app/dog-daycare') ||
       dir.startsWith('src/app/dog-boarding') ||
       dir.startsWith('src/app/dog-training');
-    const phrases = daycarePage ? [...PHRASES, ...DAYCARE_PHRASES] : PHRASES;
+    const phrases = daycarePage
+      ? [...PHRASES, ...DAYCARE_PHRASES]
+      : dir.startsWith('src/app/low-cost-vets')
+        ? [...PHRASES, ...LOW_COST_PHRASES]
+        : PHRASES;
     for (const phrase of phrases) {
       if (text.toLowerCase().includes(phrase.toLowerCase())) {
         hits.push(`${dir}/${name}: contains "${phrase}"`);

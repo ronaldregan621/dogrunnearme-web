@@ -36,7 +36,7 @@ export const metadata: Metadata = pageMeta({
         'Find low cost spay and neuter, vaccine clinics, rabies clinics, and help paying vet bills in Westchester County NY and Fairfield County CT.',
       ],
       [
-        'Nonprofit clinics, county programs, and funds with official sources.',
+        'Nonprofit clinics, county programs, and funds that help with bills.',
         'Search by town or ZIP. Confirm fees before you book.',
         'Map and filters for affordable dog care near you.',
       ],

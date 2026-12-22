@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMeta({
     [
       ['Low cost spay and neuter, vaccines, rabies clinics, and help paying vet bills in Westchester County NY.'],
       [
-        'Cody clinic care, county rabies clinics, and funds with official sources.',
+        'Cody clinic care, county rabies clinics, and funds that help with bills.',
         'Search by town or ZIP and confirm fees before you book.',
         'Map and filters for affordable Westchester dog care.',
       ],
