@@ -1,11 +1,10 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { LoaderCircle, LocateFixed, Search } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { formatMiles, geoFailureFromCode, haversineMiles, type GeoFailure } from '@/lib/geo';
-import type { DirectoryMapPlace } from '@/lib/directoryTypes';
-import type { SearchCenter } from '@/lib/emergencyVets';
+import type { DirectoryMapPlace, SearchCenter } from '@/lib/directoryTypes';
 import DirectoryPlaceCard from '@/components/directory/DirectoryPlaceCard';
 import { buttonClass } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
@@ -20,7 +19,8 @@ type State =
 
 function rankPlaces(places: DirectoryMapPlace[], lat: number, lng: number, limit: number): Ranked[] {
   return places
-    .map((place) => ({ place, miles: haversineMiles(lat, lng, place.lat, place.lng) }))
+    .filter((place) => typeof place.lat === 'number' && typeof place.lng === 'number')
+    .map((place) => ({ place, miles: haversineMiles(lat, lng, place.lat as number, place.lng as number) }))
     .sort((a, b) => a.miles - b.miles)
     .slice(0, limit);
 }
@@ -34,15 +34,29 @@ export default function DirectoryNearMe({
   centers,
   resolveQuery,
   hoursLabelFor,
+  title = 'Find an emergency vet near me',
+  description = 'Use your location, or type a town or ZIP. Call ahead if you can.',
+  doneLocationLabel = 'Closest hospitals from your location',
+  doneSearchLabel = (name: string) => `Closest hospitals to ${name}`,
+  emptyResultsLabel = 'No hospitals to show.',
+  deniedHint = 'Type a town or ZIP above to sort hospitals without sharing your location.',
   limit = 5,
   className,
+  renderResult,
 }: {
   places: DirectoryMapPlace[];
   centers: SearchCenter[];
   resolveQuery: (query: string) => SearchCenter | null;
   hoursLabelFor: (place: DirectoryMapPlace) => string;
+  title?: string;
+  description?: string;
+  doneLocationLabel?: string;
+  doneSearchLabel?: (name: string) => string;
+  emptyResultsLabel?: string;
+  deniedHint?: string;
   limit?: number;
   className?: string;
+  renderResult?: (place: DirectoryMapPlace, milesLabel: string) => ReactNode;
 }) {
   const [state, setState] = useState<State>({ kind: 'idle' });
   const [query, setQuery] = useState('');
@@ -64,37 +78,36 @@ export default function DirectoryNearMe({
       (pos) => {
         setState({
           kind: 'done',
-          label: 'Closest hospitals from your location',
+          label: doneLocationLabel,
           results: rankPlaces(places, pos.coords.latitude, pos.coords.longitude, limit),
         });
       },
       (err) => setState({ kind: 'failed', failure: geoFailureFromCode(err.code) }),
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
-  }, [places, limit]);
+  }, [places, limit, doneLocationLabel]);
 
   const search = useCallback(() => {
     setSearchError(null);
     const center = resolveQuery(query);
     if (!center) {
       setSearchError('No match for that town or ZIP. Try another town name, or use your location.');
+      setState({ kind: 'idle' });
       return;
     }
     setState({
       kind: 'done',
-      label: `Closest hospitals to ${center.name}`,
+      label: doneSearchLabel(center.name),
       results: rankPlaces(places, center.lat, center.lng, limit),
     });
-  }, [query, resolveQuery, places, limit]);
+  }, [query, resolveQuery, places, limit, doneSearchLabel]);
 
   const busy = state.kind === 'locating';
 
   return (
     <div className={cn('rounded-xl border border-pine-200 bg-white p-5 shadow-1', className)} data-directory-near-me>
-      <h2 className="font-display text-2xl font-bold text-pine-950">Find an emergency vet near me</h2>
-      <p className="mt-2 text-sm text-ink-700">
-        Use your location, or type a town or ZIP. Call ahead if you can.
-      </p>
+      <h2 className="font-display text-2xl font-bold text-pine-950">{title}</h2>
+      <p className="mt-2 text-sm text-ink-700">{description}</p>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <button
@@ -155,7 +168,7 @@ export default function DirectoryNearMe({
                 : state.failure === 'unsupported'
                   ? 'This browser does not share location.'
                   : 'We could not get your location right now.'}{' '}
-            Type a town or ZIP above to sort hospitals without sharing your location.
+            {deniedHint}
           </p>
         ) : null}
 
@@ -163,16 +176,20 @@ export default function DirectoryNearMe({
           <div>
             <p className="mb-3 font-semibold text-ink-900">{state.label}</p>
             {state.results.length === 0 ? (
-              <p>No hospitals to show.</p>
+              <p>{emptyResultsLabel}</p>
             ) : (
               <ul className="space-y-4">
                 {state.results.map(({ place, miles }) => (
                   <li key={place.id}>
-                    <DirectoryPlaceCard
-                      place={place}
-                      hoursLabel={hoursLabelFor(place)}
-                      milesLabel={formatMiles(miles)}
-                    />
+                    {renderResult ? (
+                      renderResult(place, formatMiles(miles))
+                    ) : (
+                      <DirectoryPlaceCard
+                        place={place}
+                        hoursLabel={hoursLabelFor(place)}
+                        milesLabel={formatMiles(miles)}
+                      />
+                    )}
                   </li>
                 ))}
               </ul>

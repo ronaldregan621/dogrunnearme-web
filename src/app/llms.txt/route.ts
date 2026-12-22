@@ -6,6 +6,13 @@ import { trailsByRegion } from '@/lib/trails';
 import { swimByRegion } from '@/lib/swimming';
 import { allLicenseTowns } from '@/lib/dogLicenses';
 import { allEmergencyVets, emergencyVetsByRegion } from '@/lib/emergencyVets';
+import { allDogGroomers, dogGroomersByRegion, selfServeWashes } from '@/lib/dogGroomers';
+import { allDogDaycare, boardingBusinesses, dogDaycareByRegion, trainingBusinesses } from '@/lib/dogDaycare';
+import {
+  allDogFriendlyRestaurants,
+  dogFriendlyRestaurantsByRegion,
+} from '@/lib/dogFriendlyRestaurants';
+import { allLowCostVets, lowCostVetsByRegion } from '@/lib/lowCostVets';
 
 // /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
 // Built at build time from the same data as the pages, so every number here traces to data/westchester.
@@ -36,7 +43,8 @@ function body(): string {
     `- [Best dog runs in Westchester](${url('/westchester/best-dog-runs')}): open runs with a Google rating for the dog park itself, most reviewed first`,
     `- [Westchester dog park rules by town](${url('/westchester/dog-park-rules')}): permits, access, and posted rules from town and county sources`,
     `- [Seasonal conditions](${url('/westchester/seasonal-conditions')}): Playland Dog Beach dates, closed runs, dawn to dusk hours`,
-    `- [Fairfield County, CT dog parks](${url('/fairfield-county')}): guide to parks verified from official Stamford, Greenwich, and Norwalk pages`,
+    `- [Dog parks near me](${url('/parks')}): Westchester, Fairfield County, and New York City listings with area filters, map, and near me sorting`,
+    `- [Fairfield County, CT dog parks](${url('/fairfield-county')}): parks verified from official town pages with detail pages`,
     `- [Dog friendly trails](${url('/trails')}): Westchester, Fairfield County, and NYC walks with leash rules and official sources`,
     `- [Dog friendly trails in Westchester](${url('/trails/westchester')}): ${trailsByRegion('westchester').length} county parks and trailways`,
     `- [Dog friendly trails in Fairfield County](${url('/trails/fairfield-county')}): ${trailsByRegion('fairfield').length} state, town, and land trust places`,
@@ -46,7 +54,22 @@ function body(): string {
     `- [Emergency vets](${url('/emergency-vets')}): ${allEmergencyVets.length} emergency veterinary hospitals in Westchester and Fairfield County`,
     `- [Emergency vets in Westchester](${url('/emergency-vets/westchester')}): emergency hospitals for Westchester County dog owners`,
     `- [Emergency vets in Fairfield County](${url('/emergency-vets/fairfield-county')}): ${emergencyVetsByRegion('fairfield').length} hospitals including Norwalk and Stamford`,
-    `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
+    `- [Dog groomers](${url('/dog-groomers')}): ${allDogGroomers.length} groomers, self serve washes, and mobile vans in Westchester and Fairfield County`,
+    `- [Dog groomers in Westchester](${url('/dog-groomers/westchester')}): ${dogGroomersByRegion('westchester').length} listings`,
+    `- [Dog groomers in Fairfield County](${url('/dog-groomers/fairfield-county')}): ${dogGroomersByRegion('fairfield').length} listings`,
+    `- [Self serve dog wash](${url('/self-serve-dog-wash')}): ${selfServeWashes().length} places where you can wash your dog yourself`,
+    `- [Dog daycare](${url('/dog-daycare')}): ${allDogDaycare.length} daycare, boarding, and training businesses in Westchester and Fairfield County`,
+    `- [Dog daycare in Westchester](${url('/dog-daycare/westchester')}): ${dogDaycareByRegion('westchester').length} listings`,
+    `- [Dog daycare in Fairfield County](${url('/dog-daycare/fairfield-county')}): ${dogDaycareByRegion('fairfield').length} listings`,
+    `- [Dog boarding](${url('/dog-boarding')}): ${boardingBusinesses().length} overnight boarding listings`,
+    `- [Dog training](${url('/dog-training')}): ${trainingBusinesses().length} trainers and training facilities`,
+    `- [Dog friendly restaurants](${url('/dog-friendly-restaurants')}): ${allDogFriendlyRestaurants.length} restaurants, cafes, and brewery patios in Westchester and Fairfield County`,
+    `- [Dog friendly restaurants in Westchester](${url('/dog-friendly-restaurants/westchester')}): ${dogFriendlyRestaurantsByRegion('westchester').length} listings`,
+    `- [Dog friendly restaurants in Fairfield County](${url('/dog-friendly-restaurants/fairfield-county')}): ${dogFriendlyRestaurantsByRegion('fairfield').length} listings`,
+    `- [Low cost vet care](${url('/low-cost-vets')}): ${allLowCostVets.length} nonprofit clinics, county rabies clinics, vaccine clinics, and funds in Westchester and Fairfield County`,
+    `- [Low cost vet care in Westchester](${url('/low-cost-vets/westchester')}): ${lowCostVetsByRegion('westchester').length} listings`,
+    `- [Low cost vet care in Fairfield County](${url('/low-cost-vets/fairfield-county')}): ${lowCostVetsByRegion('fairfield').length} listings`,
+    `- [NYC dog parks hub](${url('/nyc')}): ${dogParks.length} New York City listings also included on /parks`,
     `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
     '',
     '## Most reviewed open dog runs in Westchester',
@@ -68,6 +91,9 @@ function body(): string {
     `- [Dog beaches and swimming](${url('/swimming')})`,
     `- [Dog licenses by town](${url('/dog-licenses')})`,
     `- [Emergency vets](${url('/emergency-vets')})`,
+    `- [Self serve dog wash](${url('/self-serve-dog-wash')})`,
+    `- [Dog boarding](${url('/dog-boarding')})`,
+    `- [Dog training](${url('/dog-training')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
     `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,

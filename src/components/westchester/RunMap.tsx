@@ -32,7 +32,8 @@ function thumbHtml(r: MapRun): string {
 }
 
 function popupHtml(r: MapRun): string {
-  return `${thumbHtml(r)}<div class="dr-popup-body"><div class="dr-popup-name">${escapeHtml(r.name)}</div><div class="dr-popup-meta">${escapeHtml(r.town)}, NY &middot; ${escapeHtml(r.statusText)}</div><div class="dr-popup-meta">${escapeHtml(r.typeText)}</div><a class="dr-popup-link" href="${escapeHtml(r.path)}">View details</a></div>`;
+  const state = r.state || 'NY';
+  return `${thumbHtml(r)}<div class="dr-popup-body"><div class="dr-popup-name">${escapeHtml(r.name)}</div><div class="dr-popup-meta">${escapeHtml(r.town)}, ${escapeHtml(state)} &middot; ${escapeHtml(r.statusText)}</div><div class="dr-popup-meta">${escapeHtml(r.typeText)}</div><a class="dr-popup-link" href="${escapeHtml(r.path)}">View details</a></div>`;
 }
 
 export default function RunMap({
@@ -41,12 +42,14 @@ export default function RunMap({
   activeId = null,
   onPinHover,
   className,
+  refreshKey = null,
 }: {
   runs: MapRun[];
   label: string;
   activeId?: string | null;
   onPinHover?: (id: string | null) => void;
   className?: string;
+  refreshKey?: string | number | null;
 }) {
   const el = useRef<HTMLDivElement | null>(null);
   const map = useRef<LeafletMap | null>(null);
@@ -101,6 +104,29 @@ export default function RunMap({
       marker.setZIndexOffset(on ? 1000 : 0);
     }
   }, [activeId]);
+
+  // When the map starts hidden (mobile list/map toggle) and becomes visible, Leaflet needs a resize.
+  useEffect(() => {
+    const node = el.current;
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    const refresh = () => {
+      const mapInstance = map.current;
+      if (!mapInstance) return;
+      mapInstance.invalidateSize({ animate: false });
+      drawMarkers();
+    };
+    const observer = new ResizeObserver(() => refresh());
+    observer.observe(node);
+    // Also watch the outer wrapper, which is what ParksDirectory hides and shows.
+    if (node.parentElement) observer.observe(node.parentElement);
+    refresh();
+    const t = window.setTimeout(refresh, 50);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(t);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, runs, refreshKey]);
 
   function drawMarkers() {
     const L = lib.current;

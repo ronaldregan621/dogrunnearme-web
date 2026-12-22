@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { itemListJsonLd, pageMeta } from '@/lib/seo';
-import { BOROUGHS, boroughDescription, boroughTitle } from '@/lib/nycSeo';
+import { BOROUGHS, boroughDescription, boroughTitle, formatNycHours } from '@/lib/nycSeo';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import type { DogPark } from '@/types/dogPark';
@@ -84,7 +84,7 @@ export default async function BoroughParksPage({ params }: { params: Promise<{ b
                 <Link href={`/park/${park.slug}`} className="font-semibold text-pine-700 hover:underline">
                   {park.name}
                 </Link>
-                {' '}at {park.location.address} is open {park.hours.open} to {park.hours.close}. {featureSentence(park)}
+                {' '}at {park.location.address}. Hours: {formatNycHours(park)}. {featureSentence(park)}
                 {' '}Coordinates: {park.location.coordinates.lat}, {park.location.coordinates.lng}.
               </p>
             ))}
@@ -148,7 +148,7 @@ export default async function BoroughParksPage({ params }: { params: Promise<{ b
                   </dt>
                   <dd className="mt-2 text-gray-700 space-y-1">
                     <p>Address: {park.location.address}</p>
-                    <p>Hours: {park.hours.open} to {park.hours.close}{park.hours.extendedHours ? ' (extended hours flagged)' : ''}</p>
+                    <p>Hours: {formatNycHours(park)}{park.hours.extendedHours ? ' (extended hours flagged)' : ''}</p>
                     <p>
                       Status: {park.status}. Separate small dog area:{' '}
                       {park.safety.separateSmallDogArea ? 'yes' : 'no'}. Regular maintenance:{' '}

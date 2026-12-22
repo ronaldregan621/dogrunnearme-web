@@ -3,8 +3,10 @@ import guidanceFile from '../../data/emergency-vets/guidance.json';
 import fairfieldZipsFile from '../../data/emergency-vets/fairfield-zips.json';
 import townsFile from '../../data/westchester/towns.json';
 import zipsFile from '../../data/westchester/zips.json';
-import type { DirectoryHoursType, DirectoryMapPlace, DirectoryPlace } from '@/lib/directoryTypes';
+import type { DirectoryHoursType, DirectoryMapPlace, DirectoryPlace, SearchCenter } from '@/lib/directoryTypes';
 import { fitTitle } from '@/lib/seo';
+
+export type { SearchCenter };
 
 export type EmergencyVet = {
   id: string;
@@ -34,15 +36,6 @@ export type EmergencyVet = {
   checked_date: string;
   notes: string | null;
   outside_market_label: string | null;
-};
-
-export type SearchCenter = {
-  name: string;
-  slug: string;
-  lat: number;
-  lng: number;
-  county: 'Westchester' | 'Fairfield' | 'Putnam';
-  state: 'NY' | 'CT';
 };
 
 type HospitalsFile = {

@@ -14,6 +14,8 @@ import {
   fairfieldLeashNote,
   fairfieldMarket,
   fairfieldNote,
+  fairfieldOpenParks,
+  fairfieldParks,
   fairfieldRuns,
   fairfieldVerifiedDate,
 } from '@/lib/fairfield';
@@ -25,16 +27,18 @@ const PATH = '/fairfield-county';
 export const metadata: Metadata = pageMeta({
   title: fitTitle([
     'Fairfield County CT Dog Parks: Official Guide',
-    'Fairfield County CT Dog Parks: Stamford to Norwalk',
+    'Fairfield County CT Dog Parks Directory',
     'Fairfield County CT Dog Park Guide',
   ]),
   description: fitDescriptionVariants([
     [
-      ['Fairfield County, CT dog parks we can verify from official town pages in Stamford, Greenwich, and Norwalk.'],
       [
-        'Guide only, not full run pages yet.',
+        `Fairfield County, CT dog parks verified from official town pages. ${fairfieldOpenParks.length} open listings plus detail pages with sources.`,
+      ],
+      [
         `Checked ${formatDate(fairfieldVerifiedDate)}.`,
         'Confirm open status on each official source.',
+        'Also listed on our regional /parks directory.',
       ],
     ],
   ]),
@@ -47,15 +51,15 @@ function faqs(): Faq[] {
   const taylor = fairfieldRuns.find((r) => r.id === 'norwalk-taylor-farm');
   return [
     {
-      q: 'Does DogRunNearMe list full Fairfield County dog run pages?',
+      q: 'Does DogRunNearMe list Fairfield County dog park pages?',
       a: fitWords(
         [
-          'Not yet. This page is a guide to Fairfield County parks we verified from official town sources.',
-          'Westchester County remains our primary market with full run pages, maps, and town pages.',
+          `Yes. We publish detail pages for ${fairfieldParks.length} Fairfield County parks we verified from official town sources.`,
+          'Westchester County remains the primary market with the densest set of run pages, maps, and town pages.',
         ],
         [
-          'When we add full Fairfield listings, each one will need the same verified fields we use in Westchester.',
-          'Until then, follow the official links below for permits and hours.',
+          'Every Fairfield page links to its official source and shows only facts that page supports.',
+          'Compare all three areas on the /parks directory.',
         ],
       ),
     },
@@ -66,12 +70,9 @@ function faqs(): Faq[] {
           stamford
             ? `${stamford.name} is listed by the City of Stamford at ${stamford.address} with separate large and small dog areas.`
             : 'Check the City of Stamford facility page.',
-          'We have seen reports of a renovation closure in 2026, but we have not found a clear city update that says the park is open again.',
+          'Call the city to confirm it is open before you go.',
         ],
-        [
-          'Confirm on the city facility page before you go. We do not mark Fairfield parks as open or closed without an official status line we can cite.',
-          stamford ? `Source: ${stamford.source_name}.` : '',
-        ],
+        [stamford ? `Source: ${stamford.source_name}.` : ''],
       ),
     },
     {
@@ -105,8 +106,9 @@ export default function FairfieldCountyPage() {
               <p className="eyebrow">{fairfieldMarket}</p>
               <h1 className="text-h1 mt-3 text-pine-900">Fairfield County, CT dog parks</h1>
               <p className="text-body-lg mt-4 max-w-2xl text-ink-700">
-                A short guide for owners who drive from Westchester into Stamford, Greenwich, and Norwalk. We only include
-                parks we could verify on an official town page. This is not a full directory yet.
+                Public dog parks in Fairfield County we could verify on official town pages, from Stamford and Greenwich
+                to Norwalk, Ridgefield, Danbury, Newtown, Trumbull, Shelton, and Bethel. Each card links to a detail page
+                and the official source.
               </p>
               <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-sm font-semibold text-pine-700 shadow-1">
                 <Icon icon={ICONS.verified} size={16} />
@@ -132,7 +134,11 @@ export default function FairfieldCountyPage() {
             <p className="mt-3 text-ink-700">{fairfieldNote}</p>
             <p className="mt-3 text-ink-700">{fairfieldLeashNote}</p>
             <p className="mt-4 text-ink-700">
-              For full Westchester listings with maps and permits, start at{' '}
+              Compare every area on{' '}
+              <Link href="/parks" className="font-semibold text-pine-700 underline underline-offset-4">
+                dog parks near me
+              </Link>
+              , or open full Westchester listings at{' '}
               <Link href="/westchester" className="font-semibold text-pine-700 underline underline-offset-4">
                 Westchester dog runs
               </Link>
@@ -147,22 +153,30 @@ export default function FairfieldCountyPage() {
           <SectionHeader
             id="list-heading"
             eyebrow="Verified from town pages"
-            title={`${fairfieldRuns.length} Fairfield County parks we can cite`}
-            intro="Each listing links to its official source. Confirm details before you go."
+            title={`${fairfieldParks.length} Fairfield County parks we can cite`}
+            intro="Each listing links to a detail page and its official source. Confirm details before you go."
           />
           <ul className="mt-10 space-y-6">
-            {fairfieldRuns.map((r) => (
-              <li key={r.id}>
+            {fairfieldParks.map((p) => (
+              <li key={p.id}>
                 <Reveal className="rounded-xl border border-line bg-white p-6 shadow-2 md:p-8">
-                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-ink-500">{r.town}, CT</p>
-                  <h3 className="text-h3 mt-2 text-ink-900">{r.name}</h3>
-                  <p className="mt-1 text-sm text-ink-500">{r.address}</p>
-                  <p className="mt-3 text-ink-700">{r.summary}</p>
-                  {r.status_note ? <p className="mt-3 text-ink-700">{r.status_note}</p> : null}
-                  <p className="mt-4 text-sm text-ink-500">
-                    Source: {r.source_name}.{' '}
+                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-ink-500">{p.town}, CT</p>
+                  <h3 className="text-h3 mt-2 text-ink-900">
+                    <Link href={p.path} className="hover:text-pine-800 hover:underline">
+                      {p.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-500">{p.address}</p>
+                  <p className="mt-3 text-ink-700">{p.summary}</p>
+                  {p.status === 'uncertain' || p.notes ? (
+                    <p className="mt-3 text-ink-700">{p.status === 'uncertain' ? p.rules_summary || p.notes : p.notes}</p>
+                  ) : null}
+                  <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                    <Link href={p.path} className="font-semibold text-pine-700 underline underline-offset-4">
+                      Park details
+                    </Link>
                     <a
-                      href={r.source_url}
+                      href={p.official_source_url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold text-pine-700 underline underline-offset-4"
@@ -170,6 +184,7 @@ export default function FairfieldCountyPage() {
                       Official page
                       <Icon icon={ExternalLink} size={16} />
                     </a>
+                    <span className="text-ink-500">Source: {p.source_name}</span>
                   </p>
                 </Reveal>
               </li>
@@ -197,6 +212,21 @@ export default function FairfieldCountyPage() {
           {' · '}
           <Link href="/emergency-vets/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
             Fairfield emergency vets
+          </Link>
+          {' · '}
+          <Link href="/dog-groomers/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield dog groomers
+          </Link>
+          {' · '}
+          <Link href="/dog-daycare/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield dog daycare
+          </Link>
+          {' · '}
+          <Link
+            href="/dog-friendly-restaurants/fairfield-county"
+            className="font-semibold text-pine-700 underline underline-offset-4"
+          >
+            Fairfield dog friendly restaurants
           </Link>
           {' · '}
           <Link href="/westchester/dog-park-rules" className="font-semibold text-pine-700 underline underline-offset-4">

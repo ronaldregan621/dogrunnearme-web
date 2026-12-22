@@ -19,11 +19,35 @@ const NAV = [
     match: (p: string) => (p.startsWith('/westchester') && !p.startsWith('/westchester/best-dog-runs')) || p.startsWith('/dog-runs'),
   },
   { href: '/westchester/best-dog-runs', label: 'Best Dog Runs', match: (p: string) => p.startsWith('/westchester/best-dog-runs') },
-  { href: '/nyc', label: 'NYC', match: (p: string) => /^\/(parks|park|nyc)(\/|$)/.test(p) },
+  { href: '/parks', label: 'All Parks', match: (p: string) => p === '/parks' || p.startsWith('/parks/') },
+  { href: '/nyc', label: 'NYC', match: (p: string) => /^\/(park|nyc)(\/|$)/.test(p) },
   { href: '/advertise', label: 'Advertise', match: (p: string) => p.startsWith('/advertise'), advertise: true },
 ];
 
-const NEAR_ME_HREF = '/westchester#near-me';
+const DIRECTORY_LINKS = [
+  {
+    href: '/dog-groomers',
+    label: 'Dog groomers',
+    match: (p: string) => p.startsWith('/dog-groomers') || p.startsWith('/self-serve-dog-wash'),
+  },
+  {
+    href: '/dog-daycare',
+    label: 'Dog daycare',
+    match: (p: string) => p.startsWith('/dog-daycare') || p.startsWith('/dog-boarding') || p.startsWith('/dog-training'),
+  },
+  {
+    href: '/dog-friendly-restaurants',
+    label: 'Dog friendly restaurants',
+    match: (p: string) => p.startsWith('/dog-friendly-restaurants'),
+  },
+  {
+    href: '/low-cost-vets',
+    label: 'Low cost vet care',
+    match: (p: string) => p.startsWith('/low-cost-vets'),
+  },
+];
+
+const NEAR_ME_HREF = '/parks#near-me';
 
 export default function SiteHeader() {
   const pathname = usePathname() || '/';
@@ -105,6 +129,31 @@ export default function SiteHeader() {
         </div>
       </div>
 
+      <nav
+        aria-label="Local directories"
+        className="hidden border-t border-line/60 lg:block"
+      >
+        <ul className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-x-1 gap-y-1 px-5 py-1.5 md:px-8">
+          {DIRECTORY_LINKS.map((n) => {
+            const active = n.match(pathname);
+            return (
+              <li key={n.href}>
+                <Link
+                  href={n.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'inline-flex min-h-9 items-center rounded-md px-2.5 text-sm font-semibold transition-colors',
+                    active ? 'bg-pine-50 text-pine-800' : 'text-ink-700 hover:bg-pine-50 hover:text-pine-800',
+                  )}
+                >
+                  {n.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
       <AnimatePresence initial={false}>
         {open ? (
           <m.div
@@ -118,7 +167,7 @@ export default function SiteHeader() {
           >
             <nav aria-label="Main" className="mx-auto max-w-[1200px] px-5 pb-6 pt-2 md:px-8">
               <ul className="divide-y divide-line">
-                {NAV.map((n) => {
+                {[...NAV, ...DIRECTORY_LINKS.filter((d) => !NAV.some((n) => n.href === d.href))].map((n) => {
                   const mobileClass =
                     'flex min-h-14 items-center justify-between text-lg font-semibold text-ink-900 hover:text-pine-700';
                   const current = n.match(pathname) ? 'page' : undefined;

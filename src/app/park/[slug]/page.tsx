@@ -8,7 +8,7 @@ import ParkPhotoGallery from '@/components/ParkPhotoGallery';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { pageMeta } from '@/lib/seo';
-import { boroughSlug, nycParkDescription, nycParkJsonLd, nycParkTitle } from '@/lib/nycSeo';
+import { boroughSlug, formatNycHours, nycParkDescription, nycParkJsonLd, nycParkTitle } from '@/lib/nycSeo';
 import type { DogPark } from '@/types/dogPark';
 import { DirectionsTrackedLink } from '@/components/analytics/TrackedLinks';
 
@@ -106,21 +106,28 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
 
         <div data-page-unique className="prose prose-lg mb-8 max-w-none space-y-4 text-gray-700">
           <p>
-            {park.name} is a dog park in {park.location.borough} at {park.location.address}.
+            {park.name} is in {park.location.borough} at {park.location.address}.
             {' '}{statusSentence(park)}
-            {' '}Posted hours in our data are {park.hours.open} to {park.hours.close}
-            {park.hours.extendedHours
-              ? ', and extended hours are marked as available for this park.'
-              : '.'}
-            {' '}Plan arrivals inside that window unless a posted sign on site says otherwise.
-            Map coordinates in our directory: {park.location.coordinates.lat}, {park.location.coordinates.lng}.
+            {' '}Hours from our official source check: {formatNycHours(park)}
+            {park.hours.extendedHours ? '.' : '.'}
+            {' '}Confirm posted signs on site. Map coordinates in our directory: {park.location.coordinates.lat},{' '}
+            {park.location.coordinates.lng}.
+            {park.officialSourceUrl ? (
+              <>
+                {' '}Official source:{' '}
+                <a href={park.officialSourceUrl} className="font-semibold text-pine-700 hover:underline" target="_blank" rel="noopener noreferrer">
+                  park operator page
+                </a>
+                .
+              </>
+            ) : null}
           </p>
           <p>
             {featureSentence(park)} {accessSentence(park)} Safety flags in our data
             {park.safety.separateSmallDogArea ? ' include a separate small dog area' : ' do not mark a separate small dog area'}
             {park.safety.regularMaintenance ? ', regular maintenance as true' : ''}
             {park.safety.emergencyContact ? ', and an emergency contact flag' : ''}.
-            Those values come from the NYC park records on this site. This page does not invent crowd scores or quote visitor reviews.
+            Amenity flags are true only when an official page supports them. This page does not invent crowd scores or quote visitor reviews.
           </p>
           <p>
             Amenity checklist for {park.name} from our data:{' '}
@@ -135,7 +142,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
           <p>
             Directory id for this listing: {park.id}. Slug: {park.slug}. Borough label: {park.location.borough}.
             Status value: {park.status}.
-            Open time value: {park.hours.open}. Close time value: {park.hours.close}.
+            Hours text: {formatNycHours(park)}. Listing kind: {park.listingKind ?? 'not set'}.
             Separate small dog area flag: {park.safety.separateSmallDogArea ? 'yes' : 'no'}.
             Regular maintenance flag: {park.safety.regularMaintenance ? 'yes' : 'no'}.
             Emergency contact flag: {park.safety.emergencyContact ? 'yes' : 'no'}.

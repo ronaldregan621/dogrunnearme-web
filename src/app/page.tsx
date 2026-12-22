@@ -35,7 +35,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({
   title: 'Dog Runs Near Me in Westchester County, NY | DogRunNearMe',
   description:
-    'Find a dog run near you in Westchester County or New York City. Search by town or ZIP, see hours, permit costs, small dog areas and directions for each run.',
+    'Find a dog run near you in Westchester County, Fairfield County, or New York City. Search by town or ZIP, see hours, permit costs, small dog areas and directions.',
   path: '/',
 });
 
@@ -300,16 +300,22 @@ export default function Home() {
                   Dog parks in New York City
                 </h2>
                 <p className="text-body-lg mt-3 max-w-xl text-pine-100">
-                  Our NYC guide covers {dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island,
-                  with hours and amenities for each one, plus dog friendly trails and swimming spots.
+                  Browse {dogParks.length} New York City listings alongside Westchester and Fairfield County parks on one
+                  directory, or open the NYC hub for borough pages, trails, and swimming spots.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/nyc"
+                    href="/parks"
                     className="motion-lift inline-flex min-h-12 items-center gap-2 rounded-md bg-sun-500 px-5 font-semibold text-pine-900 shadow-1 transition-[transform,box-shadow] duration-[250ms] ease-out-expo hover:-translate-y-px hover:shadow-sun focus-visible:outline-white"
                   >
-                    All NYC dog parks
+                    Dog parks near me
                     <Icon icon={ArrowRight} size={20} />
+                  </Link>
+                  <Link
+                    href="/nyc"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white"
+                  >
+                    NYC hub
                   </Link>
                   <Link href="/trails" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
                     <Icon icon={Mountain} size={20} />
@@ -322,6 +328,18 @@ export default function Home() {
                   <Link href="/emergency-vets" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
                     <Icon icon={Phone} size={20} />
                     Emergency vets
+                  </Link>
+                  <Link href="/dog-groomers" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
+                    Dog groomers
+                  </Link>
+                  <Link href="/dog-daycare" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
+                    Dog daycare
+                  </Link>
+                  <Link href="/dog-friendly-restaurants" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
+                    Dog friendly restaurants
+                  </Link>
+                  <Link href="/low-cost-vets" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
+                    Low cost vet care
                   </Link>
                 </div>
               </div>

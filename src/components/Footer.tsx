@@ -15,6 +15,7 @@ const topTowns = towns
   .slice(0, 8);
 
 const explore = [
+  { href: '/parks', label: 'Dog parks near me' },
   { href: '/westchester', label: 'Westchester dog runs' },
   { href: '/westchester/best-dog-runs', label: 'Best dog runs in Westchester' },
   { href: '/westchester/dog-park-rules', label: 'Westchester rules by town' },
@@ -27,6 +28,13 @@ const explore = [
   { href: '/swimming/fairfield-county', label: 'Fairfield dog beaches' },
   { href: '/dog-licenses', label: 'Dog licenses by town' },
   { href: '/emergency-vets', label: 'Emergency vets' },
+  { href: '/dog-groomers', label: 'Dog groomers' },
+  { href: '/self-serve-dog-wash', label: 'Self serve dog wash' },
+  { href: '/dog-daycare', label: 'Dog daycare' },
+  { href: '/dog-boarding', label: 'Dog boarding' },
+  { href: '/dog-training', label: 'Dog training' },
+  { href: '/dog-friendly-restaurants', label: 'Dog friendly restaurants' },
+  { href: '/low-cost-vets', label: 'Low cost vet care' },
   { href: '/dog-rules', label: 'NYC dog park rules' },
   { href: '/questions', label: 'Questions and answers' },
   { href: '/faq', label: 'FAQ' },
@@ -57,8 +65,8 @@ export default function Footer() {
                 <Logo tone="light" />
               </Link>
               <p className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-cream/75">
-                A local guide to public dog runs in Westchester County and New York City. We list hours, permit rules and
-                amenities as each town or park publishes them, and link to the source.
+                A local guide to public dog runs in Westchester County, Fairfield County, and New York City. We list hours,
+                permit rules and amenities as each town or park publishes them, and link to the source.
               </p>
             </div>
 
