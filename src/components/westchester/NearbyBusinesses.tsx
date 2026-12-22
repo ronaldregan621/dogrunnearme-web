@@ -12,6 +12,7 @@ import {
   nearbyPublicText,
   type NearbyBusiness,
 } from '@/lib/nearbyBusinesses';
+import { OutboundTrackedLink } from '@/components/analytics/TrackedLinks';
 
 function placeLine(b: NearbyBusiness): string {
   const bits = [b.address, b.town].filter(Boolean).map((x) => nearbyPublicText(String(x)));
@@ -62,15 +63,17 @@ export default function NearbyBusinesses({ runId, runName }: { runId: string; ru
                           <span className="tabular">{formatMiles(b.miles)}</span>
                         </p>
                         {b.website ? (
-                          <a
+                          <OutboundTrackedLink
                             href={b.website}
+                            destination={b.website}
+                            placement={`nearby_${b.kind}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-1 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-pine-700 underline underline-offset-4 hover:text-pine-900"
                           >
                             Visit website
                             <Icon icon={ExternalLink} size={16} />
-                          </a>
+                          </OutboundTrackedLink>
                         ) : (
                           <p className="mt-1 text-sm text-ink-500">No website listed in OpenStreetMap.</p>
                         )}
@@ -84,9 +87,16 @@ export default function NearbyBusinesses({ runId, runName }: { runId: string; ru
 
           <p className="mt-5 text-xs text-ink-500">
             Map data ©{' '}
-            <a href={NEARBY_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            <OutboundTrackedLink
+              href={NEARBY_SOURCE_URL}
+              destination={NEARBY_SOURCE_URL}
+              placement="nearby_osm_attribution"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
               OpenStreetMap contributors
-            </a>
+            </OutboundTrackedLink>
             . Names and websites come from OSM tags, not from paid listings.
           </p>
         </div>

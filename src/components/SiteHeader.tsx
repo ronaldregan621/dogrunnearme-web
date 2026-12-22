@@ -9,6 +9,7 @@ import { useEffect, useId, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { buttonClass } from '@/components/ui/Button';
 import Logo from '@/components/Logo';
+import { AdvertiseLink } from '@/components/analytics/TrackedLinks';
 
 // "Best Dog Runs" points at the top rated section on the homepage until the M4 guide page exists.
 const NAV = [
@@ -19,7 +20,7 @@ const NAV = [
   },
   { href: '/westchester/best-dog-runs', label: 'Best Dog Runs', match: (p: string) => p.startsWith('/westchester/best-dog-runs') },
   { href: '/nyc', label: 'NYC', match: (p: string) => /^\/(parks|park|nyc|trails|swimming)(\/|$)/.test(p) },
-  { href: '/advertise', label: 'Advertise', match: (p: string) => p.startsWith('/advertise') },
+  { href: '/advertise', label: 'Advertise', match: (p: string) => p.startsWith('/advertise'), advertise: true },
 ];
 
 const NEAR_ME_HREF = '/westchester#near-me';
@@ -61,18 +62,26 @@ export default function SiteHeader() {
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => {
             const active = n.match(pathname);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'relative inline-flex min-h-11 items-center rounded-md px-3.5 text-[0.95rem] font-semibold transition-colors',
-                  active ? 'text-pine-800' : 'text-ink-700 hover:bg-pine-50 hover:text-pine-800',
-                )}
-              >
+            const className = cn(
+              'relative inline-flex min-h-11 items-center rounded-md px-3.5 text-[0.95rem] font-semibold transition-colors',
+              active ? 'text-pine-800' : 'text-ink-700 hover:bg-pine-50 hover:text-pine-800',
+            );
+            const label = (
+              <>
                 {n.label}
                 {active ? <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-sun-500" /> : null}
+              </>
+            );
+            if ('advertise' in n && n.advertise) {
+              return (
+                <AdvertiseLink key={n.href} href={n.href} placement="header_nav" aria-current={active ? 'page' : undefined} className={className}>
+                  {label}
+                </AdvertiseLink>
+              );
+            }
+            return (
+              <Link key={n.href} href={n.href} aria-current={active ? 'page' : undefined} className={className}>
+                {label}
               </Link>
             );
           })}
@@ -109,18 +118,35 @@ export default function SiteHeader() {
           >
             <nav aria-label="Main" className="mx-auto max-w-[1200px] px-5 pb-6 pt-2 md:px-8">
               <ul className="divide-y divide-line">
-                {NAV.map((n) => (
-                  <li key={n.href}>
-                    <Link
-                      href={n.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={n.match(pathname) ? 'page' : undefined}
-                      className="flex min-h-14 items-center justify-between text-lg font-semibold text-ink-900 hover:text-pine-700"
-                    >
-                      {n.label}
-                    </Link>
-                  </li>
-                ))}
+                {NAV.map((n) => {
+                  const mobileClass =
+                    'flex min-h-14 items-center justify-between text-lg font-semibold text-ink-900 hover:text-pine-700';
+                  const current = n.match(pathname) ? 'page' : undefined;
+                  return (
+                    <li key={n.href}>
+                      {'advertise' in n && n.advertise ? (
+                        <AdvertiseLink
+                          href={n.href}
+                          placement="header_mobile_nav"
+                          onClick={() => setOpen(false)}
+                          aria-current={current}
+                          className={mobileClass}
+                        >
+                          {n.label}
+                        </AdvertiseLink>
+                      ) : (
+                        <Link
+                          href={n.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={current}
+                          className={mobileClass}
+                        >
+                          {n.label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
               <Link href={NEAR_ME_HREF} onClick={() => setOpen(false)} className={buttonClass('primary', 'lg', 'mt-4 w-full')}>
                 <Icon icon={LocateFixed} size={20} />

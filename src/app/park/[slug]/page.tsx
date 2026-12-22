@@ -10,6 +10,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { pageMeta } from '@/lib/seo';
 import { boroughSlug, nycParkDescription, nycParkJsonLd, nycParkTitle } from '@/lib/nycSeo';
 import type { DogPark } from '@/types/dogPark';
+import { DirectionsTrackedLink } from '@/components/analytics/TrackedLinks';
 
 type PageParams = { slug: string };
 
@@ -183,15 +184,16 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
         <ParkPhotoGallery photoKey={park.slug} placeName={`${park.name} in ${park.location.borough}`} />
 
         <div className="mb-8">
-          <a
+          <DirectionsTrackedLink
             href={`https://maps.google.com/maps?q=${encodeURIComponent(`${park.name}, ${park.location.address}`)}`}
+            placeName={park.name}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Directions to ${park.name}`}
             className="inline-block border border-gray-300 text-gray-800 px-4 py-2 rounded hover:bg-gray-50 transition-colors"
           >
             Directions
-          </a>
+          </DirectionsTrackedLink>
         </div>
 
         {/* Features */}

@@ -52,6 +52,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import FaqSection from '@/components/seo/FaqSection';
 import NearbyBusinesses from '@/components/westchester/NearbyBusinesses';
 import { nearbyForRun } from '@/lib/nearbyBusinesses';
+import { DirectionsTrackedLink, OutboundTrackedLink } from '@/components/analytics/TrackedLinks';
 
 type Params = { town: string; slug: string };
 
@@ -83,9 +84,16 @@ function SourceLink({ value }: { value: string }) {
       {urls.map((u, i) => (
         <span key={u}>
           {i > 0 ? ', ' : ''}
-          <a href={u} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-pine-700">
+          <OutboundTrackedLink
+            href={u}
+            destination={u}
+            placement="run_source"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-pine-700"
+          >
             {hostOf(u)}
-          </a>
+          </OutboundTrackedLink>
         </span>
       ))}
     </span>
@@ -277,11 +285,17 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           </p>
           {rating ? <Rating value={rating.rating} count={rating.count} className="mt-4" /> : null}
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={directionsUrl(run)} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'md')}>
+            <DirectionsTrackedLink
+              href={directionsUrl(run)}
+              placeName={run.name}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClass('primary', 'md')}
+            >
               <Icon icon={ICONS.directions} size={20} />
               Get directions
               <span className="sr-only">(opens Google Maps in a new tab)</span>
-            </a>
+            </DirectionsTrackedLink>
             <a href="#report-heading" className={buttonClass('ghost', 'md', 'ring-1 ring-inset ring-line')}>
               <Icon icon={ICONS.report} size={20} />
               Report a change
@@ -314,9 +328,16 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                           return (
                             <>
                               Source:{' '}
-                              <a href={urls[0]} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-pine-700">
+                              <OutboundTrackedLink
+                                href={urls[0]}
+                                destination={urls[0]}
+                                placement="run_hours_source"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline underline-offset-2 hover:text-pine-700"
+                              >
                                 {label}
-                              </a>
+                              </OutboundTrackedLink>
                             </>
                           );
                         }
@@ -453,9 +474,16 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                   {isUrl(run.official_source_url) ? (
                     <p className="mt-1 text-ink-700">
                       Official source:{' '}
-                      <a href={run.official_source_url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      <OutboundTrackedLink
+                        href={run.official_source_url}
+                        destination={run.official_source_url}
+                        placement="run_official_source"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkClass}
+                      >
                         {hostOf(run.official_source_url)}
-                      </a>
+                      </OutboundTrackedLink>
                     </p>
                   ) : (
                     <p className="mt-1 text-ink-700">
@@ -468,14 +496,16 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                       {extraSources.map((u, i) => (
                         <span key={u} className="inline">
                           {i > 0 ? ', ' : ''}
-                          <a
+                          <OutboundTrackedLink
                             href={u}
+                            destination={u}
+                            placement="run_additional_source"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="break-all underline underline-offset-2 hover:text-pine-700"
                           >
                             {hostOf(u)}
-                          </a>
+                          </OutboundTrackedLink>
                         </span>
                       ))}
                     </p>
@@ -521,14 +551,27 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
                 Map and directions
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={directionsUrl(run)} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'sm')}>
+                <DirectionsTrackedLink
+                  href={directionsUrl(run)}
+                  placeName={run.name}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClass('primary', 'sm')}
+                >
                   <Icon icon={ICONS.directions} size={16} />
                   Get directions
-                </a>
-                <a href={osmLinkUrl(run.latitude, run.longitude)} target="_blank" rel="noopener noreferrer" className={buttonClass('outline', 'sm')}>
+                </DirectionsTrackedLink>
+                <OutboundTrackedLink
+                  href={osmLinkUrl(run.latitude, run.longitude)}
+                  destination={osmLinkUrl(run.latitude, run.longitude)}
+                  placement="run_larger_map"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClass('outline', 'sm')}
+                >
                   Open larger map
                   <Icon icon={ExternalLink} size={16} />
-                </a>
+                </OutboundTrackedLink>
               </div>
               <p className="mt-3 text-xs text-ink-500">Map data from OpenStreetMap contributors. The pin is approximate.</p>
             </div>

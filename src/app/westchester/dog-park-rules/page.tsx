@@ -25,6 +25,7 @@ import {
   townPath,
 } from '@/lib/westchester';
 import { displayName, joinNames, operatorName } from '@/lib/westchesterSeo';
+import { OutboundTrackedLink } from '@/components/analytics/TrackedLinks';
 
 const PATH = '/westchester/dog-park-rules';
 
@@ -165,9 +166,16 @@ export default function DogParkRulesPage() {
             <p className="text-ink-700">{COUNTY_LEASH}</p>
             <p className="mt-4 text-sm text-ink-500">
               Source:{' '}
-              <a href={COUNTY_SOURCE} target="_blank" rel="noopener noreferrer" className="font-semibold text-pine-700 underline underline-offset-4">
+              <OutboundTrackedLink
+                href={COUNTY_SOURCE}
+                destination={COUNTY_SOURCE}
+                placement="rules_county_source"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-pine-700 underline underline-offset-4"
+              >
                 parks.westchestercountyny.gov Be Informed
-              </a>
+              </OutboundTrackedLink>
               .
             </p>
           </Reveal>
@@ -230,14 +238,16 @@ export default function DogParkRulesPage() {
                       {isUrl(r.official_source_url) ? (
                         <p className="mt-2 text-sm text-ink-500">
                           Official source:{' '}
-                          <a
+                          <OutboundTrackedLink
                             href={r.official_source_url}
+                            destination={r.official_source_url}
+                            placement="rules_official_source"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline underline-offset-2 hover:text-pine-700"
                           >
                             {new URL(r.official_source_url).hostname.replace(/^www\./, '')}
-                          </a>
+                          </OutboundTrackedLink>
                         </p>
                       ) : null}
                     </li>
