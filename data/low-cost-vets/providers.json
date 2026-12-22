@@ -206,8 +206,8 @@
       "state": "CT",
       "town": "Hartford",
       "address": "450 Columbus Blvd, Suite 702, Hartford, CT 06103",
-      "latitude": 41.767069,
-      "longitude": -72.6689287,
+      "latitude": null,
+      "longitude": null,
       "phone": "(860) 713-2507",
       "phone_digits": "8607132507",
       "phone_ext": null,
@@ -234,7 +234,8 @@
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": "Hartford, CT. State program for Connecticut residents.",
-      "notes": null
+      "notes": null,
+      "office_mailing_only": true
     },
     {
       "id": "lcv-006",
@@ -472,8 +473,8 @@
       "state": "CT",
       "town": "Wethersfield",
       "address": "434 Silas Deane Highway, Wethersfield, CT 06109",
-      "latitude": 41.7140443,
-      "longitude": -72.6640586,
+      "latitude": null,
+      "longitude": null,
       "phone": "(860) 635-7770",
       "phone_digits": "8606357770",
       "phone_ext": null,
@@ -496,7 +497,8 @@
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "outside_market_label": "Wethersfield, CT. Statewide voucher program for Connecticut residents.",
-      "notes": "The participating hospital list checked on December 22, 2026 did not include a Fairfield County hospital."
+      "notes": "The participating hospital list checked on December 22, 2026 did not include a Fairfield County hospital.",
+      "office_mailing_only": true
     },
     {
       "id": "lcv-012",
@@ -1600,12 +1602,12 @@
       "markets": [
         "fairfield"
       ],
-      "county": "Providence",
-      "state": "RI",
-      "town": "Providence",
+      "county": "Connecticut",
+      "state": "CT",
+      "town": "Connecticut",
       "address": "14 Imperial Place, Unit 202, Providence, RI 02903",
-      "latitude": 41.8171198,
-      "longitude": -71.41161,
+      "latitude": null,
+      "longitude": null,
       "phone": "(860) 635-7770",
       "phone_digits": "8606357770",
       "phone_ext": null,
@@ -1620,15 +1622,16 @@
         "Spring low cost rabies clinics across Connecticut",
         "Dates announced each year"
       ],
-      "summary": "The Connecticut Veterinary Medical Association holds low cost rabies clinics across the state each spring. The 2026 clinics have ended. Spring 2027 dates will be announced in early 2027. The association office is in Providence, Rhode Island.",
+      "summary": "The Connecticut Veterinary Medical Association holds low cost rabies clinics across the state each spring. The 2026 clinics have ended. Spring 2027 dates will be announced in early 2027.",
       "official_source_url": "https://ctvet.org/page/rabies-clinics",
       "source_name": "Connecticut Veterinary Medical Association rabies clinics page",
       "additional_sources": [],
       "website_url": "https://ctvet.org/page/rabies-clinics",
       "checked_date": "2026-12-22",
       "has_detail_page": true,
-      "outside_market_label": "Providence, RI. Statewide spring clinics for Connecticut towns.",
-      "notes": null
+      "outside_market_label": "Statewide spring clinics in Connecticut",
+      "notes": null,
+      "office_mailing_only": true
     }
   ],
   "left_out": [

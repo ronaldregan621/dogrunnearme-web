@@ -57,7 +57,7 @@ function localBusinessJsonLd(p: NonNullable<ReturnType<typeof getLowCostVet>>) {
     description: p.summary,
   };
   if (p.phone) data.telephone = p.phone;
-  if (p.address) {
+  if (p.address && !p.office_mailing_only) {
     data.address = {
       '@type': 'PostalAddress',
       streetAddress: p.address.split(',')[0]?.trim(),
@@ -136,7 +136,9 @@ export default async function LowCostVetDetailPage({ params }: { params: Promise
 
         <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-pine-950">{p.name}</h1>
         <p className="mt-2 text-lg text-ink-700">
-          {kindLabel} in {p.town}, {p.state}
+          {p.office_mailing_only
+            ? p.outside_market_label || kindLabel
+            : `${kindLabel} in ${p.town}, ${p.state}`}
         </p>
 
         {p.phone && phoneDigits ? (
@@ -172,7 +174,9 @@ export default async function LowCostVetDetailPage({ params }: { params: Promise
         <dl className="mt-10 space-y-6">
           {p.address ? (
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Address</dt>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">
+                {p.office_mailing_only ? 'Office mailing address' : 'Address'}
+              </dt>
               <dd className="mt-1 text-ink-900">{p.address}</dd>
             </div>
           ) : needsAddressByPhone(p) ? (
@@ -242,9 +246,11 @@ export default async function LowCostVetDetailPage({ params }: { params: Promise
           </div>
         ) : (
           <p className="mt-8 rounded-md bg-cream px-4 py-3 text-sm text-ink-700 ring-1 ring-inset ring-line">
-            {p.address
-              ? 'There is no map pin on this page.'
-              : `${p.town}, ${p.state}. Call for the address before you visit. There is no map pin on this page.`}
+            {p.office_mailing_only
+              ? 'People do not visit this office for care. There is no map pin on this page.'
+              : p.address
+                ? 'There is no map pin on this page.'
+                : `${p.town}, ${p.state}. Call for the address before you visit. There is no map pin on this page.`}
           </p>
         )}
 
@@ -281,7 +287,7 @@ export default async function LowCostVetDetailPage({ params }: { params: Promise
                     milesLabel={formatMiles(miles)}
                     hasDetailPage={other.has_detail_page}
                     officialUrl={other.website_url || other.official_source_url}
-                    callForAddress={!other.address}
+                    callForAddress={!other.address && !other.office_mailing_only}
                     websiteLabel="Official page"
                   />
                 </li>

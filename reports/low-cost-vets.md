@@ -4,8 +4,8 @@ Branch: `cursor/low-cost-vets-eefe`
 Base: `cursor/dog-friendly-restaurants-1e34`
 Verified date: 2026-12-22
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/16
-Preview: filled after the Vercel preview for this pass finishes
-Head SHA: `d9e473532cb9f2876d44b07d58721bba4e269900`
+Preview: filled after the Vercel preview for the pin pass finishes
+Head SHA: filled after the pin pass commit
 Do not merge or deploy without owner approval.
 
 ## Second pass
@@ -34,7 +34,7 @@ This pass answers the review of PR #16.
 | Help paying vet bills | 6 |
 | Detail pages | 24 |
 | Card only | 13 |
-| Map pins | 31 |
+| Map pins | 28 |
 | Left out | 22 |
 
 Service counts overlap. RedRover and The Pet Fund appear in both county markets. Putnam Animal Wellness is on the Westchester market only.
@@ -47,7 +47,7 @@ Card only: the 12 Petco Vetco stores, plus HELP for Pets in Danbury.
 - VIP Petcare at Choice Pet Trumbull, 37 Monroe Turnpike.
 - VIP Petcare at H3 Pet Supply Stratford, 3540 Main Street.
 - PetVet at Tractor Supply Newtown, 116 South Main Street.
-- CVMA spring rabies clinics. The association office is in Providence, RI. Spring 2027 dates come out in early 2027.
+- CVMA spring rabies clinics. Statewide spring clinics in Connecticut. Spring 2027 dates come out in early 2027. The Providence office is a mailing address only.
 - Putnam Animal Wellness, 100-A Independent Way, Brewster, NY. Labeled just outside Westchester.
 
 VIP Connecticut and New York location lists were checked. Fairfield County stores on the current Connecticut list are Fairfield, Ridgefield, Trumbull, Stratford, and Newtown. Yorktown Heights is the only Westchester town on the New York list.
@@ -86,6 +86,21 @@ No voucher amount was dropped. All four APCP amounts were reconfirmed.
 | Progressive Animal Hospital Somers | Not confirmed as a low cost or nonprofit clinic from its own site. |
 | CT Humane Fox Memorial new routine wellness | Newington clinic is not accepting new routine wellness patients. |
 
+## Pin pass
+
+Map pins now mark only places where someone can bring a pet.
+
+Unpinned program offices:
+- CVMA spring rabies clinics. Latitude and longitude are null. The area label is Statewide spring clinics in Connecticut. The summary no longer mentions the Providence office. The page labels 14 Imperial Place, Unit 202, Providence, RI 02903 as an office mailing address. There is no directions link, no map, and no street address in the structured data.
+- Connecticut Animal Population Control Program, Hartford. Same treatment for 450 Columbus Blvd, Suite 702.
+- CVMF Companions Assistance Program, Wethersfield. Same treatment for 434 Silas Deane Highway.
+
+Still pinned: POA Spay in East Hartford and Putnam Animal Wellness in Brewster.
+
+Pin counts after this pass: hub 28, Fairfield 19, Westchester 9. Listings without a pin still appear in By town and still match the service filters. Near me still uses pinned clinics only.
+
+Map framing: the hub opens on the remaining clinic pins, from Mount Vernon to POA Spay in East Hartford and Putnam Animal Wellness in Brewster. The Fairfield map still reaches East Hartford because POA Spay is a real clinic. The Providence and Hartford office pins no longer pull either map farther out.
+
 ## Tests
 
 | Test | Result | Summary |
@@ -96,10 +111,23 @@ No voucher amount was dropped. All four APCP amounts were reconfirmed.
 | HTTP checks | Pass | New detail pages return 200. Petco and HELP detail URLs return 404 |
 | Dash scan | Pass | No em dashes or en dashes in low cost vet data or pages |
 | Research wording scan | Pass | Public fields do not use the review phrases |
-| Browser 1280 | Pass | Hub, Westchester Petco cards, Cody Community Care copy, Fairfield reopen note, county phone |
-| Browser 390 | Pass | Hub and Westchester cards usable, no horizontal overflow |
+| Browser 1280 | Pass | Second pass pages, plus pin pass hub and Fairfield maps, office pages, and POA and Putnam clinic pages |
+| Browser 390 | Pass | Hub and Fairfield maps and office cards usable, no horizontal overflow |
+
+Pin pass checks: `./node_modules/.bin/tsc --noEmit` passed, `npm run lint` passed, and `npm run build` passed. Hub map has 28 pins. Fairfield map has 19 pins. Office pages show the mailing address label and no directions link.
 
 ## Browser artifacts
+
+Pin pass:
+- `/opt/cursor/artifacts/p3/lcv3-hub-map-1280.png`
+- `/opt/cursor/artifacts/p3/lcv3-fairfield-map-1280.png`
+- `/opt/cursor/artifacts/p3/lcv3-detail-cvma-1280.png`
+- `/opt/cursor/artifacts/p3/lcv3-detail-apcp-1280.png`
+- `/opt/cursor/artifacts/p3/lcv3-hub-map-390.png`
+- `/opt/cursor/artifacts/p3/lcv3-fairfield-map-390.png`
+- `/opt/cursor/artifacts/p3/lcv3-hub-map-rabies-filter-cvma.webm`
+
+Second pass:
 
 - `/opt/cursor/artifacts/p2/lcv2-hub-1280.png`
 - `/opt/cursor/artifacts/p2/lcv2-westchester-petco-1280.png`

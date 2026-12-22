@@ -42,6 +42,7 @@ export type LowCostVetProvider = {
   checked_date: string;
   has_detail_page: boolean;
   outside_market_label: string | null;
+  office_mailing_only: boolean;
   notes: string | null;
 };
 
@@ -79,6 +80,7 @@ type ProvidersFile = {
     checked_date: string;
     has_detail_page?: boolean;
     outside_market_label?: string | null;
+    office_mailing_only?: boolean;
     notes?: string | null;
   }>;
   left_out?: { name: string; address: string | null; phone: string | null; reason: string; source_urls: string[] }[];
@@ -173,6 +175,7 @@ export const allLowCostVets: LowCostVetProvider[] = file.providers.map((p) => {
     checked_date: p.checked_date,
     has_detail_page: Boolean(p.has_detail_page),
     outside_market_label: p.outside_market_label ?? null,
+    office_mailing_only: Boolean(p.office_mailing_only),
     notes: p.notes ?? null,
   };
 });
@@ -268,7 +271,7 @@ export function toDirectoryPlace(p: LowCostVetProvider): DirectoryPlace {
     county: p.county,
     state: p.state,
     town: p.town,
-    address: p.address,
+    address: p.office_mailing_only ? null : p.address,
     lat: hasMapPin(p) ? p.latitude : null,
     lng: hasMapPin(p) ? p.longitude : null,
     phone: p.phone,
@@ -293,6 +296,7 @@ export type LowCostVetExplorerPlace = DirectoryMapPlace & {
   services: LowCostVetService[];
   hasDetailPage: boolean;
   officialUrl: string;
+  officeMailingOnly: boolean;
 };
 
 export function toExplorerPlace(p: LowCostVetProvider): LowCostVetExplorerPlace {
@@ -301,6 +305,7 @@ export function toExplorerPlace(p: LowCostVetProvider): LowCostVetExplorerPlace 
     services: p.services,
     hasDetailPage: p.has_detail_page,
     officialUrl: p.website_url || p.official_source_url,
+    officeMailingOnly: p.office_mailing_only,
   };
 }
 
@@ -446,6 +451,18 @@ export function resolveLowCostVetSearchQuery(query: string): SearchCenter | null
 }
 
 export function lowCostVetDetailTitle(p: LowCostVetProvider): string {
+  if (p.office_mailing_only) {
+    return pickFit(
+      [
+        `${p.name} | DogRunNearMe`,
+        `${p.name}: Connecticut program`,
+        `${p.name}: statewide Connecticut program`,
+        p.name,
+      ],
+      50,
+      60,
+    );
+  }
   const service = serviceKindLabel(p);
   const core = `${p.name}: ${service} in ${p.town}, ${p.state}`;
   const branded = `${core} | DogRunNearMe`;
@@ -454,7 +471,14 @@ export function lowCostVetDetailTitle(p: LowCostVetProvider): string {
 
 export function lowCostVetDetailDescription(p: LowCostVetProvider): string {
   const phone = p.phone ? ` Phone ${p.phone}.` : '';
-  const lead = `${p.name} in ${p.town}, ${p.state}.${phone}`;
+  const officeLabel = (p.outside_market_label || serviceKindLabel(p)).replace(/\.$/, '');
+  const leads = p.office_mailing_only
+    ? [
+        `${p.name}. ${officeLabel}.${phone}`,
+        `${p.name}. Statewide Connecticut program.${phone}`,
+        `${p.name}.${phone}`,
+      ]
+    : [`${p.name} in ${p.town}, ${p.state}.${phone}`];
   const actions = [
     'Confirm fees and eligibility on the official page before you book.',
     'Check the official page for the next date and current fees.',
@@ -467,16 +491,18 @@ export function lowCostVetDetailDescription(p: LowCostVetProvider): string {
     ' See eligibility notes on this page.',
   ];
   const candidates: string[] = [];
-  for (const action of actions) {
-    for (const first of tails) {
-      candidates.push(`${lead} ${action}${first}`.replace(/\s+/g, ' ').trim());
+  for (const lead of leads) {
+    for (const action of actions) {
+      for (const first of tails) {
+        candidates.push(`${lead} ${action}${first}`.replace(/\s+/g, ' ').trim());
+      }
     }
   }
   return pickFit(candidates, 150, 160);
 }
 
 export function googleMapsDirectionsUrl(p: LowCostVetProvider): string | null {
-  if (!p.address) return null;
+  if (!p.address || p.office_mailing_only) return null;
   const q = encodeURIComponent(p.address);
   return `https://www.google.com/maps/dir/?api=1&destination=${q}`;
 }

@@ -121,7 +121,7 @@ export default function LowCostVetExplorer({
               milesLabel={milesLabel}
               hasDetailPage={listing.hasDetailPage}
               officialUrl={listing.officialUrl}
-              callForAddress={!listing.address}
+              callForAddress={!listing.address && !listing.officeMailingOnly}
               websiteLabel="Official page"
             />
           );
@@ -131,7 +131,7 @@ export default function LowCostVetExplorer({
       <div>
         <h2 className="font-display text-2xl font-bold text-pine-950">Map</h2>
         <p className="mt-2 text-sm text-ink-700">
-          Tap a pin for the place. Funds and rotating clinics without a public street address are listed below without a pin.
+          Tap a pin for a clinic. Programs without a visit location are listed below without a pin.
         </p>
         <div className="mt-4">
           <DirectoryMap places={mapPlaces} label={mapLabel} activeId={activeId} />
@@ -167,7 +167,7 @@ export default function LowCostVetExplorer({
                       hoursLabel={place.statusText}
                       hasDetailPage={place.hasDetailPage}
                       officialUrl={place.officialUrl}
-                      callForAddress={!place.address}
+                      callForAddress={!place.address && !place.officeMailingOnly}
                       websiteLabel="Official page"
                     />
                   </li>
