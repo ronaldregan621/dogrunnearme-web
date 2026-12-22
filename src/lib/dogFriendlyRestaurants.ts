@@ -331,6 +331,14 @@ const extraWestchesterCenters: SearchCenter[] = [
     county: 'Westchester',
     state: 'NY',
   },
+  {
+    name: 'Baldwin Place',
+    slug: 'baldwin-place',
+    lat: 41.3426,
+    lng: -73.7493,
+    county: 'Westchester',
+    state: 'NY',
+  },
 ];
 
 const fairfieldCenters = (file.search_centers?.fairfield ?? []).map((c) => ({
