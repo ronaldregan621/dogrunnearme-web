@@ -151,6 +151,10 @@ export default function DogGroomersHubPage() {
           <Link href="/dog-daycare" className="font-semibold text-pine-800 hover:underline">
             dog daycare
           </Link>
+          , or{' '}
+          <Link href="/dog-friendly-restaurants" className="font-semibold text-pine-800 hover:underline">
+            dog friendly restaurants
+          </Link>
           .
         </p>
       </div>

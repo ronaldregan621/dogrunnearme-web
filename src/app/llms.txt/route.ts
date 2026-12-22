@@ -8,6 +8,10 @@ import { allLicenseTowns } from '@/lib/dogLicenses';
 import { allEmergencyVets, emergencyVetsByRegion } from '@/lib/emergencyVets';
 import { allDogGroomers, dogGroomersByRegion, selfServeWashes } from '@/lib/dogGroomers';
 import { allDogDaycare, boardingBusinesses, dogDaycareByRegion, trainingBusinesses } from '@/lib/dogDaycare';
+import {
+  allDogFriendlyRestaurants,
+  dogFriendlyRestaurantsByRegion,
+} from '@/lib/dogFriendlyRestaurants';
 
 // /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
 // Built at build time from the same data as the pages, so every number here traces to data/westchester.
@@ -57,6 +61,9 @@ function body(): string {
     `- [Dog daycare in Fairfield County](${url('/dog-daycare/fairfield-county')}): ${dogDaycareByRegion('fairfield').length} listings`,
     `- [Dog boarding](${url('/dog-boarding')}): ${boardingBusinesses().length} overnight boarding listings`,
     `- [Dog training](${url('/dog-training')}): ${trainingBusinesses().length} trainers and training facilities`,
+    `- [Dog friendly restaurants](${url('/dog-friendly-restaurants')}): ${allDogFriendlyRestaurants.length} restaurants, cafes, and brewery patios in Westchester and Fairfield County`,
+    `- [Dog friendly restaurants in Westchester](${url('/dog-friendly-restaurants/westchester')}): ${dogFriendlyRestaurantsByRegion('westchester').length} listings`,
+    `- [Dog friendly restaurants in Fairfield County](${url('/dog-friendly-restaurants/fairfield-county')}): ${dogFriendlyRestaurantsByRegion('fairfield').length} listings`,
     `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
     `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
     '',
@@ -84,6 +91,7 @@ function body(): string {
     `- [Dog daycare](${url('/dog-daycare')})`,
     `- [Dog boarding](${url('/dog-boarding')})`,
     `- [Dog training](${url('/dog-training')})`,
+    `- [Dog friendly restaurants](${url('/dog-friendly-restaurants')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
     `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,

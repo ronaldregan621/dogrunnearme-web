@@ -207,6 +207,13 @@ export default function FairfieldCountyPage() {
             Fairfield dog daycare
           </Link>
           {' · '}
+          <Link
+            href="/dog-friendly-restaurants/fairfield-county"
+            className="font-semibold text-pine-700 underline underline-offset-4"
+          >
+            Fairfield dog friendly restaurants
+          </Link>
+          {' · '}
           <Link href="/westchester/dog-park-rules" className="font-semibold text-pine-700 underline underline-offset-4">
             Westchester dog park rules
           </Link>

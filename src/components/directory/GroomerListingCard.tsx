@@ -43,7 +43,7 @@ export default function GroomerListingCard({
         <p className="mt-1 text-sm text-ink-600">
           {place.town}, {place.state}
         </p>
-        <span className="mt-2 inline-flex rounded-md bg-cream px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-ink-800 ring-1 ring-inset ring-line">
+        <span className="mt-2 inline-flex max-w-full rounded-md bg-cream px-2.5 py-1 text-xs font-semibold text-ink-800 ring-1 ring-inset ring-line">
           {hoursLabel}
         </span>
       </div>
