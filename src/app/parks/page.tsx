@@ -9,10 +9,11 @@ import {
   directoryCounts,
   mainDirectoryParks,
   allDirectoryParks,
+  westchesterPermitTowns,
 } from '@/lib/directoryParks';
 import { fitDescriptionVariants, fitTitle, fitWords, itemListJsonLd, pageMeta, type Faq } from '@/lib/seo';
-import { fairfieldOpenParks, fairfieldParks } from '@/lib/fairfield';
-import { listedRuns, recommendableRuns } from '@/lib/westchester';
+import { fairfieldOpenParks } from '@/lib/fairfield';
+import { recommendableRuns } from '@/lib/westchester';
 import { dogParks } from '@/data/dogParks';
 
 const PATH = '/parks';
@@ -31,8 +32,8 @@ export const metadata: Metadata = pageMeta({
         `Find a dog park near you across Westchester County (${counts.westchester} runs), Fairfield County CT (${counts.fairfield} parks), and New York City (${counts.nyc} listings).`,
       ],
       [
-        'Filter by area, sort near me, and open hours and permit notes from official sources.',
-        'Map, town links, and sourced facts. No invented ratings.',
+        'Filter by area, sort near me, and open hours and permit notes from each park page.',
+        'Browse Westchester, Fairfield County, and NYC in one place.',
       ],
     ],
   ]),
@@ -40,12 +41,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 function faqs(): Faq[] {
-  const permitTowns = listedRuns
-    .filter((r) => /permit|membership|pass/i.test(r.permit_cost || r.access || ''))
-    .slice(0, 3)
-    .map((r) => r.town);
+  const permitTowns = westchesterPermitTowns(3);
   const norwalk = fairfieldOpenParks.find((p) => p.id === 'norwalk-taylor-farm');
   const newtown = fairfieldOpenParks.find((p) => p.id === 'newtown-park-and-bark');
+  const ridgefield = fairfieldOpenParks.find((p) => p.id === 'ridgefield-bark-park');
 
   return [
     {
@@ -54,7 +53,7 @@ function faqs(): Faq[] {
         [
           'It depends on the town. Many New York City dog runs do not charge a dog park permit fee, but you must carry proof of a dog license and rabies vaccination.',
           permitTowns.length
-            ? `In Westchester, towns such as ${permitTowns.join(', ')} publish permit or membership rules on their run pages.`
+            ? `In Westchester, ${permitTowns.join(', ')} list a required permit, membership, or pass on their run pages.`
             : 'In Westchester, check each run page for permit cost.',
         ],
         [
@@ -71,10 +70,14 @@ function faqs(): Faq[] {
       a: fitWords(
         [
           'New York City requires proof of a current dog license and rabies vaccination in public.',
-          'Connecticut towns often require a license and current rabies tags at dog parks. Newtown Park and Bark states licenses and rabies tags must be on the collar or harness.',
+          newtown
+            ? `${newtown.name} states licenses and rabies tags must be on the collar or harness.`
+            : 'Check each Fairfield park page for license and vaccine rules the town publishes.',
         ],
         [
-          'Ridgefield Bark Park requires inoculations. Always confirm on the official source linked from each park page.',
+          ridgefield
+            ? `${ridgefield.name} requires inoculations. Always confirm on the official source linked from each park page.`
+            : 'Always confirm on the official source linked from each park page.',
           'Town license how tos are on our dog licenses pages.',
         ],
       ),
@@ -83,12 +86,12 @@ function faqs(): Faq[] {
       q: 'Which parks are open to non residents?',
       a: fitWords(
         [
-          'NYC Parks dog runs are open to visitors who follow city dog rules. Hudson River Park and Gantry Plaza State Park dog runs are also open without a town residency pass in the sources we checked.',
+          'NYC Parks dog runs are open to visitors who follow city dog rules. Hudson River Park and Gantry Plaza State Park dog runs do not require a town residency pass.',
           'Some Fairfield and Westchester parks require a resident pass, membership, or parking sticker.',
         ],
         [
-          'Taylor Farm in Norwalk requires a Norwalk Resident Pass. Trumbull parks require a parking sticker. White Plains and other Westchester towns may sell resident and nonresident permits.',
-          'When a page does not state a residency rule, we leave that fact blank rather than guess.',
+          'Taylor Farm in Norwalk requires a Norwalk Resident Pass. Trumbull parks require a parking sticker. White Plains sells resident and nonresident permits.',
+          'When a page does not state a residency rule, that fact stays blank.',
         ],
       ),
     },
@@ -104,7 +107,6 @@ export default function ParksPage() {
     fairfield: main.filter((p) => p.area === 'fairfield'),
     nyc: main.filter((p) => p.area === 'nyc'),
   };
-
   return (
     <div className="bg-cream">
       <JsonLd
@@ -121,8 +123,8 @@ export default function ParksPage() {
         <h1 className="text-h1 max-w-[18ch] text-pine-900">Dog park near me</h1>
         <p className="mt-4 max-w-3xl text-body-lg text-ink-700">
           One directory for {counts.totalMain} public dog parks and dog runs across Westchester County, NY (
-          {counts.westchester}), Fairfield County, CT ({counts.fairfield}), and New York City ({counts.nyc}). Hours,
-          permit notes, fencing, and small dog areas appear only when an official source supports them.
+          {counts.westchester}), Fairfield County, CT ({counts.fairfield}), and New York City ({counts.nyc}). Open a
+          listing for hours, permit notes, fencing, and small dog areas.
         </p>
         <p className="mt-3 max-w-3xl text-ink-600">
           Looking for a deeper local guide? See{' '}
@@ -136,6 +138,10 @@ export default function ParksPage() {
           , and the{' '}
           <Link href="/nyc" className="font-semibold text-pine-800 underline underline-offset-4">
             NYC dog parks hub
+          </Link>
+          . Need after hours care? See{' '}
+          <Link href="/emergency-vets" className="font-semibold text-pine-800 underline underline-offset-4">
+            emergency vets
           </Link>
           .
         </p>
@@ -160,8 +166,7 @@ export default function ParksPage() {
             Every park in this directory
           </h2>
           <p className="mt-2 max-w-3xl text-ink-600">
-            Server rendered links for search and for visitors before the interactive filters load. Unverified Fairfield
-            listings stay out of these counts and appear under Status not confirmed above when relevant.
+            Links for every open listing, grouped by area. Stamford Dog Park stays under Status not confirmed above.
           </p>
           <div className="mt-6 grid gap-8 md:grid-cols-3">
             {(
@@ -191,11 +196,6 @@ export default function ParksPage() {
               </div>
             ))}
           </div>
-          {fairfieldParks.some((p) => p.status === 'uncertain') ? (
-            <p className="mt-6 text-sm text-ink-600">
-              Stamford Dog Park remains listed with a status not confirmed note until the city posts a clear open update.
-            </p>
-          ) : null}
         </section>
       </Container>
 
@@ -210,6 +210,10 @@ export default function ParksPage() {
           Related:{' '}
           <Link href="/dog-licenses" className="font-semibold text-pine-800 underline underline-offset-2">
             dog licenses by town
+          </Link>
+          ,{' '}
+          <Link href="/emergency-vets" className="font-semibold text-pine-800 underline underline-offset-2">
+            emergency vets
           </Link>
           ,{' '}
           <Link href="/trails" className="font-semibold text-pine-800 underline underline-offset-2">

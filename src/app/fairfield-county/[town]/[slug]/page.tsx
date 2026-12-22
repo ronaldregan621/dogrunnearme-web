@@ -17,7 +17,7 @@ import {
   type FairfieldPark,
 } from '@/lib/fairfield';
 import { fitDescriptionVariants, fitTitle, pageMeta } from '@/lib/seo';
-import { formatDate } from '@/lib/westchester';
+import { displayHours, formatDate } from '@/lib/westchester';
 import { OutboundTrackedLink } from '@/components/analytics/TrackedLinks';
 
 type Params = { town: string; slug: string };
@@ -32,11 +32,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { town, slug } = await params;
   const park = getFairfieldPark(town, slug);
   if (!park) return {};
+  const titleCore =
+    park.name.toLowerCase().includes(park.town.toLowerCase())
+      ? `${park.name}, CT`
+      : `${park.name} in ${park.town}, CT`;
   return pageMeta({
     title: fitTitle([
-      `${park.name} in ${park.town} CT`,
-      `${park.name}, ${park.town} Dog Park`,
-      `${park.name}`,
+      titleCore,
+      `${park.name} in ${park.town}`,
+      park.name,
     ]),
     description: fitDescriptionVariants([
       [
@@ -125,7 +129,7 @@ export default async function FairfieldParkPage({ params }: { params: Promise<Pa
         {park.status === 'uncertain' ? (
           <div role="note" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-ink-800">
             <p className="font-semibold">Status not confirmed</p>
-            <p className="mt-2">{park.rules_summary || park.notes}</p>
+            <p className="mt-2">Call the city to confirm it is open before you go.</p>
           </div>
         ) : null}
 
@@ -148,7 +152,7 @@ export default async function FairfieldParkPage({ params }: { params: Promise<Pa
 
         <dl className="mt-10 rounded-xl border border-line bg-white px-5 shadow-1 md:px-8">
           <Fact label="Address" value={park.address} />
-          <Fact label="Hours" value={park.hours} />
+          <Fact label="Hours" value={displayHours(park.hours) || park.hours} />
           <Fact label="Access" value={park.access} />
           <Fact label="Permit or fee" value={park.permit_cost} />
           <Fact label="Resident rules" value={park.resident_rules} />
@@ -158,7 +162,7 @@ export default async function FairfieldParkPage({ params }: { params: Promise<Pa
           <Fact label="Shade" value={park.shade} />
           <Fact label="Parking" value={park.parking} />
           <Fact label="Fenced" value={park.fenced} />
-          <Fact label="Rules" value={park.rules_summary} />
+          <Fact label="Rules" value={park.status === 'uncertain' ? '' : park.rules_summary} />
           <Fact label="Notes" value={park.notes} />
         </dl>
 
@@ -174,7 +178,16 @@ export default async function FairfieldParkPage({ params }: { params: Promise<Pa
         ) : null}
 
         <p className="mt-4 text-sm text-ink-500">
-          Source: {park.source_name}. Coordinates: {park.coordinate_source || 'not listed'}.
+          Source:{' '}
+          <a
+            href={park.official_source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-pine-800 underline underline-offset-2"
+          >
+            {park.source_name}
+          </a>
+          . Checked {formatDate(park.checked_date)}.
         </p>
 
         {related.length > 0 ? (

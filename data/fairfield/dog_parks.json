@@ -1,9 +1,9 @@
 {
   "market": "Fairfield County, CT",
-  "verified_date": "2026-12-22",
-  "methodology": "Official town, city, and parks and recreation pages only. Hours, fees, residency rules, and amenities appear only when those pages state them. Coordinates come from OpenStreetMap Nominatim lookups of the posted addresses or park names, recorded in coordinate_source. Towns without a verifiable public dog park page are omitted rather than guessed.",
+  "verified_date": "2026-12-21",
+  "methodology": "Official town, city, and parks and recreation pages only. Blank fields stay blank. Coordinates use OpenStreetMap Nominatim lookups of posted addresses or park names, stored in coordinate_source.",
   "county_leash_note": "Connecticut and town rules vary. Always carry a leash and read the posted park rules.",
-  "note": "These are public Fairfield County dog parks and enclosed dog areas we verified from official sources. Confirm open status, hours, and pass rules on the linked page before you go.",
+  "note": "Public Fairfield County dog parks and enclosed dog areas from official town pages. Confirm open status, hours, and pass rules on the linked page before you go.",
   "omitted_towns": [
     {
       "town": "Bridgeport",
@@ -55,11 +55,11 @@
       "address": "53 Courtland Avenue, Stamford, CT 06902",
       "latitude": 41.0605674,
       "longitude": -73.5126652,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for 53 Courtland Avenue, Stamford, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for 53 Courtland Avenue, Stamford, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "uncertain",
       "hours": "",
-      "access": "City of Stamford lists a nonprofit volunteer dog park in Courtland Park with two enclosed areas: one for larger dogs and one for dogs under 25 pounds, timid dogs, or older dogs.",
+      "access": "The Stamford Dog Park is a nonprofit, all-volunteer dog park in Courtland Park with two enclosed areas.",
       "permit_cost": "",
       "resident_rules": "",
       "size": "",
@@ -68,13 +68,13 @@
       "shade": "",
       "parking": "",
       "fenced": "Yes. Two enclosed areas (City of Stamford facility listing).",
-      "rules_summary": "Confirm open status on the City of Stamford facility page before you go. We have seen reports of a renovation closure in 2026, but we have not found a clear city update that says the park is open again.",
-      "summary": "City listed dog park in Courtland Park with separate large and small dog areas. Open status is not confirmed for this listing.",
+      "rules_summary": "Call the city to confirm it is open before you go.",
+      "summary": "Nonprofit volunteer dog park in Courtland Park with two enclosed areas: one for larger dogs and one for dogs under 25 pounds, timid dogs, or older dogs.",
       "official_source_url": "https://www.stamfordct.gov/Home/Components/FacilityDirectory/FacilityDirectory/134/507?npage=2",
       "source_name": "City of Stamford Parks and Recreation Sites",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
-      "notes": "Kept out of open counts until the city posts a clear open status."
+      "checked_date": "2026-12-21",
+      "notes": ""
     },
     {
       "id": "greenwich-grass-island",
@@ -84,7 +84,7 @@
       "address": "Grass Island Park, Greenwich, CT 06830",
       "latitude": 41.0198195,
       "longitude": -73.6148481,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for Grass Island Park, Greenwich, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for Grass Island Park, Greenwich, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "",
@@ -104,7 +104,7 @@
       "additional_sources": [
         "https://www.greenwichct.gov/DocumentCenter/View/180/Dog-Park-Rules-PDF"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -115,7 +115,7 @@
       "address": "Near Calf Pasture Beach, Norwalk, CT",
       "latitude": 41.090282,
       "longitude": -73.3930276,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for Taylor Farm Park, Norwalk, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for Taylor Farm Park, Norwalk, CT (2026-12-21)",
       "type": "unfenced_off_leash_area",
       "status": "open",
       "hours": "Regional parks: 7:00 AM to 9:30 PM fall to spring (Labor Day to Memorial Day); 7:00 AM to 10:30 PM in summer (Memorial Day to Labor Day).",
@@ -133,7 +133,7 @@
       "official_source_url": "https://www.norwalkct.org/2163/Taylor-Farm-Dog-Park",
       "source_name": "City of Norwalk Recreation and Parks",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -144,7 +144,7 @@
       "address": "Oyster Shell Park, Norwalk, CT",
       "latitude": 41.1060155,
       "longitude": -73.4149764,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for Oyster Shell Dog Park, Norwalk, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for Oyster Shell Dog Park, Norwalk, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "Regional parks: 7:00 AM to 9:30 PM fall to spring (Labor Day to Memorial Day); 7:00 AM to 10:30 PM in summer (Memorial Day to Labor Day).",
@@ -162,7 +162,7 @@
       "official_source_url": "https://www.norwalkct.org/2162/Oyster-Shell-Park",
       "source_name": "City of Norwalk Recreation and Parks",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -173,7 +173,7 @@
       "address": "Cranbury Park, Norwalk, CT",
       "latitude": 41.1639206,
       "longitude": -73.4028914,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for Cranbury Park, Norwalk, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for Cranbury Park, Norwalk, CT (2026-12-21)",
       "type": "unfenced_off_leash_area",
       "status": "open",
       "hours": "Regional parks: 7:00 AM to 9:30 PM fall to spring (Labor Day to Memorial Day); 7:00 AM to 10:30 PM in summer (Memorial Day to Labor Day).",
@@ -193,8 +193,8 @@
       "additional_sources": [
         "https://www.norwalkct.org/2163/Taylor-Farm-Dog-Park"
       ],
-      "checked_date": "2026-12-22",
-      "notes": "Cranbury dog rules are posted on the Norwalk provisional dog rule page that also covers Oyster Shell and Taylor Farm."
+      "checked_date": "2026-12-21",
+      "notes": ""
     },
     {
       "id": "ridgefield-bark-park",
@@ -204,7 +204,7 @@
       "address": "58 Prospect Ridge Road, Ridgefield, CT 06877",
       "latitude": 41.2803586,
       "longitude": -73.4887643,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for Bark Park Dog Park, Ridgefield, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for Bark Park Dog Park, Ridgefield, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "",
@@ -222,7 +222,7 @@
       "official_source_url": "https://www.ridgefieldparksandrec.org/360/Bark-Park-Dog-Park",
       "source_name": "Ridgefield Parks and Recreation",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -233,7 +233,7 @@
       "address": "76 Miry Brook Road, Danbury, CT 06810",
       "latitude": 41.367445,
       "longitude": -73.495326,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for 76 Miry Brook Road, Danbury, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for 76 Miry Brook Road, Danbury, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "",
@@ -251,7 +251,7 @@
       "official_source_url": "https://danbury-ct.gov/Facilities/Facility/Details/Danbury-Dog-Park-at-Miry-Brook-6",
       "source_name": "City of Danbury",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -262,7 +262,7 @@
       "address": "18 Peck Road, Danbury, CT 06810",
       "latitude": 41.4412329,
       "longitude": -73.476183,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for 18 Peck Road, Danbury, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for 18 Peck Road, Danbury, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "",
@@ -280,8 +280,8 @@
       "official_source_url": "https://danbury-ct.gov/Facilities/Facility/Details/Danbury-Dog-Park-at-Margerie-Reservoir-5",
       "source_name": "City of Danbury",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
-      "notes": "City page calls it an off leash dog park but does not spell out fencing or a small dog section on the facility summary we checked."
+      "checked_date": "2026-12-21",
+      "notes": ""
     },
     {
       "id": "newtown-park-and-bark",
@@ -291,13 +291,13 @@
       "address": "23 Old Farm Road, Newtown, CT 06470",
       "latitude": 41.4068384,
       "longitude": -73.2863153,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for 23 Old Farm Road, Newtown, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for 23 Old Farm Road, Newtown, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
-      "hours": "Sunrise to sundown daily, except Wednesdays from 11am to 1pm when the park is reserved for Newtown Animal Control Shelter dogs.",
+      "hours": "Sunrise to sundown daily, except Wednesdays from 11am to 1pm for Newtown Animal Control Shelter dogs.",
       "access": "All visitors must have a parking permit and dog license. Permits from Parks and Recreation, 8 Simpson St., Newtown, CT 06470, or by calling 203-270-4340.",
-      "permit_cost": "Parking permit and dog license required. Confirm current fees with Newtown Parks and Recreation.",
-      "resident_rules": "Town page frames the park for Newtown residents. Confirm permit rules with Parks and Recreation before a nonresident visit.",
+      "permit_cost": "Parking permit and dog license required.",
+      "resident_rules": "",
       "size": "Slightly larger than two acres",
       "small_dog_section": "Yes. Smaller separate section for smaller, older, and more timid dogs.",
       "water": "Yes. Drinking water available seasonally.",
@@ -305,11 +305,11 @@
       "parking": "Parking permit required.",
       "fenced": "Yes. Two fenced play areas.",
       "rules_summary": "Valid license and up to date rabies tags on collar or harness. Limit three dogs per adult. No dogs in heat or aggressive dogs. Dogs younger than four months should not enter. Leash until inside. No smoking, alcohol, or food in the dog park. Agility equipment and splash pad are for dogs only.",
-      "summary": "Fenced Newtown dog park with separate small dog space, seasonal drinking water, shade, and posted sunrise to sundown hours. Parking permit and dog license required.",
+      "summary": "Fenced Newtown dog park with a separate section for smaller, older, and more timid dogs, seasonal drinking water, shade, and sunrise to sundown hours. Parking permit and dog license required.",
       "official_source_url": "https://www.newtown-ct.gov/parks-recreation/pages/dog-park",
       "source_name": "Town of Newtown Parks and Recreation",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -320,7 +320,7 @@
       "address": "307 Indian Ledge Park Road, Trumbull, CT 06611",
       "latitude": 41.2786482,
       "longitude": -73.2179887,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for Indian Ledge Park Road, Trumbull, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for Indian Ledge Park Road, Trumbull, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "",
@@ -333,13 +333,13 @@
       "shade": "",
       "parking": "Parking sticker required in Trumbull parks.",
       "fenced": "",
-      "rules_summary": "Confirm dog park rules and hours with Trumbull Parks and Recreation. The town facility page lists the dog park but does not detail amenities.",
+      "rules_summary": "A parking sticker is required for Trumbull parks.",
       "summary": "Dog park at Indian Ledge Park in Trumbull. Bring a town parking sticker.",
       "official_source_url": "https://trumbull-ct.gov/facilities/facility/details/Indian-Ledge-Park-6",
       "source_name": "Town of Trumbull",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
-      "notes": "Town page confirms the dog park exists at Indian Ledge Park but does not list fencing, water, or small dog details."
+      "checked_date": "2026-12-21",
+      "notes": ""
     },
     {
       "id": "shelton-dog-park",
@@ -349,7 +349,7 @@
       "address": "316 Nells Rock Road, Shelton, CT 06484",
       "latitude": 41.3090752,
       "longitude": -73.1186928,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for 316 Nells Rock Road, Shelton, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for 316 Nells Rock Road, Shelton, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "Dawn until dusk year round, weather permitting.",
@@ -367,7 +367,7 @@
       "official_source_url": "https://sheltonparksandrec.recdesk.com/Community/Page?pageId=28258",
       "source_name": "Shelton Parks and Recreation",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -378,7 +378,7 @@
       "address": "16 Shelter Rock Road, Bethel, CT 06801",
       "latitude": 41.394573,
       "longitude": -73.401612,
-      "coordinate_source": "OpenStreetMap Nominatim lookup for Shelter Rock Road, Bethel, CT (2026-12-22)",
+      "coordinate_source": "OpenStreetMap Nominatim lookup for Shelter Rock Road, Bethel, CT (2026-12-21)",
       "type": "fenced_dog_park",
       "status": "open",
       "hours": "",
@@ -391,13 +391,13 @@
       "shade": "",
       "parking": "",
       "fenced": "Yes. Fenced in dog park (Town of Bethel Meckauer Park rental page).",
-      "rules_summary": "Confirm dog park hours and rules with Bethel Parks and Recreation. The town page confirms the fenced dog park but does not list hours or other amenity details.",
+      "rules_summary": "Fenced dog park at Meckauer Park.",
       "summary": "Fenced dog park at Meckauer Park in Bethel, listed on the town parks rental page.",
       "official_source_url": "https://bethel-ct.gov/?SEC=F653C555-7149-4872-8E15-26FE13DD3CB2",
       "source_name": "Town of Bethel Parks and Recreation",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
-      "notes": "Pavilion rental is residents only. That residency rule is for pavilion rental, not confirmed as a dog park entry rule."
+      "checked_date": "2026-12-21",
+      "notes": ""
     }
   ]
 }

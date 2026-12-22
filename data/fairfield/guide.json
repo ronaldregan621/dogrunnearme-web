@@ -1,6 +1,6 @@
 {
   "market": "Fairfield County, CT",
-  "verified_date": "2026-12-22",
+  "verified_date": "2026-12-21",
   "note": "Canonical Fairfield dog park data now lives in data/fairfield/dog_parks.json. This file is kept as a short human note only. Code reads dog_parks.json.",
   "county_leash_note": "Connecticut and town rules vary. Always carry a leash and read the posted park rules.",
   "canonical_data": "dog_parks.json"

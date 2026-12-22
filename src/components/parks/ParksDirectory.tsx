@@ -86,10 +86,7 @@ function DirectoryCard({
       <p className="mt-1 text-sm text-ink-500">{park.typeLabel}</p>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {factChip(park.hours ? `Hours: ${park.hours}` : '', Boolean(park.hours))}
-        {factChip(
-          park.permitCost ? (park.permitCost.length > 80 ? 'Permit or pass rules apply' : park.permitCost) : '',
-          Boolean(park.permitCost),
-        )}
+        {factChip('Permit or pass required', park.features.free === 'no')}
         {factChip('Small dog area', park.features.small === 'yes')}
         {factChip('Water', park.features.water === 'yes')}
         {factChip('Fenced', park.features.fenced === 'yes')}
@@ -253,35 +250,31 @@ export default function ParksDirectory({
         </div>
 
         <div className="mt-4">
-          <label htmlFor="town-jump" className="text-sm font-semibold text-ink-800">
+          <p id="town-jump-label" className="text-sm font-semibold text-ink-800">
             Jump to a town or borough
-          </label>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <select
-              id="town-jump"
-              value={townJump}
-              onChange={(e) => setTownJump(e.target.value)}
-              className="min-h-11 rounded-md border border-line bg-white px-3 text-sm text-ink-900"
-            >
-              <option value="">All towns</option>
-              {towns.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-            {townJump ? (
-              <button type="button" className="text-sm font-semibold text-pine-700 underline" onClick={() => setTownJump('')}>
-                Clear town
+          </p>
+          <ul
+            className="chip-rail -mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible"
+            aria-labelledby="town-jump-label"
+          >
+            <li className="shrink-0">
+              <button
+                type="button"
+                onClick={() => setTownJump('')}
+                className={cn(
+                  'inline-flex min-h-9 items-center rounded-full border px-3 text-xs font-semibold',
+                  !townJump ? 'border-pine-600 bg-pine-50 text-pine-900' : 'border-line bg-white text-ink-700',
+                )}
+              >
+                All towns
               </button>
-            ) : null}
-          </div>
-          <ul className="chip-rail -mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible">
-            {towns.slice(0, 24).map((t) => (
+            </li>
+            {towns.map((t) => (
               <li key={t} className="shrink-0">
                 <button
                   type="button"
                   onClick={() => setTownJump(t)}
+                  aria-pressed={townJump === t}
                   className={cn(
                     'inline-flex min-h-9 items-center rounded-full border px-3 text-xs font-semibold',
                     townJump === t ? 'border-pine-600 bg-pine-50 text-pine-900' : 'border-line bg-white text-ink-700',
@@ -333,12 +326,9 @@ export default function ParksDirectory({
               No parks match these filters. Clear a filter or pick another area.
             </p>
           ) : null}
-          {uncertainParks.length > 0 && area !== 'nyc' ? (
+          {uncertainParks.filter((p) => area === 'all' || p.area === area).length > 0 ? (
             <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
-              <p className="flex items-start gap-2 text-sm font-semibold text-ink-900">
-                <Icon icon={ICONS.info} size={16} firstLine />
-                Status not confirmed
-              </p>
+              <p className="text-sm font-semibold text-ink-900">Status not confirmed</p>
               <ul className="mt-2 space-y-2 text-sm text-ink-700">
                 {uncertainParks
                   .filter((p) => area === 'all' || p.area === area)
@@ -347,7 +337,7 @@ export default function ParksDirectory({
                       <Link href={p.path} className="font-semibold text-pine-800 underline underline-offset-2">
                         {p.name}
                       </Link>
-                      {' '}in {p.town}. Confirm on the official source before you go.
+                      {' '}in {p.town}. Call the city to confirm it is open before you go.
                     </li>
                   ))}
               </ul>

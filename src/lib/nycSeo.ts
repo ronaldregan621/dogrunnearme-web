@@ -121,7 +121,7 @@ export const NYC_STATIC: Record<string, SeoText> = {
   '/parks': {
     title: 'Dog Park Near Me: Westchester, Fairfield, NYC',
     description:
-      'Find a dog park near you in Westchester County, Fairfield County CT, and New York City. Filter by area, sort near me, and open sourced hours and permit notes.',
+      'Find a dog park near you in Westchester County, Fairfield County CT, and New York City. Filter by area, sort near me, and open hours and permit notes.',
   },
   '/trails': {
     title: 'Dog Friendly Trails in and Around NYC | DogRunNearMe',

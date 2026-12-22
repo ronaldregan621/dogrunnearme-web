@@ -8,7 +8,7 @@ type ParkPhotos = {
 const allParkPhotos: ParkPhotos = parkPhotos;
 
 /**
- * NYC listings audited against NYC Parks, Hudson River Park, and NYS Parks pages (2026-12-22).
+ * NYC listings audited against NYC Parks, Hudson River Park, and NYS Parks pages (2026-12-21).
  * Amenity booleans are true only when an official page supports them. Unsupported claims were cleared.
  * Hours use operator wording when known; otherwise "During posted park hours".
  */

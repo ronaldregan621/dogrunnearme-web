@@ -14,8 +14,10 @@ import {
   fairfieldTypeLabel,
   type FairfieldPark,
 } from './fairfield';
-import { classifyAmenity, classifyFree, type FeatureState, type FilterKey } from './filters';
+import { classifyAmenity, classifyFree, requiresPermitOrPass, type FeatureState, type FilterKey } from './filters';
 import {
+  cleanText,
+  displayHours,
   listedRuns,
   recommendableRuns,
   statusLabel,
@@ -57,12 +59,23 @@ const AREA_LABEL: Record<DirectoryArea, string> = {
   nyc: 'New York City',
 };
 
-function westchesterHours(r: RunWithSlugs): string {
-  return (r.hours || '').trim();
+/** Full hours for detail contexts; ranges use "to", not en dashes. */
+export function directoryHoursFull(raw: string): string {
+  return displayHours(raw) || cleanText(raw).trim();
+}
+
+/** Short hours line for directory cards. */
+export function directoryHoursCard(raw: string): string {
+  const full = directoryHoursFull(raw);
+  if (!full) return '';
+  if (full.length <= 64) return full;
+  const cut = full.slice(0, 61).replace(/\s+\S*$/, '');
+  return `${cut}…`;
 }
 
 function fromWestchester(r: RunWithSlugs): DirectoryPark {
   const map = toMapRun(r);
+  const hoursRaw = (r.hours || '').trim();
   return {
     id: `wc-${r.id}`,
     name: r.name,
@@ -76,7 +89,7 @@ function fromWestchester(r: RunWithSlugs): DirectoryPark {
     status: r.status,
     statusLabel: statusLabel(r.status),
     typeLabel: typeLabel(r.type),
-    hours: westchesterHours(r),
+    hours: directoryHoursCard(hoursRaw),
     access: (r.access || '').trim(),
     permitCost: (r.permit_cost || '').trim(),
     features: map.features,
@@ -87,6 +100,7 @@ function fromWestchester(r: RunWithSlugs): DirectoryPark {
 }
 
 function fromFairfield(p: FairfieldPark): DirectoryPark {
+  const hoursRaw = cleanText((p.hours || '').trim());
   return {
     id: `ff-${p.id}`,
     name: p.name,
@@ -100,7 +114,7 @@ function fromFairfield(p: FairfieldPark): DirectoryPark {
     status: p.status,
     statusLabel: fairfieldStatusLabel(p.status),
     typeLabel: fairfieldTypeLabel(p.type),
-    hours: (p.hours || '').trim(),
+    hours: directoryHoursCard(hoursRaw),
     access: (p.access || '').trim(),
     permitCost: (p.permit_cost || '').trim(),
     features: fairfieldFeatures(p),
@@ -223,4 +237,18 @@ export function nearMeMapRuns(): MapRun[] {
 }
 
 /** Re-export classifiers used by FAQ copy builders. */
-export { classifyAmenity, classifyFree };
+export { classifyAmenity, classifyFree, requiresPermitOrPass };
+
+/** Distinct Westchester towns where permit_cost shows a real required fee, membership, or pass. */
+export function westchesterPermitTowns(limit = 5): string[] {
+  const towns: string[] = [];
+  const seen = new Set<string>();
+  for (const r of listedRuns) {
+    if (!requiresPermitOrPass(r.permit_cost)) continue;
+    if (seen.has(r.town)) continue;
+    seen.add(r.town);
+    towns.push(r.town);
+    if (towns.length >= limit) break;
+  }
+  return towns;
+}
