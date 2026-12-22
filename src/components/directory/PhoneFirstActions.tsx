@@ -12,22 +12,24 @@ export default function PhoneFirstActions({
 }: {
   phone: string;
   phoneDigits: string;
-  directionsUrl: string;
+  directionsUrl?: string | null;
   className?: string;
 }) {
   return (
     <div className={cn('flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch', className)}>
       <CallButton phone={phone} phoneDigits={phoneDigits} />
-      <a
-        href={directionsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}
-        data-directions-link
-      >
-        <Icon icon={MapPinned} size={24} />
-        Get directions
-      </a>
+      {directionsUrl ? (
+        <a
+          href={directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}
+          data-directions-link
+        >
+          <Icon icon={MapPinned} size={24} />
+          Get directions
+        </a>
+      ) : null}
     </div>
   );
 }

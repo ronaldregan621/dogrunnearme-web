@@ -1,0 +1,17 @@
+{
+  "verified_date": "2026-12-21",
+  "before_you_book": {
+    "title": "What to ask before you book",
+    "intro": "Grooming shops often ask for vaccine records before they take a dog. The American Veterinary Medical Association notes that reputable grooming services require up to date vaccinations to keep pets safe.",
+    "source_name": "American Veterinary Medical Association",
+    "source_url": "https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations",
+    "checked_date": "2026-12-21",
+    "ask_about": [
+      "Which vaccine records they need, including rabies, and how to send proof before the appointment",
+      "Whether they groom one dog at a time or use shared kennels",
+      "What happens if your dog is late, anxious, or needs a mat shave",
+      "How they price by size, coat, and add ons such as nail trim or de shedding",
+      "Whether they offer self serve wash, full grooming, or mobile van service"
+    ]
+  }
+}
