@@ -5,7 +5,7 @@ Base: `cursor/dog-daycare-directory-383c` (PR #13)
 Verified date (America/New_York): 2026-12-22
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/14
 Preview: (filled after Vercel preview)
-Head SHA: `424fbd91c53b95cdfcf1bc616e129aba174209ea`
+Head SHA: `b442b45fc751282216895d5fa680f6d4e965662b`
 
 ## Counts
 
