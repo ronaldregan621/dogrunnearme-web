@@ -27,6 +27,7 @@ const explore = [
   { href: '/swimming', label: 'Dog beaches and swimming' },
   { href: '/swimming/fairfield-county', label: 'Fairfield dog beaches' },
   { href: '/dog-licenses', label: 'Dog licenses by town' },
+  { href: '/emergency-vets', label: 'Emergency vets' },
   { href: '/dog-rules', label: 'NYC dog park rules' },
   { href: '/questions', label: 'Questions and answers' },
   { href: '/faq', label: 'FAQ' },

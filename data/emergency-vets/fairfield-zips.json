@@ -1,0 +1,379 @@
+{
+  "source": "US Census Bureau 2020 ZCTA5 to County relationship file (tab20_zcta520_county20_natl), Fairfield County CT GEOID 09001. Coordinates from US Census Bureau 2024 Gazetteer ZCTA national file internal points.",
+  "source_urls": [
+    "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+    "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip"
+  ],
+  "verified_date": "2026-12-21",
+  "note": "Place is the nearest Fairfield town center already used on this site, not a USPS preferred city name. Use ZCTA centroids only to rank hospitals by straight line distance.",
+  "zips": [
+    {
+      "zip": "06468",
+      "place": "Shelton",
+      "town_slug": "shelton",
+      "lat": 41.339236,
+      "lng": -73.222828,
+      "nearest_town_miles": 4.5
+    },
+    {
+      "zip": "06470",
+      "place": "Newtown",
+      "town_slug": "newtown",
+      "lat": 41.395083,
+      "lng": -73.317663,
+      "nearest_town_miles": 1.4
+    },
+    {
+      "zip": "06482",
+      "place": "Newtown",
+      "town_slug": "newtown",
+      "lat": 41.409,
+      "lng": -73.24263,
+      "nearest_town_miles": 3.4
+    },
+    {
+      "zip": "06484",
+      "place": "Shelton",
+      "town_slug": "shelton",
+      "lat": 41.304577,
+      "lng": -73.139215,
+      "nearest_town_miles": 3.5
+    },
+    {
+      "zip": "06604",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.15438,
+      "lng": -73.210932,
+      "nearest_town_miles": 2.1
+    },
+    {
+      "zip": "06605",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.161599,
+      "lng": -73.217622,
+      "nearest_town_miles": 1.9
+    },
+    {
+      "zip": "06606",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.21211,
+      "lng": -73.206673,
+      "nearest_town_miles": 2.5
+    },
+    {
+      "zip": "06607",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.170744,
+      "lng": -73.168038,
+      "nearest_town_miles": 1.2
+    },
+    {
+      "zip": "06608",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.186475,
+      "lng": -73.181251,
+      "nearest_town_miles": 0.6
+    },
+    {
+      "zip": "06610",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.209221,
+      "lng": -73.164656,
+      "nearest_town_miles": 2.4
+    },
+    {
+      "zip": "06611",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.272891,
+      "lng": -73.211899,
+      "nearest_town_miles": 6.6
+    },
+    {
+      "zip": "06612",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.264945,
+      "lng": -73.300479,
+      "nearest_town_miles": 8.3
+    },
+    {
+      "zip": "06614",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.228476,
+      "lng": -73.129078,
+      "nearest_town_miles": 4.6
+    },
+    {
+      "zip": "06615",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.163027,
+      "lng": -73.128108,
+      "nearest_town_miles": 3.3
+    },
+    {
+      "zip": "06784",
+      "place": "Danbury",
+      "town_slug": "danbury",
+      "lat": 41.579418,
+      "lng": -73.49769,
+      "nearest_town_miles": 13.0
+    },
+    {
+      "zip": "06801",
+      "place": "Danbury",
+      "town_slug": "danbury",
+      "lat": 41.369778,
+      "lng": -73.389503,
+      "nearest_town_miles": 3.8
+    },
+    {
+      "zip": "06804",
+      "place": "Newtown",
+      "town_slug": "newtown",
+      "lat": 41.463218,
+      "lng": -73.393311,
+      "nearest_town_miles": 5.6
+    },
+    {
+      "zip": "06807",
+      "place": "Stamford",
+      "town_slug": "stamford",
+      "lat": 41.056732,
+      "lng": -73.592023,
+      "nearest_town_miles": 2.8
+    },
+    {
+      "zip": "06810",
+      "place": "Danbury",
+      "town_slug": "danbury",
+      "lat": 41.377849,
+      "lng": -73.457463,
+      "nearest_town_miles": 1.2
+    },
+    {
+      "zip": "06811",
+      "place": "Danbury",
+      "town_slug": "danbury",
+      "lat": 41.422581,
+      "lng": -73.478352,
+      "nearest_town_miles": 2.3
+    },
+    {
+      "zip": "06812",
+      "place": "Danbury",
+      "town_slug": "danbury",
+      "lat": 41.480318,
+      "lng": -73.486863,
+      "nearest_town_miles": 6.1
+    },
+    {
+      "zip": "06820",
+      "place": "Darien",
+      "town_slug": "darien",
+      "lat": 41.076202,
+      "lng": -73.48008,
+      "nearest_town_miles": 0.6
+    },
+    {
+      "zip": "06824",
+      "place": "Fairfield",
+      "town_slug": "fairfield",
+      "lat": 41.173039,
+      "lng": -73.280818,
+      "nearest_town_miles": 2.4
+    },
+    {
+      "zip": "06825",
+      "place": "Bridgeport",
+      "town_slug": "bridgeport",
+      "lat": 41.196583,
+      "lng": -73.243254,
+      "nearest_town_miles": 3.1
+    },
+    {
+      "zip": "06830",
+      "place": "Greenwich",
+      "town_slug": "greenwich",
+      "lat": 41.037603,
+      "lng": -73.624339,
+      "nearest_town_miles": 0.8
+    },
+    {
+      "zip": "06831",
+      "place": "Greenwich",
+      "town_slug": "greenwich",
+      "lat": 41.088724,
+      "lng": -73.658838,
+      "nearest_town_miles": 4.6
+    },
+    {
+      "zip": "06840",
+      "place": "Norwalk",
+      "town_slug": "norwalk",
+      "lat": 41.160393,
+      "lng": -73.500124,
+      "nearest_town_miles": 5.6
+    },
+    {
+      "zip": "06850",
+      "place": "Norwalk",
+      "town_slug": "norwalk",
+      "lat": 41.127423,
+      "lng": -73.445264,
+      "nearest_town_miles": 2.1
+    },
+    {
+      "zip": "06851",
+      "place": "Norwalk",
+      "town_slug": "norwalk",
+      "lat": 41.138237,
+      "lng": -73.401551,
+      "nearest_town_miles": 1.5
+    },
+    {
+      "zip": "06853",
+      "place": "Darien",
+      "town_slug": "darien",
+      "lat": 41.066116,
+      "lng": -73.438002,
+      "nearest_town_miles": 1.8
+    },
+    {
+      "zip": "06854",
+      "place": "Norwalk",
+      "town_slug": "norwalk",
+      "lat": 41.090896,
+      "lng": -73.428788,
+      "nearest_town_miles": 2.1
+    },
+    {
+      "zip": "06855",
+      "place": "Norwalk",
+      "town_slug": "norwalk",
+      "lat": 41.07174,
+      "lng": -73.390002,
+      "nearest_town_miles": 3.3
+    },
+    {
+      "zip": "06870",
+      "place": "Stamford",
+      "town_slug": "stamford",
+      "lat": 41.024446,
+      "lng": -73.57115,
+      "nearest_town_miles": 2.6
+    },
+    {
+      "zip": "06877",
+      "place": "Danbury",
+      "town_slug": "danbury",
+      "lat": 41.317675,
+      "lng": -73.499837,
+      "nearest_town_miles": 5.8
+    },
+    {
+      "zip": "06878",
+      "place": "Greenwich",
+      "town_slug": "greenwich",
+      "lat": 41.030093,
+      "lng": -73.583719,
+      "nearest_town_miles": 2.3
+    },
+    {
+      "zip": "06880",
+      "place": "Westport",
+      "town_slug": "westport",
+      "lat": 41.142752,
+      "lng": -73.343614,
+      "nearest_town_miles": 0.7
+    },
+    {
+      "zip": "06883",
+      "place": "Westport",
+      "town_slug": "westport",
+      "lat": 41.227413,
+      "lng": -73.367061,
+      "nearest_town_miles": 6.0
+    },
+    {
+      "zip": "06890",
+      "place": "Fairfield",
+      "town_slug": "fairfield",
+      "lat": 41.148565,
+      "lng": -73.28778,
+      "nearest_town_miles": 1.4
+    },
+    {
+      "zip": "06896",
+      "place": "Danbury",
+      "town_slug": "danbury",
+      "lat": 41.305415,
+      "lng": -73.392584,
+      "nearest_town_miles": 7.0
+    },
+    {
+      "zip": "06897",
+      "place": "Westport",
+      "town_slug": "westport",
+      "lat": 41.211277,
+      "lng": -73.440977,
+      "nearest_town_miles": 6.5
+    },
+    {
+      "zip": "06901",
+      "place": "Stamford",
+      "town_slug": "stamford",
+      "lat": 41.053635,
+      "lng": -73.538437,
+      "nearest_town_miles": 0.0
+    },
+    {
+      "zip": "06902",
+      "place": "Stamford",
+      "town_slug": "stamford",
+      "lat": 41.059347,
+      "lng": -73.544384,
+      "nearest_town_miles": 0.5
+    },
+    {
+      "zip": "06903",
+      "place": "Stamford",
+      "town_slug": "stamford",
+      "lat": 41.136018,
+      "lng": -73.571142,
+      "nearest_town_miles": 5.9
+    },
+    {
+      "zip": "06905",
+      "place": "Stamford",
+      "town_slug": "stamford",
+      "lat": 41.087781,
+      "lng": -73.543575,
+      "nearest_town_miles": 2.4
+    },
+    {
+      "zip": "06906",
+      "place": "Stamford",
+      "town_slug": "stamford",
+      "lat": 41.072342,
+      "lng": -73.522189,
+      "nearest_town_miles": 1.6
+    },
+    {
+      "zip": "06907",
+      "place": "Darien",
+      "town_slug": "darien",
+      "lat": 41.101431,
+      "lng": -73.519581,
+      "nearest_town_miles": 3.1
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { allTrails, trailsVerifiedDate } from '@/lib/trails';
 import { allSwimSpots, swimmingVerifiedDate } from '@/lib/swimming';
 import { allLicenseTowns, licensesVerifiedDate } from '@/lib/dogLicenses';
 import { fairfieldParks, fairfieldVerifiedDate } from '@/lib/fairfield';
+import { allEmergencyVets, emergencyVetsVerifiedDate } from '@/lib/emergencyVets';
 
 // Every prerendered page, and nothing else. scripts/verify-m4.mjs checks this list against the build output,
 // so a page that is added without a sitemap entry (or an entry that would 404) fails the done tests.
@@ -52,6 +53,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allLicenseTowns.map((t) => page(`/dog-licenses/${t.slug}`, 0.5, 'monthly', t.checked_date)),
   ];
 
+  const emergencyVets: MetadataRoute.Sitemap = [
+    page('/emergency-vets', 0.8, 'weekly', emergencyVetsVerifiedDate),
+    page('/emergency-vets/westchester', 0.8, 'weekly', emergencyVetsVerifiedDate),
+    page('/emergency-vets/fairfield-county', 0.8, 'weekly', emergencyVetsVerifiedDate),
+    ...allEmergencyVets.map((h) => page(`/emergency-vets/${h.slug}`, 0.7, 'weekly', h.checked_date)),
+  ];
+
   const nyc: MetadataRoute.Sitemap = [
     page('/nyc', 0.8, 'weekly'),
     page('/parks', 0.9, 'weekly', fairfieldVerifiedDate),
@@ -80,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...trails,
     ...swimming,
     ...licenses,
+    ...emergencyVets,
     ...nyc,
     ...fairfield,
     ...guides,

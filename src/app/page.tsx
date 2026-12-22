@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Mountain, Waves } from 'lucide-react';
+import { ArrowRight, Building2, Mountain, Phone, Waves } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -324,6 +324,10 @@ export default function Home() {
                   <Link href="/swimming" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
                     <Icon icon={Waves} size={20} />
                     Swimming
+                  </Link>
+                  <Link href="/emergency-vets" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
+                    <Icon icon={Phone} size={20} />
+                    Emergency vets
                   </Link>
                 </div>
               </div>

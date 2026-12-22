@@ -72,6 +72,41 @@ const FILES = [
       ].filter(Boolean);
     },
   },
+  {
+    path: 'data/emergency-vets/hospitals.json',
+    listKey: 'hospitals',
+    fields: [
+      'summary',
+      'hours_text',
+      'call_ahead',
+      'accepts',
+      'parking_notes',
+      'notes',
+      'outside_market_label',
+      'address',
+    ],
+    extra: (data) => [data.methodology, data.call_before_driving_notice].filter(Boolean),
+  },
+  {
+    path: 'data/emergency-vets/guidance.json',
+    listKey: 'poison_hotlines',
+    fields: ['fee_text', 'notes', 'hours'],
+    extra: (data) => {
+      const when = data.when_to_go || {};
+      return [
+        when.intro,
+        ...(when.go_now_signs || []),
+        ...(when.what_to_bring || []),
+        ...(when.what_not_to_do || []),
+      ].filter(Boolean);
+    },
+  },
+  {
+    path: 'data/emergency-vets/fairfield-zips.json',
+    listKey: 'zips',
+    fields: ['place'],
+    extra: () => [],
+  },
 ];
 
 const PAGE_GLOBS = [
@@ -79,6 +114,7 @@ const PAGE_GLOBS = [
   'src/app/trails',
   'src/app/swimming',
   'src/app/fairfield-county',
+  'src/app/emergency-vets',
 ];
 
 const hits = [];

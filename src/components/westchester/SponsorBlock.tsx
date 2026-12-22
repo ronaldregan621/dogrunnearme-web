@@ -68,15 +68,30 @@ export default function SponsorBlock({
   category,
   className,
   layout = 'stack',
+  audience = 'dog-runs',
 }: {
   townSlug?: string;
   townName?: string;
   category?: string;
   className?: string;
   layout?: 'stack' | 'wide';
+  /** dog-runs keeps existing town page copy. local is for emergency and similar pages. */
+  audience?: 'dog-runs' | 'local';
 }) {
   const matches = townSlug ? sponsorsFor(townSlug, category) : [];
   const where = townName || 'Westchester';
+  const reachLine =
+    audience === 'local'
+      ? 'Reach local dog owners.'
+      : `Reach dog owners looking at dog runs in ${where}.`;
+  const detailLine =
+    audience === 'local'
+      ? 'Groomers, vets, trainers and daycares can feature their business in this spot for local dog owners.'
+      : `Groomers, vets, trainers and daycares in ${where} can feature their business in this spot for dog owners looking at runs nearby.`;
+  const rankingLine =
+    audience === 'local'
+      ? 'Sponsors pay to appear here. Sponsorship never changes hospital order or emergency details.'
+      : 'Sponsors pay to appear here. We do not rank dog runs by sponsorship.';
 
   if (matches.length === 0) {
     return (
@@ -85,11 +100,8 @@ export default function SponsorBlock({
           <div>
             <Eyebrow />
             <p className="mt-3 font-display text-2xl font-bold leading-tight text-pine-900">Your business here</p>
-            <p className="mt-2 font-semibold text-ink-900">Reach dog owners looking at dog runs in {where}.</p>
-            <p className="mt-1 text-sm text-ink-700">
-              Groomers, vets, trainers and daycares in {where} can feature their business in this spot for dog owners
-              looking at runs nearby.
-            </p>
+            <p className="mt-2 font-semibold text-ink-900">{reachLine}</p>
+            <p className="mt-1 text-sm text-ink-700">{detailLine}</p>
             <p className="mt-3 text-sm font-semibold text-pine-800" data-sponsor-callout>
               Own a local pet business?{' '}
               <AdvertiseLink
@@ -154,7 +166,7 @@ export default function SponsorBlock({
           })}
         </ul>
         <p className="mt-5 text-xs text-ink-700">
-          Sponsors pay to appear here. We do not rank dog runs by sponsorship.{' '}
+          {rankingLine}{' '}
           <AdvertiseLink
             href="/advertise"
             placement="sponsor_block_filled_footer"

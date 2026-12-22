@@ -210,6 +210,10 @@ export default function FairfieldCountyPage() {
             Fairfield dog licenses
           </Link>
           {' · '}
+          <Link href="/emergency-vets/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield emergency vets
+          </Link>
+          {' · '}
           <Link href="/westchester/dog-park-rules" className="font-semibold text-pine-700 underline underline-offset-4">
             Westchester dog park rules
           </Link>

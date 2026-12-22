@@ -108,6 +108,10 @@ export default function WestchesterTrailsHubPage() {
             <Link href="/westchester" className="font-semibold text-pine-800 hover:underline">
               Westchester dog runs
             </Link>
+            , and{' '}
+            <Link href="/emergency-vets/westchester" className="font-semibold text-pine-800 hover:underline">
+              emergency vets in Westchester
+            </Link>
             .
           </p>
         </div>
