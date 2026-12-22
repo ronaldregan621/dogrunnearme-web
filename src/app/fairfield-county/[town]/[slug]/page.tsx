@@ -32,16 +32,21 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { town, slug } = await params;
   const park = getFairfieldPark(town, slug);
   if (!park) return {};
-  const titleCore =
-    park.name.toLowerCase().includes(park.town.toLowerCase())
-      ? `${park.name}, CT`
-      : `${park.name} in ${park.town}, CT`;
+  const townInName = park.name.toLowerCase().includes(park.town.toLowerCase());
   return pageMeta({
-    title: fitTitle([
-      titleCore,
-      `${park.name} in ${park.town}`,
-      park.name,
-    ]),
+    title: fitTitle(
+      townInName
+        ? [
+            `${park.name}, Fairfield County CT`,
+            `${park.name} in CT`,
+            park.name,
+          ]
+        : [
+            `${park.name} in ${park.town}, CT`,
+            `${park.name} in ${park.town}`,
+            park.name,
+          ],
+    ),
     description: fitDescriptionVariants([
       [
         [`${park.name} in ${park.town}, Fairfield County, CT. ${park.summary}`],
