@@ -45,8 +45,8 @@ export default function FairfieldSwimmingHubPage() {
         </h1>
         <p className="mt-4 text-lg text-ink-700">
           {spots.length} town beaches with published seasonal dog rules. Many spots allow dogs on
-          the sand in the off season and ban them in summer. Where officials do not confirm swimming,
-          we say water entry is not confirmed.
+          the sand in the off season and ban them in summer. We do not list any of these as swimming
+          spots. Where officials do not confirm water entry, each page says sand only.
         </p>
 
         <ul className="mt-10 space-y-6">

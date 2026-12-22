@@ -348,7 +348,7 @@
       "parking": "$7 parking for non members. Free for members.",
       "water": "No public water refill while the Nature Center is closed for renovations. Bottled water sold for $1",
       "difficulty": "Easy to moderately difficult",
-      "summary": "A nonprofit preserve with lake, woods and field trails. Dog friendly on leash and marked trails only.",
+      "summary": "A preserve with nearly 15 miles of trails. Dogs are welcome on a leash and on marked trails only.",
       "official_source_url": "https://www.teatown.org/policies/dog-policy/",
       "source_name": "Teatown Lake Reservation",
       "additional_sources": [
@@ -486,7 +486,8 @@
       "official_source_url": "https://tarrywile.com/the-park/",
       "source_name": "Tarrywile Park Authority",
       "additional_sources": [
-        "https://danbury-ct.gov/267/Tarrywile-Park-Authority"
+        "https://danbury-ct.gov/267/Tarrywile-Park-Authority",
+        "https://library.municode.com/ct/danbury/codes/code_of_ordinances?nodeId=PTIICOOR_CH4AN"
       ],
       "checked_date": "2026-12-22",
       "notes": "The city code now numbers this dog leash ordinance Sec. 4-23."

@@ -71,8 +71,9 @@ export default function SwimmingPage() {
           Dog friendly beaches near Westchester and Fairfield
         </h1>
         <p className="mt-4 text-lg text-ink-700">
-          Seasonal dog beaches and shoreline access where towns publish clear rules. {swimmingNote}{' '}
-          Last checked {formatSwimCheckedDate(swimmingVerifiedDate)}.
+          Seasonal dog beaches and shoreline access where towns publish clear rules. Official pages do
+          not confirm swimming at these places, so each listing is sand access unless a source says
+          otherwise. {swimmingNote} Last checked {formatSwimCheckedDate(swimmingVerifiedDate)}.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3 text-sm">

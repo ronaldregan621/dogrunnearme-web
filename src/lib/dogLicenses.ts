@@ -21,11 +21,16 @@ type LicensesFile = {
   verified_date: string;
   methodology: string;
   statewide_notes: { NY: string; CT: string };
-  towns: LicenseTown[];
+  towns: Array<Omit<LicenseTown, 'county' | 'state' | 'notes' | 'additional_sources'> & {
+    county: string;
+    state: string;
+    notes?: string | null;
+    additional_sources?: string[];
+  }>;
   left_out?: { name: string; reason: string }[];
 };
 
-const file = licensesFile as LicensesFile;
+const file = licensesFile as unknown as LicensesFile;
 
 export const licensesVerifiedDate = file.verified_date;
 export const licensesMethodology = file.methodology;
@@ -34,7 +39,13 @@ export const licenseLeftOut = file.left_out ?? [];
 
 export const LICENSE_HUB_SLUGS = new Set(['westchester', 'fairfield-county']);
 
-export const allLicenseTowns: LicenseTown[] = file.towns;
+export const allLicenseTowns: LicenseTown[] = file.towns.map((t) => ({
+  ...t,
+  county: t.county as LicenseTown['county'],
+  state: t.state as LicenseTown['state'],
+  additional_sources: t.additional_sources ?? [],
+  notes: t.notes ?? null,
+}));
 
 export function licensesByCounty(county: 'Westchester' | 'Fairfield'): LicenseTown[] {
   return allLicenseTowns.filter((t) => t.county === county);
