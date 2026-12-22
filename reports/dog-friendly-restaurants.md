@@ -5,7 +5,7 @@ Base: `cursor/dog-daycare-directory-383c` (PR #13)
 Verified date: 2026-12-22
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/14
 Preview: https://dogrunnearme-web-git-cursor-dog-friend-d2ab43-kamaal-s-projects.vercel.app/dog-friendly-restaurants
-Head SHA: `9686fcfff5b1885d02cc4ba9309acf68e6f94b30`
+Head SHA: `63816cae064433644c9631c0ff57eb6b8c3702f6`
 
 No merge. No deploy.
 
