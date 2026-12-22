@@ -168,6 +168,10 @@ export const allDogFriendlyRestaurants: DogFriendlyRestaurant[] = file.businesse
 
 export function sortDogFriendlyRestaurants(list: DogFriendlyRestaurant[]): DogFriendlyRestaurant[] {
   return [...list].sort((a, b) => {
+    // Confirmed (strong) listings first; reported listings below by default.
+    if (a.proof_level !== b.proof_level) {
+      return a.proof_level === 'strong' ? -1 : 1;
+    }
     const townCmp = a.town.localeCompare(b.town);
     if (townCmp !== 0) return townCmp;
     return a.name.localeCompare(b.name);
@@ -219,8 +223,7 @@ export function formatRestaurantDate(iso: string | null | undefined): string | n
   return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-export function typeStatusLabel(b: DogFriendlyRestaurant): string {
-  if (b.proof_level === 'reported') return 'Reported dog friendly';
+export function typeKindLabel(b: DogFriendlyRestaurant): string {
   if (b.types.includes('brewery_bar') && !b.types.includes('restaurant') && !b.types.includes('cafe')) {
     return 'Brewery';
   }
@@ -229,6 +232,12 @@ export function typeStatusLabel(b: DogFriendlyRestaurant): string {
   if (b.types.includes('brunch') && b.types.includes('restaurant')) return 'Restaurant';
   if (b.types.includes('restaurant')) return 'Restaurant';
   return 'Restaurant';
+}
+
+/** Card and detail badge. Reported listings use the call to confirm label once here. */
+export function typeStatusLabel(b: DogFriendlyRestaurant): string {
+  if (b.proof_level === 'reported') return 'Reported dog friendly. Call to confirm.';
+  return typeKindLabel(b);
 }
 
 export function hasMapPin(b: DogFriendlyRestaurant): boolean {
@@ -311,6 +320,14 @@ const extraWestchesterCenters: SearchCenter[] = [
     slug: 'hartsdale',
     lat: 41.0130865,
     lng: -73.8089743,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Yorktown Heights',
+    slug: 'yorktown-heights',
+    lat: 41.26986,
+    lng: -73.81787,
     county: 'Westchester',
     state: 'NY',
   },

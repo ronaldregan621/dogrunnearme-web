@@ -21,6 +21,7 @@ import {
   googleMapsDirectionsUrl,
   hasMapPin,
   needsAddressByPhone,
+  typeKindLabel,
   typeStatusLabel,
   toDirectoryPlace,
 } from '@/lib/dogFriendlyRestaurants';
@@ -84,6 +85,7 @@ export default async function DogFriendlyRestaurantDetailPage({ params }: { para
   const hub = dogFriendlyRestaurantHubPath(b.region);
   const checked = formatRestaurantDate(b.checked_date);
   const statusLabel = typeStatusLabel(b);
+  const kindLabel = typeKindLabel(b);
   const directionsUrl = googleMapsDirectionsUrl(b);
 
   const nearestByDistance = allDogFriendlyRestaurants
@@ -116,14 +118,14 @@ export default async function DogFriendlyRestaurantDetailPage({ params }: { para
         />
 
         <div>
-          <span className="inline-flex whitespace-nowrap rounded-md bg-cream px-2.5 py-1 text-xs font-semibold text-ink-800 ring-1 ring-inset ring-line">
+          <span className="inline-flex max-w-full rounded-md bg-cream px-2.5 py-1 text-xs font-semibold text-ink-800 ring-1 ring-inset ring-line">
             {statusLabel}
           </span>
         </div>
 
         <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-pine-950">{b.name}</h1>
         <p className="mt-2 text-lg text-ink-700">
-          {statusLabel} in {b.town}, {b.state}
+          {kindLabel} in {b.town}, {b.state}
         </p>
 
         <div className="mt-8">

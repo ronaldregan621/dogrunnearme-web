@@ -56,7 +56,15 @@ export default function RestaurantExplorer({
       arr.push(place);
       map.set(key, arr);
     }
-    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b));
+    return [...map.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([town, townPlaces]) => [
+        town,
+        [...townPlaces].sort((a, b) => {
+          if (a.proofLevel !== b.proofLevel) return a.proofLevel === 'strong' ? -1 : 1;
+          return a.name.localeCompare(b.name);
+        }),
+      ] as [string, RestaurantExplorerPlace[]]);
   }, [filtered]);
 
   return (

@@ -23,17 +23,17 @@
         "brunch"
       ],
       "proof_level": "strong",
-      "where_dogs": "Sidewalk patio when the weather is warm",
-      "seasonal_patio_note": "Outdoor seating depends on warm weather.",
+      "where_dogs": "Sidewalk patio in warm weather",
+      "seasonal_patio_note": "Patio seating depends on warm weather.",
       "hours_text": "Tuesday to Thursday 11:30am to 9pm. Friday to Saturday 11:30am to 9:30pm. Sunday 11:30am to 9pm. Monday closed. Weekend brunch Saturdays and Sundays until 2:30pm.",
       "services_stated": [
-        "Sidewalk patio when the weather is warm",
-        "Outdoor seating depends on warm weather."
+        "Sidewalk patio",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the sidewalk patio when the weather is warm. Outdoor seating depends on warm weather.",
+      "summary": "Tarrytown restaurant with a warm weather sidewalk patio where dogs are welcome. Weekend brunch runs Saturdays and Sundays until 2:30pm.",
       "official_source_url": "https://www.horsefeathersny.com/our-story",
       "source_name": "Horsefeathers Our Story page",
       "additional_sources": [],
@@ -61,17 +61,17 @@
         "brunch"
       ],
       "proof_level": "strong",
-      "where_dogs": "Dog friendly dining with an outdoor patio",
+      "where_dogs": "Outdoor patio",
       "seasonal_patio_note": "Patio seating depends on weather and the restaurant schedule.",
       "hours_text": null,
       "services_stated": [
-        "Dog friendly dining with an outdoor patio",
-        "Patio seating depends on weather and the restaurant schedule."
+        "Outdoor patio",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome: dog friendly dining with an outdoor patio. Patio seating depends on weather and the restaurant schedule.",
+      "summary": "Italian restaurant in Eastchester with outdoor patio dining. Dogs are welcome for patio meals when that seating is open.",
       "official_source_url": "https://toscana-eastchester.com/",
       "source_name": "Toscana on Main homepage",
       "additional_sources": [],
@@ -99,16 +99,18 @@
         "brunch"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoor patio",
+      "where_dogs": "Outdoor patio during daily Yappy Hour, 3pm to 6pm",
       "seasonal_patio_note": null,
       "hours_text": "Dinner Sunday to Thursday 3pm to 9:30pm. Friday and Saturday 3pm to 10pm. Lunch Thursday to Saturday 12pm to 3pm. Sunday brunch 10am to 3pm. Yappy Hour every day 3pm to 6pm on the patio.",
       "services_stated": [
-        "Outdoor patio"
+        "Daily patio Yappy Hour 3pm to 6pm",
+        "Water bowls",
+        "Sunday brunch"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoor patio.",
+      "summary": "White Plains restaurant with a daily patio Yappy Hour from 3pm to 6pm. Water bowls are on site and dogs join guests on the outdoor patio for that window.",
       "official_source_url": "https://redhorsebydb.com/restaurant-white-plains/menus/yappy-hour/",
       "source_name": "Red Horse Yappy Hour page",
       "additional_sources": [],
@@ -137,16 +139,18 @@
         "brunch"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoors, with a Bone Appetit dog menu",
+      "where_dogs": "Outdoors",
       "seasonal_patio_note": null,
       "hours_text": "Wednesday and Thursday brunch 9am to 2pm. Friday brunch 9am to 2pm and dinner 5pm to 9pm. Saturday and Sunday brunch 9am to 3pm. Saturday dinner 5pm to 9pm. Monday and Tuesday closed.",
       "services_stated": [
-        "Outdoors, with a Bone Appetit dog menu"
+        "Outdoor seating",
+        "Bone Appetit dog menu",
+        "Brunch"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoors, with a bone appetit dog menu.",
+      "summary": "Ossining cafe and restaurant with outdoor seating and a Bone Appetit menu for dogs.",
       "official_source_url": "https://thetastytableny.com/our-story",
       "source_name": "The Tasty Table Our Story page",
       "additional_sources": [],
@@ -174,16 +178,17 @@
         "restaurant"
       ],
       "proof_level": "strong",
-      "where_dogs": "Beer garden area only",
+      "where_dogs": "Beer garden only",
       "seasonal_patio_note": null,
       "hours_text": "Thursday 5pm to 9pm. Friday 5pm to 11pm. Saturday 12pm to 11pm. Sunday 11am to 8pm. Monday to Wednesday closed.",
       "services_stated": [
-        "Beer garden area only"
+        "Beer garden",
+        "Kitchen food"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome in the beer garden area only.",
+      "summary": "Peekskill brewery restaurant. Dogs are welcome in the beer garden only.",
       "official_source_url": "https://riveroutpostbrewing.com/rules-regulations/",
       "source_name": "River Outpost Rules and Regulations",
       "additional_sources": [],
@@ -211,17 +216,19 @@
         "restaurant"
       ],
       "proof_level": "strong",
-      "where_dogs": "Covered atrium and grassy Bark N Bow outdoor area",
-      "seasonal_patio_note": "Beer garden with sliding glass walls and an adjustable roof.",
+      "where_dogs": "Covered atrium and Bark N Bow outdoor area",
+      "seasonal_patio_note": null,
       "hours_text": "Taproom Monday to Thursday 3pm to 10pm. Friday to Saturday 11am to 11pm. Sunday 11am to 8pm. Kitchen Monday to Thursday 3pm to 9pm. Friday to Saturday 11am to 10pm. Sunday 11am to 7pm.",
       "services_stated": [
-        "Covered atrium and grassy Bark N Bow outdoor area",
-        "Beer garden with sliding glass walls and an adjustable roof."
+        "Covered atrium",
+        "Bark N Bow outdoor area",
+        "Beer garden",
+        "Kitchen food"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the covered atrium and grassy bark n bow outdoor area. Beer garden with sliding glass walls and an adjustable roof.",
+      "summary": "Tuckahoe brewery with a covered atrium and grassy Bark N Bow outdoor area for leashed dogs. The beer garden has sliding glass walls and an adjustable roof.",
       "official_source_url": "https://www.brokenbowbrewery.com/visiting-us",
       "source_name": "Broken Bow Visiting Us FAQ",
       "additional_sources": [],
@@ -249,16 +256,17 @@
         "restaurant"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoor patio only. Only service animals inside",
+      "where_dogs": "Outdoor patio only",
       "seasonal_patio_note": null,
       "hours_text": null,
       "services_stated": [
-        "Outdoor patio only. Only service animals inside"
+        "Outdoor patio",
+        "Service animals inside only"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoor patio only. Only service animals inside.",
+      "summary": "Mamaroneck taproom with an outdoor patio for dogs. Only service animals are allowed inside.",
       "official_source_url": "https://www.marloweales.com/faq",
       "source_name": "Marlowe Artisanal Ales FAQ",
       "additional_sources": [],
@@ -285,17 +293,17 @@
         "brewery_bar"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoor seating when available. Only service animals in the taproom",
+      "where_dogs": "Outdoor seating when available",
       "seasonal_patio_note": "Outdoor seating depends on availability.",
       "hours_text": "Wednesday and Thursday 12pm to 10pm. Friday and Saturday 12pm to 11pm. Sunday 12pm to 8pm.",
       "services_stated": [
-        "Outdoor seating when available. Only service animals in the taproom",
-        "Outdoor seating depends on availability."
+        "Outdoor seating",
+        "Service animals in taproom only"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on outdoor seating when available. Only service animals in the taproom. Outdoor seating depends on availability.",
+      "summary": "Ossining brewery. Well behaved dogs are welcome in outdoor seating when it is open. Only service animals are allowed in the taproom.",
       "official_source_url": "https://www.singsingkillbrewery.com/faqs/",
       "source_name": "Sing Sing Kill Brewery FAQs",
       "additional_sources": [],
@@ -323,16 +331,17 @@
         "brunch"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoor patio",
+      "where_dogs": null,
       "seasonal_patio_note": null,
       "hours_text": "Monday 4pm to 8:30pm. Lunch Wednesday to Friday 12pm to 3pm. Dinner Wednesday and Thursday 4:30pm to 8:30pm. Friday 4:30pm to 9pm. Saturday brunch 11:30am to 2pm and dinner 4pm to 9pm. Sunday brunch 11:30am to 2:30pm and dinner 4:30pm to 8pm.",
       "services_stated": [
-        "Outdoor patio"
+        "Patio dining",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoor patio.",
+      "summary": "Irvington riverfront restaurant listed as dog friendly on its OpenTable profile, with patio dining.",
       "official_source_url": "https://www.opentable.com/r/red-hat-on-the-river-irvington",
       "source_name": "Red Hat on the River OpenTable listing",
       "additional_sources": [
@@ -365,11 +374,14 @@
       "where_dogs": null,
       "seasonal_patio_note": null,
       "hours_text": "Sunday to Tuesday 12pm to 9pm. Wednesday and Thursday 12pm to 9:30pm. Friday and Saturday 12pm to 10pm.",
-      "services_stated": [],
+      "services_stated": [
+        "Patio dining",
+        "Weekend brunch"
+      ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dog friendly restaurant in New Rochelle.",
+      "summary": "New Rochelle restaurant and brunch spot listed as dog friendly on its OpenTable profile, with patio dining.",
       "official_source_url": "https://www.opentable.com/r/179-bar-and-grill-new-rochelle",
       "source_name": "179 Bar and Grill OpenTable listing",
       "additional_sources": [],
@@ -401,12 +413,13 @@
       "seasonal_patio_note": null,
       "hours_text": "Sunday 11am to 10pm with brunch 11am to 3pm. Monday and Tuesday 12pm to 10pm. Wednesday and Thursday 12pm to 11pm. Friday 12pm to 1am. Saturday 11am to 1am.",
       "services_stated": [
-        "Outdoor seating"
+        "Outdoor seating",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "requirements_stated": null,
+      "summary": "Scarsdale restaurant with outdoor seating for brunch, burgers, and late nights.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -437,11 +450,13 @@
       "where_dogs": null,
       "seasonal_patio_note": null,
       "hours_text": null,
-      "services_stated": [],
+      "services_stated": [
+        "Pub dining"
+      ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in White Plains.",
+      "requirements_stated": null,
+      "summary": "White Plains pub restaurant that local coverage lists as welcoming dogs.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -472,11 +487,13 @@
       "where_dogs": null,
       "seasonal_patio_note": null,
       "hours_text": null,
-      "services_stated": [],
+      "services_stated": [
+        "Waterfront dining"
+      ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in Dobbs Ferry.",
+      "requirements_stated": null,
+      "summary": "Dobbs Ferry waterfront restaurant that local coverage lists as welcoming dogs.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -512,8 +529,8 @@
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the covered patio.",
+      "requirements_stated": null,
+      "summary": "Tuckahoe Irish pub restaurant with a covered patio where dogs are welcome, per local coverage.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -545,12 +562,13 @@
       "seasonal_patio_note": null,
       "hours_text": null,
       "services_stated": [
-        "Outdoor seating"
+        "Outdoor seating",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "requirements_stated": null,
+      "summary": "Pleasantville pizza restaurant with outdoor seating that local coverage says welcomes dogs.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -582,12 +600,13 @@
       "seasonal_patio_note": null,
       "hours_text": null,
       "services_stated": [
-        "Outdoor seating"
+        "Outdoor seating",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "requirements_stated": null,
+      "summary": "Scarsdale pizza restaurant with outdoor seating that local coverage says welcomes dogs.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -615,16 +634,15 @@
       ],
       "proof_level": "reported",
       "where_dogs": "Outdoor patio",
-      "seasonal_patio_note": "Warm weather outdoor patio.",
+      "seasonal_patio_note": "Warm weather patio.",
       "hours_text": "Monday to Saturday 12pm to 9pm. Sunday 12pm to 8pm.",
       "services_stated": [
-        "Outdoor patio",
-        "Warm weather outdoor patio."
+        "Outdoor patio"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor patio. Warm weather outdoor patio.",
+      "requirements_stated": null,
+      "summary": "Tarrytown restaurant with a warm weather outdoor patio that local coverage calls dog friendly.",
       "official_source_url": "https://www.lohud.com/story/life/food/2022/06/13/westminster-kennel-club-dog-show-2022-where-to-eat-food-nearby/7503593001/",
       "source_name": "lohud, June 13, 2022",
       "additional_sources": [
@@ -658,12 +676,13 @@
       "seasonal_patio_note": null,
       "hours_text": null,
       "services_stated": [
-        "Outdoor seating"
+        "Outdoor seating",
+        "Brewery"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "requirements_stated": null,
+      "summary": "Yonkers brewery restaurant with outdoor seating that local coverage says welcomes dogs.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -691,16 +710,17 @@
         "restaurant"
       ],
       "proof_level": "reported",
-      "where_dogs": "Beer garden only. Not inside",
+      "where_dogs": "Beer garden only",
       "seasonal_patio_note": null,
       "hours_text": null,
       "services_stated": [
-        "Beer garden only. Not inside"
+        "Beer garden",
+        "Full service restaurant inside"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome in the beer garden only. Not inside.",
+      "requirements_stated": null,
+      "summary": "White Plains brewery restaurant. Local coverage says dogs are welcome in the beer garden only, not inside.",
       "official_source_url": "https://westchestermagazine.com/food/breweries-outdoor-seating/",
       "source_name": "Westchester Magazine, June 24, 2025",
       "additional_sources": [],
@@ -735,8 +755,8 @@
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "requirements_stated": null,
+      "summary": "Classic Mamaroneck hot dog stand with outdoor seating that local coverage says welcomes dogs.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -771,8 +791,8 @@
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "requirements_stated": null,
+      "summary": "White Plains Walter's location with outdoor seating that local coverage says welcomes dogs.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -802,11 +822,13 @@
       "where_dogs": null,
       "seasonal_patio_note": null,
       "hours_text": null,
-      "services_stated": [],
+      "services_stated": [
+        "Hot dogs"
+      ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in White Plains.",
+      "requirements_stated": null,
+      "summary": "White Plains hot dog restaurant that local coverage describes as welcoming dogs with treat bags for pups.",
       "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
       "source_name": "Westchester Magazine, April 17, 2026",
       "additional_sources": [],
@@ -838,12 +860,13 @@
       "seasonal_patio_note": null,
       "hours_text": "Monday to Wednesday 4pm to 9pm. Thursday and Friday 4pm to 11pm. Saturday 12pm to 11pm. Sunday 12pm to 9pm. Weekend brunch Saturday and Sunday 12pm to 4pm.",
       "services_stated": [
-        "Outdoor patio"
+        "Outdoor patio",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor patio.",
+      "requirements_stated": null,
+      "summary": "Dobbs Ferry Latin restaurant with an outdoor patio. Local coverage quotes the owners welcoming dogs outside.",
       "official_source_url": "https://rivertownscurrent.substack.com/p/mirabella-cucina-latina-now-open",
       "source_name": "Rivertowns Current, September 4, 2024",
       "additional_sources": [],
@@ -874,11 +897,13 @@
       "where_dogs": null,
       "seasonal_patio_note": null,
       "hours_text": null,
-      "services_stated": [],
+      "services_stated": [
+        "Brunch"
+      ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in Pleasantville.",
+      "requirements_stated": null,
+      "summary": "Pleasantville restaurant that the Journal News lists among dog friendly dining spots.",
       "official_source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
       "source_name": "lohud, May 9, 2025",
       "additional_sources": [],
@@ -909,11 +934,14 @@
       "where_dogs": null,
       "seasonal_patio_note": null,
       "hours_text": "Monday to Friday 6am to 4pm. Saturday and Sunday 7am to 4pm.",
-      "services_stated": [],
+      "services_stated": [
+        "Cafe",
+        "Brunch"
+      ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in Chappaqua.",
+      "requirements_stated": null,
+      "summary": "Chappaqua cafe that the Journal News lists among dog friendly dining spots.",
       "official_source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
       "source_name": "lohud, May 9, 2025",
       "additional_sources": [],
@@ -945,13 +973,14 @@
       "seasonal_patio_note": "Outdoor dining is weather permitting.",
       "hours_text": "Tuesday to Wednesday 5pm to 9pm. Thursday lunch 11:30am to 2:30pm and dinner 5pm to 10pm. Friday to Saturday lunch 11:30am to 2:30pm and dinner from 5pm. Sunday lunch 11:30am to 2:30pm and dinner 5pm to 9pm. Monday closed.",
       "services_stated": [
-        "Outdoor dining, weather permitting. Small dogs welcome",
-        "Outdoor dining is weather permitting."
+        "Outdoor dining",
+        "Weekend brunch",
+        "Wine bar"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoor dining, weather permitting. small dogs welcome. Outdoor dining is weather permitting.",
+      "summary": "Westport Mediterranean restaurant. Small dogs are welcome for outdoor dining when the weather allows.",
       "official_source_url": "https://www.bassobistrocafe.com/reservation.php",
       "source_name": "Basso reservation page",
       "additional_sources": [],
@@ -983,12 +1012,13 @@
       "seasonal_patio_note": "Seasonal outdoor seating.",
       "hours_text": "Tuesday dinner 3pm to 8:30pm. Wednesday to Thursday dinner 3pm to 9pm. Friday to Saturday lunch 11am to 3pm and dinner 3pm to 9:30pm. Sunday brunch 11am to 3pm and dinner 3pm to 8pm. Monday closed.",
       "services_stated": [
-        "Seasonal outdoor seating."
+        "Seasonal patio",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Seasonal outdoor seating.",
+      "summary": "Rowayton restaurant listed as dog friendly on its OpenTable profile, with seasonal outdoor seating.",
       "official_source_url": "https://www.opentable.com/r/sails-american-grill-norwalk",
       "source_name": "Sails American Grill OpenTable listing",
       "additional_sources": [],
@@ -1017,15 +1047,17 @@
       ],
       "proof_level": "strong",
       "where_dogs": null,
-      "seasonal_patio_note": "Waterfront deck with heated enclosed tent service in cooler months.",
+      "seasonal_patio_note": "Waterfront deck with heated tent service in cooler months.",
       "hours_text": "Thursday to Friday dinner 4pm to 9pm. Saturday brunch 11:30am to 3pm and dinner 4pm to 9:30pm. Sunday brunch 11:30am to 3pm and dinner 4pm to 9pm. Monday to Wednesday closed.",
       "services_stated": [
-        "Waterfront deck with heated enclosed tent service in cooler months."
+        "Waterfront deck",
+        "Heated tent seating",
+        "Weekend brunch"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Waterfront deck with heated enclosed tent service in cooler months.",
+      "summary": "Norwalk waterfront restaurant listed as dog friendly on its OpenTable profile. Outdoor seating includes a deck and a heated tent in cooler months.",
       "official_source_url": "https://www.opentable.com/r/sunset-grille-norwalk-2",
       "source_name": "Sunset Grille OpenTable listing",
       "additional_sources": [],
@@ -1053,17 +1085,18 @@
         "brunch"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoor patio only. Well behaved dogs welcome",
+      "where_dogs": "Outdoor patio only",
       "seasonal_patio_note": "Seasonal patio seating.",
       "hours_text": "Tuesday to Thursday 3pm to 10pm. Friday 3pm to 11pm. Saturday 11:30am to 12am. Sunday 11:30am to 8pm. Monday closed.",
       "services_stated": [
-        "Outdoor patio only. Well behaved dogs welcome",
-        "Seasonal patio seating."
+        "Outdoor patio",
+        "Brunch",
+        "Happy hour"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoor patio only. well behaved dogs welcome. Seasonal patio seating.",
+      "summary": "Redding restaurant. Well behaved dogs are welcome on the outdoor patio for lunch, dinner, brunch, or happy hour.",
       "official_source_url": "https://www.milestonect.com/georgetown-faq/",
       "source_name": "Milestone Georgetown FAQ",
       "additional_sources": [],
@@ -1090,16 +1123,17 @@
         "cafe"
       ],
       "proof_level": "strong",
-      "where_dogs": "Dedicated Doggy Nook at the Stratford cafe",
+      "where_dogs": "Doggy Nook",
       "seasonal_patio_note": null,
       "hours_text": "Monday to Thursday 8am to 4pm. Friday to Saturday 8am to 4:30pm. Sunday 8am to 1pm.",
       "services_stated": [
-        "Dedicated Doggy Nook at the Stratford cafe"
+        "Doggy Nook",
+        "Cafe"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome in the dedicated doggy nook at the stratford cafe.",
+      "summary": "Stratford cafe with a dedicated Doggy Nook where dogs can sit with a treat while you drink coffee.",
       "official_source_url": "https://frenchiescoffeebar.com/stratford/",
       "source_name": "Frenchies Stratford page",
       "additional_sources": [],
@@ -1126,16 +1160,17 @@
         "cafe"
       ],
       "proof_level": "strong",
-      "where_dogs": "On site dog park and dog friendly cafe",
+      "where_dogs": "Cafe and on site dog park",
       "seasonal_patio_note": null,
       "hours_text": "Every day 7am to 3pm.",
       "services_stated": [
-        "On site dog park and dog friendly cafe"
+        "On site dog park",
+        "Cafe"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome in the on site dog park and dog friendly cafe.",
+      "summary": "Bridgeport cafe with an on site dog park beside the coffee shop.",
       "official_source_url": "https://frenchiescoffeebar.com/bridgeport/",
       "source_name": "Frenchies Bridgeport page",
       "additional_sources": [],
@@ -1163,17 +1198,18 @@
         "restaurant"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoor beer garden only. Well behaved, leashed dogs. Indoor dining is not dog friendly",
-      "seasonal_patio_note": "Dogs are welcome when the outdoor patio is open. In colder months that depends on weather.",
+      "where_dogs": "Outdoor beer garden only",
+      "seasonal_patio_note": "Outdoor patio may close in cold weather.",
       "hours_text": "Wednesday to Friday 4pm to 11pm. Saturday 12pm to 11pm. Sunday 12pm to 8pm. Monday and Tuesday closed.",
       "services_stated": [
-        "Outdoor beer garden only. Well behaved, leashed dogs. Indoor dining is not dog friendly",
-        "Dogs are welcome when the outdoor patio is open. In colder months that depends on weather."
+        "Outdoor beer garden",
+        "Water bowls",
+        "Leashed dogs"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoor beer garden only. well behaved, leashed dogs. indoor dining is not dog friendly. Dogs are welcome when the outdoor patio is open. In colder months that depends on weather.",
+      "summary": "Norwalk beer garden restaurant. Well behaved, leashed dogs are welcome in the outdoor beer garden only. Indoor dining is not dog friendly, and winter patio hours depend on weather.",
       "official_source_url": "https://314beergarden.com/dog-friendly-beer-garden-norwalk-ct/",
       "source_name": "314 Beer Garden dog friendly page",
       "additional_sources": [],
@@ -1201,17 +1237,18 @@
         "restaurant"
       ],
       "proof_level": "strong",
-      "where_dogs": "Patio only, leashed and well behaved. Not inside. 9pm curfew for dogs",
-      "seasonal_patio_note": "Patio access in winter depends on weather and outdoor seating being open.",
+      "where_dogs": "Patio only until 9pm",
+      "seasonal_patio_note": "Patio access in winter depends on weather.",
       "hours_text": "Monday to Thursday 3pm to 11pm. Friday to Saturday 12pm to 12am. Sunday 12pm to 11pm.",
       "services_stated": [
-        "Patio only, leashed and well behaved. Not inside. 9pm curfew for dogs",
-        "Patio access in winter depends on weather and outdoor seating being open."
+        "Patio seating",
+        "9pm dog curfew",
+        "Kitchen food"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the patio only, leashed and well behaved. Not inside. 9pm curfew for dogs. Patio access in winter depends on weather and outdoor seating being open.",
+      "summary": "Danbury brewery restaurant. Leashed dogs are welcome on the patio until 9pm, not inside. Winter patio access depends on weather.",
       "official_source_url": "https://www.elicitbrewing.com/danbury/elicit-danbury---faqs",
       "source_name": "Elicit Danbury FAQs",
       "additional_sources": [],
@@ -1238,17 +1275,17 @@
         "brewery_bar"
       ],
       "proof_level": "strong",
-      "where_dogs": "Seasonal outdoor Biergarten only. Indoor taproom does not permit dogs except service animals",
-      "seasonal_patio_note": "Biergarten is closed for winter and planned to reopen in April 2027.",
+      "where_dogs": "Seasonal outdoor Biergarten only",
+      "seasonal_patio_note": "Biergarten closed for winter. Planned reopen April 2027.",
       "hours_text": "Taproom Tuesday to Thursday 4pm to 9pm. Friday to Saturday 12pm to 9pm. Sunday 12pm to 7pm. Monday closed.",
       "services_stated": [
-        "Seasonal outdoor Biergarten only. Indoor taproom does not permit dogs except service animals",
-        "Biergarten is closed for winter and planned to reopen in April 2027."
+        "Seasonal Biergarten",
+        "Service animals in taproom only"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the seasonal outdoor Biergarten only. Indoor taproom does not permit dogs except service animals. Biergarten is closed for winter and planned to reopen in April 2027.",
+      "summary": "Ridgefield brewery. Leashed dogs are welcome in the outdoor Biergarten only. The Biergarten is closed for winter and planned to reopen in April 2027. The indoor taproom allows service animals only.",
       "official_source_url": "https://www.nodhillbrewery.com/biergarten",
       "source_name": "Nod Hill Biergarten page",
       "additional_sources": [],
@@ -1275,17 +1312,19 @@
         "brewery_bar"
       ],
       "proof_level": "strong",
-      "where_dogs": "Outdoor areas year round, dogs on leash. Excludes Area Two Patio and Rooftop. Indoor tasting rooms are service dogs only",
-      "seasonal_patio_note": "Outdoor areas including the Hop Yard and Beer Garden are open year round, with the stated exclusions.",
+      "where_dogs": "Outdoor areas year round, excluding Area Two patio and rooftop",
+      "seasonal_patio_note": null,
       "hours_text": "Monday 12pm to 7pm. Tuesday to Thursday 12pm to 9pm. Friday 12pm to 10pm. Saturday 12pm to 9pm. Sunday 12pm to 6pm.",
       "services_stated": [
-        "Outdoor areas year round, dogs on leash. Excludes Area Two Patio and Rooftop. Indoor tasting rooms are service dogs only",
-        "Outdoor areas including the Hop Yard and Beer Garden are open year round, with the stated exclusions."
+        "Hop Yard",
+        "Beer Garden",
+        "Year round outdoor seating",
+        "Service dogs indoors only"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome in outdoor areas year round, on leash. Excludes Area Two Patio and Rooftop. Indoor tasting rooms are service dogs only.",
+      "summary": "Stratford brewery. Dogs on leash are welcome in outdoor areas year round, including the Hop Yard and Beer Garden, but not on the Area Two patio or rooftop. Indoor tasting rooms are service dogs only.",
       "official_source_url": "https://tworoadsbrewing.com/two-roads-family-policy/",
       "source_name": "Two Roads Family Policy",
       "additional_sources": [],
@@ -1314,16 +1353,17 @@
       ],
       "proof_level": "strong",
       "where_dogs": "Outdoor spaces only",
-      "seasonal_patio_note": "Small seasonal beer garden among the outdoor options.",
+      "seasonal_patio_note": "Seasonal beer garden among outdoor options.",
       "hours_text": "Tuesday to Saturday 8am to 11pm. Sunday 8am to 9pm. Monday closed. Coffee shop Tuesday to Sunday 8am to 3pm.",
       "services_stated": [
-        "Outdoor spaces only",
-        "Small seasonal beer garden among the outdoor options."
+        "Outdoor seating",
+        "Coffee shop",
+        "Seasonal beer garden"
       ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "Dogs welcome on the outdoor spaces only. Small seasonal beer garden among the outdoor options.",
+      "summary": "Stamford brewery cafe. Dogs are welcome in outdoor spaces only, including a small seasonal beer garden.",
       "official_source_url": "https://halffullbrewery.com/faqs/",
       "source_name": "Half Full Brewery FAQs",
       "additional_sources": [],
@@ -1351,16 +1391,15 @@
       ],
       "proof_level": "reported",
       "where_dogs": "Seasonal outside lounge",
-      "seasonal_patio_note": "Patio open when the sun is out.",
+      "seasonal_patio_note": "Patio when the sun is out.",
       "hours_text": "Monday to Thursday 11:30am to 9pm. Friday to Saturday 11:30am to 9:30pm. Sunday 11:30am to 9pm.",
       "services_stated": [
-        "Seasonal outside lounge",
-        "Patio open when the sun is out."
+        "Seasonal patio lounge"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the seasonal outside lounge. Patio open when the sun is out.",
+      "requirements_stated": null,
+      "summary": "Fairfield burger restaurant. Tourism coverage says pets are welcome on the seasonal outside lounge.",
       "official_source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
       "source_name": "CTvisit, updated July 2026",
       "additional_sources": [],
@@ -1391,13 +1430,13 @@
       "seasonal_patio_note": "Outside seasonal dining.",
       "hours_text": null,
       "services_stated": [
-        "Outside seasonal dining",
-        "Outside seasonal dining."
+        "Seasonal outdoor dining",
+        "Dog menu (per tourism guide)"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome for outside seasonal dining. Outside seasonal dining.",
+      "requirements_stated": null,
+      "summary": "Norwalk restaurant. Tourism coverage notes a dog menu and outside seasonal dining.",
       "official_source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
       "source_name": "CTvisit, updated July 2026",
       "additional_sources": [],
@@ -1428,18 +1467,362 @@
       "seasonal_patio_note": null,
       "hours_text": null,
       "services_stated": [
-        "Outdoor seating and tented patio"
+        "Outdoor seating",
+        "Tented patio"
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "Reported dog friendly. Call to confirm.",
-      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating and tented patio.",
+      "requirements_stated": null,
+      "summary": "Newtown brewery. Tourism coverage says leashed dogs are welcome on outdoor seating and a tented patio.",
       "official_source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
       "source_name": "CTvisit, updated July 2026",
       "additional_sources": [],
       "website_url": "https://www.reveriebrewing.com/",
       "checked_date": "2026-12-22",
       "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-040",
+      "slug": "nadine-s-yorktown-heights",
+      "name": "Nadine's",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yorktown Heights",
+      "address": "715 Saw Mill River Road, Yorktown Heights, NY 10598",
+      "latitude": 41.2332202,
+      "longitude": -73.7828228,
+      "phone": "(914) 962-4298",
+      "phone_digits": "9149624298",
+      "types": [
+        "restaurant",
+        "brewery_bar"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": "Official site notes a seasonal biergarten.",
+      "hours_text": "Monday to Thursday 4pm to 9pm. Friday 4pm to 10pm. Saturday 12pm to 10pm. Sunday 12pm to 8pm.",
+      "services_stated": [
+        "Seasonal biergarten"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Yorktown Heights restaurant with a seasonal biergarten. The Journal News lists it among dog friendly dining spots.",
+      "official_source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "additional_sources": [],
+      "website_url": "https://nadinesrestaurant.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-041",
+      "slug": "our-place-kitchen-and-bar-yorktown-heights",
+      "name": "Our Place Kitchen & Bar",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yorktown Heights",
+      "address": "334 Underhill Avenue, Yorktown Heights, NY 10598",
+      "latitude": 41.269898,
+      "longitude": -73.7816839,
+      "phone": "(914) 302-7900",
+      "phone_digits": "9143027900",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Sunday 11:30am to 7:30pm. Monday 11:30am to 8pm. Tuesday closed. Wednesday to Thursday 11:30am to 8pm. Friday to Saturday 11:30am to 8:30pm.",
+      "services_stated": [
+        "Patio",
+        "Brunch"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Yorktown Heights kitchen and bar with patio seating. The Journal News lists it among dog friendly dining spots.",
+      "official_source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "additional_sources": [],
+      "website_url": "https://ourplaceyorktown.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-042",
+      "slug": "bobo-s-cafe-somers",
+      "name": "Bobo's Cafe Somers",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Somers",
+      "address": "249 US-202, 6 Heritage Center, Somers, NY 10589",
+      "latitude": 41.3284593,
+      "longitude": -73.6894789,
+      "phone": "(914) 276-2233",
+      "phone_digits": "9142762233",
+      "types": [
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Monday to Friday 6am to 4pm. Saturday and Sunday 7am to 4pm.",
+      "services_stated": [
+        "Cafe",
+        "Brunch"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Somers cafe that the Journal News lists among dog friendly dining spots.",
+      "official_source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "additional_sources": [],
+      "website_url": "https://www.boboscafe.net/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-043",
+      "slug": "averna-italian-steakhouse-rye",
+      "name": "Averna Italian Steakhouse",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Rye",
+      "address": "17 Purdy Avenue, Rye, NY 10580",
+      "latitude": 40.9847283,
+      "longitude": -73.6835297,
+      "phone": "(914) 305-5330",
+      "phone_digits": "9143055330",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Lunch Tuesday to Friday 11:30am to 3pm. Dinner Tuesday to Thursday 4pm to 9:45pm. Friday and Saturday 4pm to 10:45pm. Sunday 1pm to 8:45pm.",
+      "services_stated": [
+        "Patio dining"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Rye Italian steakhouse listed as dog friendly on its OpenTable profile, with patio dining.",
+      "official_source_url": "https://www.opentable.com/r/averna-italian-steakhouse-rye",
+      "source_name": "Averna OpenTable listing",
+      "additional_sources": [],
+      "website_url": "http://www.avernasteakhouse.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-044",
+      "slug": "the-granola-bar-darien",
+      "name": "The Granola Bar Darien",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Darien",
+      "address": "1020 Boston Post Road, Darien, CT 06820",
+      "latitude": 41.0820412,
+      "longitude": -73.4653983,
+      "phone": "(475) 328-0994",
+      "phone_digits": "4753280994",
+      "types": [
+        "restaurant",
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Monday 7am to 3pm. Tuesday to Thursday 7am to 9pm. Friday 7am to 10pm. Saturday 8am to 10pm. Sunday 8am to 3pm.",
+      "services_stated": [
+        "Patio dining",
+        "Weekend brunch",
+        "All day dining"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Darien all day restaurant and cafe listed as dog friendly on its OpenTable profile, with patio dining and weekend brunch.",
+      "official_source_url": "https://www.opentable.com/r/the-granola-bar-darien",
+      "source_name": "The Granola Bar Darien OpenTable listing",
+      "additional_sources": [],
+      "website_url": "http://www.thegranolabar.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-045",
+      "slug": "romanacci-westport",
+      "name": "Romanacci Westport",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Westport",
+      "address": "46 Railroad Place, Westport, CT 06880",
+      "latitude": 41.1191972,
+      "longitude": -73.3709938,
+      "phone": "(203) 571-3301",
+      "phone_digits": "2035713301",
+      "types": [
+        "restaurant",
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [
+        "Patio dining",
+        "Weekend brunch",
+        "Pizza and panini"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Westport Italian cafe by the train station, listed as dog friendly on its OpenTable profile, with patio dining.",
+      "official_source_url": "https://www.opentable.com/r/romanacci-westport-train-station-westport",
+      "source_name": "Romanacci Westport OpenTable listing",
+      "additional_sources": [],
+      "website_url": "https://romanacci.com/westport/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-046",
+      "slug": "baldanza-cafe-new-canaan",
+      "name": "Baldanza Cafe",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "New Canaan",
+      "address": "129 Elm Street, New Canaan, CT 06840",
+      "latitude": 41.1468064,
+      "longitude": -73.4946134,
+      "phone": "(203) 966-4000",
+      "phone_digits": "2039664000",
+      "types": [
+        "restaurant",
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Monday to Friday lunch 11am to 3:30pm and dinner 5:30pm to 9pm. Saturday 8:30am to 3pm and dinner 5:30pm to 10pm. Sunday 8:30am to 3:30pm.",
+      "services_stated": [
+        "Patio dining",
+        "Weekend brunch"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "New Canaan cafe and restaurant listed as dog friendly on its OpenTable profile, with patio dining and weekend brunch.",
+      "official_source_url": "https://www.opentable.com/r/baldanza-cafe-new-canaan",
+      "source_name": "Baldanza Cafe OpenTable listing",
+      "additional_sources": [],
+      "website_url": "http://www.baldanzacafe.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-047",
+      "slug": "baldanza-at-the-schoolhouse-wilton",
+      "name": "Baldanza at the Schoolhouse",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Wilton",
+      "address": "34 Cannon Road, Wilton, CT 06897",
+      "latitude": 41.216347,
+      "longitude": -73.425542,
+      "phone": "(203) 309-5777",
+      "phone_digits": "2033095777",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Lunch Wednesday to Friday 11am to 3pm. Dinner Wednesday to Saturday 5pm to 9pm. Sunday brunch 11am to 3pm and dinner 5pm to 8pm.",
+      "services_stated": [
+        "Patio dining",
+        "Weekend brunch"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Wilton restaurant at Cannondale Village listed as dog friendly on its OpenTable profile, with patio dining and weekend brunch.",
+      "official_source_url": "https://www.opentable.com/r/baldanza-at-the-schoolhouse-darien",
+      "source_name": "Baldanza at the Schoolhouse OpenTable listing",
+      "additional_sources": [],
+      "website_url": "http://www.BaldanzaRestaurants.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-048",
+      "slug": "cafe-on-the-green-danbury",
+      "name": "Cafe on the Green",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Danbury",
+      "address": "100 Aunt Hack Road, Danbury, CT 06811",
+      "latitude": 41.412397,
+      "longitude": -73.5205622,
+      "phone": "(203) 791-0369",
+      "phone_digits": "2037910369",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Every day 11am to 9pm.",
+      "services_stated": [
+        "Outdoor patio",
+        "Veranda"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Danbury Italian restaurant overlooking Richter Park, listed as dog friendly on its OpenTable profile, with outdoor patio and veranda seating.",
+      "official_source_url": "https://www.opentable.com/cafe-on-the-green",
+      "source_name": "Cafe on the Green OpenTable listing",
+      "additional_sources": [],
+      "website_url": "https://cafeonthegreenrestaurant.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
       "notes": null
     }
   ],
@@ -1720,6 +2103,148 @@
       "phone": null,
       "reason": "Appeared in secondary roundups without a verified Fairfield County address or official dog-policy page in this pass.",
       "source_urls": []
+    },
+    {
+      "name": "Lusardi's",
+      "address": "Larchmont",
+      "phone": null,
+      "reason": "BringFido/Yelp Dogs allowed only. OpenTable amenities list Patio but NOT Dog Friendly. Official site dog statement not found.",
+      "source_urls": []
+    },
+    {
+      "name": "Augie's",
+      "address": "Larchmont",
+      "phone": null,
+      "reason": "BringFido/aggregator only. Official augiesitalian.com mentions Outdoor Seating but not dogs.",
+      "source_urls": []
+    },
+    {
+      "name": "Stanz Cafe",
+      "address": "Larchmont",
+      "phone": null,
+      "reason": "Yelp Dogs allowed / Apple Maps Pets Welcome only. Official stanzcafelarchmont.com has no dog policy.",
+      "source_urls": []
+    },
+    {
+      "name": "Terra - Greenwich",
+      "address": "Greenwich",
+      "phone": null,
+      "reason": "BringFido and lifestyle blogs. OpenTable amenities lack Dog Friendly.",
+      "source_urls": []
+    },
+    {
+      "name": "Doppio of Greenwich",
+      "address": "Greenwich",
+      "phone": null,
+      "reason": "BringFido only. OpenTable amenities lack Dog Friendly.",
+      "source_urls": []
+    },
+    {
+      "name": "Eastend",
+      "address": "Greenwich",
+      "phone": null,
+      "reason": "BringFido only. OpenTable amenities lack Dog Friendly.",
+      "source_urls": []
+    },
+    {
+      "name": "L'Escale",
+      "address": "Greenwich",
+      "phone": null,
+      "reason": "BringFido mentions. OpenTable Additional amenities scraped Dec 22 2026 have Patio/Outdoor Dining but NO Dog Friendly.",
+      "source_urls": []
+    },
+    {
+      "name": "Tigin Irish Pub",
+      "address": "Stamford",
+      "phone": null,
+      "reason": "BringFido and Nextdoor anecdotes. Official tiginirishpub.com has no dogs statement. No OpenTable Dog Friendly amenity found.",
+      "source_urls": []
+    },
+    {
+      "name": "Bedford Hall",
+      "address": "Stamford",
+      "phone": null,
+      "reason": "Google/Yelp pets tags and third-party listings. OpenTable amenities lack Dog Friendly. Official site no dog policy.",
+      "source_urls": []
+    },
+    {
+      "name": "Winfield Street Coffee",
+      "address": "Stamford",
+      "phone": null,
+      "reason": "Customer reviews and Reddit only. Official winfieldcoffee.com has no dogs/pets policy.",
+      "source_urls": []
+    },
+    {
+      "name": "Terrain Cafe Westport",
+      "address": "Westport",
+      "phone": null,
+      "reason": "Pup parade retail event and Google dogs-outside tags. Official cafe page and OpenTable amenities have patio but NO Dog Friendly amenity or dogs-welcome statement.",
+      "source_urls": []
+    },
+    {
+      "name": "Spotted Horse Tavern",
+      "address": "Westport",
+      "phone": null,
+      "reason": "Yelp Dogs allowed and phone anecdotes. Official spottedhorsect.com contact page has no dog policy. No OpenTable Dog Friendly amenity confirmed.",
+      "source_urls": []
+    },
+    {
+      "name": "Knot Norm's",
+      "address": "Norwalk",
+      "phone": null,
+      "reason": "BringFido and secondary blogs. Official site dog statement not found.",
+      "source_urls": []
+    },
+    {
+      "name": "bartaco Westport / Port Chester",
+      "address": "Westport / Port Chester",
+      "phone": null,
+      "reason": "Lifestyle blogs and Google dogs-outside tags. Chain Halloween 'pets welcome' is Boulder CO event only. Location pages do not explicitly welcome dogs.",
+      "source_urls": []
+    },
+    {
+      "name": "Brick Walk Tavern",
+      "address": "Fairfield",
+      "phone": null,
+      "reason": "Google dogs-outside / aggregator only. Official brickwalktavern.com and Resy page fetch had no Dog Friendly / dogs welcome text.",
+      "source_urls": []
+    },
+    {
+      "name": "Gruel Britannia Fairfield",
+      "address": "Fairfield",
+      "phone": null,
+      "reason": "Google Dogs allowed tags only. Official gruelbritannia.com has hours/locations but no dog policy.",
+      "source_urls": []
+    },
+    {
+      "name": "Bailey's Backyard",
+      "address": "Ridgefield",
+      "phone": null,
+      "reason": "OpenTable amenities lack Dog Friendly; FAQ is review paraphrase only.",
+      "source_urls": []
+    },
+    {
+      "name": "BJ Ryan's East",
+      "address": "Norwalk",
+      "phone": null,
+      "reason": "OpenTable amenities lack Dog Friendly; FAQ/reviews only.",
+      "source_urls": []
+    },
+    {
+      "name": "The Magic 5 Pie Co.",
+      "address": "Norwalk",
+      "phone": null,
+      "reason": "OpenTable FAQ from reviews only; Dog Friendly amenity not confirmed in Additional list.",
+      "source_urls": []
+    },
+    {
+      "name": "Bobo's Cafe Baldwin Place",
+      "address": "Baldwin Place, NY",
+      "phone": null,
+      "reason": "Named on the lohud May 9, 2025 guide with the Bobo's brand. Not added as its own listing beyond Chappaqua and Somers without a separate town page confirmation in this pass.",
+      "source_urls": [
+        "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/"
+      ]
     }
   ],
   "search_centers": {
