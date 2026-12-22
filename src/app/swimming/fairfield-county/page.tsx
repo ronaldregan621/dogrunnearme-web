@@ -43,10 +43,13 @@ export default function FairfieldSwimmingHubPage() {
         <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
           Dog friendly beaches in Fairfield County
         </h1>
+        <p className="mt-4 rounded-md border border-sun-300 bg-sun-50 px-4 py-3 text-ink-800">
+          Sand access only on these Fairfield County listings. Official pages do not confirm that dogs
+          can swim here.
+        </p>
         <p className="mt-4 text-lg text-ink-700">
-          {spots.length} town beaches with published seasonal dog rules. Many spots allow dogs on
-          the sand in the off season and ban them in summer. We do not list any of these as swimming
-          spots. Where officials do not confirm water entry, each page says sand only.
+          {spots.length} town beaches with published seasonal dog rules. Many spots allow dogs on the
+          sand in the off season and ban them in summer.
         </p>
 
         <ul className="mt-10 space-y-6">

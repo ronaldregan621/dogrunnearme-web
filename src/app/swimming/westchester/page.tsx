@@ -43,6 +43,10 @@ export default function WestchesterSwimmingHubPage() {
         <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
           Dog friendly beaches in Westchester
         </h1>
+        <p className="mt-4 rounded-md border border-sun-300 bg-sun-50 px-4 py-3 text-ink-800">
+          Sand access only on these Westchester listings. Official pages do not confirm that dogs can
+          swim here.
+        </p>
         <p className="mt-4 text-lg text-ink-700">
           Verified dog beach and shoreline listings in Westchester County. Places without a clear
           official dog on beach policy stay off this list. Larchmont Manor Park requires dogs on

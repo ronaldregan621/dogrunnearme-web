@@ -7,13 +7,14 @@
     "prebuild": "npm run ingest-local-photos && sh -c 'if [ \"$FETCH_PHOTOS\" = \"1\" ]; then npm run fetch-photos && npm run update-photos; else echo Skipping Google photo fetch; fi'",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "next lint && npm run verify:local-content",
     "ingest-local-photos": "node scripts/ingest-local-photos.js",
     "fetch-photos": "node scripts/fetch-google-photos.js",
     "update-photos": "node scripts/update-park-photos.js",
     "photos": "npm run ingest-local-photos && npm run fetch-photos && npm run update-photos",
     "audit:uniqueness": "node scripts/audit-uniqueness.mjs",
-    "verify:seo": "node scripts/verify-seo.mjs"
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "verify:local-content": "node scripts/verify-local-content.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.4",

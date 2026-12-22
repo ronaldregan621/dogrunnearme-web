@@ -98,6 +98,12 @@ export default async function SwimmingSpotDetailsPage({ params }: { params: Prom
           {spot.state ? `, ${spot.state}` : ''}
         </p>
 
+        {spot.region !== 'nyc' ? (
+          <p className="mt-6 rounded-md border border-sun-300 bg-sun-50 px-4 py-3 text-ink-800">
+            Sand access only. Official pages do not confirm that dogs can swim here.
+          </p>
+        ) : null}
+
         {spot.latitude != null && spot.longitude != null ? (
           <SimplePlaceMap
             lat={spot.latitude}

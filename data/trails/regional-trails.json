@@ -1,5 +1,5 @@
 {
-  "verified_date": "2026-12-22",
+  "verified_date": "2026-12-21",
   "methodology": "Facts taken from Westchester County Parks park pages and the 2026 Parks Map and Guide, CT DEEP state park pet policy, and CT Parks park pages. Distances come only from those official pages or official trail maps. Coordinates from OpenStreetMap Nominatim of the published address when available.",
   "county_policy_urls": {
     "westchester": "https://parks.westchestercountyny.gov/be-informed/overview",
@@ -7,7 +7,7 @@
   },
   "county_policy_notes": {
     "westchester": "Dogs are allowed in most parks, but they must be leashed; leash not to exceed 6 feet in length. Limit of 3 dogs per person. No dogs in county nature preserves or sanctuaries, Lasdon Public Gardens, Muscoot Farm, Playland, the Sportsman Center or Washington's Headquarters. Dogs are not permitted in picnic areas or playgrounds.",
-    "connecticut_state_parks": "Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas (as noted below). DEEP also states: according to state regulations the dogs must be on a leash no longer than 7-feet and under the control of the owner or keeper at all times."
+    "connecticut_state_parks": "Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas. DEEP also states that according to state regulations the dogs must be on a leash no longer than 7 feet and under the control of the owner or keeper at all times."
   },
   "trails": [
     {
@@ -30,7 +30,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2023wardpndrdgbroada4.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Trail distances come from the 2023 county trail brochure."
     },
     {
@@ -53,7 +53,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2026BlueMtnBrochMap.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "The Sportsman Center target range inside this park does not allow dogs."
     },
     {
@@ -75,7 +75,7 @@
         "https://parks.westchestercountyny.gov/be-informed/overview",
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2026parksmapnguideadahdeq.pdf"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -97,7 +97,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2026crotonpointtrailmap.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -120,7 +120,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/georgesislandtrailmap.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Trail distances come from a county map dated July 1993 that is still linked from the park page."
     },
     {
@@ -146,7 +146,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2024bronxriverpathwaymap.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Closure posted Dec. 3, 2026: section between Hamilton Ave. and Main St. closed until further notice. A site banner describes it as County Center to Main Street."
     },
     {
@@ -170,7 +170,7 @@
         "https://parks.westchestercountyny.gov/be-informed/overview",
         "https://parks.westchestercountyny.gov/trailways/north-section-parking"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "The 2026 county parks map marks this trailway as allowing leashed dogs."
     },
     {
@@ -196,7 +196,7 @@
         "https://parks.westchestercountyny.gov/be-informed/overview",
         "https://parks.westchestercountyny.gov/images/stories/pdfs/briarcliffpeekskilltrailwaymapada.pdf"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "The 2026 county parks map marks this trailway as allowing leashed dogs."
     },
     {
@@ -218,7 +218,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2026mtnlakesbrchmapada.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -240,7 +240,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2026saxonwoodsmap4.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -263,7 +263,7 @@
         "https://parks.westchestercountyny.gov/images/stories/pdfs/2025hilltophanoverfarmtrailmap.pdf",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -285,7 +285,7 @@
         "https://parks.westchestercountyny.gov/find-a-park/trailways",
         "https://parks.westchestercountyny.gov/be-informed/overview"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -307,8 +307,7 @@
       "summary": "Wide, easy carriage roads through woods, fields and streams. Very dog friendly for leashed walks. Bring waste bags.",
       "official_source_url": "https://parks.ny.gov/visit/state-parks/rockefeller-state-park-preserve",
       "source_name": "New York State Parks",
-      "checked_date": "2026-12-22",
-      "notes": "Coordinates come from the map pin on the official page."
+      "checked_date": "2026-12-21"
     },
     {
       "id": "trail-014",
@@ -331,7 +330,7 @@
         "https://parks.ny.gov/sites/default/files/OCAFinalManagementPlan.pdf",
         "https://parks.ny.gov/sites/default/files/2025-12/Winter%20Activities%202025-2026.pdf"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Dog permission comes from the official winter activities sheet (lists Dog Walking) and the 2016 management plan."
     },
     {
@@ -355,7 +354,7 @@
         "https://www.teatown.org/visitors/hike-teatown/",
         "https://www.teatown.org/policies/preserve-use-guidelines/"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Professional dog walkers with more than 2 dogs are not allowed."
     },
     {
@@ -368,7 +367,7 @@
       "town": "Redding, Bethel, Newtown",
       "address": "9 Dodgingtown Rd., Redding, CT 06896",
       "length": "Ten miles of trails",
-      "leash_rule": "Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas (as noted below). DEEP also states: according to state regulations the dogs must be on a leash no longer than 7-feet and under the control of the owner or keeper at all times.",
+      "leash_rule": "Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas . DEEP also states: according to state regulations the dogs must be on a leash no longer than 7 feet and under the control of the owner or keeper at all times.",
       "parking": "Free",
       "summary": "Fields, woods and ponds with sculptures at the entrance. Dog friendly on leash. Do not take dogs onto the Aspetuck Trail into the state forest.",
       "official_source_url": "https://ctparks.com/parks/cp-huntington-state-park",
@@ -378,7 +377,7 @@
         "https://portal.ct.gov/-/media/DEEP/stateparks/maps/aspetuckvalleytrailpdf.pdf",
         "https://portal.ct.gov/deep/natural-resources/responsible-recreation"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Park page: Pets Yes, on leash. Pets are not allowed on the Aspetuck Trail in Centennial Watershed State Forest. Deer archery season Sep. 15 to Dec. 31."
     },
     {
@@ -391,7 +390,7 @@
       "town": "Redding",
       "address": "499 Black Rock Turnpike, Redding, CT 06896",
       "length": "Not listed",
-      "leash_rule": "Pets: Picnic Areas and Hiking Trails, Yes, on leash. Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas (as noted below). DEEP also states: according to state regulations the dogs must be on a leash no longer than 7-feet and under the control of the owner or keeper at all times.",
+      "leash_rule": "Pets: Picnic Areas and Hiking Trails, Yes, on leash. Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas . DEEP also states: according to state regulations the dogs must be on a leash no longer than 7 feet and under the control of the owner or keeper at all times.",
       "parking": "Free",
       "summary": "A Revolutionary War encampment site with an interpretive walking trail. Dog friendly on leash on the trails.",
       "official_source_url": "https://ctparks.com/parks/putnam-memorial-state-park",
@@ -400,7 +399,7 @@
         "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests",
         "https://portal.ct.gov/deep/natural-resources/responsible-recreation"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -413,17 +412,16 @@
       "town": "Westport",
       "address": "Sherwood Island Connector, Westport, CT 06880",
       "length": "Not listed",
-      "leash_rule": "Pets: Oct 1 to Apr 14, Yes, on leash. Apr 15 to Sep 30, Not permitted.",
+      "leash_rule": "Pets on a leash are allowed October 1 to April 14. Pets are not permitted April 15 to September 30. Leash no longer than 7 feet. Stay out of buildings and designated swimming areas.",
       "parking": "Free for CT registered vehicles. Out of state fees apply.",
-      "summary": "Long Island Sound shoreline and salt marsh walking. Dog friendly only from October 1 to April 14.",
+      "summary": "Pets on a leash are allowed October 1 to April 14. Pets are not permitted April 15 to September 30. Long Island Sound shoreline and salt marsh walking. Dog friendly only from October 1 to April 14.",
       "official_source_url": "https://ctparks.com/parks/sherwood-island-state-park",
       "source_name": "CT DEEP State Parks",
       "additional_sources": [
         "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests",
         "https://portal.ct.gov/deep/natural-resources/responsible-recreation"
       ],
-      "checked_date": "2026-12-22",
-      "notes": "SEASONAL. Must show a seasonal badge. This is a shoreline park more than a hiking trail."
+      "checked_date": "2026-12-21"
     },
     {
       "id": "trail-019",
@@ -445,8 +443,8 @@
         "https://www.aspetucklandtrust.org/trout-brook-valley-preserve",
         "https://www.aspetucklandtrust.org/land-use-policies"
       ],
-      "checked_date": "2026-12-22",
-      "notes": "Two official pages name the off leash loop differently (pink trail vs Blue/White trail). Check signs before publishing that detail."
+      "checked_date": "2026-12-21",
+      "notes": "Official pages name the off leash loop differently. Check trailhead signs for the current off leash loop marking."
     },
     {
       "id": "trail-020",
@@ -467,7 +465,7 @@
         "https://www.nps.gov/wefa/planyourvisit/bark-ranger.htm",
         "https://nps.gov/places/weir-preserve.htm"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -489,7 +487,7 @@
         "https://danbury-ct.gov/267/Tarrywile-Park-Authority",
         "https://library.municode.com/ct/danbury/codes/code_of_ordinances?nodeId=PTIICOOR_CH4AN"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "The city code now numbers this dog leash ordinance Sec. 4-23."
     },
     {
@@ -511,7 +509,7 @@
       "additional_sources": [
         "https://www.nrvt.org/trail-guidelines"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Parts of the west side follow roads."
     },
     {
@@ -533,7 +531,7 @@
       "additional_sources": [
         "https://www.woodcocknaturecenter.org/_files/ugd/0f9e98_082a9059c24a41d9aa474302161c4e61.pdf"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": ""
     },
     {
@@ -554,8 +552,7 @@
       "additional_sources": [
         "https://newcanaanlandtrust.org/all-properties/"
       ],
-      "checked_date": "2026-12-22",
-      "notes": "Unit for 1.6 is almost certainly miles but is not printed, so do not add it without confirming."
+      "checked_date": "2026-12-21"
     },
     {
       "id": "trail-025",
@@ -577,7 +574,7 @@
         "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests",
         "https://library.municode.com/ct/stamford/codes/code_of_ordinances?nodeId=COOR_CH111PUSAANWE_S111-6DO"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "Source is the park's volunteer Friends group, backed by Stamford leash ordinance Sec. 111-6 and the CT state pet policy."
     }
   ],

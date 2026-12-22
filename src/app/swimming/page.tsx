@@ -9,7 +9,6 @@ import {
   swimByRegion,
   swimHubPath,
   swimPath,
-  swimmingNote,
   swimmingVerifiedDate,
 } from '@/lib/swimming';
 
@@ -70,10 +69,13 @@ export default function SwimmingPage() {
         <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
           Dog friendly beaches near Westchester and Fairfield
         </h1>
+        <p className="mt-4 rounded-md border border-sun-300 bg-sun-50 px-4 py-3 text-ink-800">
+          Sand access only on these listings. Official pages do not confirm that dogs can swim at any
+          of these beaches.
+        </p>
         <p className="mt-4 text-lg text-ink-700">
-          Seasonal dog beaches and shoreline access where towns publish clear rules. Official pages do
-          not confirm swimming at these places, so each listing is sand access unless a source says
-          otherwise. {swimmingNote} Last checked {formatSwimCheckedDate(swimmingVerifiedDate)}.
+          Seasonal dog beaches and shoreline access where towns publish clear rules. Last checked{' '}
+          {formatSwimCheckedDate(swimmingVerifiedDate)}.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
