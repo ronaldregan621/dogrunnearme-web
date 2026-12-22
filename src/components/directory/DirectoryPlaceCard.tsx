@@ -5,7 +5,7 @@ import type { DirectoryPlace } from '@/lib/directoryTypes';
 import { cn } from '@/lib/cn';
 import { buttonClass } from '@/components/ui/Button';
 
-function badgeClass(open24: boolean): string {
+function statusClass(open24: boolean): string {
   return open24
     ? 'bg-pine-100 text-pine-900 ring-1 ring-inset ring-pine-200'
     : 'bg-cream text-ink-800 ring-1 ring-inset ring-line';
@@ -13,6 +13,7 @@ function badgeClass(open24: boolean): string {
 
 /**
  * Listing card for local directories. Interaction container (call + detail link), so a card shell is intentional.
+ * Hours status always sits under the town line so long names do not push it onto a separate wrap beside the title.
  */
 export default function DirectoryPlaceCard({
   place,
@@ -32,19 +33,22 @@ export default function DirectoryPlaceCard({
       className={cn('rounded-xl border border-line bg-white p-5 shadow-1', className)}
       data-directory-card={place.slug}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 className="font-display text-xl font-bold text-pine-950">
-            <Link href={place.path} className="hover:underline">
-              {place.name}
-            </Link>
-          </h3>
-          <p className="mt-1 text-sm text-ink-600">
-            {place.town}, {place.state}
-            {place.outsideMarketLabel ? ` · ${place.outsideMarketLabel}` : ''}
-          </p>
-        </div>
-        <span className={cn('inline-flex rounded-md px-2.5 py-1 text-xs font-semibold', badgeClass(place.open24Hours))}>
+      <div>
+        <h3 className="font-display text-xl font-bold text-pine-950">
+          <Link href={place.path} className="hover:underline">
+            {place.name}
+          </Link>
+        </h3>
+        <p className="mt-1 text-sm text-ink-600">
+          {place.town}, {place.state}
+          {place.outsideMarketLabel ? ` · ${place.outsideMarketLabel}` : ''}
+        </p>
+        <span
+          className={cn(
+            'mt-2 inline-flex rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap',
+            statusClass(place.open24Hours),
+          )}
+        >
           {hoursLabel}
         </span>
       </div>

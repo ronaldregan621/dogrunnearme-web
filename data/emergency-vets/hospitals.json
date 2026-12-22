@@ -1,14 +1,16 @@
 {
-  "verified_date": "2026-12-22",
+  "verified_date": "2026-12-21",
   "methodology": "Facts come from each hospital's own website. Hours, phones, addresses, and services are printed only when that site states them. Coordinates come from OpenStreetMap Nominatim of the published street address. Open 24 hours is set only when the hospital site says it is open 24 hours, 365 days, or every day around the clock.",
-  "coord_source": "OpenStreetMap Nominatim of the published street address, queried 2026-12-22",
-  "call_before_driving_notice": "Call before you drive. Emergency hours and wait times can change.",
+  "coord_source": "OpenStreetMap Nominatim of the published street address, queried 2026-12-21",
+  "call_before_driving_notice": "Call ahead if you can. Hours and wait times can change.",
   "hospitals": [
     {
       "id": "ev-001",
       "slug": "veg-white-plains",
       "name": "VEG Emergency Vet White Plains",
-      "aka": ["Veterinary Emergency Group White Plains"],
+      "aka": [
+        "Veterinary Emergency Group White Plains"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -21,7 +23,7 @@
       "hours_type": "open_24",
       "hours_text": "Open 24 hours a day, 7 days a week, including holidays",
       "open_24_hours": true,
-      "call_ahead": "Recommended. The hospital says you can walk in, and it recommends calling first so staff know the situation.",
+      "call_ahead": "Recommended. You can walk in. Calling first helps staff prepare.",
       "services_stated": [
         "Emergency care",
         "Urgent care",
@@ -32,13 +34,13 @@
         "Hospitalization",
         "Exotic pet emergency care"
       ],
-      "accepts": "Dogs, cats, birds, reptiles, and exotic animals, per the hospital site",
-      "parking_notes": "Front entrance faces Tarrytown Road, with additional parking behind the clinic down the driveway to the right, per the hospital site",
+      "accepts": "Dogs, cats, birds, reptiles, and exotic animals",
+      "parking_notes": "Front entrance faces Tarrytown Road, with additional parking behind the clinic down the driveway to the right",
       "summary": "A 24 hour emergency veterinary hospital on Tarrytown Road in White Plains. Walk in anytime. No appointments.",
       "official_source_url": "https://www.veg.com/locations/new-york/white-plains",
       "source_name": "VEG White Plains location page",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -46,7 +48,9 @@
       "id": "ev-002",
       "slug": "vsec-mamaroneck",
       "name": "Veterinary Specialty and Emergency Center (VSEC)",
-      "aka": ["VSEC Mamaroneck"],
+      "aka": [
+        "VSEC Mamaroneck"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -59,7 +63,7 @@
       "hours_type": "open_24",
       "hours_text": "Open 24 hours, 365 days per year",
       "open_24_hours": true,
-      "call_ahead": "Not required for emergencies. The hospital says no appointment is needed and you may walk in, and it invites a call on the way.",
+      "call_ahead": "Not required for emergencies. You may walk in, and you can call on the way.",
       "services_stated": [
         "Emergency and critical care",
         "Surgery",
@@ -67,15 +71,15 @@
         "Cardiology",
         "Radiology and advanced imaging"
       ],
-      "accepts": "Not listed in detail on the source page checked",
-      "parking_notes": "Free parking in the lot, accessible from Thompkins Avenue, per the hospital site",
+      "accepts": null,
+      "parking_notes": "Free parking in the lot, accessible from Thompkins Avenue",
       "summary": "A veterinarian owned 24 hour specialty and emergency hospital in Mamaroneck. Board certified specialists in several fields staff the hospital along with emergency doctors.",
       "official_source_url": "https://www.vsec.vet/",
       "source_name": "VSEC hospital website",
       "additional_sources": [
         "https://www.vsec.vet/emergency-critical-care"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -83,7 +87,9 @@
       "id": "ev-003",
       "slug": "animal-specialty-center-yonkers",
       "name": "Animal Specialty Center",
-      "aka": ["ASC Yonkers"],
+      "aka": [
+        "ASC Yonkers"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -96,7 +102,7 @@
       "hours_type": "open_24",
       "hours_text": "24 hour emergency and specialty veterinary hospital",
       "open_24_hours": true,
-      "call_ahead": "Not stated on the pages checked. Call the hospital if you can before you drive.",
+      "call_ahead": "Call ahead if you can.",
       "services_stated": [
         "Emergency care",
         "Surgery",
@@ -107,13 +113,13 @@
         "Medical oncology",
         "Radiation oncology"
       ],
-      "accepts": "Not listed in detail on the source page checked",
-      "parking_notes": "Not listed on the source page checked",
-      "summary": "A 24 hour emergency and specialty hospital in Yonkers that has served Westchester since 2008, per its website.",
+      "accepts": null,
+      "parking_notes": null,
+      "summary": "A 24 hour emergency and specialty hospital in Yonkers that has served Westchester since 2008.",
       "official_source_url": "https://www.animalspecialtycenter.com/",
       "source_name": "Animal Specialty Center website",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -121,7 +127,9 @@
       "id": "ev-004",
       "slug": "guardian-veterinary-specialists-brewster",
       "name": "Guardian Veterinary Specialists",
-      "aka": ["Guardian Brewster"],
+      "aka": [
+        "Guardian Brewster"
+      ],
       "region": "westchester",
       "county": "Putnam",
       "state": "NY",
@@ -134,13 +142,13 @@
       "hours_type": "open_24",
       "hours_text": "Open 24 hours a day, 365 days a year",
       "open_24_hours": true,
-      "call_ahead": "Recommended when possible. The hospital says no appointment is necessary and asks you to call if you can to say you are on the way.",
+      "call_ahead": "Recommended when possible. No appointment needed. Call if you can to say you are on the way.",
       "services_stated": [
         "Emergency and critical care",
         "Onsite imaging and lab services"
       ],
-      "accepts": "Cats, dogs, and other pets, per the hospital site",
-      "parking_notes": "Not listed on the source page checked",
+      "accepts": "Cats, dogs, and other pets",
+      "parking_notes": null,
       "summary": "A 24 hour emergency and specialty hospital in Brewster, Putnam County, just north of Westchester. Listed here because it is a nearby overnight option for northern Westchester.",
       "official_source_url": "https://guardianveterinaryspecialists.com/24-7-emergency-critical-care/",
       "source_name": "Guardian Veterinary Specialists emergency page",
@@ -148,7 +156,7 @@
         "https://guardianveterinaryspecialists.com/contact-us/",
         "https://guardianveterinaryspecialists.com/"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": "This hospital is in Putnam County, not Westchester County.",
       "outside_market_label": "Putnam County, NY (just north of Westchester)"
     },
@@ -169,7 +177,7 @@
       "hours_type": "open_24",
       "hours_text": "ER open 24/7. Come directly 24 hours a day, 365 days a year. No appointment needed for emergencies.",
       "open_24_hours": true,
-      "call_ahead": "Not required for emergencies. The hospital says you can come directly with no appointment.",
+      "call_ahead": "You can come directly. No appointment needed for emergencies.",
       "services_stated": [
         "Emergency medicine",
         "Urgent care",
@@ -179,13 +187,13 @@
         "Medical oncology",
         "Radiation oncology"
       ],
-      "accepts": "Not listed in detail on the source page checked",
-      "parking_notes": "Not listed on the source page checked",
+      "accepts": null,
+      "parking_notes": null,
       "summary": "A 24 hour emergency and specialty hospital in Norwalk serving Connecticut and the New York metropolitan area.",
       "official_source_url": "https://www.medvet.com/location/norwalk/",
       "source_name": "MedVet Norwalk location page",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -193,7 +201,10 @@
       "id": "ev-006",
       "slug": "vca-veterinary-referral-and-emergency-center-norwalk",
       "name": "VCA Veterinary Referral and Emergency Center",
-      "aka": ["VCA VREC Norwalk", "VREC"],
+      "aka": [
+        "VCA VREC Norwalk",
+        "VREC"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -206,7 +217,7 @@
       "hours_type": "open_24",
       "hours_text": "Monday to Sunday: open 24 hours",
       "open_24_hours": true,
-      "call_ahead": "Not stated clearly for walk in emergencies on the page checked. Call the hospital if you can before you drive.",
+      "call_ahead": "Call ahead if you can.",
       "services_stated": [
         "Emergency and critical care",
         "Cardiology",
@@ -215,13 +226,13 @@
         "Oncology",
         "Surgery"
       ],
-      "accepts": "Not listed in detail on the source page checked",
-      "parking_notes": "Not listed on the source page checked",
+      "accepts": null,
+      "parking_notes": null,
       "summary": "A 24 hour referral and emergency veterinary hospital on West Cedar Street in Norwalk.",
       "official_source_url": "https://vcahospitals.com/veterinary-referral-and-emergency-center",
       "source_name": "VCA Veterinary Referral and Emergency Center page",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -229,7 +240,9 @@
       "id": "ev-007",
       "slug": "cornell-university-veterinary-specialists-stamford",
       "name": "Cornell University Veterinary Specialists",
-      "aka": ["CUVS"],
+      "aka": [
+        "CUVS"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -242,7 +255,7 @@
       "hours_type": "open_24",
       "hours_text": "Emergency: 24/7/365. Specialty and referral: Monday to Saturday, 9am to 6pm",
       "open_24_hours": true,
-      "call_ahead": "The site invites a call for emergencies. Specialty and referral visits use scheduled appointments during daytime hours.",
+      "call_ahead": "Call for emergencies. Specialty visits use daytime appointments.",
       "services_stated": [
         "Emergency and critical care",
         "Emergency surgery",
@@ -256,15 +269,15 @@
         "Interventional radiology and endoscopy",
         "Anesthesiology"
       ],
-      "accepts": "Not listed in detail on the source page checked",
-      "parking_notes": "Not listed on the source page checked",
+      "accepts": null,
+      "parking_notes": null,
       "summary": "A Cornell affiliated specialty and emergency hospital in Stamford. The emergency service is open 24/7/365 and is listed as a VECCS Level I emergency and critical care facility.",
       "official_source_url": "https://www.cuvs.org/emergency-critical-care/",
       "source_name": "CUVS emergency and critical care page",
       "additional_sources": [
         "https://www.cuvs.org/"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -272,7 +285,10 @@
       "id": "ev-008",
       "slug": "veg-greenwich",
       "name": "VEG Emergency Vet Greenwich Cos Cob",
-      "aka": ["VEG Greenwich", "VEG Cos Cob"],
+      "aka": [
+        "VEG Greenwich",
+        "VEG Cos Cob"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -285,7 +301,7 @@
       "hours_type": "open_24",
       "hours_text": "Open 24 hours a day, 7 days a week, 365 days a year",
       "open_24_hours": true,
-      "call_ahead": "Recommended. The hospital says you can walk in, and it recommends calling first so staff know the situation.",
+      "call_ahead": "Recommended. You can walk in. Calling first helps staff prepare.",
       "services_stated": [
         "Emergency care",
         "Urgent care",
@@ -296,13 +312,13 @@
         "Pain management",
         "Exotic pet emergency care"
       ],
-      "accepts": "Dogs, cats, birds, and exotic animals, per the hospital site",
-      "parking_notes": "Parking lot directly outside the entrance on East Putnam Avenue. Street parking on Robertson Lane if the lot is full, per the hospital site",
+      "accepts": "Dogs, cats, birds, and exotic animals",
+      "parking_notes": "Parking lot directly outside the entrance on East Putnam Avenue. Street parking on Robertson Lane if the lot is full",
       "summary": "A 24 hour emergency veterinary hospital in the Cos Cob area of Greenwich. Walk in anytime. No appointments.",
       "official_source_url": "https://www.veg.com/locations/connecticut/greenwich-cos-cob",
       "source_name": "VEG Greenwich Cos Cob location page",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -323,14 +339,14 @@
       "hours_type": "open_24",
       "hours_text": "Open 24 hours, 7 days a week, 365 days a year, including holidays",
       "open_24_hours": true,
-      "call_ahead": "Recommended when possible. The hospital says calling ahead is best if you can, and you may still walk in if you cannot call.",
+      "call_ahead": "Call ahead if you can. You may still walk in if you cannot call.",
       "services_stated": [
         "Emergency and urgent care",
         "Surgical services",
         "Hospitalization"
       ],
-      "accepts": "Cats and dogs, per the hospital site",
-      "parking_notes": "Not listed on the source page checked",
+      "accepts": "Cats and dogs",
+      "parking_notes": null,
       "summary": "A 24 hour emergency and specialty hospital in Newtown for cats and dogs.",
       "official_source_url": "https://www.newtownvets.com/site/emergency-veterinary-care-fairfield-county",
       "source_name": "Newtown Veterinary Specialists emergency page",
@@ -338,7 +354,7 @@
         "https://www.newtownvets.com/site/contact-animal-hospital-fairfield-county-vet",
         "https://www.newtownvets.com/site/home"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     },
@@ -346,7 +362,9 @@
       "id": "ev-010",
       "slug": "vca-shoreline-shelton",
       "name": "VCA Shoreline Veterinary Referral and Emergency Center",
-      "aka": ["VCA Shoreline"],
+      "aka": [
+        "VCA Shoreline"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -359,14 +377,14 @@
       "hours_type": "open_24",
       "hours_text": "Monday to Sunday: open 24 hours. Open 365 days a year. No appointment necessary for emergencies.",
       "open_24_hours": true,
-      "call_ahead": "Not required for emergencies. The hospital says no appointment is necessary for emergencies.",
+      "call_ahead": "No appointment needed for emergencies.",
       "services_stated": [
         "Emergency care",
         "Critical care",
         "Specialty referral services for dogs and cats"
       ],
-      "accepts": "Dogs and cats, per the hospital site",
-      "parking_notes": "Not listed on the source page checked",
+      "accepts": "Dogs and cats",
+      "parking_notes": null,
       "summary": "A 24 hour emergency and referral hospital in Shelton for dogs and cats.",
       "official_source_url": "https://vcahospitals.com/shoreline/hospital",
       "source_name": "VCA Shoreline hospital page",
@@ -374,7 +392,7 @@
         "https://vcahospitals.com/shoreline",
         "https://vcahospitals.com/shoreline/contact-us"
       ],
-      "checked_date": "2026-12-22",
+      "checked_date": "2026-12-21",
       "notes": null,
       "outside_market_label": null
     }
@@ -418,18 +436,78 @@
     }
   ],
   "search_centers": {
-    "source_note": "Westchester centers reuse data/westchester/towns.json. Fairfield centers use OpenStreetMap Nominatim of the town name in Connecticut, USA, queried 2026-12-22.",
+    "source_note": "Westchester centers reuse data/westchester/towns.json. Fairfield centers use OpenStreetMap Nominatim of the town name in Connecticut, USA, queried 2026-12-21.",
     "fairfield": [
-      { "name": "Norwalk", "slug": "norwalk", "lat": 41.1175966, "lng": -73.4078968, "coord_source": "OpenStreetMap Nominatim, Norwalk Connecticut USA, 2026-12-22" },
-      { "name": "Stamford", "slug": "stamford", "lat": 41.0534881, "lng": -73.5386763, "coord_source": "OpenStreetMap Nominatim, Stamford Connecticut USA, 2026-12-22" },
-      { "name": "Greenwich", "slug": "greenwich", "lat": 41.0264862, "lng": -73.6284598, "coord_source": "OpenStreetMap Nominatim, Greenwich Connecticut USA, 2026-12-22" },
-      { "name": "Newtown", "slug": "newtown", "lat": 41.4134764, "lng": -73.3086445, "coord_source": "OpenStreetMap Nominatim, Newtown Connecticut USA, 2026-12-22" },
-      { "name": "Shelton", "slug": "shelton", "lat": 41.3546999, "lng": -73.1383092, "coord_source": "OpenStreetMap Nominatim, Shelton Connecticut USA, 2026-12-22" },
-      { "name": "Danbury", "slug": "danbury", "lat": 41.3948170, "lng": -73.4540111, "coord_source": "OpenStreetMap Nominatim, Danbury Connecticut USA, 2026-12-22" },
-      { "name": "Bridgeport", "slug": "bridgeport", "lat": 41.1792695, "lng": -73.1887863, "coord_source": "OpenStreetMap Nominatim, Bridgeport Connecticut USA, 2026-12-22" },
-      { "name": "Fairfield", "slug": "fairfield", "lat": 41.1412078, "lng": -73.2637258, "coord_source": "OpenStreetMap Nominatim, Fairfield Connecticut USA, 2026-12-22" },
-      { "name": "Westport", "slug": "westport", "lat": 41.1414855, "lng": -73.3578955, "coord_source": "OpenStreetMap Nominatim, Westport Connecticut USA, 2026-12-22" },
-      { "name": "Darien", "slug": "darien", "lat": 41.0787079, "lng": -73.4692873, "coord_source": "OpenStreetMap Nominatim, Darien Connecticut USA, 2026-12-22" }
+      {
+        "name": "Norwalk",
+        "slug": "norwalk",
+        "lat": 41.1175966,
+        "lng": -73.4078968,
+        "coord_source": "OpenStreetMap Nominatim, Norwalk Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Stamford",
+        "slug": "stamford",
+        "lat": 41.0534881,
+        "lng": -73.5386763,
+        "coord_source": "OpenStreetMap Nominatim, Stamford Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Greenwich",
+        "slug": "greenwich",
+        "lat": 41.0264862,
+        "lng": -73.6284598,
+        "coord_source": "OpenStreetMap Nominatim, Greenwich Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Newtown",
+        "slug": "newtown",
+        "lat": 41.4134764,
+        "lng": -73.3086445,
+        "coord_source": "OpenStreetMap Nominatim, Newtown Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Shelton",
+        "slug": "shelton",
+        "lat": 41.3546999,
+        "lng": -73.1383092,
+        "coord_source": "OpenStreetMap Nominatim, Shelton Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Danbury",
+        "slug": "danbury",
+        "lat": 41.394817,
+        "lng": -73.4540111,
+        "coord_source": "OpenStreetMap Nominatim, Danbury Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Bridgeport",
+        "slug": "bridgeport",
+        "lat": 41.1792695,
+        "lng": -73.1887863,
+        "coord_source": "OpenStreetMap Nominatim, Bridgeport Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Fairfield",
+        "slug": "fairfield",
+        "lat": 41.1412078,
+        "lng": -73.2637258,
+        "coord_source": "OpenStreetMap Nominatim, Fairfield Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Westport",
+        "slug": "westport",
+        "lat": 41.1414855,
+        "lng": -73.3578955,
+        "coord_source": "OpenStreetMap Nominatim, Westport Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Darien",
+        "slug": "darien",
+        "lat": 41.0787079,
+        "lng": -73.4692873,
+        "coord_source": "OpenStreetMap Nominatim, Darien Connecticut USA, 2026-12-21"
+      }
     ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "verified_date": "2026-12-22",
+  "verified_date": "2026-12-21",
   "when_to_go": {
     "title": "When to go now",
     "intro": "This is not a diagnosis. If you are unsure, call an emergency hospital or your regular veterinarian. The signs below come from American Veterinary Medical Association pet safety and first aid materials.",
@@ -9,7 +9,7 @@
       "https://www.avma.org/resources-tools/pet-owners/petcare/warm-weather-pet-safety",
       "https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-pet-first-aid-2025.pdf"
     ],
-    "checked_date": "2026-12-22",
+    "checked_date": "2026-12-21",
     "go_now_signs": [
       "Difficulty breathing, choking, or continuous coughing and gagging",
       "Collapse, loss of consciousness, or seizures",
@@ -35,11 +35,11 @@
       "phone": "(888) 426-4435",
       "phone_digits": "8884264435",
       "hours": "Available 24 hours a day, 365 days a year",
-      "fee_text": "A consultation fee may apply. The ASPCA site does not list a fixed dollar amount on the page checked.",
+      "fee_text": "A consultation fee may apply.",
       "notes": "Follow up calls on an established case are described as free on ASPCA materials.",
       "official_source_url": "https://www.aspca.org/pet-care/aspca-poison-control",
       "source_name": "ASPCA Poison Control page",
-      "checked_date": "2026-12-22"
+      "checked_date": "2026-12-21"
     },
     {
       "name": "Pet Poison Helpline",
@@ -50,7 +50,7 @@
       "notes": "The site also offers chat. Do not give home antidotes or induce vomiting without consulting a vet or Pet Poison Helpline.",
       "official_source_url": "https://www.petpoisonhelpline.com/",
       "source_name": "Pet Poison Helpline website",
-      "checked_date": "2026-12-22"
+      "checked_date": "2026-12-21"
     }
   ]
 }

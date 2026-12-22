@@ -7,11 +7,12 @@ import SponsorBlock from '@/components/westchester/SponsorBlock';
 import SimplePlaceMap from '@/components/westchester/SimplePlaceMap';
 import PhoneFirstActions from '@/components/directory/PhoneFirstActions';
 import DirectoryPlaceCard from '@/components/directory/DirectoryPlaceCard';
-import { absUrl, fitDescriptionVariants, fitTitle, pageMeta } from '@/lib/seo';
+import { absUrl, fitDescriptionVariants, pageMeta } from '@/lib/seo';
 import { haversineMiles, formatMiles } from '@/lib/geo';
 import {
   allEmergencyVets,
   callBeforeDrivingNotice,
+  emergencyVetDetailTitle,
   emergencyVetHubPath,
   emergencyVetPath,
   formatEmergencyDate,
@@ -34,25 +35,17 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
   const h = getEmergencyVet(slug);
   if (!h) return {};
 
-  const townKeyword =
-    h.town === 'White Plains'
-      ? 'Emergency Vet White Plains'
-      : h.town === 'Norwalk'
-        ? 'Emergency Vet Norwalk'
-        : h.town === 'Stamford'
-          ? 'Emergency Vet Stamford CT'
-          : h.town === 'Greenwich'
-            ? 'Emergency Vet Greenwich CT'
-            : `Emergency Vet ${h.town}`;
-
   return pageMeta({
-    title: fitTitle([townKeyword, `${h.name} Hours Phone`]),
+    title: emergencyVetDetailTitle(h),
     description: fitDescriptionVariants([
       [
         [
-          `${h.name} in ${h.town}, ${h.state}. Phone, emergency hours, address, and directions. Call before you drive.`,
+          `${h.name} in ${h.town}, ${h.state}. Phone ${h.phone}, emergency hours, address, and directions.`,
         ],
-        [h.open_24_hours ? 'Listed as open 24 hours on the hospital site.' : h.hours_text.slice(0, 60)],
+        [
+          h.open_24_hours ? 'Open 24 hours. Call ahead if you can.' : 'Call ahead if you can.',
+          'Call ahead if you can.',
+        ],
       ],
     ]),
     path: emergencyVetPath(h.slug),
@@ -99,6 +92,10 @@ export default async function EmergencyVetDetailPage({ params }: { params: Promi
     .sort((a, b) => a.miles - b.miles)
     .slice(0, 3);
 
+  const showCallAhead = Boolean(h.call_ahead && h.call_ahead.trim());
+  const showAccepts = Boolean(h.accepts && h.accepts.trim());
+  const showParking = Boolean(h.parking_notes && h.parking_notes.trim());
+
   return (
     <div className="bg-cream py-12">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -122,8 +119,8 @@ export default async function EmergencyVetDetailPage({ params }: { params: Promi
           <span
             className={
               h.open_24_hours
-                ? 'inline-flex rounded-md bg-pine-100 px-2.5 py-1 text-xs font-semibold text-pine-900 ring-1 ring-inset ring-pine-200'
-                : 'inline-flex rounded-md bg-cream px-2.5 py-1 text-xs font-semibold text-ink-800 ring-1 ring-inset ring-line'
+                ? 'inline-flex whitespace-nowrap rounded-md bg-pine-100 px-2.5 py-1 text-xs font-semibold text-pine-900 ring-1 ring-inset ring-pine-200'
+                : 'inline-flex whitespace-nowrap rounded-md bg-cream px-2.5 py-1 text-xs font-semibold text-ink-800 ring-1 ring-inset ring-line'
             }
           >
             {hoursLabel}
@@ -164,17 +161,16 @@ export default async function EmergencyVetDetailPage({ params }: { params: Promi
           <div>
             <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Emergency hours</dt>
             <dd className="mt-1 text-ink-900">{h.hours_text}</dd>
-            {!h.open_24_hours ? (
-              <dd className="mt-1 text-sm text-ink-600">This listing is not labeled open 24 hours.</dd>
-            ) : null}
           </div>
-          <div>
-            <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Call ahead</dt>
-            <dd className="mt-1 text-ink-900">{h.call_ahead}</dd>
-          </div>
+          {showCallAhead ? (
+            <div>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Call ahead</dt>
+              <dd className="mt-1 text-ink-900">{h.call_ahead}</dd>
+            </div>
+          ) : null}
           {h.services_stated.length ? (
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Services stated by the hospital</dt>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Services</dt>
               <dd className="mt-1 text-ink-900">
                 <ul className="list-disc space-y-1 pl-5">
                   {h.services_stated.map((s) => (
@@ -184,13 +180,13 @@ export default async function EmergencyVetDetailPage({ params }: { params: Promi
               </dd>
             </div>
           ) : null}
-          {h.accepts && h.accepts !== 'Not listed in detail on the source page checked' ? (
+          {showAccepts ? (
             <div>
               <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Animals accepted</dt>
               <dd className="mt-1 text-ink-900">{h.accepts}</dd>
             </div>
           ) : null}
-          {h.parking_notes && h.parking_notes !== 'Not listed on the source page checked' ? (
+          {showParking ? (
             <div>
               <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Parking</dt>
               <dd className="mt-1 text-ink-900">{h.parking_notes}</dd>
@@ -220,11 +216,11 @@ export default async function EmergencyVetDetailPage({ params }: { params: Promi
           >
             {h.source_name}
           </a>
-          {checked ? ` · Last verified ${checked}` : ''}
+          {checked ? ` · Checked ${checked}` : ''}
         </p>
 
         <div className="mt-12">
-          <h2 className="font-display text-2xl font-bold text-pine-950">Nearby hospitals in this directory</h2>
+          <h2 className="font-display text-2xl font-bold text-pine-950">Nearby hospitals</h2>
           <ul className="mt-4 space-y-4">
             {nearestByDistance.map(({ other, miles }) => (
               <li key={other.id}>
@@ -239,10 +235,12 @@ export default async function EmergencyVetDetailPage({ params }: { params: Promi
         </div>
 
         <div className="mt-12">
-          <SponsorBlock townSlug={h.town.toLowerCase().replace(/\s+/g, '-')} townName={h.town} category="vet" />
-          <p className="mt-3 text-xs text-ink-600">
-            Sponsors are labeled and never change hospital order or emergency details.
-          </p>
+          <SponsorBlock
+            townSlug={h.town.toLowerCase().replace(/\s+/g, '-')}
+            townName={h.town}
+            category="vet"
+            audience="local"
+          />
         </div>
 
         <p className="mt-12 text-sm text-ink-700">

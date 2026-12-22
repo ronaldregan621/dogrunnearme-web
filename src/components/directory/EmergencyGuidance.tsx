@@ -53,8 +53,7 @@ export default function EmergencyGuidance() {
           Poison hotlines
         </h2>
         <p className="mt-3 text-ink-700">
-          If you think your pet ate or touched something toxic, call a poison hotline or an emergency hospital. Fees
-          below are what each official page stated on the checked date.
+          If you think your pet ate or touched something toxic, call a poison hotline or an emergency hospital.
         </p>
         <ul className="mt-6 space-y-6">
           {hotlines.map((h) => (

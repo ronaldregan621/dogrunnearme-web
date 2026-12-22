@@ -10,23 +10,27 @@ import {
   emergencySearchCenters,
   emergencyVetPath,
   emergencyVetsByRegion,
+  emergencyVetsInWestchesterCounty,
+  emergencyVetsNearWestchester,
   emergencyVetsVerifiedDate,
   formatEmergencyDate,
   toMapPlace,
 } from '@/lib/emergencyVets';
 
 const hospitals = emergencyVetsByRegion('westchester');
+const inCounty = emergencyVetsInWestchesterCounty();
+const nearby = emergencyVetsNearWestchester();
 const places = hospitals.map(toMapPlace);
 const centers = emergencySearchCenters.filter((c) => c.state === 'NY');
 
 export const metadata: Metadata = pageMeta({
-  title: fitTitle(['Emergency Vet Westchester NY']),
+  title: fitTitle(['Emergency Vets Westchester County NY', 'Emergency Vets in Westchester NY']),
   description: fitDescriptionVariants([
     [
       [
-        `Emergency vet hospitals in Westchester County NY, including White Plains and Mamaroneck. Call numbers, hours, directions, and a near me sort.`,
+        `Emergency vet hospitals in Westchester County NY, including White Plains, Mamaroneck, and Yonkers. Phone numbers, hours, and directions.`,
       ],
-      [`${hospitals.length} hospitals checked from hospital websites.`],
+      [`${inCounty.length} in the county, plus ${nearby.length} in Brewster just over the line.`],
     ],
   ]),
   path: '/emergency-vets/westchester',
@@ -34,7 +38,6 @@ export const metadata: Metadata = pageMeta({
 
 export default function WestchesterEmergencyVetsPage() {
   const checked = formatEmergencyDate(emergencyVetsVerifiedDate);
-  const open24 = hospitals.filter((h) => h.open_24_hours).length;
 
   return (
     <div className="bg-cream">
@@ -60,12 +63,11 @@ export default function WestchesterEmergencyVetsPage() {
         </p>
 
         <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
-          Emergency vet Westchester NY
+          Emergency vets in Westchester NY
         </h1>
         <p className="mt-4 text-lg text-ink-700">
-          {hospitals.length} emergency veterinary hospitals for Westchester County dog owners. {open24} are labeled open
-          24 hours because the hospital website says so. Last checked {checked}. Brewster is in Putnam County and is
-          labeled as outside Westchester.
+          {inCounty.length} emergency veterinary hospitals in Westchester County, plus {nearby.length} just over the
+          line in Brewster, Putnam County. Checked {checked}.
         </p>
 
         <div className="mt-10">
@@ -77,10 +79,7 @@ export default function WestchesterEmergencyVetsPage() {
         </div>
 
         <div className="mt-14">
-          <SponsorBlock layout="wide" />
-          <p className="mt-3 text-xs text-ink-600">
-            Sponsors are labeled and never change hospital order or emergency details.
-          </p>
+          <SponsorBlock layout="wide" audience="local" />
         </div>
 
         <p className="mt-12 text-sm text-ink-700">

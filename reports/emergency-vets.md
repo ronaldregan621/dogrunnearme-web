@@ -1,30 +1,31 @@
 # Emergency vets directory report
 
 Branch: `cursor/emergency-vets-directory-5d2d`
-Final commit: `cdc57e5`
+Final commit: _(filled after push)_
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/10
 Preview: https://dogrunnearme-web-git-cursor-emergency-e15716-kamaal-s-projects.vercel.app/emergency-vets
-Verified date: 2026-12-22
+Verified date: 2026-12-21
 
-## What shipped
+## What changed in this polish pass
 
-- Hub: `/emergency-vets`
-- County hubs: `/emergency-vets/westchester`, `/emergency-vets/fairfield-county`
-- Detail pages for 10 hospitals with verified phone, address, hours, call-ahead notes, and stated services
-- Phone-first call and directions actions, Leaflet map, near-me with geolocation and town or Westchester ZIP fallback
-- When to go / what to bring from AVMA materials, plus ASPCA and Pet Poison Helpline numbers and fee text from their official pages
-- Reusable `src/components/directory/*` and `src/lib/directoryTypes.ts` for later groomer, daycare, restaurant, and low cost vet sections
-- Sitemap, footer, homepage, parks related links, town page, trails, Fairfield guide, and llms.txt links
-- Sponsors use the existing labeled SponsorBlock and never affect hospital order
+1. Titles and descriptions: natural hub and detail titles (no Westchester CT, no "Hours Phone" broken English, no VEG "Emergency Vet" doubling).
+2. Process and search copy removed from visitor pages. Unknown call ahead and empty fields omitted or set to plain "Call ahead if you can."
+3. Counts: 3 hospitals in Westchester County plus 1 just over the line in Brewster, on hub card, Westchester page, and metadata.
+4. Banner: "Call ahead if you can. Hours and wait times can change." on all emergency pages.
+5. Dates: December 21, 2026 in data, pages, and this report.
+6. Sponsor block: `audience="local"` on emergency pages uses "local dog owners" without changing dog run pages.
+7. Hours status sits under the town line on every card so it does not wrap beside long names.
+8. Fairfield County ZIP search added from Census ZCTA to County (09001) plus 2024 Gazetteer ZCTA centroids (`data/emergency-vets/fairfield-zips.json`).
+9. Em and en dash scan clean on new emergency files.
 
 ## Hospitals included
 
-| Name | Address | Phone | Hours (from hospital site) | Open 24 hours label | Source |
+| Name | Address | Phone | Hours (from hospital site) | Open 24 hours | Source |
 | --- | --- | --- | --- | --- | --- |
 | VEG Emergency Vet White Plains | 201 Tarrytown Road, White Plains, NY 10607 | (914) 949-8779 | Open 24 hours a day, 7 days a week, including holidays | Yes | https://www.veg.com/locations/new-york/white-plains |
 | Veterinary Specialty and Emergency Center (VSEC) | 566 East Boston Post Road, Mamaroneck, NY 10543 | (914) 315-4600 | Open 24 hours, 365 days per year | Yes | https://www.vsec.vet/ |
 | Animal Specialty Center | 9 Odell Plaza, Yonkers, NY 10701 | (914) 457-4000 | 24 hour emergency and specialty veterinary hospital | Yes | https://www.animalspecialtycenter.com/ |
-| Guardian Veterinary Specialists | 4 Hardscrabble Heights, Brewster, NY 10509 | (914) 704-3400 | Open 24 hours a day, 365 days a year | Yes (labeled Putnam County) | https://guardianveterinaryspecialists.com/24-7-emergency-critical-care/ |
+| Guardian Veterinary Specialists | 4 Hardscrabble Heights, Brewster, NY 10509 | (914) 704-3400 | Open 24 hours a day, 365 days a year | Yes (Putnam County, labeled) | https://guardianveterinaryspecialists.com/24-7-emergency-critical-care/ |
 | MedVet Norwalk | 129 Glover Ave., Ste. 1A, Norwalk, CT 06850 | (203) 838-6626 | ER open 24/7, 365 days a year | Yes | https://www.medvet.com/location/norwalk/ |
 | VCA Veterinary Referral and Emergency Center | 123 W. Cedar Street, Norwalk, CT 06854 | (203) 854-9960 | Monday to Sunday: open 24 hours | Yes | https://vcahospitals.com/veterinary-referral-and-emergency-center |
 | Cornell University Veterinary Specialists | 880 Canal Street, Stamford, CT 06902 | (203) 595-2777 | Emergency 24/7/365 | Yes | https://www.cuvs.org/emergency-critical-care/ |
@@ -36,29 +37,26 @@ Verified date: 2026-12-22
 
 | Name | Why |
 | --- | --- |
-| VCA Katonah Bedford Veterinary Center, Bedford Hills, NY | Official VCA pages disagree on emergency hours (one page lists 7:00 am to 10:00 pm daily; other pages have listed overnight hours on some weekdays). Not published as open 24 hours and not given a single verified hour schedule. Phone on hospital site: (914) 241-7700. |
-| VEG Orange, CT | Listed as coming soon on the VEG site. |
-| Central Hospital for Veterinary Medicine, North Haven, CT | New Haven County, outside Fairfield County for this pass. |
-| Primary care clinics on third party open-late lists | Not confirmed as 24 hour emergency hospitals from their own sites. |
+| VCA Katonah Bedford Veterinary Center | Official VCA pages disagree on emergency hours. |
+| VEG Orange, CT | Listed as coming soon. |
+| Central Hospital for Veterinary Medicine, North Haven | New Haven County, outside Fairfield for this pass. |
+| Primary care open late clinics on third party lists | Not confirmed as 24 hour emergency hospitals. |
 
-## Poison hotlines (checked 2026-12-22)
+## Tests
 
-| Hotline | Phone | Fee text from official page |
-| --- | --- | --- |
-| ASPCA Animal Poison Control | (888) 426-4435 | A consultation fee may apply. Fixed dollar amount not listed on the ASPCA page checked. |
-| Pet Poison Helpline | (855) 764-7661 | $99 USD per incident. Follow ups for that incident included. |
+- `./node_modules/.bin/tsc --noEmit`: pass
+- `npm run lint` (verify-local-content): pass
+- `npm run build`: pass
+- Browser 1280 and 390: hub, both county pages, MedVet Norwalk, VEG White Plains (see screenshots)
+- Map pins, town search, Fairfield ZIP 06854, near me denied fallback, tel links: checked in browser
 
-## Unconfirmed or deferred
+## Screenshots
 
-- Fairfield County ZIP to town mapping is not in the repo yet. Town name search works for Fairfield; ZIP search currently covers Westchester ZIPs only.
-- Animal Specialty Center does not state call-ahead guidance clearly on the page checked.
-- Exact parking details are omitted when the hospital site did not state them.
-- ASPCA fee dollar amount is not printed because the ASPCA site does not list a fixed amount on the page checked (third party pages stating $75 were ignored).
+- `/opt/cursor/artifacts/emergency-vets-hub-desktop.png`
+- `/opt/cursor/artifacts/emergency-vets-hub-mobile.png`
+- `/opt/cursor/artifacts/emergency-vets-detail-mobile.png`
 
-## Done checks
+## Unresolved
 
-- `./node_modules/.bin/tsc --noEmit`: pass for touched files
-- `npm run lint` (includes verify-local-content): pass
-- `npm run build`: pass, emergency-vet routes prerendered
-- No em dash or en dash characters in emergency-vet data or pages
-- `src/data/park-photos.json` left untouched
+- Fairfield ZIP "place" labels use the nearest town center already on this site, not USPS preferred city names. Ranking uses Census ZCTA centroids.
+- Do not merge to production until the owner approves.

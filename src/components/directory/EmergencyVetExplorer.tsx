@@ -34,7 +34,7 @@ export default function EmergencyVetExplorer({
 
       <div>
         <h2 className="font-display text-2xl font-bold text-pine-950">Map of emergency hospitals</h2>
-        <p className="mt-2 text-sm text-ink-700">Pins mark hospitals in this directory. Open a pin for the detail page.</p>
+        <p className="mt-2 text-sm text-ink-700">Tap a pin for the hospital page.</p>
         <div className="mt-4">
           <DirectoryMap places={places} label={mapLabel} activeId={activeId} />
         </div>

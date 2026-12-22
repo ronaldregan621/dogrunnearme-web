@@ -101,6 +101,12 @@ const FILES = [
       ].filter(Boolean);
     },
   },
+  {
+    path: 'data/emergency-vets/fairfield-zips.json',
+    listKey: 'zips',
+    fields: ['place'],
+    extra: () => [],
+  },
 ];
 
 const PAGE_GLOBS = [

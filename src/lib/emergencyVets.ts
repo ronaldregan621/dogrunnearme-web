@@ -1,8 +1,10 @@
 import hospitalsFile from '../../data/emergency-vets/hospitals.json';
 import guidanceFile from '../../data/emergency-vets/guidance.json';
+import fairfieldZipsFile from '../../data/emergency-vets/fairfield-zips.json';
 import townsFile from '../../data/westchester/towns.json';
 import zipsFile from '../../data/westchester/zips.json';
 import type { DirectoryHoursType, DirectoryMapPlace, DirectoryPlace } from '@/lib/directoryTypes';
+import { fitTitle } from '@/lib/seo';
 
 export type EmergencyVet = {
   id: string;
@@ -171,6 +173,16 @@ export function emergencyVetsByRegion(region: 'westchester' | 'fairfield'): Emer
   return sortEmergencyVets(allEmergencyVets.filter((h) => h.region === region));
 }
 
+/** Hospitals physically in Westchester County (excludes Putnam and other nearby labels). */
+export function emergencyVetsInWestchesterCounty(): EmergencyVet[] {
+  return emergencyVetsByRegion('westchester').filter((h) => !h.outside_market_label);
+}
+
+/** Nearby hospitals listed on the Westchester hub but outside the county. */
+export function emergencyVetsNearWestchester(): EmergencyVet[] {
+  return emergencyVetsByRegion('westchester').filter((h) => Boolean(h.outside_market_label));
+}
+
 export function getEmergencyVet(slug: string): EmergencyVet | undefined {
   if (EMERGENCY_VET_HUB_SLUGS.has(slug)) return undefined;
   return allEmergencyVets.find((h) => h.slug === slug);
@@ -261,7 +273,7 @@ export const emergencySearchCenters: SearchCenter[] = [
   },
 ];
 
-type ZipRow = {
+type WestchesterZipRow = {
   zip: string;
   place?: string;
   towns: string[];
@@ -269,16 +281,38 @@ type ZipRow = {
   place_lng?: number;
 };
 
-const zipRows = ((zipsFile as { zips: ZipRow[] }).zips ?? []) as ZipRow[];
+type FairfieldZipRow = {
+  zip: string;
+  place: string;
+  town_slug: string;
+  lat: number;
+  lng: number;
+};
 
-/** Resolve a town name or Westchester ZIP to a search center. Fairfield ZIPs are not mapped yet. */
+const westchesterZipRows = ((zipsFile as { zips: WestchesterZipRow[] }).zips ?? []) as WestchesterZipRow[];
+const fairfieldZipRows = ((fairfieldZipsFile as { zips: FairfieldZipRow[] }).zips ?? []) as FairfieldZipRow[];
+
+/** Resolve a town name or ZIP (Westchester or Fairfield County) to a search center. */
 export function resolveEmergencySearchQuery(query: string): SearchCenter | null {
   const raw = query.trim();
   if (!raw) return null;
 
   if (/^\d{5}(-\d{4})?$/.test(raw)) {
     const zip = raw.slice(0, 5);
-    const row = zipRows.find((z) => z.zip === zip);
+
+    const fairfield = fairfieldZipRows.find((z) => z.zip === zip);
+    if (fairfield) {
+      return {
+        name: `${fairfield.place} (${fairfield.zip})`,
+        slug: `zip-${fairfield.zip}`,
+        lat: fairfield.lat,
+        lng: fairfield.lng,
+        county: 'Fairfield',
+        state: 'CT',
+      };
+    }
+
+    const row = westchesterZipRows.find((z) => z.zip === zip);
     if (!row) return null;
     if (typeof row.place_lat === 'number' && typeof row.place_lng === 'number') {
       return {
@@ -311,6 +345,54 @@ export function resolveEmergencySearchQuery(query: string): SearchCenter | null 
     (c) => c.name.toLowerCase().startsWith(q) || c.slug.startsWith(q.replace(/\s+/g, '-')),
   );
   return partial ?? null;
+}
+
+/** Natural detail page titles. Avoids town doubling and "Emergency Vet" doubling for VEG. */
+export function emergencyVetDetailTitle(h: EmergencyVet): string {
+  const open = h.open_24_hours;
+  const cores: string[] = [];
+
+  switch (h.slug) {
+    case 'veg-white-plains':
+      cores.push('VEG White Plains: Open 24 Hours Daily', 'VEG White Plains 24 Hour Hospital');
+      break;
+    case 'veg-greenwich':
+      cores.push('VEG Greenwich: 24 Hour Animal Hospital', 'VEG Greenwich Cos Cob: Open 24 Hours');
+      break;
+    case 'vsec-mamaroneck':
+      cores.push('VSEC Mamaroneck: 24 Hour Emergency Vet', 'VSEC Mamaroneck 24 Hour Vet');
+      break;
+    case 'animal-specialty-center-yonkers':
+      cores.push('Animal Specialty Center: 24 Hour Vet', 'ASC Yonkers: 24 Hour Emergency Vet');
+      break;
+    case 'guardian-veterinary-specialists-brewster':
+      cores.push('Guardian Brewster: 24 Hour Emergency Vet', 'Guardian Brewster 24 Hour Vet');
+      break;
+    case 'medvet-norwalk':
+      cores.push('MedVet Norwalk: 24 Hour Emergency Vet', 'MedVet Norwalk 24 Hour Vet');
+      break;
+    case 'vca-veterinary-referral-and-emergency-center-norwalk':
+      cores.push('VCA Norwalk: 24 Hour Emergency Care', 'VCA Norwalk: 24 Hour Emergency Vet CT');
+      break;
+    case 'cornell-university-veterinary-specialists-stamford':
+      cores.push('CUVS Stamford: 24 Hour Emergency Vet', 'CUVS Stamford 24 Hour Vet');
+      break;
+    case 'newtown-veterinary-specialists':
+      cores.push('Newtown Vet Specialists: 24 Hour ER', 'Newtown Veterinary Specialists 24 Hour');
+      break;
+    case 'vca-shoreline-shelton':
+      cores.push('VCA Shoreline: 24 Hour Emergency Vet', 'VCA Shoreline Shelton 24 Hour Vet');
+      break;
+    default: {
+      const short = h.name.length > 28 ? h.name.slice(0, 28).trim() : h.name;
+      cores.push(
+        open ? `${short}: 24 Hour Emergency Vet` : `${short}: Emergency Vet ${h.state}`,
+        `Emergency Vet ${h.town} ${h.state}`,
+      );
+    }
+  }
+
+  return fitTitle(cores);
 }
 
 export function googleMapsDirectionsUrl(h: EmergencyVet): string {

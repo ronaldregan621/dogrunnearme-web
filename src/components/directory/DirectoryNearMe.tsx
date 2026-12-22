@@ -64,7 +64,7 @@ export default function DirectoryNearMe({
       (pos) => {
         setState({
           kind: 'done',
-          label: 'Closest hospitals from your location (straight line)',
+          label: 'Closest hospitals from your location',
           results: rankPlaces(places, pos.coords.latitude, pos.coords.longitude, limit),
         });
       },
@@ -77,12 +77,12 @@ export default function DirectoryNearMe({
     setSearchError(null);
     const center = resolveQuery(query);
     if (!center) {
-      setSearchError('No match for that town or Westchester ZIP. Try a town name from the list, or use your location.');
+      setSearchError('No match for that town or ZIP. Try another town name, or use your location.');
       return;
     }
     setState({
       kind: 'done',
-      label: `Closest hospitals to ${center.name} (straight line)`,
+      label: `Closest hospitals to ${center.name}`,
       results: rankPlaces(places, center.lat, center.lng, limit),
     });
   }, [query, resolveQuery, places, limit]);
@@ -93,8 +93,7 @@ export default function DirectoryNearMe({
     <div className={cn('rounded-xl border border-pine-200 bg-white p-5 shadow-1', className)} data-directory-near-me>
       <h2 className="font-display text-2xl font-bold text-pine-950">Find an emergency vet near me</h2>
       <p className="mt-2 text-sm text-ink-700">
-        Use your location, or type a town or Westchester ZIP. Distances are straight line, labeled about X miles. Call
-        before you drive.
+        Use your location, or type a town or ZIP. Call ahead if you can.
       </p>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -122,14 +121,14 @@ export default function DirectoryNearMe({
         }}
       >
         <label className="sr-only" htmlFor="directory-near-me-query">
-          Town or Westchester ZIP
+          Town or ZIP
         </label>
         <input
           id="directory-near-me-query"
           list="directory-near-me-towns"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Town or Westchester ZIP"
+          placeholder="Town or ZIP"
           className="min-h-12 flex-1 rounded-md border border-line bg-cream px-4 text-ink-900 outline-none ring-pine-400 focus:ring-2"
           autoComplete="off"
         />
@@ -156,7 +155,7 @@ export default function DirectoryNearMe({
                 : state.failure === 'unsupported'
                   ? 'This browser does not share location.'
                   : 'We could not get your location right now.'}{' '}
-            Type a town or Westchester ZIP above to sort hospitals without sharing your location.
+            Type a town or ZIP above to sort hospitals without sharing your location.
           </p>
         ) : null}
 

@@ -20,13 +20,13 @@ const places = hospitals.map(toMapPlace);
 const centers = emergencySearchCenters.filter((c) => c.state === 'CT');
 
 export const metadata: Metadata = pageMeta({
-  title: fitTitle(['Emergency Vet Fairfield County CT']),
+  title: fitTitle(['Emergency Vets in Fairfield County CT', 'Emergency Vet Fairfield County CT']),
   description: fitDescriptionVariants([
     [
       [
-        `Emergency and 24 hour vet hospitals in Fairfield County CT, including Norwalk and Stamford. Call numbers, hours, directions, and near me sorting.`,
+        `Emergency and 24 hour vet hospitals in Fairfield County CT, including Norwalk, Stamford, and Greenwich. Phone numbers, hours, and directions.`,
       ],
-      [`${hospitals.length} hospitals checked from hospital websites.`],
+      [`${hospitals.length} hospitals with call and map links.`],
     ],
   ]),
   path: '/emergency-vets/fairfield-county',
@@ -34,7 +34,6 @@ export const metadata: Metadata = pageMeta({
 
 export default function FairfieldEmergencyVetsPage() {
   const checked = formatEmergencyDate(emergencyVetsVerifiedDate);
-  const open24 = hospitals.filter((h) => h.open_24_hours).length;
 
   return (
     <div className="bg-cream">
@@ -60,12 +59,11 @@ export default function FairfieldEmergencyVetsPage() {
         </p>
 
         <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
-          Emergency vet Fairfield County CT
+          Emergency vets in Fairfield County CT
         </h1>
         <p className="mt-4 text-lg text-ink-700">
-          {hospitals.length} emergency veterinary hospitals in Fairfield County, including options people search for as
-          emergency vet Norwalk and emergency vet Stamford. {open24} are labeled open 24 hours from the hospital site.
-          Last checked {checked}.
+          {hospitals.length} emergency veterinary hospitals in Fairfield County, including Norwalk, Stamford,
+          Greenwich, Newtown, and Shelton. Checked {checked}.
         </p>
 
         <div className="mt-10">
@@ -77,10 +75,7 @@ export default function FairfieldEmergencyVetsPage() {
         </div>
 
         <div className="mt-14">
-          <SponsorBlock layout="wide" />
-          <p className="mt-3 text-xs text-ink-600">
-            Sponsors are labeled and never change hospital order or emergency details.
-          </p>
+          <SponsorBlock layout="wide" audience="local" />
         </div>
 
         <p className="mt-12 text-sm text-ink-700">
