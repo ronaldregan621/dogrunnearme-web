@@ -1820,15 +1820,6 @@
       "source_urls": []
     },
     {
-      "name": "Bark Busters Westchester",
-      "address": null,
-      "phone": null,
-      "reason": "Official Westchester page did not publish a direct phone number for listing use. Left out rather than invent a contact.",
-      "source_urls": [
-        "https://www.barkbusters.com/dog-training/westchester-ny"
-      ]
-    },
-    {
       "name": "Happy Cat Hotel and Spa Westchester",
       "address": "313 Central Park Avenue, Scarsdale, NY",
       "phone": "(914) 296-0210",
@@ -1868,15 +1859,6 @@
       "reason": "Official domain tailsrwaggininc.com unavailable; only directory listings found.",
       "source_urls": [
         "https://tailsrwaggininc.com/"
-      ]
-    },
-    {
-      "name": "Dogtopia of Milford",
-      "address": "40 Quirk Road, Milford, CT 06460",
-      "phone": "(203) 951-9970",
-      "reason": "Excluded: Milford is New Haven County, outside Fairfield County scope.",
-      "source_urls": [
-        "https://www.dogtopia.com/location-finder/store-listing/"
       ]
     },
     {
