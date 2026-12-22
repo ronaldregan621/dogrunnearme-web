@@ -61,8 +61,8 @@ export default function FairfieldDogGroomersPage() {
           Dog groomers in Fairfield County CT
         </h1>
         <p className="mt-4 text-lg text-ink-700">
-          {businesses.length} groomers, self serve washes, and mobile vans in Stamford, Norwalk, Greenwich, and nearby towns. Checked{' '}
-          {checked}.
+          {businesses.length} groomers, self serve washes, and mobile vans in Stamford, Norwalk, Greenwich, and nearby towns.
+          Some Westchester mobile groomers also serve Greenwich and are listed here. Checked {checked}.
         </p>
 
         <div className="mt-10">

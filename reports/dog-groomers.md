@@ -5,31 +5,31 @@ Base: `main` at squash merge of PR #10 (`662552318ef8cb2e039b0d9c2f07fc582d009e6
 Verified date (America/New_York): 2026-12-22
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/12
 Preview: https://dogrunnearme-web-git-cursor-dog-groome-35a230-kamaal-s-projects.vercel.app/dog-groomers
-Feature commit: `e9f9cb98d751033c431378e0bbe4fecf3a57c2ea`
-Head SHA: the branch tip after the report SHA note is committed
+Previous head: `236b777bd15bd3055fea2acfc516fd63c4bbd293`
+Head SHA: the branch tip after this report update is committed
 
 ## Counts
 
 | Scope | Count |
 | --- | --- |
-| Total listings | 94 |
+| Total listings | 93 |
 | Westchester region | 40 |
-| Fairfield region | 54 |
-| Fairfield County page, including Westchester mobiles that list Greenwich | 56 |
-| Groomer type | 70 |
-| Self serve wash type | 20 |
+| Fairfield region | 53 |
+| Fairfield County page, including Westchester mobiles that list Greenwich | 55 |
+| Groomer type | 69 |
+| Self serve wash type | 19 |
 | Mobile groomer type | 11 |
-| Detail pages | 81 |
-| Card only listings | 13 |
-| Left out | 22 |
+| Detail pages | 62 |
+| Card only listings | 31 |
+| Left out | 23 |
 
 Some shops carry more than one type. Pooch Parlor is a salon that also offers mobile grooming. The hub type counts can overlap.
 
-Card only listings, kept as full cards on the hub, county pages, and wash page: Pet Pantry Rye, Pet Pantry Scarsdale, Pet Pantry Riverside, Pet Pantry Wilton, Pet Pantry New Canaan, Pet Pantry Fairfield, Pet Supplies Plus Shelton, Choice Pet Hartsdale, Choice Pet Westport, Choice Pet Shelton, Choice Pet Ridgefield, Choice Pet Darien, Choice Pet Trumbull.
+Card only listings, kept as full cards on the hub, county pages, and wash page: every Petco and PetSmart salon, plus Pet Pantry Rye, Pet Pantry Scarsdale, Pet Pantry Riverside, Pet Pantry Wilton, Pet Pantry New Canaan, Pet Pantry Fairfield, Pet Supplies Plus Shelton, Choice Pet Hartsdale, Choice Pet Westport, Choice Pet Shelton, Choice Pet Ridgefield, Choice Pet Darien, and Choice Pet Trumbull. Choice Pet Fairfield keeps a detail page because its store page names Lake Hills Plaza.
 
 ## Reviewer changes
 
-1. Town by town research added verified shops and chain locations. The directory now has 94 listings. Facts come only from each business website or official chain location page.
+1. Town by town research added verified shops and chain locations. That pass reached 94 listings before Southbury was removed. Facts come only from each business website or official chain location page.
 2. The Grooming Room, Latina Paws, Chelita's Grooming, and Pooch Parlor do not show a street address or map pin. Each page says the town, and to call for the address. The Grooming Room hours are Tuesdays, Fridays, and Saturdays, by appointment.
 3. Strawberry Hill hours include office hours and dog wash hours from the official wash, contact, and location pages. The unconfirmed hours note is gone.
 4. Internal notes are not rendered. Price notes that described a page were rewritten into owner facing price facts.
@@ -37,6 +37,14 @@ Card only listings, kept as full cards on the hub, county pages, and wash page: 
 6. The six Pet Pantry stores and other address, phone, and hours wash listings have no detail page. Their old detail URLs return 404 and are not in the sitemap.
 7. Detail titles use the business name, service, and town, such as "Neon Dog: Dog Groomer in Norwalk, CT".
 8. Sparky Suds and The Luxe Dog list Greenwich, so they also appear on the Fairfield County page with Dogfather Mobile, Lucky Dog Fairfield, and H. Williams.
+
+
+## Follow up fixes
+
+1. Choice Pet Southbury was removed because Southbury is in New Haven County. The Southbury town center was removed too. Every remaining listing town was checked: Westchester towns are in Westchester County, and Fairfield towns including Brookfield, Monroe, Newtown, Bethel, Shelton, Stratford, and Riverside are in Fairfield County. Riverside is part of Greenwich.
+2. Petco and PetSmart pages repeated the same chain text with a different address, so those salons are full cards without detail pages. Self wash stores that only had an address, phone, and hours were already cards. Choice Pet Fairfield keeps a detail page because the store page names Lake Hills Plaza. Sitemap, card links, and ItemList structured data point card only listings at the county page card.
+3. Every detail title now uses one pattern with a colon and state, such as `Dogfather Fairfield: Dog Groomer in Fairfield, CT`. The site name is added only when the title stays at 60 characters or fewer. Titles are not padded to reach a length.
+4. Hub county cards count each listing once: 40 in Westchester and 53 in Fairfield, which add to 93. The Fairfield County page says that some Westchester mobile groomers also serve Greenwich.
 
 ## Named town coverage
 
@@ -78,22 +86,22 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 | Lucky Paws Bedford Hills | Bedford Hills | Groomer | (914) 242-8422 | Yes | 2026-12-22 | https://luckypawsusa.com/online-booking/ |
 | Pooch Parlor | Briarcliff Manor | Groomer, Mobile | (914) 208-6131 | Yes | 2026-12-22 | https://www.poochparlor.dog/ |
 | Croton's Pampered Pet | Croton-on-Hudson | Groomer | (914) 862-4009 | Yes | 2026-12-22 | https://crotonspamperedpet.com/ |
-| PetSmart Greenburgh | Greenburgh | Groomer | (914) 461-2306 | Yes | 2026-12-22 | https://stores.petsmart.com/ny/greenburgh/greenburgh/grooming |
+| PetSmart Greenburgh | Greenburgh | Groomer | (914) 461-2306 | Card only | 2026-12-22 | https://stores.petsmart.com/ny/greenburgh/greenburgh/grooming |
 | Woofz N Wagz | Harrison | Groomer | (914) 529-0722 | Yes | 2026-12-22 | https://www.woofznwagz.com/ |
 | Choice Pet Hartsdale | Hartsdale | Self serve wash | (914) 684-1444 | Card only | 2026-12-22 | https://choicepet.com/location/hartsdale |
-| Petco Hartsdale | Hartsdale | Groomer | (914) 421-0900 | Yes | 2026-12-22 | https://stores.petco.com/ny/hartsdale/full-service-grooming-hartsdale-ny-787.html |
-| Petco Larchmont | Larchmont | Groomer | (914) 834-4974 | Yes | 2026-12-22 | https://stores.petco.com/ny/larchmont/full-service-grooming-larchmont-ny-3719.html |
+| Petco Hartsdale | Hartsdale | Groomer | (914) 421-0900 | Card only | 2026-12-22 | https://stores.petco.com/ny/hartsdale/full-service-grooming-hartsdale-ny-787.html |
+| Petco Larchmont | Larchmont | Groomer | (914) 834-4974 | Card only | 2026-12-22 | https://stores.petco.com/ny/larchmont/full-service-grooming-larchmont-ny-3719.html |
 | Shampooch Dog Salon | Mamaroneck | Groomer | (914) 698-2468 | Yes | 2026-12-22 | https://shampoochdogsalon.com/ |
-| PetSmart Mohegan Lake | Mohegan Lake | Groomer | (914) 528-4478 | Yes | 2026-12-22 | https://stores.petsmart.com/ny/mohegan-lake/cortlandt/grooming |
-| Petco Mount Kisco | Mount Kisco | Groomer | (914) 244-7247 | Yes | 2026-12-22 | https://stores.petco.com/ny/mount-kisco/full-service-grooming-mountkisco-ny-3720.html |
+| PetSmart Mohegan Lake | Mohegan Lake | Groomer | (914) 528-4478 | Card only | 2026-12-22 | https://stores.petsmart.com/ny/mohegan-lake/cortlandt/grooming |
+| Petco Mount Kisco | Mount Kisco | Groomer | (914) 244-7247 | Card only | 2026-12-22 | https://stores.petco.com/ny/mount-kisco/full-service-grooming-mountkisco-ny-3720.html |
 | Wipe Your Paws Mount Kisco | Mount Kisco | Groomer | (914) 242-7297 | Yes | 2026-12-21 | https://www.wipeyourpawsny.com/grooming.html |
-| Petco Mount Vernon | Mount Vernon | Groomer | (914) 699-3270 | Yes | 2026-12-22 | https://stores.petco.com/ny/mt-vernon/full-service-grooming-mtvernon-ny-1781.html |
+| Petco Mount Vernon | Mount Vernon | Groomer | (914) 699-3270 | Card only | 2026-12-22 | https://stores.petco.com/ny/mt-vernon/full-service-grooming-mtvernon-ny-1781.html |
 | Puppy Playground | Mount Vernon | Groomer | (914) 863-0002 | Yes | 2026-12-22 | https://puppyplaygroundmv.com/ |
 | Dogtopia of New Rochelle Spa | New Rochelle | Groomer | (914) 908-4707 | Yes | 2026-12-21 | https://www.dogtopia.com/new-rochelle/dog-spa/ |
 | For Pet's Sake Grooming | New Rochelle | Groomer | (914) 633-7387 | Yes | 2026-12-21 | https://www.forpetssakegrooming.com/contact/3138808 |
 | Get Groomed Pet Salon | Ossining | Groomer | (845) 637-9834 | Yes | 2026-12-22 | https://getgroomedpetsalon.com/ |
 | Precision Mobile Pet Grooming | Peekskill | Mobile | (845) 857-0388 | Yes | 2026-12-22 | https://precisiongrooming.wixsite.com/website |
-| PetSmart Pelham | Pelham | Groomer | (914) 235-0796 | Yes | 2026-12-22 | https://stores.petsmart.com/ny/pelham/pelham/grooming |
+| PetSmart Pelham | Pelham | Groomer | (914) 235-0796 | Card only | 2026-12-22 | https://stores.petsmart.com/ny/pelham/pelham/grooming |
 | Zoomin Groomin Pleasantville | Pleasantville | Mobile | (914) 252-3090 | Yes | 2026-12-22 | https://www.zoomingroomin.com/locations/new-york/pleasantville/ |
 | Pet Spa Center | Port Chester | Groomer | (914) 939-6060 | Yes | 2026-12-22 | https://petspacenter.com/ |
 | Wellingtons Dog Grooming | Port Chester | Groomer | (914) 939-4512 | Yes | 2026-12-22 | https://wellingtonsdoggrooming.com/ |
@@ -110,8 +118,8 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 | The Grooming Room | White Plains | Groomer | (347) 327-4308 | Yes | 2026-12-22 | https://www.dog-groom.com/ |
 | Dogs World Grooming | Yonkers | Groomer | (914) 776-7913 | Yes | 2026-12-22 | https://dogsworldgrooming.wixsite.com/dogsworldgrooming-1 |
 | Latina Paws | Yonkers | Groomer | (929) 225-6683 | Yes | 2026-12-22 | https://www.latinapaws.com/ |
-| PetSmart Yonkers | Yonkers | Groomer | (914) 771-5756 | Yes | 2026-12-22 | https://stores.petsmart.com/ny/yonkers/north-yonkers/grooming |
-| Petco Yonkers | Yonkers | Groomer | (914) 961-8287 | Yes | 2026-12-22 | https://stores.petco.com/ny/yonkers/full-service-grooming-yonkers-ny-1714.html |
+| PetSmart Yonkers | Yonkers | Groomer | (914) 771-5756 | Card only | 2026-12-22 | https://stores.petsmart.com/ny/yonkers/north-yonkers/grooming |
+| Petco Yonkers | Yonkers | Groomer | (914) 961-8287 | Card only | 2026-12-22 | https://stores.petco.com/ny/yonkers/full-service-grooming-yonkers-ny-1714.html |
 | Your Pet's Paradise | Yonkers | Groomer | (914) 613-4169 | Yes | 2026-12-22 | https://yourpetsparadiseny.com/ |
 | Pet Supplies Plus Yorktown Heights | Yorktown Heights | Groomer, Self serve wash | (914) 930-8585 | Yes | 2026-12-22 | https://www.petsuppliesplus.com/store/ny/yorktown-heights/4056 |
 | Wipe Your Paws Yorktown | Yorktown Heights | Groomer | (914) 214-5022 | Yes | 2026-12-21 | https://www.wipeyourpawsny.com/grooming.html |
@@ -124,11 +132,11 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 | The Pampered Pooch | Bethel | Groomer, Self serve wash | (203) 456-6813 | Yes | 2026-12-22 | https://thepamperedpoochbethel.com/ |
 | Lamar Grooming Studio | Bridgeport | Groomer, Self serve wash | (203) 540-3934 | Yes | 2026-12-22 | https://lamargroomingstudioct.com |
 | Pawtero Bridgeport | Bridgeport | Groomer | (203) 873-9406 | Yes | 2026-12-22 | https://www.pawtero.com/bridgeport/ |
-| Petco Bridgeport | Bridgeport | Groomer | (203) 690-3774 | Yes | 2026-12-22 | https://stores.petco.com/ct/bridgeport/full-service-grooming-bridgeport-ct-3778.html |
-| Petco Brookfield | Brookfield | Groomer | (203) 775-3337 | Yes | 2026-12-22 | https://stores.petco.com/ct/brookfield/full-service-grooming-brookfield-ct-784.html |
+| Petco Bridgeport | Bridgeport | Groomer | (203) 690-3774 | Card only | 2026-12-22 | https://stores.petco.com/ct/bridgeport/full-service-grooming-bridgeport-ct-3778.html |
+| Petco Brookfield | Brookfield | Groomer | (203) 775-3337 | Card only | 2026-12-22 | https://stores.petco.com/ct/brookfield/full-service-grooming-brookfield-ct-784.html |
 | Beyond The Flea | Danbury | Groomer | (203) 743-3474 | Yes | 2026-12-22 | http://beyondtheflea.com/ |
 | Central Bark Danbury | Danbury | Groomer | (203) 616-5144 | Yes | 2026-12-22 | https://www.centralbarkusa.com/danbury/dog-grooming/ |
-| Petco Danbury | Danbury | Groomer | (203) 748-0120 | Yes | 2026-12-22 | https://stores.petco.com/ct/danbury/full-service-grooming-danbury-ct-3743.html |
+| Petco Danbury | Danbury | Groomer | (203) 748-0120 | Card only | 2026-12-22 | https://stores.petco.com/ct/danbury/full-service-grooming-danbury-ct-3743.html |
 | The Natural Dog Salon | Danbury | Groomer | (203) 744-9421 | Yes | 2026-12-22 | http://www.naturaldogsalon.com/ |
 | Wags Danbury Grooming | Danbury | Groomer | (203) 744-9247 | Yes | 2026-12-22 | https://wagsdaycamp.com/grooming/ |
 | Woof Gang Danbury | Danbury | Groomer | (203) 404-0054 | Yes | 2026-12-22 | https://woofgangbakery.com/pages/locations/danbury |
@@ -136,7 +144,7 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 | Choice Pet Fairfield | Fairfield | Self serve wash | (203) 334-4242 | Yes | 2026-12-22 | https://choicepet.com/location/fairfield |
 | Dogfather Fairfield | Fairfield | Groomer | (475) 330-3372 | Yes | 2026-12-22 | https://dogfathergrooming.com/fairfield-salon-online-booking/ |
 | Pet Pantry Fairfield | Fairfield | Self serve wash | (203) 900-1235 | Card only | 2026-12-21 | https://www.ppwpet.com/locations-hours |
-| Petco Fairfield | Fairfield | Groomer | (203) 255-7770 | Yes | 2026-12-22 | https://stores.petco.com/ct/fairfield/full-service-grooming-fairfield-ct-3727.html |
+| Petco Fairfield | Fairfield | Groomer | (203) 255-7770 | Card only | 2026-12-22 | https://stores.petco.com/ct/fairfield/full-service-grooming-fairfield-ct-3727.html |
 | Dogfather Mobile Grooming | Fairfield County | Mobile | (203) 907-3626 | Yes | 2026-12-22 | https://dogfathergrooming.com/mobile-dog-grooming/ |
 | H. Williams Mobile Pet Spa | Fairfield County | Mobile | (203) 900-7704 | Yes | 2026-12-22 | https://hwilliamsmobilepet.com/ |
 | Lucky Dog Mobile Groomers Fairfield | Fairfield County | Mobile | (203) 745-2000 | Yes | 2026-12-22 | https://luckydogmobilegroomers.com/fairfield-county-ct/ |
@@ -148,8 +156,8 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 | Pet Pantry New Canaan | New Canaan | Self serve wash | (203) 801-0444 | Card only | 2026-12-21 | https://www.ppwpet.com/locations-hours |
 | Groomer Has It | Newtown | Groomer | (203) 304-9540 | Yes | 2026-12-22 | https://groomerhasitct.com/ |
 | Neon Dog | Norwalk | Groomer | (203) 807-4303 | Yes | 2026-12-22 | https://www.theneondog.com/ |
-| PetSmart Norwalk | Norwalk | Groomer | (203) 854-1772 | Yes | 2026-12-22 | https://stores.petsmart.com/ct/norwalk/norwalk/grooming |
-| Petco Norwalk | Norwalk | Groomer | (203) 840-0331 | Yes | 2026-12-22 | https://stores.petco.com/ct/norwalk/full-service-grooming-norwalk-ct-752.html |
+| PetSmart Norwalk | Norwalk | Groomer | (203) 854-1772 | Card only | 2026-12-22 | https://stores.petsmart.com/ct/norwalk/norwalk/grooming |
+| Petco Norwalk | Norwalk | Groomer | (203) 840-0331 | Card only | 2026-12-22 | https://stores.petco.com/ct/norwalk/full-service-grooming-norwalk-ct-752.html |
 | Strawberry Hill Groom and Board | Norwalk | Groomer, Self serve wash | (203) 846-8592 | Yes | 2026-12-22 | https://groomandboard.com/services/dog-wash |
 | The Bark Club | Norwalk | Groomer | (203) 354-4491 | Yes | 2026-12-21 | https://www.thebarkclubct.com/ |
 | Choice Pet Ridgefield | Ridgefield | Self serve wash | (203) 244-5025 | Card only | 2026-12-22 | https://choicepet.com/location/ridgefield |
@@ -158,20 +166,19 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 | Choice Pet Shelton | Shelton | Self serve wash | (203) 513-2103 | Card only | 2026-12-22 | https://choicepet.com/location/shelton |
 | Doggie Styles Shelton | Shelton | Groomer | (203) 929-0075 | Yes | 2026-12-22 | https://dogfathergrooming.com/doggie-styles-shelton/ |
 | Pet Supplies Plus Shelton | Shelton | Self serve wash | (203) 926-8422 | Card only | 2026-12-22 | https://www.petsuppliesplus.com/store/ct/shelton/4214 |
-| Choice Pet Southbury | Southbury | Groomer, Self serve wash | (203) 405-1303 | Yes | 2026-12-22 | https://choicepet.com/location/southbury |
 | Doggie Depot | Stamford | Groomer | (203) 323-2008 | Yes | 2026-12-22 | https://www.doggiedepotstamford.com/contact |
 | Groom to Bloom Dog Grooming | Stamford | Groomer | (475) 619-9786 | Yes | 2026-12-22 | https://www.groomtobloom.com/ |
 | K9 Petz | Stamford | Groomer | (203) 359-2199 | Yes | 2026-12-22 | https://k9petz.com/ |
 | Pawlor Fur Dogs | Stamford | Groomer | (203) 998-7733 | Yes | 2026-12-22 | https://www.pawlorfurdogs.com/ |
-| PetSmart Stamford | Stamford | Groomer | (203) 353-9807 | Yes | 2026-12-22 | https://stores.petsmart.com/ct/stamford/stamford/grooming |
+| PetSmart Stamford | Stamford | Groomer | (203) 353-9807 | Card only | 2026-12-22 | https://stores.petsmart.com/ct/stamford/stamford/grooming |
 | Woof To Purrfection | Stamford | Groomer | (203) 219-2689 | Yes | 2026-12-22 | https://wooftopurr.com/ |
 | Dogfather Stratford | Stratford | Groomer | (203) 612-1160 | Yes | 2026-12-22 | https://dogfathergrooming.com/stratford-salon-online-booking/ |
-| Petco Stratford | Stratford | Groomer | (203) 378-9004 | Yes | 2026-12-22 | https://stores.petco.com/ct/stratford/full-service-grooming-stratford-ct-728.html |
+| Petco Stratford | Stratford | Groomer | (203) 378-9004 | Card only | 2026-12-22 | https://stores.petco.com/ct/stratford/full-service-grooming-stratford-ct-728.html |
 | Choice Pet Trumbull | Trumbull | Self serve wash | (203) 220-8786 | Card only | 2026-12-22 | https://choicepet.com/location/trumbull |
 | Pet Degree Trumbull | Trumbull | Groomer | (203) 268-2275 | Yes | 2026-12-22 | https://petdegreedogtraining.com/ |
 | Wet Paws Dog Grooming | Trumbull | Groomer | (203) 665-0083 | Yes | 2026-12-22 | https://wetpawsdogrooming.com/ |
 | Choice Pet Westport | Westport | Self serve wash | (203) 226-1111 | Card only | 2026-12-22 | https://choicepet.com/location/westport |
-| Petco Westport | Westport | Groomer | (203) 418-9352 | Yes | 2026-12-22 | https://stores.petco.com/ct/westport/full-service-grooming-westport-ct-3787.html |
+| Petco Westport | Westport | Groomer | (203) 418-9352 | Card only | 2026-12-22 | https://stores.petco.com/ct/westport/full-service-grooming-westport-ct-3787.html |
 | Wash The Dog | Westport | Groomer, Self serve wash | (203) 557-9444 | Yes | 2026-12-21 | https://www.washthedogwestportct.com/ |
 | Pet Pantry Wilton | Wilton | Self serve wash | (203) 761-0444 | Card only | 2026-12-21 | https://www.ppwpet.com/locations-hours |
 
@@ -201,6 +208,7 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 | PetSmart Scarsdale | The official Scarsdale store page does not state that this location has a grooming salon, and the guessed grooming page returned a missing page. |
 | The Grooming Spot Newtown | No official business website was found. Directory pages are not used as a source. |
 | Petpura Mobile Pet Grooming | The official site says the mobile service is fully booked and not accepting new clients. |
+| Choice Pet Southbury | Southbury is in New Haven County, outside Westchester County and Fairfield County. |
 
 4 Paws Dog Grooming Yonkers and Doggie Do Stamford were retried in a real browser on 2026-12-22. The official sites did not open, so neither listing was added. Search snippets and directory pages were not used as a source.
 
@@ -217,8 +225,8 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 - `/dog-groomers` hub with filters, near me, map, full listing cards, guidance, and sponsor block
 - `/dog-groomers/westchester`
 - `/dog-groomers/fairfield-county`
-- `/dog-groomers/[slug]` for the 81 listings with enough shop specific facts
-- `/self-serve-dog-wash` with 20 washes
+- `/dog-groomers/[slug]` for the 62 listings with shop specific detail pages
+- `/self-serve-dog-wash` with 19 washes
 
 ## Health guidance
 
@@ -228,13 +236,22 @@ Tarrytown and Somers have mobile coverage from official service area lists. No f
 
 - `npx tsc --noEmit`: pass, no errors
 - `npm run lint`: pass. ESLint reported no warnings or errors. `verify-local-content: ok (no internal phrases in rendered fields)`
-- `npm run build`: pass. 321 static pages generated. Groomer detail routes: 81
-- Built HTML meta check after decoding entities: 85 groomer pages, 0 titles outside 50 to 60 characters, 0 descriptions outside 150 to 160 characters
-- `/dog-groomers/pet-pantry-rye` and `/dog-groomers/choice-pet-hartsdale`: 404
-- Sitemap contains no Pet Pantry or thin Choice Pet detail URLs
-- Browser at 1280 and 390 on the production server at port 3010: hub, Westchester, Fairfield mobile filter, wash cards, Grooming Room privacy, Strawberry Hill wash hours, Neon Dog price note, Pooch Parlor label, ZIP 10601, town search, near me denied, and tel links: pass
+- `npm run build`: pass. 302 static pages generated. Groomer detail routes: 62
+- `/dog-groomers/petco-larchmont`, `/dog-groomers/petsmart-stamford`, and `/dog-groomers/choice-pet-southbury`: 404
+- Sitemap contains 62 groomer detail URLs and no Petco, PetSmart, or Southbury detail URLs
+- Detail titles use the colon and state pattern. `Dogfather Fairfield: Dog Groomer in Fairfield, CT` and `Central Bark Danbury: Dog Groomer in Danbury, CT`
+- Browser at 1280 and 390: hub counts 40 and 53, Fairfield Greenwich note, Petco and PetSmart cards, and Dogfather title: pass
+
+The earlier pass also ran typecheck, lint, build, and browser checks before these four fixes.
 
 ## Screenshots
+
+- `/opt/cursor/artifacts/groomers_hub_counts_1280.png`
+- `/opt/cursor/artifacts/groomers_hub_counts_390.png`
+- `/opt/cursor/artifacts/groomers_fairfield_note_1280.png`
+- `/opt/cursor/artifacts/groomers_petco_card_1280.png`
+- `/opt/cursor/artifacts/groomers_petsmart_card_390.png`
+- `/opt/cursor/artifacts/groomers_dogfather_title_1280.png`
 
 - `/opt/cursor/artifacts/groomers_hub_1280.png`
 - `/opt/cursor/artifacts/groomers_hub_390.png`

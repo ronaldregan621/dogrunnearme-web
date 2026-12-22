@@ -10,8 +10,8 @@ import {
   allDogGroomers,
   dogGroomerHubPath,
   dogGroomerItemPath,
-  dogGroomersByRegion,
   dogGroomersByType,
+  dogGroomersInHomeRegion,
   dogGroomersVerifiedDate,
   formatGroomerDate,
   groomerExplorerPlaces,
@@ -21,8 +21,8 @@ import {
 } from '@/lib/dogGroomers';
 
 const listed = sortDogGroomers(allDogGroomers);
-const westchester = dogGroomersByRegion('westchester');
-const fairfield = dogGroomersByRegion('fairfield');
+const westchester = dogGroomersInHomeRegion('westchester');
+const fairfield = dogGroomersInHomeRegion('fairfield');
 const washes = selfServeWashes();
 const mobiles = dogGroomersByType('mobile_groomer');
 const groomers = dogGroomersByType('groomer');
