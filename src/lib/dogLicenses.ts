@@ -17,16 +17,22 @@ export type LicenseTown = {
   notes: string | null;
 };
 
+export type StatewideSource = { label: string; url: string };
+
 type LicensesFile = {
   verified_date: string;
   methodology: string;
   statewide_notes: { NY: string; CT: string };
-  towns: Array<Omit<LicenseTown, 'county' | 'state' | 'notes' | 'additional_sources'> & {
-    county: string;
-    state: string;
-    notes?: string | null;
-    additional_sources?: string[];
-  }>;
+  statewide_rules: { NY: string[]; CT: string[] };
+  statewide_sources: { NY: StatewideSource[]; CT: StatewideSource[] };
+  towns: Array<
+    Omit<LicenseTown, 'county' | 'state' | 'notes' | 'additional_sources'> & {
+      county: string;
+      state: string;
+      notes?: string | null;
+      additional_sources?: string[];
+    }
+  >;
   left_out?: { name: string; reason: string }[];
 };
 
@@ -35,6 +41,8 @@ const file = licensesFile as unknown as LicensesFile;
 export const licensesVerifiedDate = file.verified_date;
 export const licensesMethodology = file.methodology;
 export const statewideLicenseNotes = file.statewide_notes;
+export const statewideLicenseRules = file.statewide_rules;
+export const statewideLicenseSources = file.statewide_sources;
 export const licenseLeftOut = file.left_out ?? [];
 
 export const LICENSE_HUB_SLUGS = new Set(['westchester', 'fairfield-county']);

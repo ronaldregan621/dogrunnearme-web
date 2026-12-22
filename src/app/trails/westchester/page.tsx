@@ -53,8 +53,8 @@ export default function WestchesterTrailsHubPage() {
           Dog friendly trails in Westchester NY
         </h1>
         <p className="mt-4 text-lg text-ink-700">
-          {trails.length} places for dog friendly hikes and walks in Westchester County. Every entry
-          links to an official source. We do not invent distances, fees, or leash rules.
+          {trails.length} places for dog friendly hikes and walks in Westchester County. Each listing
+          links to its official source. Confirm details before you go.
         </p>
 
         {policy ? (

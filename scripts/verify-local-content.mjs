@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Fails if visitor-rendered fields in local content data contain internal research phrases.
- * Run: node scripts/verify-local-content.mjs
+ * Fails if visitor-rendered fields in local content data (or key page copy)
+ * contain internal research phrases. Run: node scripts/verify-local-content.mjs
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +23,23 @@ const PHRASES = [
   'unit for 1.6',
   'fee table read',
   'seasonal. must show',
+  // Process / research phrasing (review items 2 and 3)
+  'we only print fees',
+  'we do not invent',
+  'fees from the',
+  'pages we checked',
+  'the pages we checked',
+  'as of the last history seen',
+  'recheck before june 2027',
+  'section 109 is a licensing rule',
+  'working group',
+  'hb 5393',
+  'was not enacted',
+  'public act 26-112',
+  'search text of',
+  'could not be opened directly',
+  'automated fetches',
+  'official fee pages we checked',
 ];
 
 const FILES = [
@@ -42,8 +59,26 @@ const FILES = [
     path: 'data/dog-licenses/licenses.json',
     listKey: 'towns',
     fields: ['fee_altered', 'fee_intact', 'renewal_timing', 'how_to_apply', 'notes'],
-    extra: (data) => [data.statewide_notes?.NY, data.statewide_notes?.CT, data.methodology].filter(Boolean),
+    extra: (data) => {
+      const notes = data.statewide_notes || {};
+      const rules = data.statewide_rules || {};
+      const methodology = data.methodology;
+      return [
+        methodology,
+        notes.NY,
+        notes.CT,
+        ...(rules.NY || []),
+        ...(rules.CT || []),
+      ].filter(Boolean);
+    },
   },
+];
+
+const PAGE_GLOBS = [
+  'src/app/dog-licenses',
+  'src/app/trails',
+  'src/app/swimming',
+  'src/app/fairfield-county',
 ];
 
 const hits = [];
@@ -73,6 +108,30 @@ for (const file of FILES) {
       }
     }
   }
+}
+
+function walkTsx(dir) {
+  const abs = join(root, dir);
+  for (const name of readdirSync(abs)) {
+    const full = join(abs, name);
+    const st = statSync(full);
+    if (st.isDirectory()) {
+      walkTsx(join(dir, name));
+      continue;
+    }
+    if (!name.endsWith('.tsx') && !name.endsWith('.ts')) continue;
+    const text = readFileSync(full, 'utf8');
+    // Only check string literals that look like visitor copy (skip imports).
+    for (const phrase of PHRASES) {
+      if (text.toLowerCase().includes(phrase.toLowerCase())) {
+        hits.push(`${dir}/${name}: contains "${phrase}"`);
+      }
+    }
+  }
+}
+
+for (const dir of PAGE_GLOBS) {
+  walkTsx(dir);
 }
 
 if (hits.length) {

@@ -50,33 +50,6 @@
       "longitude": -73.5700751
     },
     {
-      "id": "beach-003",
-      "slug": "byram-park-beach",
-      "name": "Byram Park Beach",
-      "county": "Fairfield",
-      "region": "fairfield",
-      "town": "Greenwich",
-      "state": "CT",
-      "address": "4 Ritch Avenue West, Greenwich, CT 06830",
-      "type": "Beach",
-      "seasonal_dates": "Leashed dogs permitted December 1 to March 31. Park hours daily 8 a.m. to sunset. Park passes or tickets are required for Byram Parks from May 1 to October 31.",
-      "leash_rules": "Town winter dog access requires a secure leash less than 10 feet long in the hands of an adult. Valid dog license and rabies vaccination tag required on the collar. Follow posted signs at Byram.",
-      "resident_or_permit": "No residency rule or dog permit is listed for the dog season.",
-      "parking": "Park passes and tickets are not needed November 1 to April 30.",
-      "water_access": "Sand access only during December 1 to March 31. Official pages do not confirm that dogs can swim here.",
-      "rules": "Dogs may not run loose on any town beach. Keep your dog leashed.",
-      "official_source_url": "https://www.greenwichct.gov/2154/Byram-Park",
-      "source_name": "Town of Greenwich: Byram Park",
-      "checked_date": "2026-12-21",
-      "summary": "Greenwich west side beach and park. The town ticket page lists leashed dogs from December 1 to March 31 for Greenwich Point or Byram Parks. Animals are barred from town beaches from April 1 to November 30 under town beach rules.",
-      "latitude": 41.0051908,
-      "longitude": -73.645854,
-      "additional_sources": [
-        "https://www.greenwichct.gov/DocumentCenter/View/11246/Leashed-Dogs-Welcomed-Dec-1-March-31-PDF",
-        "https://www.greenwichct.gov/2185/Greenwich-Point-Park"
-      ]
-    },
-    {
       "id": "beach-004",
       "slug": "jennings-beach",
       "name": "Jennings Beach",
@@ -279,7 +252,7 @@
       "official_source_url": "https://www.darienct.gov/DocumentCenter/View/5398",
       "source_name": "Town of Darien Parks and Recreation: Dog Rules in Parks",
       "checked_date": "2026-12-21",
-      "summary": "Darien winter dog program at Weed Beach from November 1 to March 31. Off leash only in the marked sailing area section. Keep a leash of 10 feet or less and limit of two dogs off leash.",
+      "summary": "Dogs are allowed at Weed Beach from November 1 to March 31. They can be off leash only in the marked sailing area. Elsewhere, use a leash of 10 feet or less. Each handler can have up to two dogs off leash.",
       "latitude": 41.0462218,
       "longitude": -73.4918815,
       "additional_sources": []
@@ -310,6 +283,10 @@
     }
   ],
   "left_out": [
+    {
+      "name": "Byram Park Beach (Greenwich)",
+      "reason": "The Byram Park page does not state dog beach rules. The 10 foot leash notice covers Greenwich Point only. The town ticket page and Municode returned 403 during verification, so Byram is not listed until an official page clearly covers dogs on that beach."
+    },
     {
       "name": "Short Beach (Stratford)",
       "reason": "Town beach pages allow leashed dogs December 1 to March 31, but Stratford code section 152-27 (https://ecode360.com/9062540) bars dogs from public beaches except under the dog park article. Removed until the town confirms which rule controls."

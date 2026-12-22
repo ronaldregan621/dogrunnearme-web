@@ -48,8 +48,11 @@ export default function FairfieldLicensesHubPage() {
           Dog license Fairfield County CT
         </h1>
         <p className="mt-4 text-lg text-ink-700">{statewideLicenseNotes.CT}</p>
+        <p className="mt-3 text-sm text-ink-700">
+          Each listing links to its official clerk source. Confirm fees before you pay.
+        </p>
 
-        <ul className="mt-10 space-y-6">
+        <ul className="mt-8 space-y-6">
           {towns.map((t) => (
             <li key={t.slug} className="border-b border-ink-100 pb-6">
               <h2 className="text-xl font-bold text-pine-950">

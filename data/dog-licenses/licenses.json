@@ -1,9 +1,9 @@
 {
   "verified_date": "2026-12-21",
-  "methodology": "Fees and rules come from official city or town clerk pages and linked application PDFs or municipal code. Statewide notes cite NY Agriculture and Markets framing and CT state licensing practice. We do not invent fees.",
+  "methodology": "Fees and rules come from official city or town clerk pages, linked application PDFs, municipal code, and the Connecticut state fee schedule where a town uses it.",
   "statewide_notes": {
-    "NY": "There is no single New York license fee. Each municipality sets its own (Agriculture and Markets Law section 110). The total fee for an unaltered dog must be at least $5 more than for a spayed or neutered dog. A state surcharge of at least $1 (altered) and $3 (unaltered) is required. Some local listings show it separately and some do not. Dogs 4 months or older must be licensed. A rabies certificate or veterinarian exemption statement is required. The altered rate needs a spay or neuter certificate or owner affidavit (section 109). A license runs at least one year, within limits set by the rabies certificate expiration. In Westchester, village residents apply to the village clerk unless the village board has sent licensing to the town clerk. Section 109 is a licensing rule, not a statewide fee table.",
-    "CT": "State fee: $8 spayed or neutered ($7 plus $1 clerk fee) and $19 unaltered ($12 plus $1 clerk fee plus $6 surcharge). Dogs 6 months or older are licensed with the town clerk on or before June 30 each year. Penalty $1 for each month or part of a month unlicensed. A current rabies certificate is required (or a state exemption certificate). The first altered license needs a veterinarian certificate. A new owner of an unlicensed dog 6 months or older has 30 days to license it. Service dogs of people with a disability are licensed with no fee (section 22-345). A 2026 bill (HB 5393) to change the fee and term was not enacted as of the last history seen. Public Act 26-112 created a funding working group with recommendations due January 1, 2027, so recheck before June 2027."
+    "NY": "New York has no single statewide dog license fee. Each city or town sets its own fees, and the unaltered fee must stay higher than the altered fee. Open a town page below for local fees, renewal timing, and the clerk link.",
+    "CT": "Connecticut sets a statewide fee of $8 for a spayed or neutered dog and $19 for an unaltered dog. Town clerks collect the fee, usually by June 30 each year. Open a town page below for how that town takes applications."
   },
   "towns": [
     {
@@ -40,7 +40,7 @@
         "https://ecode360.com/36613923"
       ],
       "checked_date": "2026-12-21",
-      "notes": "Fees come from the city code; the city web page could not be opened directly, so application details come from search text of that page. The city page says 6 months for licensing age; the code and state law say 4 months. Replacement tag $5. Late fee: check with the town."
+      "notes": "The city page and city code differ on licensing age (6 months vs 4 months). Follow the clerk page when you apply. Replacement tag $5. Late fee: check with the town."
     },
     {
       "slug": "new-rochelle",
@@ -58,14 +58,14 @@
         "https://newrochelleny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6364,plainText=false)"
       ],
       "checked_date": "2026-12-21",
-      "notes": "City web pages and the online code still showed $16 and $23 on the checked date. Adoption vote is in the minutes (fileId=6365). Late fee and application details come from search text of city pages."
+      "notes": "City pages still showed $16 and $23 on the checked date. The December 8, 2026 council minutes adopt the new amounts listed above. Late fee: check with the town."
     },
     {
       "slug": "mount-vernon",
       "name": "Mount Vernon",
       "county": "Westchester",
       "state": "NY",
-      "fee_altered": "Confirm the current fee with the City Clerk. Official fee pages we checked do not show a clear current amount.",
+      "fee_altered": "Confirm the current fee with the City Clerk.",
       "fee_intact": "Confirm the current fee with the City Clerk.",
       "renewal_timing": "check with the town",
       "how_to_apply": "Online application through the city license portal. In person or mail: check with the town. Current rabies certificate and spay or neuter proof if it applies.",
@@ -76,7 +76,7 @@
         "https://api-east.viewpointcloud.com/v2/mountvernonny/record_types"
       ],
       "checked_date": "2026-12-21",
-      "notes": "Mount Vernon has published different fee tables over time. Confirm current licensing or microchip rules with the City Clerk before you pay."
+      "notes": "Confirm the current fee with the City Clerk before you pay."
     },
     {
       "slug": "rye",
@@ -391,7 +391,7 @@
         "https://www.townofossiningny.gov/cms/publications/town-budget/fee-schedule/3787-2026-fee-schedule-updated-07-01-26/file"
       ],
       "checked_date": "2026-12-21",
-      "notes": "Fees from the Town of Ossining 2026 Adopted Fee Schedule. Village residents should confirm with the town clerk."
+      "notes": "Village residents should confirm with the town clerk."
     },
     {
       "slug": "croton-on-hudson",
@@ -737,7 +737,7 @@
         "https://portal.ct.gov/-/media/DOAG/Animal_Control/2015/DogLicenseApplication2015cpdf.pdf"
       ],
       "checked_date": "2026-12-21",
-      "notes": "Fees from the City of Shelton Town Clerk dog license flyer. State law also requires a current rabies certificate."
+      "notes": null
     },
     {
       "slug": "stratford",
@@ -836,7 +836,7 @@
       "clerk_url": "https://www.danbury-ct.gov/265/Town-Clerk",
       "source_name": "Danbury Town Clerk page",
       "checked_date": "2026-12-21",
-      "notes": "Town site blocks some automated fetches; the official application and 2026 flyer seen in search text agree on $8 and $19.",
+      "notes": null,
       "additional_sources": []
     },
     {
@@ -856,7 +856,7 @@
         "https://portal.ct.gov/-/media/DOAG/Animal_Control/2015/DogLicenseApplication2015cpdf.pdf"
       ],
       "checked_date": "2026-12-21",
-      "notes": "Fees from the Town of Newtown dog license application PDF on the town site."
+      "notes": null
     },
     {
       "slug": "monroe",
@@ -926,5 +926,43 @@
       "name": "Brookfield, CT",
       "reason": "Official page could not be opened directly (timeout, 403, browser check). Search text of https://www.brookfieldct.gov/393/Dog-License-Information shows $8 and $19; confirm on the town page before listing fees."
     }
-  ]
+  ],
+  "statewide_rules": {
+    "NY": [
+      "Dogs 4 months or older need a license.",
+      "Bring a current rabies certificate, or a veterinarian exemption statement.",
+      "The lower altered fee needs proof of spay or neuter, or an owner affidavit.",
+      "Late penalties are set by each municipality. Check your town page.",
+      "Service dogs may have special fee rules. Confirm with your clerk."
+    ],
+    "CT": [
+      "Dogs 6 months or older need a license with the town clerk.",
+      "Bring a current rabies certificate, or a state exemption certificate.",
+      "The first altered license needs a veterinarian certificate of spay or neuter.",
+      "Late penalty is $1 for each month or part of a month unlicensed.",
+      "Service dogs of people with a disability are licensed with no fee."
+    ]
+  },
+  "statewide_sources": {
+    "NY": [
+      {
+        "label": "New York Agriculture and Markets Law, dog licensing",
+        "url": "https://www.nysenate.gov/legislation/laws/AGM/109"
+      },
+      {
+        "label": "New York Agriculture and Markets Law, license fees",
+        "url": "https://www.nysenate.gov/legislation/laws/AGM/110"
+      }
+    ],
+    "CT": [
+      {
+        "label": "Connecticut General Statutes, Chapter 435",
+        "url": "https://www.cga.ct.gov/current/pub/chap_435.htm"
+      },
+      {
+        "label": "Connecticut Department of Agriculture dog licensing",
+        "url": "https://portal.ct.gov/doag/knowledge-base/articles/animals/dog-licensing-information"
+      }
+    ]
+  }
 }

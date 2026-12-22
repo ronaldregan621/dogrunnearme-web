@@ -50,8 +50,8 @@ export default function DogLicensesHubPage() {
         </h1>
         <p className="mt-4 text-lg text-ink-700">
           Fees for spayed or neutered and intact dogs, renewal timing, how to apply, and the town
-          clerk link. Last checked {formatLicenseDate(licensesVerifiedDate)}. We only print fees we
-          opened on an official clerk page.
+          clerk link. Last checked {formatLicenseDate(licensesVerifiedDate)}. Each listing links to
+          its official source. Confirm fees before you pay.
         </p>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">

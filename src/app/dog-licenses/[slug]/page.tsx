@@ -9,7 +9,8 @@ import {
   getLicenseTown,
   licenseHubPath,
   licensePath,
-  statewideLicenseNotes,
+  statewideLicenseRules,
+  statewideLicenseSources,
 } from '@/lib/dogLicenses';
 
 type PageParams = { slug: string };
@@ -53,7 +54,8 @@ export default async function DogLicenseTownPage({ params }: { params: Promise<P
   if (!town) return notFound();
 
   const hub = licenseHubPath(town.county);
-  const statewide = town.state === 'NY' ? statewideLicenseNotes.NY : statewideLicenseNotes.CT;
+  const rules = town.state === 'NY' ? statewideLicenseRules.NY : statewideLicenseRules.CT;
+  const sources = town.state === 'NY' ? statewideLicenseSources.NY : statewideLicenseSources.CT;
   const others = allLicenseTowns.filter((t) => t.slug !== town.slug && t.county === town.county).slice(0, 4);
 
   return (
@@ -77,8 +79,6 @@ export default async function DogLicenseTownPage({ params }: { params: Promise<P
           {town.county} County · Fees and rules from {town.source_name}
         </p>
 
-        <p className="mt-6 text-sm text-ink-700">{statewide}</p>
-
         <dl className="mt-8 space-y-6">
           <div>
             <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">
@@ -98,14 +98,6 @@ export default async function DogLicenseTownPage({ params }: { params: Promise<P
             <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">How to apply or renew</dt>
             <dd className="mt-1 text-ink-900">{town.how_to_apply}</dd>
           </div>
-          <div>
-            <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Rabies proof</dt>
-            <dd className="mt-1 text-ink-900">
-              {town.rabies_required
-                ? 'A current rabies vaccination certificate from a veterinarian is required. Confirm what the clerk accepts before you go.'
-                : 'Confirm rabies requirements on the town clerk page.'}
-            </dd>
-          </div>
         </dl>
 
         {town.notes ? <p className="mt-6 text-sm text-ink-700">{town.notes}</p> : null}
@@ -122,8 +114,36 @@ export default async function DogLicenseTownPage({ params }: { params: Promise<P
               {town.clerk_url.replace(/^https?:\/\//, '')}
             </a>
           </p>
-          <p>Last checked {formatLicenseDate(town.checked_date)}.</p>
+          <p>Last checked {formatLicenseDate(town.checked_date)}. Confirm fees before you pay.</p>
         </div>
+
+        <section className="mt-10">
+          <h2 className="font-display text-2xl font-bold text-pine-950">
+            {town.state === 'NY' ? 'New York' : 'Connecticut'} state rules
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-800">
+            {rules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-ink-700">
+            Sources:{' '}
+            {sources.map((s, i) => (
+              <span key={s.url}>
+                {i > 0 ? '; ' : ''}
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-pine-800 hover:underline"
+                >
+                  {s.label}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+        </section>
 
         <div className="mt-10 space-y-3 text-ink-800">
           <p>

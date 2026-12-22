@@ -148,7 +148,7 @@ export default function FairfieldCountyPage() {
             id="list-heading"
             eyebrow="Verified from town pages"
             title={`${fairfieldRuns.length} Fairfield County parks we can cite`}
-            intro="Each card links to the official source. We do not invent hours or ratings."
+            intro="Each listing links to its official source. Confirm details before you go."
           />
           <ul className="mt-10 space-y-6">
             {fairfieldRuns.map((r) => (
