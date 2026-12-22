@@ -6,7 +6,6 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import {
   GA_MEASUREMENT_ID,
   flushGaQueue,
-  gtagHistoryPageViewsActive,
   installGaDebugTrackApi,
   isGaDebugMode,
   shouldLoadGtag,
@@ -18,10 +17,12 @@ import {
 /**
  * Loads gtag only on the production host.
  *
- * Landing page_view comes from gtag config. Client navigations (Link, Back,
- * query-only changes such as ?from= and ?near=) are counted once:
- * - If gtag wrapped history.pushState, Enhanced measurement sends that view.
- * - Otherwise this listener sends one manual page_view after the title updates.
+ * Landing page_view comes from gtag('config') (send_page_view default true).
+ * Every later App Router navigation (Link, back, forward, query-only) sends one
+ * manual page_view after the document title updates. We do not skip based on
+ * whether gtag wrapped history.pushState: Enhanced measurement history events
+ * do not reliably count Next.js App Router navigations, and skipping left
+ * in-site views missing while custom events such as advertise_click still fired.
  *
  * Safe local test: NEXT_PUBLIC_GA_DEBUG=1 or ?ga_debug=1 records to window.__DRNM_GA__
  * and never contacts Google.
@@ -29,33 +30,37 @@ import {
 function GaPageViews({ production }: { production: boolean }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const lastPath = useRef<string | null>(null);
+  const lastSentPath = useRef<string | null>(null);
   const lastTitle = useRef<string>('');
   const isFirst = useRef(true);
+  const sendGeneration = useRef(0);
 
   useEffect(() => {
     syncGaDebugFromLocation();
     const search = searchParams?.toString();
     const path = `${pathname || '/'}${search ? `?${search}` : ''}`;
-    if (lastPath.current === path) return;
+    if (lastSentPath.current === path) return;
+
     const previousTitle = lastTitle.current || (typeof document !== 'undefined' ? document.title : '');
-    lastPath.current = path;
 
     if (isFirst.current) {
       isFirst.current = false;
+      lastSentPath.current = path;
       lastTitle.current = typeof document !== 'undefined' ? document.title : '';
       // Debug mode has no gtag config hit, so record the landing view locally.
       if (!production) trackPageView(path);
       return;
     }
 
+    const generation = ++sendGeneration.current;
     let cancelled = false;
     void (async () => {
       try {
         await waitForDocumentTitle(previousTitle);
-        if (cancelled) return;
-        lastTitle.current = document.title;
-        if (production && gtagHistoryPageViewsActive()) return;
+        if (cancelled || generation !== sendGeneration.current) return;
+        if (lastSentPath.current === path) return;
+        lastSentPath.current = path;
+        lastTitle.current = typeof document !== 'undefined' ? document.title : '';
         trackPageView(path);
       } catch {
         // never block navigation
