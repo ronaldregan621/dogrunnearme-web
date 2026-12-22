@@ -345,7 +345,14 @@ export default function ParksDirectory({
         </div>
         <div className={cn('lg:sticky lg:top-24 lg:self-start', mobileView === 'list' && 'hidden lg:block')}>
           <div className="h-[min(70vh,36rem)] w-full">
-            <RunMap runs={mapRuns} label="Map of dog parks matching your filters" activeId={hovered} onPinHover={setHovered} className="h-full w-full" />
+            <RunMap
+              runs={mapRuns}
+              label="Map of dog parks matching your filters"
+              activeId={hovered}
+              onPinHover={setHovered}
+              className="h-full w-full"
+              refreshKey={mobileView}
+            />
           </div>
         </div>
       </div>
