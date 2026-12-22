@@ -1,0 +1,455 @@
+{
+  "market": "Fairfield County, CT",
+  "researched_date": "2026-12-22",
+  "methodology": "Strong proof requires the business own website, own social page, or own OpenTable restaurant profile to state dogs or pets are welcome, with an exact quote and URL. Reported proof is a dated local news or Connecticut tourism article only. BringFido, Yelp, Google reviews, and generic aggregator pages are not enough alone. Addresses, phones, and hours come from official pages when available. Blank fields mean not published on the proof source. open_now means the venue is operating in December 2026 (not permanently closed and not fully shuttered for the season).",
+  "towns_searched": [
+    "Stamford",
+    "Greenwich",
+    "Norwalk",
+    "Westport",
+    "Fairfield",
+    "Darien",
+    "New Canaan",
+    "Wilton",
+    "Ridgefield",
+    "Danbury",
+    "Bridgeport",
+    "Stratford",
+    "Shelton",
+    "Trumbull",
+    "Bethel",
+    "Brookfield",
+    "Newtown",
+    "Monroe",
+    "Redding",
+    "Easton",
+    "Weston",
+    "New Fairfield",
+    "Sherman"
+  ],
+  "counts": {
+    "confirmed_total": 16,
+    "strong": 13,
+    "reported": 3,
+    "left_outs": 14
+  },
+  "confirmed": [
+    {
+      "id": "basso-westport",
+      "name": "Basso Restaurant & Wine Bar",
+      "town": "Westport",
+      "address": "33 Jesup Rd, Westport, CT 06880",
+      "phone": "(203) 354-6566",
+      "hours": "Monday closed. Tuesday to Wednesday 5pm to 9pm. Thursday lunch 11:30am to 2:30pm, dinner 5pm to 10pm. Friday to Saturday lunch 11:30am to 2:30pm, dinner 5pm until late. Sunday lunch 11:30am to 2:30pm, dinner 5pm to 9pm.",
+      "website": "https://www.bassobistrocafe.com/",
+      "dogs_allowed_where": "Outdoor dining, weather permitting. Small dogs welcome.",
+      "seasonal_patio_note": "Outdoor dining is weather permitting. In bad weather they may try to move outdoor reservations inside, but cannot always do so.",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://www.bassobistrocafe.com/reservation.php",
+      "source_name": "Basso reservation page",
+      "quote": "Outdoor dining is available weather permitting, small doggies are welcome!",
+      "has_detail_page": true
+    },
+    {
+      "id": "sails-american-grill-norwalk",
+      "name": "Sails American Grill",
+      "town": "Norwalk",
+      "address": "148 Rowayton Ave, Norwalk, CT 06853",
+      "phone": "(203) 853-7245",
+      "hours": "Monday closed. Tuesday dinner 3pm to 8:30pm. Wednesday to Thursday dinner 3pm to 9pm. Friday to Saturday lunch 11am to 3pm, dinner 3pm to 9:30pm. Sunday brunch 11am to 3pm, dinner 3pm to 8pm. Happy hour Tuesday to Friday 3pm to 6pm.",
+      "website": "https://www.sailsamericangrill.com/",
+      "dogs_allowed_where": "OpenTable restaurant profile lists Dog Friendly with patio/outdoor dining. Own website does not state a dog policy.",
+      "seasonal_patio_note": "About page mentions seasonal outdoor seating. Dog area not stated beyond OpenTable Dog Friendly tag.",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/r/sails-american-grill-norwalk",
+      "source_name": "OpenTable restaurant profile",
+      "quote": "Additional: Dog Friendly, Patio/Outdoor Dining, Weekend Brunch",
+      "has_detail_page": true
+    },
+    {
+      "id": "sunset-grille-norwalk",
+      "name": "Sunset Grille",
+      "town": "Norwalk",
+      "address": "52 Calf Pasture Beach Rd, Norwalk, CT 06855",
+      "phone": "(203) 866-4177",
+      "hours": "Monday to Wednesday closed. Thursday to Friday dinner 4pm to 9pm. Saturday lunch/brunch 11:30am to 3pm, dinner 4pm to 9:30pm. Sunday lunch/brunch 11:30am to 3pm, dinner 4pm to 9pm.",
+      "website": "https://sunsetgrille.net/",
+      "dogs_allowed_where": "OpenTable restaurant profile lists Dog Friendly with patio/outdoor dining. Own contact page does not state a dog policy.",
+      "seasonal_patio_note": "Waterfront deck and outdoor canopy. OpenTable also notes heated enclosed tent for fall and winter service.",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/r/sunset-grille-norwalk-2",
+      "source_name": "OpenTable restaurant profile",
+      "quote": "Additional: Dog Friendly, Patio/Outdoor Dining, Weekend Brunch",
+      "has_detail_page": true
+    },
+    {
+      "id": "milestone-georgetown-redding",
+      "name": "Milestone Georgetown",
+      "town": "Redding",
+      "address": "2 Main St, Redding, CT 06896",
+      "phone": "(203) 587-1700",
+      "hours": "Monday closed. Tuesday to Thursday 3pm to 10pm. Friday 3pm to 11pm. Saturday 11:30am to 12am. Sunday 11:30am to 8pm.",
+      "website": "https://www.milestonect.com/location/milestone-georgetown/",
+      "dogs_allowed_where": "Outdoor patio only. Well-behaved dogs welcome.",
+      "seasonal_patio_note": "Location page describes seasonal patio space. FAQ says dogs are welcome on the outdoor patio for lunch, dinner, brunch, or Happy Hour.",
+      "types": [
+        "restaurant",
+        "brunch",
+        "brewery_bar"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://www.milestonect.com/georgetown-faq/",
+      "source_name": "Milestone Georgetown FAQ",
+      "quote": "Well-behaved dogs are welcome on our outdoor patio, making it easy to enjoy lunch, dinner, brunch, or Happy Hour with your four-legged companion.",
+      "has_detail_page": true
+    },
+    {
+      "id": "frenchies-stratford",
+      "name": "Frenchies Coffee Bar Stratford",
+      "town": "Stratford",
+      "address": "2420 Main Street, Stratford, CT 06615",
+      "phone": "(203) 296-4810",
+      "hours": "Monday to Thursday 8am to 4pm. Friday to Saturday 8am to 4:30pm. Sunday 8am to 1pm.",
+      "website": "https://frenchiescoffeebar.com/stratford/",
+      "dogs_allowed_where": "Dedicated Doggy Nook at the Stratford cafe.",
+      "seasonal_patio_note": null,
+      "types": [
+        "cafe"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://frenchiescoffeebar.com/stratford/",
+      "source_name": "Frenchies Stratford page",
+      "quote": "Bring your furry friend! Our Stratford café has a dedicated Doggy Nook where your pup can enjoy a treat while you sip and relax.",
+      "has_detail_page": true
+    },
+    {
+      "id": "frenchies-bridgeport",
+      "name": "Frenchies Coffee Bar Bridgeport",
+      "town": "Bridgeport",
+      "address": "45 East Main Street, Bridgeport, CT 06608",
+      "phone": "(475) 225-2044",
+      "hours": "Every day 7am to 3pm.",
+      "website": "https://frenchiescoffeebar.com/bridgeport/",
+      "dogs_allowed_where": "On-site dog park and dog-friendly cafe. Water bowl by the door noted on brand homepage.",
+      "seasonal_patio_note": null,
+      "types": [
+        "cafe"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://frenchiescoffeebar.com/bridgeport/",
+      "source_name": "Frenchies Bridgeport page",
+      "quote": "Grab a latte on the way to work, settle in with your laptop, or bring your pup to run around our on-site dog park while you sip.",
+      "has_detail_page": true
+    },
+    {
+      "id": "frenchies-fairfield-beach",
+      "name": "Frenchies Coffee Bar Fairfield Beach",
+      "town": "Fairfield",
+      "address": "323 Fairfield Beach Rd, Fairfield, CT 06824",
+      "phone": null,
+      "hours": "Closed for the season as of December 2026. See you on the sand next spring.",
+      "website": "https://frenchiescoffeebar.com/",
+      "dogs_allowed_where": "Brand states every Frenchies location is dog-friendly, including the Fairfield Beach seasonal stand.",
+      "seasonal_patio_note": "Seasonal beach stand. Closed for the season in December 2026.",
+      "types": [
+        "cafe"
+      ],
+      "open_now": false,
+      "proof_level": "strong",
+      "source_url": "https://frenchiescoffeebar.com/",
+      "source_name": "Frenchies homepage",
+      "quote": "Two year-round cafés in town and two seasonal escapes on the Sound. Every one of them is dog-friendly.",
+      "has_detail_page": false
+    },
+    {
+      "id": "314-beer-garden-norwalk",
+      "name": "314 Beer Garden",
+      "town": "Norwalk",
+      "address": "314 Wilson Ave, Norwalk, CT 06854",
+      "phone": "(203) 857-1516",
+      "hours": "Monday to Tuesday closed. Wednesday to Friday 4pm to 11pm. Saturday 12pm to 11pm. Sunday 12pm to 8pm.",
+      "website": "https://314beergarden.com/",
+      "dogs_allowed_where": "Outdoor beer garden only. Well-behaved, leashed dogs. Water bowls provided. Indoor dining is not dog-friendly.",
+      "seasonal_patio_note": "Dogs are welcome whenever the outdoor patio is open. During colder months, availability may depend on weather.",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://314beergarden.com/dog-friendly-beer-garden-norwalk-ct/",
+      "source_name": "314 Beer Garden dog-friendly page",
+      "quote": "Yes. Well-behaved, leashed dogs are welcome in our outdoor beer garden area.",
+      "has_detail_page": true
+    },
+    {
+      "id": "elicit-brewing-danbury",
+      "name": "Elicit Brewing Company Danbury",
+      "town": "Danbury",
+      "address": "15 Backus Avenue, Danbury, CT 06810",
+      "phone": "(203) 616-5594",
+      "hours": "Monday to Thursday 3pm to 11pm. Friday to Saturday 12pm to 12am. Sunday 12pm to 11pm.",
+      "website": "https://www.elicitbrewing.com/danbury/location",
+      "dogs_allowed_where": "Patio only, leashed and well-behaved. Not inside. 9pm curfew for dogs. Bring a water bowl.",
+      "seasonal_patio_note": "Site warns about hot patio bricks in summer. Patio access in winter depends on weather and outdoor seating being open.",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://www.elicitbrewing.com/danbury/elicit-danbury---faqs",
+      "source_name": "Elicit Danbury FAQs",
+      "quote": "We love dogs, but can't have them inside our restaurant because we serve food! Dogs are welcome on our patio, must be leashed, and well-behaved. We have a 9pm curfew for your pup and please make sure to bring a water bowl and be cautious of hot patio bricks during the summer!",
+      "has_detail_page": true
+    },
+    {
+      "id": "nod-hill-brewery-ridgefield",
+      "name": "Nod Hill Brewery",
+      "town": "Ridgefield",
+      "address": "137 Ethan Allen Hwy, Ridgefield, CT 06877",
+      "phone": "(203) 617-1191",
+      "hours": "Taproom: Monday closed. Tuesday to Thursday 4pm to 9pm. Friday to Saturday 12pm to 9pm. Sunday 12pm to 7pm. Biergarten: seasonal mid-April to early November.",
+      "website": "https://www.nodhillbrewery.com/",
+      "dogs_allowed_where": "Seasonal outdoor Biergarten only. Leashed, well-behaved dogs. Indoor taproom does not permit dogs except service animals.",
+      "seasonal_patio_note": "Biergarten closed for the winter. Site says see you out there April 2027. Dog dining is not available while only the taproom is open.",
+      "types": [
+        "brewery_bar"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://www.nodhillbrewery.com/biergarten",
+      "source_name": "Nod Hill Biergarten page",
+      "quote": "Welcomes leashed well-behaved dogs",
+      "has_detail_page": true,
+      "notes": "Taproom page separately states: DOES NOT PERMIT DOGS, EXCEPT FOR SERVICE ANIMALS."
+    },
+    {
+      "id": "two-roads-brewing-stratford",
+      "name": "Two Roads Brewing Company",
+      "town": "Stratford",
+      "address": "1700 Stratford Ave, Stratford, CT 06615",
+      "phone": "(203) 335-2010",
+      "hours": "Two Roads tasting room: Monday 12pm to 7pm. Tuesday to Thursday 12pm to 9pm. Friday 12pm to 10pm. Saturday 12pm to 9pm. Sunday 12pm to 6pm.",
+      "website": "https://tworoadsbrewing.com/",
+      "dogs_allowed_where": "Outdoor areas year-round, dogs on leash. Excludes Area Two Patio and Rooftop. Indoor tasting rooms: service dogs only.",
+      "seasonal_patio_note": "Dogs allowed in outdoor areas year-round, including Hop Yard and Beer Garden, with the stated exclusions.",
+      "types": [
+        "brewery_bar"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://tworoadsbrewing.com/two-roads-family-policy/",
+      "source_name": "Two Roads Family Policy",
+      "quote": "Two Roads allows dogs in our outdoor areas year-round with the exclusion of Area Two Patio and Rooftop! Dogs must always be on a leash and it is up to the dog owners to be on alert.",
+      "has_detail_page": true
+    },
+    {
+      "id": "half-full-third-place-stamford",
+      "name": "Third Place by Half Full Brewery",
+      "town": "Stamford",
+      "address": "575 Pacific St, Stamford, CT 06902",
+      "phone": "(203) 973-7410",
+      "hours": "Monday closed. Tuesday to Saturday 8am to 11pm. Sunday 8am to 9pm. Coffee shop Tuesday to Sunday 8am to 3pm.",
+      "website": "https://halffullbrewery.com/location/third-place/",
+      "dogs_allowed_where": "Outdoor spaces only.",
+      "seasonal_patio_note": "Site mentions a small seasonal beer garden among outdoor options. Confirm outdoor seating is open before you go in winter.",
+      "types": [
+        "brewery_bar",
+        "cafe"
+      ],
+      "open_now": true,
+      "proof_level": "strong",
+      "source_url": "https://halffullbrewery.com/faqs/",
+      "source_name": "Half Full Brewery FAQs",
+      "quote": "Dogs are welcome in our outdoor spaces only.",
+      "has_detail_page": true
+    },
+    {
+      "id": "captains-cove-bridgeport",
+      "name": "The Restaurant at Captain's Cove",
+      "town": "Bridgeport",
+      "address": "1 Bostwick Ave, Bridgeport, CT 06605",
+      "phone": "(203) 335-7104",
+      "hours": "Seasonal. Opening day for the 2026 season was Friday, May 8. Monday closed except Memorial Day and Labor Day. Tuesday to Sunday 11am to 9:30pm (Tuesday closed during May and September). Restaurant and bar are closed for the season as of late 2026.",
+      "website": "http://www.captainscoveseaport.com/",
+      "dogs_allowed_where": "On site, leashed and under control. CTvisit separately notes outdoor patio tables.",
+      "seasonal_patio_note": "Outdoor waterfront restaurant. Closed for the season after the summer/fall period. Reopens seasonally.",
+      "types": [
+        "restaurant"
+      ],
+      "open_now": false,
+      "proof_level": "strong",
+      "source_url": "http://www.captainscoveseaport.com/contact",
+      "source_name": "Captain's Cove contact page",
+      "quote": "Yes, feel free to bring your dog to the Cove! Please make sure that they are on a leash and under control during your visit.",
+      "has_detail_page": true
+    },
+    {
+      "id": "flipside-burgers-fairfield",
+      "name": "Flipside Burgers & Bar",
+      "town": "Fairfield",
+      "address": "1125 Post Rd, Fairfield, CT 06824",
+      "phone": "(203) 292-8233",
+      "hours": "Monday to Thursday 11:30am to 9pm. Friday to Saturday 11:30am to 9:30pm. Sunday 11:30am to 9pm. Confirm on the Fairfield location page before you go; hours on the same site have varied by section.",
+      "website": "https://flipsiderestaurant.com/fairfield",
+      "dogs_allowed_where": "Tourism copy says pets are welcome and points to the seasonal outside lounge. Own website mentions the patio but does not state a dog policy.",
+      "seasonal_patio_note": "Own site: patio open when the sun is out. CTvisit: seasonal outside lounge.",
+      "types": [
+        "restaurant"
+      ],
+      "open_now": true,
+      "proof_level": "reported",
+      "source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
+      "source_name": "CTvisit Pet-Friendly Places in Fairfield County (updated July 2026)",
+      "quote": "Pets are welcome at Flipside Burgers & Bar in the heart of Fairfield... or enjoying drinks at the bar or on the seasonal outside lounge.",
+      "has_detail_page": false,
+      "notes": "Also listed as casual pet-friendly dining in Moffly Media, July 22, 2025. Not confirmed on flipsiderestaurant.com."
+    },
+    {
+      "id": "burger-bar-bistro-norwalk",
+      "name": "Burger Bar & Bistro",
+      "town": "Norwalk",
+      "address": "60 N Main St, Norwalk, CT 06854",
+      "phone": "(203) 853-2037",
+      "hours": null,
+      "website": "http://www.burgerbarsono.com/",
+      "dogs_allowed_where": "CTvisit says dog menu and outside seasonal dining. Current burgerbarsono.com homepage brands as Richie's Bar & Grill and does not restate a dog policy in fetched copy.",
+      "seasonal_patio_note": "Outside seasonal dining, per CTvisit.",
+      "types": [
+        "restaurant"
+      ],
+      "open_now": true,
+      "proof_level": "reported",
+      "source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
+      "source_name": "CTvisit Pet-Friendly Places in Fairfield County (updated July 2026)",
+      "quote": "Burger Bar offers comfortable and easy family fare – and even features a Dog Menu for four-legged patrons; outside seasonal dining, too.",
+      "has_detail_page": false,
+      "notes": "Uber Eats still lists a Doggie Menu for Burger Bar & Bistro at this address. Treat as reported until the current official site restates the policy. Confirm name branding and hours by phone."
+    },
+    {
+      "id": "reverie-brewing-newtown",
+      "name": "Reverie Brewing Company",
+      "town": "Newtown",
+      "address": "57B Church Hill Rd, Newtown, CT 06470",
+      "phone": "(203) 872-2124",
+      "hours": null,
+      "website": "https://www.reveriebrewing.com/",
+      "dogs_allowed_where": "CTvisit says enthusiastically welcomes your leashed pal, with outdoor seating and a tented patio. Own homepage fetch did not restate a dog policy.",
+      "seasonal_patio_note": "Outdoor seating and tented patio per CTvisit.",
+      "types": [
+        "brewery_bar"
+      ],
+      "open_now": true,
+      "proof_level": "reported",
+      "source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
+      "source_name": "CTvisit Pet-Friendly Places in Fairfield County (updated July 2026)",
+      "quote": "a friendly and casual atmosphere that enthusiastically welcomes your leashed pal. Enjoy outdoor seating, a tented patio, food trucks, music, and entertainment.",
+      "has_detail_page": false
+    }
+  ],
+  "left_outs": [
+    {
+      "name": "Brewport Brewing Co",
+      "town": "Bridgeport",
+      "reason": "Official FAQ says only service dogs are permitted. CTvisit tourism copy that implied pets is outdated against the current site.",
+      "source_url": "https://brewportct.com/plan-your-visit/"
+    },
+    {
+      "name": "Frenchies Coffee Bar Milford Beach",
+      "town": "Milford",
+      "reason": "Wrong county. Milford is New Haven County, not Fairfield County.",
+      "source_url": "https://frenchiescoffeebar.com/"
+    },
+    {
+      "name": "Flipside Burgers & Bar Milford",
+      "town": "Milford",
+      "reason": "Wrong county. Milford is New Haven County.",
+      "source_url": "https://flipsiderestaurant.com/"
+    },
+    {
+      "name": "Little Barn",
+      "town": "Westport",
+      "reason": "BringFido and third-party pages claim patio dogs. Own site describes a year-round patio but does not state dogs are welcome. Not enough under proof rules.",
+      "source_url": "https://www.littlebarnct.com/westport/"
+    },
+    {
+      "name": "Old Post Tavern",
+      "town": "Fairfield",
+      "reason": "BringFido-only for dog policy. Own site does not state dogs welcome.",
+      "source_url": "https://www.oldposttavern.com/"
+    },
+    {
+      "name": "Allora Coffee and Bites",
+      "town": "Norwalk",
+      "reason": "BringFido-only for dog policy. Own site does not state dogs welcome.",
+      "source_url": "https://www.alloracoffeeshop.com/"
+    },
+    {
+      "name": "Lock City Brewing",
+      "town": "Stamford",
+      "reason": "BringFido and secondary brewery blogs claim dogs inside and on patio. Official lockcitybrew.com fetch did not yield an explicit dogs-welcome quote.",
+      "source_url": "http://www.lockcitybrew.com/"
+    },
+    {
+      "name": "Shake Shack Stamford",
+      "town": "Stamford",
+      "reason": "Moffly Media reports outdoor patio welcomes pups. Official Shake Shack location page does not state a dog policy. Left out of confirmed to keep the reported set tight; recheck if Shake Shack or OpenTable publishes a dog policy.",
+      "source_url": "https://shakeshack.com/location/stamford-ct"
+    },
+    {
+      "name": "Shake Shack Westport",
+      "town": "Westport",
+      "reason": "BringFido and secondary blogs only. Official Westport location page does not state dogs welcome.",
+      "source_url": "https://shakeshack.com/location/westport-ct"
+    },
+    {
+      "name": "Firehouse Deli",
+      "town": "Fairfield",
+      "reason": "Pet-service blog and aggregator signals only. Own site does not state dogs welcome.",
+      "source_url": "https://www.firehousedelifairfield.com/"
+    },
+    {
+      "name": "SoNo 1420 American Craft Distillers",
+      "town": "Norwalk",
+      "reason": "CTvisit says leashed pets are welcome, but own FAQs and contact pages fetched did not restate that.",
+      "source_url": "https://sono1420.com/pages/faqs"
+    },
+    {
+      "name": "Fifth State Distillery",
+      "town": "Bridgeport",
+      "reason": "CTvisit tourism mention only, without a clear official dogs-welcome quote found on a business page.",
+      "source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county"
+    },
+    {
+      "name": "The Galley",
+      "town": "Norwalk",
+      "reason": "Grouped with Sunset Grille in Moffly eat-with-your-dog list, but no standalone official or OpenTable Dog Friendly quote captured.",
+      "source_url": "https://mofflylifestylemedia.com/the-best-dog-friendly-spots-in-fairfield-county/"
+    },
+    {
+      "name": "Hair of the Dog",
+      "town": null,
+      "reason": "Appeared in secondary roundups without a verified Fairfield County address or official dog-policy page in this pass.",
+      "source_url": null
+    }
+  ]
+}
