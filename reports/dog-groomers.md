@@ -5,7 +5,8 @@ Base: `main` at squash merge of PR #10 (`662552318ef8cb2e039b0d9c2f07fc582d009e6
 Verified date (America/New_York): 2026-12-21
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/12
 Preview: https://dogrunnearme-web-git-cursor-dog-groome-35a230-kamaal-s-projects.vercel.app/dog-groomers
-Final commit SHA: `0fa834840923fab54f7e598527292e473f700709`
+Feature commit: `870b6d9cd6cc3840bcf4adc0ebdbf0360046babb`
+Final commit SHA: see branch tip on `cursor/dog-groomers-directory-4e7d` (report docs commits follow the feature commit)
 
 ## Counts
 
