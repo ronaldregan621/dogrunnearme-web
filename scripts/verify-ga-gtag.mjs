@@ -13,30 +13,38 @@ function isHitUrl(url) {
   return /\/g\/collect|\/j\/collect|\/collect\?/i.test(url) && /google/i.test(url);
 }
 
-function parseHit(url, postData) {
-  const params = new URL(url).searchParams;
-  if (postData) {
-    const body = new URLSearchParams(String(postData).split('\n')[0]);
-    for (const [k, v] of body.entries()) {
-      if (!params.has(k)) params.set(k, v);
+/** Parse every event in a collect request. gtag batches events as CRLF lines in POST. */
+function parseCollectRequest(url, postData) {
+  const base = new URL(url);
+  const lines = postData ? String(postData).split(/\r?\n/).filter((line) => line.length > 0) : [''];
+  const events = [];
+  for (const line of lines) {
+    const params = new URLSearchParams(base.search);
+    if (line) {
+      const body = new URLSearchParams(line);
+      for (const [k, v] of body.entries()) {
+        params.set(k, v);
+      }
     }
+    events.push({
+      host: base.host,
+      en: (params.get('en') || '').replace(/\r/g, ''),
+      dl: (params.get('dl') || '').replace(/\r/g, ''),
+      dt: (params.get('dt') || '').replace(/\r/g, ''),
+      dp: (params.get('dp') || '').replace(/\r/g, ''),
+      p: params.get('_p') || '',
+      s: params.get('_s') || '',
+      sid: params.get('sid') || '',
+    });
   }
-  return {
-    host: new URL(url).host,
-    en: params.get('en') || '',
-    dl: params.get('dl') || '',
-    dt: params.get('dt') || '',
-    p: params.get('_p') || '',
-    s: params.get('_s') || '',
-    sid: params.get('sid') || '',
-  };
+  return events;
 }
 
 function uniqueHits(hits) {
   const seen = new Set();
   const out = [];
   for (const h of hits) {
-    const key = `${h.p}|${h.s}|${h.en}|${h.dl}|${h.sid}`;
+    const key = `${h.p}|${h.s}|${h.en}|${h.dl}|${h.dp}|${h.dt}|${h.sid}`;
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(h);
@@ -44,7 +52,17 @@ function uniqueHits(hits) {
   return out;
 }
 
-async function waitUntil(fn, timeoutMs = 8000) {
+function pathOf(hit) {
+  try {
+    if (hit.dp) return hit.dp;
+    if (hit.dl) return new URL(hit.dl).pathname;
+  } catch {
+    // ignore
+  }
+  return '';
+}
+
+async function waitUntil(fn, timeoutMs = 10000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     if (fn()) return true;
@@ -67,7 +85,7 @@ async function main() {
     const url = req.url();
     if (isHitUrl(url)) {
       blocked.push(url);
-      rawHits.push(parseHit(url, req.postData()));
+      rawHits.push(...parseCollectRequest(url, req.postData()));
       await route.fulfill({ status: 204, body: '' });
       return;
     }
@@ -78,11 +96,19 @@ async function main() {
   const pageViews = () => hits().filter((h) => h.en === 'page_view');
   const results = [];
 
-  async function settle() {
+  async function settle(ms = 900) {
     await page.waitForLoadState('networkidle').catch(() => {});
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(ms);
   }
 
+  async function headerNav(href, waitRe) {
+    const loc = page.locator(`header nav[aria-label="Main"] a[href="${href}"], header a[href="${href}"]`).first();
+    await loc.hover();
+    await page.waitForTimeout(350);
+    await Promise.all([page.waitForURL(waitRe), loc.click()]);
+  }
+
+  // --- Landing ---
   await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
   await waitUntil(() => pageViews().length >= 1);
   await settle();
@@ -97,36 +123,101 @@ async function main() {
     detail: { homeTitle, pageViews: pageViews(), historyActive },
   });
 
+  // --- Single client nav ---
   let mark = pageViews().length;
-  await Promise.all([
-    page.waitForURL(/\/westchester\/?$/),
-    page.locator('header nav[aria-label="Main"] a[href="/westchester"]').click(),
-  ]);
-  await waitUntil(() => pageViews().slice(mark).some((h) => /\/westchester/.test(h.dl)));
+  await headerNav('/westchester', /\/westchester\/?$/);
+  await waitUntil(() => pageViews().slice(mark).some((h) => pathOf(h) === '/westchester'));
   await page.waitForTimeout(700);
   const westchesterTitle = await page.title();
   let navViews = pageViews().slice(mark);
   results.push({
     name: 'client_nav_one_page_view',
-    pass: navViews.length === 1 && /\/westchester\/?(\?|$)/.test(new URL(navViews[0].dl).pathname) && navViews[0].dt === westchesterTitle,
+    pass:
+      navViews.length === 1 &&
+      pathOf(navViews[0]) === '/westchester' &&
+      navViews[0].dt === westchesterTitle,
     detail: { westchesterTitle, navViews },
   });
 
+  // --- Back ---
   mark = pageViews().length;
   await page.goBack();
   await page.waitForURL((url) => url.pathname === '/');
-  await waitUntil(() => pageViews().length > mark);
+  await waitUntil(() => pageViews().slice(mark).some((h) => pathOf(h) === '/'));
   await page.waitForTimeout(700);
   const backViews = pageViews().slice(mark);
   results.push({
     name: 'back_one_page_view',
-    pass: backViews.length === 1 && new URL(backViews[0].dl).pathname === '/',
+    pass: backViews.length === 1 && pathOf(backViews[0]) === '/',
     detail: { backViews, url: page.url(), title: await page.title() },
   });
 
+  // --- Forward ---
+  mark = pageViews().length;
+  await page.goForward();
+  await page.waitForURL((url) => url.pathname === '/westchester');
+  await waitUntil(() => pageViews().slice(mark).some((h) => pathOf(h) === '/westchester'));
+  await page.waitForTimeout(700);
+  const forwardViews = pageViews().slice(mark);
+  results.push({
+    name: 'forward_one_page_view',
+    pass: forwardViews.length === 1 && pathOf(forwardViews[0]) === '/westchester',
+    detail: { forwardViews, url: page.url(), title: await page.title() },
+  });
+
+  // --- Production failure case ---
+  // Real browser: load /privacy, dwell, header to /westchester, dwell, header to /advertise.
+  // Earlier suite missed this: advertise_click was asserted without requiring the advertise page_view,
+  // and collect batch POST bodies were only partially parsed.
+  rawHits.length = 0;
+  await page.goto(`${origin}/privacy`, { waitUntil: 'networkidle' });
+  await waitUntil(() => pageViews().some((h) => pathOf(h) === '/privacy'));
+  await settle(2000);
+  const privacyTitle = await page.title();
+
+  await headerNav('/westchester', /\/westchester\/?$/);
+  await waitUntil(() => pageViews().some((h) => pathOf(h) === '/westchester'), 12000);
+  await settle(1500);
+  const westTitle = await page.title();
+
+  await headerNav('/advertise', /\/advertise\/?$/);
+  await waitUntil(
+    () =>
+      hits().some((h) => h.en === 'advertise_click') &&
+      pageViews().some((h) => pathOf(h) === '/advertise'),
+    12000,
+  );
+  await settle(2500);
+  const advertiseTitle = await page.title();
+
+  const prodViews = pageViews();
+  const prodPaths = prodViews.map((h) => pathOf(h));
+  const prodClicks = hits().filter((h) => h.en === 'advertise_click');
+  results.push({
+    name: 'privacy_westchester_advertise_header_nav_page_views',
+    pass:
+      prodPaths.filter((p) => p === '/privacy').length === 1 &&
+      prodPaths.filter((p) => p === '/westchester').length === 1 &&
+      prodPaths.filter((p) => p === '/advertise').length === 1 &&
+      prodViews.length === 3 &&
+      prodViews.find((h) => pathOf(h) === '/privacy')?.dt === privacyTitle &&
+      prodViews.find((h) => pathOf(h) === '/westchester')?.dt === westTitle &&
+      prodViews.find((h) => pathOf(h) === '/advertise')?.dt === advertiseTitle &&
+      prodClicks.length === 1,
+    detail: {
+      prodPaths,
+      prodViews,
+      prodClicks,
+      privacyTitle,
+      westTitle,
+      advertiseTitle,
+    },
+  });
+
+  // --- Query param client nav ---
   await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
   const homeMark = pageViews().length;
-  await waitUntil(() => pageViews().slice(homeMark).some((h) => new URL(h.dl).pathname === '/'));
+  await waitUntil(() => pageViews().slice(homeMark).some((h) => pathOf(h) === '/'));
   await settle();
   mark = pageViews().length;
   const search = page.getByRole('combobox', { name: /town or zip/i }).first();
@@ -134,7 +225,7 @@ async function main() {
   await search.fill('10501');
   await search.press('Enter');
   await page.waitForURL(/\/westchester\/somers/, { timeout: 10000 });
-  await waitUntil(() => pageViews().slice(mark).some((h) => /\/westchester\/somers/.test(h.dl)));
+  await waitUntil(() => pageViews().slice(mark).some((h) => pathOf(h).startsWith('/westchester/somers') || /\/westchester\/somers/.test(h.dl)));
   await page.waitForTimeout(700);
   const queryUrl = page.url();
   const queryViews = pageViews().slice(mark);
@@ -144,8 +235,8 @@ async function main() {
       /\/westchester\/somers/.test(queryUrl) &&
       /[?&]from=10501/.test(queryUrl) &&
       queryViews.length === 1 &&
-      /\/westchester\/somers/.test(queryViews[0].dl) &&
-      /from=10501/.test(queryViews[0].dl),
+      (/\/westchester\/somers/.test(queryViews[0].dl) || pathOf(queryViews[0]).startsWith('/westchester/somers')) &&
+      (/from=10501/.test(queryViews[0].dl) || pathOf(queryViews[0]).includes('from=10501')),
     detail: { queryUrl, queryViews, title: await page.title() },
   });
 
@@ -156,24 +247,30 @@ async function main() {
     window.next.router.push('/westchester/somers');
   });
   await page.waitForURL((url) => url.pathname === '/westchester/somers' && !url.search);
-  await waitUntil(() => pageViews().slice(mark).some((h) => /\/westchester\/somers/.test(h.dl) && !/from=/.test(h.dl)));
+  await waitUntil(() =>
+    pageViews()
+      .slice(mark)
+      .some((h) => pathOf(h) === '/westchester/somers' || (/\/westchester\/somers/.test(h.dl) && !/from=/.test(h.dl))),
+  );
   await page.waitForTimeout(700);
   const queryOnlyViews = pageViews().slice(mark);
   results.push({
     name: 'query_only_change',
     pass:
       queryOnlyViews.length === 1 &&
-      /\/westchester\/somers/.test(queryOnlyViews[0].dl) &&
-      !/from=/.test(queryOnlyViews[0].dl),
+      (pathOf(queryOnlyViews[0]) === '/westchester/somers' || /\/westchester\/somers/.test(queryOnlyViews[0].dl)) &&
+      !/from=/.test(queryOnlyViews[0].dl) &&
+      !pathOf(queryOnlyViews[0]).includes('from='),
     detail: { url: page.url(), queryOnlyViews, title: await page.title() },
   });
 
+  // --- Custom events ---
   await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
   await settle();
   mark = hits().length;
-  await Promise.all([page.waitForURL(/\/advertise/), page.locator('header a[href="/advertise"]').first().click()]);
+  await headerNav('/advertise', /\/advertise/);
   await waitUntil(() => hits().slice(mark).some((h) => h.en === 'advertise_click'));
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(800);
   let recent = hits().slice(mark);
   results.push({
     name: 'advertise_click_once',
