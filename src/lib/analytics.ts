@@ -7,11 +7,12 @@
  *
  * Page views:
  * - gtag('config') sends the landing page_view (send_page_view defaults to true).
- * - Later App Router views are counted once: if gtag has wrapped history.pushState
- *   (Enhanced measurement history listener), that listener sends the hit and we do not.
- *   If history is still native or the Next.js wrapper, we send one manual page_view
- *   after the document title updates. That covers the case where the stream setting
- *   is on but the listener is not actually counting Next.js client navigations.
+ * - Every later App Router navigation sends one manual page_view after the document
+ *   title updates. We always send that hit ourselves. Enhanced measurement "Page changes
+ *   based on browser history events" does not reliably count Next.js App Router
+ *   navigations (history.pushState often stays the Next wrapper, and even when gtag
+ *   wraps it the stream may not emit a view). Skipping the manual hit when a wrapper
+ *   was detected left in-site views missing while custom events still fired.
  */
 
 export const GA_MEASUREMENT_ID = 'G-NPFY9MFW3B';
@@ -132,25 +133,9 @@ function safePath(): string {
   return `${window.location.pathname}${window.location.search}`;
 }
 
-/**
- * True when gtag (or another tag) has wrapped history.pushState.
- * Next.js App Router leaves its own wrapper (__NA / _N). Native or Next wrappers
- * mean Enhanced measurement is not the thing currently intercepting navigations.
- */
-export function gtagHistoryPageViewsActive(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    const src = Function.prototype.toString.call(window.history.pushState);
-    if (src.includes('[native code]')) return false;
-    if (src.includes('__NA') || src.includes('_N')) return false;
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function sendPageViewNow(path: string): void {
   window.gtag?.('event', 'page_view', {
+    send_to: GA_MEASUREMENT_ID,
     page_path: path,
     page_location: window.location.href,
     page_title: document.title,
@@ -189,9 +174,8 @@ export function trackEvent(name: GaEventName | string, params: GaEventParams = {
 }
 
 /**
- * Manual page_view for client navigations that Enhanced measurement is not counting.
- * Callers must skip the landing view (gtag config already sends that) and skip
- * navigations when gtagHistoryPageViewsActive() is true.
+ * Manual page_view for client navigations.
+ * Callers must skip the landing view (the initial gtag config already sends that).
  */
 export function trackPageView(pagePath: string): void {
   try {
