@@ -5,6 +5,16 @@
 import type { DogPark } from '@/types/dogPark';
 import { SITE_URL, fitDescriptionVariants, fitTitle, type Optional } from './seo';
 
+/** Hours line for NYC listings. Avoids "X to " when close is blank. */
+export function formatNycHours(park: Pick<DogPark, 'hours'>): string {
+  const open = (park.hours.open || '').trim();
+  const close = (park.hours.close || '').trim();
+  if (!open) return 'Hours not listed';
+  if (!close) return open;
+  if (/during/i.test(open) || /until/i.test(open)) return open;
+  return `${open} to ${close}`;
+}
+
 export interface SeoText {
   title: string;
   description: string;
@@ -109,9 +119,9 @@ export function boroughDescription(name: string, parkNames: string[]): string {
 
 export const NYC_STATIC: Record<string, SeoText> = {
   '/parks': {
-    title: 'NYC Dog Parks: Find a Dog Park Near Me | DogRunNearMe',
+    title: 'Dog Park Near Me: Westchester, Fairfield, NYC',
     description:
-      'Browse our New York City dog parks in Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Sort by distance with Find Near Me and filter by amenities.',
+      'Find a dog park near you in Westchester County, Fairfield County CT, and New York City. Filter by area, sort near me, and open hours and permit notes.',
   },
   '/trails': {
     title: 'Dog Friendly Trails in and Around NYC | DogRunNearMe',

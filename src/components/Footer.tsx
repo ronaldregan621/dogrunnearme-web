@@ -15,6 +15,7 @@ const topTowns = towns
   .slice(0, 8);
 
 const explore = [
+  { href: '/parks', label: 'Dog parks near me' },
   { href: '/westchester', label: 'Westchester dog runs' },
   { href: '/westchester/best-dog-runs', label: 'Best dog runs in Westchester' },
   { href: '/westchester/dog-park-rules', label: 'Westchester rules by town' },
@@ -57,8 +58,8 @@ export default function Footer() {
                 <Logo tone="light" />
               </Link>
               <p className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-cream/75">
-                A local guide to public dog runs in Westchester County and New York City. We list hours, permit rules and
-                amenities as each town or park publishes them, and link to the source.
+                A local guide to public dog runs in Westchester County, Fairfield County, and New York City. We list hours,
+                permit rules and amenities as each town or park publishes them, and link to the source.
               </p>
             </div>
 

@@ -19,11 +19,12 @@ const NAV = [
     match: (p: string) => (p.startsWith('/westchester') && !p.startsWith('/westchester/best-dog-runs')) || p.startsWith('/dog-runs'),
   },
   { href: '/westchester/best-dog-runs', label: 'Best Dog Runs', match: (p: string) => p.startsWith('/westchester/best-dog-runs') },
-  { href: '/nyc', label: 'NYC', match: (p: string) => /^\/(parks|park|nyc)(\/|$)/.test(p) },
+  { href: '/parks', label: 'All Parks', match: (p: string) => p === '/parks' || p.startsWith('/parks/') },
+  { href: '/nyc', label: 'NYC', match: (p: string) => /^\/(park|nyc)(\/|$)/.test(p) },
   { href: '/advertise', label: 'Advertise', match: (p: string) => p.startsWith('/advertise'), advertise: true },
 ];
 
-const NEAR_ME_HREF = '/westchester#near-me';
+const NEAR_ME_HREF = '/parks#near-me';
 
 export default function SiteHeader() {
   const pathname = usePathname() || '/';

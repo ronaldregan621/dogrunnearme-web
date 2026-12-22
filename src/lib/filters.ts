@@ -28,16 +28,31 @@ export function classifyAmenity(value: string | null | undefined): FeatureState 
 
 /**
  * permit_cost. Yes when the data says free, $0, or that the official pages state no fee or permit,
- * and no other required cost appears. No when any fee above $0 or a nonresident fee appears.
+ * and no other required cost appears. No when any fee above $0, a nonresident fee, membership,
+ * resident pass, or required parking permit/sticker appears.
+ * Do not treat "no permit" / "no membership" sentences as a required permit.
  */
 export function classifyFree(permitCost: string | null | undefined): FeatureState {
   const v = (permitCost || '').trim();
   if (!v) return 'unknown';
+  if (/^no\b[^.]*\b(fee|permit|membership)\b/i.test(v)) return 'yes';
   if (/non-?resident fee/i.test(v)) return 'no';
   if (/\$\s*(?!0+(?:\.0+)?\b)\d/.test(v)) return 'no';
+  if (
+    /\b(membership required|permit required|resident pass|parking permit required|parking sticker required)\b/i.test(
+      v,
+    )
+  ) {
+    return 'no';
+  }
   if (/^free\b/i.test(v) || /\$\s*0+(?:\.0+)?\b/.test(v)) return 'yes';
-  if (/^no\b[^.]*\b(fee|permit)\b[^.]*\bstated\b/i.test(v)) return 'yes';
+  if (/\b(permit|membership|pass|sticker)\b/i.test(v) && !/\bno\b/i.test(v)) return 'no';
   return 'unknown';
+}
+
+/** True only when the permit/fee field shows a real required fee, membership, pass, or sticker. */
+export function requiresPermitOrPass(permitCost: string | null | undefined): boolean {
+  return classifyFree(permitCost) === 'no';
 }
 
 export function classifyAll(run: {

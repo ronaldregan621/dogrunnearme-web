@@ -7,6 +7,7 @@ import { absUrl } from '@/lib/seo';
 import { allTrails, trailsVerifiedDate } from '@/lib/trails';
 import { allSwimSpots, swimmingVerifiedDate } from '@/lib/swimming';
 import { allLicenseTowns, licensesVerifiedDate } from '@/lib/dogLicenses';
+import { fairfieldParks, fairfieldVerifiedDate } from '@/lib/fairfield';
 import { allEmergencyVets, emergencyVetsVerifiedDate } from '@/lib/emergencyVets';
 
 // Every prerendered page, and nothing else. scripts/verify-m4.mjs checks this list against the build output,
@@ -61,15 +62,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const nyc: MetadataRoute.Sitemap = [
     page('/nyc', 0.8, 'weekly'),
-    page('/parks', 0.8, 'weekly'),
+    page('/parks', 0.9, 'weekly', fairfieldVerifiedDate),
     ...dogParks.map((p) => page(`/park/${p.slug}`, 0.7, 'monthly')),
     page('/park/prospect-park-dog-run/dog-beach', 0.5, 'monthly'),
     ...BOROUGHS.map((b) => page(`/nyc/${b.slug}`, 0.6, 'monthly')),
     page('/dog-rules', 0.5, 'monthly'),
   ];
 
+  const fairfield: MetadataRoute.Sitemap = [
+    page('/fairfield-county', 0.8, 'weekly', fairfieldVerifiedDate),
+    ...fairfieldParks.map((p) => page(p.path, 0.7, 'weekly', p.checked_date)),
+  ];
+
   const guides: MetadataRoute.Sitemap = [
-    page('/fairfield-county', 0.7, 'monthly'),
     page('/questions', 0.5, 'monthly'),
     ...dogParkQuestions.map((q) => page(`/questions/${q.slug}`, 0.4, 'monthly')),
     page('/faq', 0.4, 'monthly'),
@@ -85,6 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...licenses,
     ...emergencyVets,
     ...nyc,
+    ...fairfield,
     ...guides,
   ];
 }

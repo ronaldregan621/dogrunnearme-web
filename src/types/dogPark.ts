@@ -1,8 +1,13 @@
+export type NycListingKind = 'dog_run' | 'off_leash_area';
+
 export interface DogPark {
   id: string;
   name: string;
   legacyNames?: string[];
   slug: string;
+  /** Enclosed dog run vs designated off leash area, from NYC Parks or the park operator. */
+  listingKind?: NycListingKind;
+  officialSourceUrl?: string;
   location: {
     address: string;
     borough: string;

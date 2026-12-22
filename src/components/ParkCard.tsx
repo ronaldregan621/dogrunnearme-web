@@ -80,7 +80,11 @@ export default function ParkCard({ park }: ParkCardProps) {
 
         <div className="mb-3 flex justify-between items-center text-sm text-gray-600">
           <span>
-            Hours {park.hours.open} to {park.hours.close}
+            {park.hours.close
+              ? `Hours ${park.hours.open} to ${park.hours.close}`
+              : park.hours.open
+                ? park.hours.open
+                : 'Hours not listed'}
           </span>
         </div>
 
