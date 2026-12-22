@@ -66,10 +66,10 @@ function faqs(): Faq[] {
           stamford
             ? `${stamford.name} is listed by the City of Stamford at ${stamford.address} with separate large and small dog areas.`
             : 'Check the City of Stamford facility page.',
-          'Local discussion in 2026 described a long renovation closure, so confirm open status on the city page before you go.',
+          'We have seen reports of a renovation closure in 2026, but we have not found a clear city update that says the park is open again.',
         ],
         [
-          'We do not mark Fairfield parks as open or closed without an official status line we can cite.',
+          'Confirm on the city facility page before you go. We do not mark Fairfield parks as open or closed without an official status line we can cite.',
           stamford ? `Source: ${stamford.source_name}.` : '',
         ],
       ),

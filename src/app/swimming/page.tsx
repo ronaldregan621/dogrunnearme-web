@@ -1,104 +1,142 @@
-import { dogSwimmingSpots } from '@/data/dogSwimmingSpots';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import Icon from '@/components/ui/Icon';
-import { itemListJsonLd, pageMeta } from '@/lib/seo';
-import { NYC_STATIC } from '@/lib/nycSeo';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
+import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
+import {
+  allSwimSpots,
+  swimByRegion,
+  swimHubPath,
+  swimPath,
+  swimmingNote,
+  swimmingVerifiedDate,
+} from '@/lib/swimming';
 
-export const metadata: Metadata = pageMeta({ ...NYC_STATIC['/swimming'], path: '/swimming' });
+export const metadata: Metadata = pageMeta({
+  title: fitTitle(['Dog Friendly Beaches Near Westchester and CT']),
+  description: fitDescriptionVariants([
+    [
+      [
+        `Dog friendly beaches and swimming spots in Westchester NY, Fairfield County CT, and NYC. Seasons, leash rules, permits, and official sources for ${allSwimSpots.length} places.`,
+      ],
+      ['We say plainly when sand access is allowed but water entry is not confirmed.'],
+    ],
+  ]),
+  path: '/swimming',
+});
+
+function SpotList({ spots }: { spots: typeof allSwimSpots }) {
+  return (
+    <ul className="mt-4 space-y-3">
+      {spots.map((s) => (
+        <li key={s.id} className="border-b border-ink-100 pb-3 last:border-0">
+          <Link href={swimPath(s.slug)} className="font-semibold text-pine-800 hover:underline">
+            {s.name}
+          </Link>
+          <p className="mt-1 text-sm text-ink-700">
+            {s.town}
+            {s.state ? `, ${s.state}` : ''}
+            {s.type ? ` · ${s.type}` : ''}
+            {s.seasonal_dates ? ` · ${s.seasonal_dates}` : ''}
+          </p>
+          <p className="mt-1 text-sm text-ink-600 line-clamp-2">{s.summary || s.water_access}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function SwimmingPage() {
-  const getWaterQualityColor = (quality: string) => {
-    switch (quality) {
-      case 'Good': return 'bg-green-100 text-green-800';
-      case 'Fair': return 'bg-yellow-100 text-yellow-800';
-      case 'Check Before Visiting': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
+  const westchester = swimByRegion('westchester');
+  const fairfield = swimByRegion('fairfield');
+  const nyc = swimByRegion('nyc');
 
   return (
-    <div className="bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <JsonLd data={itemListJsonLd('Dog swimming spots in and around NYC', dogSwimmingSpots.map((s) => ({ name: s.name, path: `/swimming/${s.slug}` })))} />
-        <Breadcrumbs path="/swimming" className="mb-6" items={[{ name: 'Home', href: '/' }, { name: 'NYC Dog Parks', href: '/parks' }, { name: 'Swimming' }]} />
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-            Doggie Paddles: Where Dogs Can Swim Near NYC
-          </h1>
-          <p className="mt-4 text-xl text-gray-600">
-            Dive into the best dog-friendly swimming spots in and around NYC.
-          </p>
+    <div className="bg-cream">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <JsonLd
+          data={itemListJsonLd(
+            'Dog friendly beaches and swimming spots',
+            allSwimSpots.map((s) => ({ name: s.name, path: swimPath(s.slug) })),
+          )}
+        />
+        <Breadcrumbs
+          path="/swimming"
+          className="mb-6"
+          items={[{ name: 'Home', href: '/' }, { name: 'Swimming' }]}
+        />
+
+        <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
+          Dog friendly beaches near Westchester and Fairfield
+        </h1>
+        <p className="mt-4 text-lg text-ink-700">
+          Seasonal dog beaches and shoreline access where towns publish clear rules. {swimmingNote}{' '}
+          Last checked {swimmingVerifiedDate}.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3 text-sm">
+          <Link
+            href={swimHubPath('westchester')}
+            className="rounded-md bg-pine-800 px-4 py-2 font-semibold text-cream hover:bg-pine-700"
+          >
+            Westchester dog beaches
+          </Link>
+          <Link
+            href={swimHubPath('fairfield')}
+            className="rounded-md border border-pine-800 px-4 py-2 font-semibold text-pine-900 hover:bg-pine-50"
+          >
+            Fairfield County dog beaches
+          </Link>
+          <Link href="/trails" className="rounded-md px-4 py-2 font-semibold text-pine-800 hover:underline">
+            Dog friendly trails
+          </Link>
         </div>
 
-        <section className="max-w-3xl mx-auto mb-12 text-gray-700 space-y-4 text-left">
-          <p>
-            This hub lists {dogSwimmingSpots.length} dog swimming spots from our directory: lakes, ocean beaches, and other water access where dogs are allowed under the rules we store for each place.
-            Every card below shows the area, water quality label, and a short description taken from the same swimming data file. Open a spot page for the full rule text and map.
+        <section className="mt-12">
+          <h2 className="font-display text-2xl font-bold text-pine-950">
+            Dog friendly beaches in Westchester
+          </h2>
+          <p className="mt-2 text-ink-700">
+            {westchester.length} verified listing
+            {westchester.length === 1 ? '' : 's'}. Many county swimming beaches are for people only;
+            we only list places with a published dog beach or shoreline window.
           </p>
-          <ul className="list-disc list-inside space-y-2">
-            {dogSwimmingSpots.map((spot) => (
-              <li key={spot.id}>
-                <Link href={`/swimming/${spot.slug}`} className="font-semibold text-pine-700 hover:underline">
-                  {spot.name}
-                </Link>
-                {' '}in {spot.location.area}
-                {spot.location.address ? ` (${spot.location.address})` : ''}: type {spot.type}, water quality {spot.water_quality}. Rule: {spot.rules}
-              </li>
-            ))}
-          </ul>
-          <p>
-            Seasonal ocean access often uses windows such as October 1 to May 1 when that is what the source data records.
-            For Westchester beaches and seasonal dog runs, read{' '}
-            <Link href="/westchester/seasonal-conditions" className="text-pine-700 font-semibold hover:underline">
-              seasonal conditions
-            </Link>
-            {' '}and the{' '}
-            <Link href="/westchester" className="text-pine-700 font-semibold hover:underline">
-              Westchester dog runs
-            </Link>
-            {' '}hub. Pair a swim with a fenced run from the{' '}
-            <Link href="/parks" className="text-pine-700 font-semibold hover:underline">
-              NYC dog parks directory
-            </Link>
-            {' '}when you need dry land play after the water.
-          </p>
+          <SpotList spots={westchester} />
         </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {dogSwimmingSpots.map((spot) => (
-            <div key={spot.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="h-48 w-full bg-blue-200 flex items-center justify-center">
-                <span className="text-blue-500">Image Coming Soon</span>
-              </div>
-              <div className="p-6">
-                <div className="flex justify-between items-center text-sm">
-                  <p className="font-semibold text-blue-600 uppercase tracking-wide">{spot.location.area}</p>
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${getWaterQualityColor(spot.water_quality)}`}>
-                    {spot.water_quality}
-                  </span>
-                </div>
-                <h2 className="mt-2 text-2xl font-bold text-gray-900">
-                  <Link href={`/swimming/${spot.slug}`} className="hover:text-blue-700">
-                    {spot.name}
-                  </Link>
-                </h2>
-                <p className="mt-3 text-gray-600 h-24 overflow-hidden">
-                  {spot.description}
-                </p>
-                <div className="mt-6">
-                  <Link href={`/swimming/${spot.slug}`} className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold">
-                    View Swimming Rules
-                    <Icon icon={ArrowRight} size={20} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <section className="mt-12">
+          <h2 className="font-display text-2xl font-bold text-pine-950">
+            Dog friendly beaches in Fairfield County
+          </h2>
+          <p className="mt-2 text-ink-700">
+            {fairfield.length} town beaches with confirmed seasonal dog rules. Open the{' '}
+            <Link href={swimHubPath('fairfield')} className="font-semibold text-pine-800 hover:underline">
+              Fairfield County dog beaches hub
+            </Link>{' '}
+            for resident passes, leash rules, and sand versus water notes.
+          </p>
+          <SpotList spots={fairfield} />
+        </section>
+
+        <section className="mt-12">
+          <h2 className="font-display text-2xl font-bold text-pine-950">Dog swimming near NYC</h2>
+          <p className="mt-2 text-ink-700">
+            {nyc.length} spots from our NYC directory, including Prospect Park Dog Beach.
+          </p>
+          <SpotList spots={nyc} />
+        </section>
+
+        <p className="mt-12 text-sm text-ink-600">
+          Need a land based run? See{' '}
+          <Link href="/westchester" className="font-semibold text-pine-800 hover:underline">
+            Westchester dog runs
+          </Link>{' '}
+          or the{' '}
+          <Link href="/fairfield-county" className="font-semibold text-pine-800 hover:underline">
+            Fairfield County guide
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

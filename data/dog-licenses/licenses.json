@@ -1,0 +1,176 @@
+{
+  "verified_date": "2026-12-22",
+  "methodology": "Fees and rules come from official city or town clerk pages and linked application PDFs or municipal code. Statewide notes cite NY Ag and Markets framing and CT state licensing practice. We do not invent fees.",
+  "statewide_notes": {
+    "NY": "New York does not use one statewide license fee. Each municipality sets its own fees under Agriculture and Markets Law Article 7. Dogs generally must be licensed by four months of age. Always use your city, town or village clerk page.",
+    "CT": "Connecticut towns commonly charge $8 for a spayed or neutered dog and $19 for an unaltered dog, with licenses due by July 1 for dogs six months and older and a $1 per month late penalty. Still confirm on your town clerk page before you pay."
+  },
+  "towns": [
+    {
+      "slug": "white-plains",
+      "name": "White Plains",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$17 for a 1 year spayed or neutered license. A 2 year spayed or neutered license is $10 when the rabies vaccine covers the full license period.",
+      "fee_intact": "$27 for a 1 year unspayed or unneutered license.",
+      "renewal_timing": "Renew before the license expires. Licenses are issued for 1 year, or 2 years for altered dogs when rabies coverage allows.",
+      "how_to_apply": "Mail or bring the City Clerk dog license application with a current rabies certificate, spay or neuter proof if applicable, and payment to City Clerk, 255 Main Street, Room 100, White Plains, NY 10601. Call 914-422-1227.",
+      "rabies_required": true,
+      "clerk_url": "https://www.cityofwhiteplains.com/380/Dog-Licenses",
+      "source_name": "City of White Plains City Clerk: Dog License",
+      "additional_sources": [
+        "https://www.cityofwhiteplains.com/DocumentCenter/View/4925/Application-for-Dog-License"
+      ],
+      "checked_date": "2026-12-22",
+      "notes": "Exempt dogs (war, police, therapy, working) are listed as $0 on the application PDF."
+    },
+    {
+      "slug": "yonkers",
+      "name": "Yonkers",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$12.50 per year for a spayed or neutered dog. Owners 65 or older pay $2.50 with proof of age.",
+      "fee_intact": "$20.50 per year for an unspayed or unneutered dog. Owners 65 or older pay $10.50 with proof of age.",
+      "renewal_timing": "Renew annually. A license renews after one year beginning with the first day of the month following issuance. Renewal notices are mailed about 30 days before expiration.",
+      "how_to_apply": "Apply online, by mail, or in person at Yonkers City Clerk, City Hall, 40 South Broadway Room 102. Bring or send a completed application, rabies certificate, spay or neuter certificate if applicable, and payment.",
+      "rabies_required": true,
+      "clerk_url": "https://www.yonkersny.gov/172/Dog-License",
+      "source_name": "City of Yonkers: Dog License",
+      "additional_sources": [
+        "https://ecode360.com/36613923"
+      ],
+      "checked_date": "2026-12-22",
+      "notes": "Guide, hearing, service, war and police work dogs have no fee."
+    },
+    {
+      "slug": "new-rochelle",
+      "name": "New Rochelle",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16 for a spayed or neutered dog.",
+      "fee_intact": "$23 for an unspayed or unneutered dog.",
+      "renewal_timing": "Renew every year. A $5 late fee applies after the expiration date.",
+      "how_to_apply": "Renew online when rabies and altered status are already on file, or apply in person, by mail, or by email to the City Clerk. City Clerk Dog Licenses, 515 North Avenue, New Rochelle, NY 10801.",
+      "rabies_required": true,
+      "clerk_url": "https://www.newrochelleny.gov/364/Dog-Licenses",
+      "source_name": "City of New Rochelle: Dog Licenses",
+      "additional_sources": [
+        "https://www.newrochelleny.gov/1725/Renewing-Dog-Licenses",
+        "https://ecode360.com/6734652"
+      ],
+      "checked_date": "2026-12-22",
+      "notes": "New York State requires dogs over 4 months to be licensed. Proof of residency is required for new licenses."
+    },
+    {
+      "slug": "ossining",
+      "name": "Town of Ossining",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15 for a neutered or spayed dog. Seniors over 60 with ID: $1.",
+      "fee_intact": "$23 for an unneutered or unspayed dog. Seniors over 60 with ID: $3.",
+      "renewal_timing": "License year June 1 to May 31. Renew before June 1.",
+      "how_to_apply": "Online, by mail, or hand delivered to Town Clerk of Ossining, 16 Croton Ave. Online payments may add a card surcharge.",
+      "rabies_required": true,
+      "clerk_url": "https://www.townofossiningny.gov/cms/departments/town-clerk",
+      "source_name": "Town of Ossining Town Clerk",
+      "additional_sources": [
+        "https://ossiningny.seamlessdocs.com/f/NewDogLicense",
+        "https://ecode360.com/8407932"
+      ],
+      "checked_date": "2026-12-22",
+      "notes": "Guide or support dogs listed as $0 with certificate. Confirm current fee schedule PDF before you pay."
+    },
+    {
+      "slug": "greenwich",
+      "name": "Greenwich",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog.",
+      "fee_intact": "$19 for an unaltered dog.",
+      "renewal_timing": "Licenses are valid July 1 through June 30. Renewal notices begin around June 1. A $1 per month penalty is added after June 30.",
+      "how_to_apply": "Renew or register online through the Dog License and Permit Portal, in person at Town Clerk, 101 Field Point Road, or by mail. Upload or bring a current rabies certificate and a spay or neuter certificate for a first time altered license.",
+      "rabies_required": true,
+      "clerk_url": "https://greenwichct.gov/2251/Dog-Licenses",
+      "source_name": "Town of Greenwich: Dog Licenses",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "notes": "All dogs in Greenwich over six months old must be licensed annually. Service dogs and service dogs in training have no fee. A lost tag replacement is $0.50."
+    },
+    {
+      "slug": "stamford",
+      "name": "Stamford",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog.",
+      "fee_intact": "$19 for an unaltered dog.",
+      "renewal_timing": "License each dog six months or older annually before July 1. Online renewals open June 1 and close August 31.",
+      "how_to_apply": "Mail, drop box, or in person at the Town Clerk with the application, rabies certificate, spay or neuter certificate if first time altered, and payment. Online renewal requires a prior Stamford license, mailing address on file, and up to date rabies certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://www.stamfordct.gov/government/town-clerk/other-services/dog-license",
+      "source_name": "City of Stamford Town Clerk: Dog License",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "notes": "A $1 late penalty per month applies after the due date."
+    },
+    {
+      "slug": "westport",
+      "name": "Westport",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 per year for a neutered or spayed dog.",
+      "fee_intact": "$19 per year for a non neutered or non spayed dog.",
+      "renewal_timing": "License is good from July 1 through June 30 and must be renewed during June. A $1 per month penalty is added after that.",
+      "how_to_apply": "Apply online through the Westport Online Services Portal, by mail, drop box, or in person at Town Clerk, 110 Myrtle Avenue. Include rabies and spay or neuter certificates.",
+      "rabies_required": true,
+      "clerk_url": "https://www.westportct.gov/government/departments-a-z/town-clerk-s-office/get-dog-licenses",
+      "source_name": "Town of Westport Town Clerk: Dog Licenses and fees",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "notes": "Online applications add convenience and mailing fees listed on the town page. Replacement tag $0.50."
+    },
+    {
+      "slug": "fairfield",
+      "name": "Fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog.",
+      "fee_intact": "$19 for an unaltered dog.",
+      "renewal_timing": "Dogs six months or older must be licensed before July 1. Licensing begins June 1. Online renewals run June 1 to July 31. A $1 per month penalty is added after June 30.",
+      "how_to_apply": "Mail or in person to Town Clerk, 611 Old Post Road, Fairfield, CT 06824. Include rabies certificate, spay or neuter certificate for a first time altered license, payment, and a stamped self addressed envelope. Online renewal is offered in season.",
+      "rabies_required": true,
+      "clerk_url": "https://www.fairfieldct.gov/service/town_clerk/dog_licensing.php",
+      "source_name": "Town of Fairfield Town Clerk: Dog Licensing",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "notes": "A completed application form is optional. Proof of spaying or neutering is required the first time to get the lower fee."
+    },
+    {
+      "slug": "norwalk",
+      "name": "Norwalk",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog.",
+      "fee_intact": "$19 for an unaltered dog.",
+      "renewal_timing": "Renew in June so the license is effective July 1. Late renewals after July 1 add $1 per month.",
+      "how_to_apply": "New licenses by mail with a rabies certificate, spay or neuter proof if altered, fee, and a self addressed stamped envelope. Renewals can be done online, in person, or by mail at Town Clerk, City Hall Room 102, 125 East Avenue.",
+      "rabies_required": true,
+      "clerk_url": "https://www.norwalkct.gov/159/Dog-Licenses",
+      "source_name": "City of Norwalk: Dog Licenses",
+      "additional_sources": [
+        "https://www.norwalkct.gov/DocumentCenter/View/298/Dog-License"
+      ],
+      "checked_date": "2026-12-22",
+      "notes": "Connecticut law requires licensing for dogs six months and older. Unlicensed dogs can face a fine under state statute."
+    }
+  ],
+  "left_out": [
+    {
+      "name": "Many smaller Westchester villages and towns",
+      "reason": "Left out of this first batch until we open each town clerk fee page and confirm the current dollar amounts."
+    },
+    {
+      "name": "Darien, New Canaan, Bridgeport and other Fairfield towns not listed above",
+      "reason": "CT state law sets a common $8 and $19 pattern, but this guide only prints town fees we opened on an official town page."
+    }
+  ]
+}
