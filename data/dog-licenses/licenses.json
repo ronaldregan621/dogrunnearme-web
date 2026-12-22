@@ -58,7 +58,7 @@
         "https://newrochelleny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6364,plainText=false)"
       ],
       "checked_date": "2026-12-21",
-      "notes": "City pages still showed $16 and $23 on the checked date. The December 8, 2026 council minutes adopt the new amounts listed above. Late fee: check with the town."
+      "notes": "City pages still showed $16 and $23 on the checked date. The December 8, 2026 council minutes adopt the new amounts listed above."
     },
     {
       "slug": "mount-vernon",
