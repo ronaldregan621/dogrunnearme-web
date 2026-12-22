@@ -4,8 +4,10 @@ Branch: `cursor/low-cost-vets-eefe`
 Base: `cursor/dog-friendly-restaurants-1e34`
 Verified date: 2026-12-22
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/16
-Preview: filled after the Vercel preview for the pin pass finishes
-Head SHA: filled after the pin pass commit
+Preview: https://dogrunnearme-o7bc4xsph-kamaal-s-projects.vercel.app
+Branch preview: https://dogrunnearme-web-git-cursor-low-cost-v-d0724d-kamaal-s-projects.vercel.app
+Head SHA: `d31dd518b60a4c53ddff909ba06bd94daa7fb17f`
+Preview result: READY. Hub, Fairfield, CVMA, APCP, CVMF, POA Spay, and Putnam Animal Wellness pages loaded. Office listings have no pin, no directions link, and no clinic street address in structured data. Map pins: 28.
 Do not merge or deploy without owner approval.
 
 ## Second pass
@@ -114,7 +116,7 @@ Map framing: the hub opens on the remaining clinic pins, from Mount Vernon to PO
 | Browser 1280 | Pass | Second pass pages, plus pin pass hub and Fairfield maps, office pages, and POA and Putnam clinic pages |
 | Browser 390 | Pass | Hub and Fairfield maps and office cards usable, no horizontal overflow |
 
-Pin pass checks: `./node_modules/.bin/tsc --noEmit` passed, `npm run lint` passed, and `npm run build` passed. Hub map has 28 pins. Fairfield map has 19 pins. Office pages show the mailing address label and no directions link.
+Pin pass checks: `./node_modules/.bin/tsc --noEmit` passed, `npm run lint` passed, and `npm run build` passed. Hub map has 28 pins. Fairfield map has 19 pins. Office pages show the mailing address label and no directions link. The Vercel preview for `d31dd518b60a4c53ddff909ba06bd94daa7fb17f` is READY at https://dogrunnearme-o7bc4xsph-kamaal-s-projects.vercel.app.
 
 ## Browser artifacts
 
