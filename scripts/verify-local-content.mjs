@@ -107,6 +107,28 @@ const FILES = [
     fields: ['place'],
     extra: () => [],
   },
+  {
+    path: 'data/dog-groomers/businesses.json',
+    listKey: 'businesses',
+    fields: [
+      'summary',
+      'hours_text',
+      'price_notes',
+      'requirements_stated',
+      'notes',
+      'address',
+    ],
+    extra: (data) => [data.methodology, data.notice].filter(Boolean),
+  },
+  {
+    path: 'data/dog-groomers/guidance.json',
+    listKey: 'ask_about',
+    fields: [],
+    extra: (data) => {
+      const before = data.before_you_book || {};
+      return [before.intro, ...(before.ask_about || [])].filter(Boolean);
+    },
+  },
 ];
 
 const PAGE_GLOBS = [
@@ -115,6 +137,8 @@ const PAGE_GLOBS = [
   'src/app/swimming',
   'src/app/fairfield-county',
   'src/app/emergency-vets',
+  'src/app/dog-groomers',
+  'src/app/self-serve-dog-wash',
 ];
 
 const hits = [];

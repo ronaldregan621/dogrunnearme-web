@@ -6,6 +6,7 @@ import { trailsByRegion } from '@/lib/trails';
 import { swimByRegion } from '@/lib/swimming';
 import { allLicenseTowns } from '@/lib/dogLicenses';
 import { allEmergencyVets, emergencyVetsByRegion } from '@/lib/emergencyVets';
+import { allDogGroomers, dogGroomersByRegion, selfServeWashes } from '@/lib/dogGroomers';
 
 // /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
 // Built at build time from the same data as the pages, so every number here traces to data/westchester.
@@ -46,6 +47,10 @@ function body(): string {
     `- [Emergency vets](${url('/emergency-vets')}): ${allEmergencyVets.length} emergency veterinary hospitals in Westchester and Fairfield County`,
     `- [Emergency vets in Westchester](${url('/emergency-vets/westchester')}): emergency hospitals for Westchester County dog owners`,
     `- [Emergency vets in Fairfield County](${url('/emergency-vets/fairfield-county')}): ${emergencyVetsByRegion('fairfield').length} hospitals including Norwalk and Stamford`,
+    `- [Dog groomers](${url('/dog-groomers')}): ${allDogGroomers.length} groomers, self serve washes, and mobile vans in Westchester and Fairfield County`,
+    `- [Dog groomers in Westchester](${url('/dog-groomers/westchester')}): ${dogGroomersByRegion('westchester').length} listings`,
+    `- [Dog groomers in Fairfield County](${url('/dog-groomers/fairfield-county')}): ${dogGroomersByRegion('fairfield').length} listings`,
+    `- [Self serve dog wash](${url('/self-serve-dog-wash')}): ${selfServeWashes().length} places where you can wash your dog yourself`,
     `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
     `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
     '',
@@ -68,6 +73,8 @@ function body(): string {
     `- [Dog beaches and swimming](${url('/swimming')})`,
     `- [Dog licenses by town](${url('/dog-licenses')})`,
     `- [Emergency vets](${url('/emergency-vets')})`,
+    `- [Dog groomers](${url('/dog-groomers')})`,
+    `- [Self serve dog wash](${url('/self-serve-dog-wash')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
     `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,

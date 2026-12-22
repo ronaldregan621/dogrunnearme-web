@@ -54,7 +54,9 @@ export default function DirectoryMap({
     if (!L || !group || !m) return;
     group.clearLayers();
     markers.current.clear();
-    const withCoords = places.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+    const withCoords = places.filter(
+      (p) => typeof p.lat === 'number' && typeof p.lng === 'number' && Number.isFinite(p.lat) && Number.isFinite(p.lng),
+    );
     for (const p of withCoords) {
       const icon = L.divIcon({
         className: 'dr-pin-wrap',
@@ -62,15 +64,15 @@ export default function DirectoryMap({
         iconSize: [34, 42],
         iconAnchor: [17, 41],
       });
-      const marker = L.marker([p.lat, p.lng], { icon, title: p.name, alt: p.name, keyboard: true });
+      const marker = L.marker([p.lat as number, p.lng as number], { icon, title: p.name, alt: p.name, keyboard: true });
       marker.bindPopup(popupHtml(p), { closeButton: true, maxWidth: 260 });
       marker.addTo(group);
       markers.current.set(p.id, marker);
     }
     if (withCoords.length === 1) {
-      m.setView([withCoords[0].lat, withCoords[0].lng], 12);
+      m.setView([withCoords[0].lat as number, withCoords[0].lng as number], 12);
     } else if (withCoords.length > 1) {
-      const bounds = L.latLngBounds(withCoords.map((p) => [p.lat, p.lng] as [number, number]));
+      const bounds = L.latLngBounds(withCoords.map((p) => [p.lat as number, p.lng as number]));
       m.fitBounds(bounds.pad(0.18));
     } else {
       m.fitBounds(DEFAULT_BOUNDS);

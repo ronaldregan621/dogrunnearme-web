@@ -1,11 +1,19 @@
 /**
- * Shared shapes for local directory sections (emergency vets now;
- * groomers, daycare, restaurants, and low cost vets later).
+ * Shared shapes for local directory sections (emergency vets, groomers, and later local guides).
  */
 
 export type DirectoryRegion = 'westchester' | 'fairfield' | 'nearby';
 
 export type DirectoryHoursType = 'open_24' | 'limited' | 'urgent_care' | 'unknown';
+
+export type SearchCenter = {
+  name: string;
+  slug: string;
+  lat: number;
+  lng: number;
+  county: 'Westchester' | 'Fairfield' | 'Putnam';
+  state: 'NY' | 'CT';
+};
 
 export type DirectoryPlace = {
   id: string;
@@ -15,9 +23,9 @@ export type DirectoryPlace = {
   county: string;
   state: string;
   town: string;
-  address: string;
-  lat: number;
-  lng: number;
+  address: string | null;
+  lat: number | null;
+  lng: number | null;
   phone: string | null;
   phoneDigits: string | null;
   hoursType: DirectoryHoursType;

@@ -90,7 +90,7 @@ export default function SponsorBlock({
       : `Groomers, vets, trainers and daycares in ${where} can feature their business in this spot for dog owners looking at runs nearby.`;
   const rankingLine =
     audience === 'local'
-      ? 'Sponsors pay to appear here. Sponsorship never changes hospital order or emergency details.'
+      ? 'Sponsors pay to appear here. Sponsorship never changes the order of listings on this page.'
       : 'Sponsors pay to appear here. We do not rank dog runs by sponsorship.';
 
   if (matches.length === 0) {

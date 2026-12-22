@@ -53,7 +53,7 @@ export default function DirectoryPlaceCard({
         </span>
       </div>
 
-      <p className="mt-3 text-sm text-ink-700">{place.address}</p>
+      {place.address ? <p className="mt-3 text-sm text-ink-700">{place.address}</p> : null}
       {milesLabel ? <p className="mt-1 text-sm font-semibold text-pine-800">{milesLabel}</p> : null}
       <p className="mt-3 text-ink-700">{place.summary}</p>
 

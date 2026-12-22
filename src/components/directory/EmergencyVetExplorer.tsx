@@ -5,7 +5,7 @@ import DirectoryMap from '@/components/directory/DirectoryMap';
 import DirectoryNearMe from '@/components/directory/DirectoryNearMe';
 import DirectoryPlaceCard from '@/components/directory/DirectoryPlaceCard';
 import type { DirectoryMapPlace } from '@/lib/directoryTypes';
-import type { SearchCenter } from '@/lib/emergencyVets';
+import type { SearchCenter } from '@/lib/directoryTypes';
 import { resolveEmergencySearchQuery } from '@/lib/emergencyVets';
 
 export default function EmergencyVetExplorer({
