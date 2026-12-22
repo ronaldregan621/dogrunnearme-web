@@ -4,6 +4,7 @@ import { ICONS } from '@/components/ui/icons';
 import { formatDate, listedRuns, marketVerifiedDate, townPath, towns } from '@/lib/westchester';
 import { CONTACT_EMAIL } from '@/lib/site';
 import Logo from '@/components/Logo';
+import { AdvertiseLink, OutboundTrackedLink } from '@/components/analytics/TrackedLinks';
 
 // The 8 towns with the most listed dog runs, ties by name.
 const topTowns = towns
@@ -84,9 +85,9 @@ export default function Footer() {
 
             <Column id="footer-business" title="For businesses">
               <li>
-                <Link href="/advertise" className={linkClass}>
+                <AdvertiseLink href="/advertise" placement="footer" className={linkClass}>
                   Advertise with us
-                </Link>
+                </AdvertiseLink>
               </li>
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
@@ -99,9 +100,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="https://github.com/ronaldregan621/dogrunnearme-web" target="_blank" rel="noreferrer" className={linkClass}>
+                <OutboundTrackedLink
+                  href="https://github.com/ronaldregan621/dogrunnearme-web"
+                  destination="https://github.com/ronaldregan621/dogrunnearme-web"
+                  placement="footer_github"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={linkClass}
+                >
                   GitHub
-                </a>
+                </OutboundTrackedLink>
               </li>
             </Column>
           </div>

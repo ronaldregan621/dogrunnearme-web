@@ -1,10 +1,10 @@
 import { ArrowUpRight } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { ICONS } from '@/components/ui/icons';
-import Link from 'next/link';
 import sponsorsFile from '../../../data/sponsors.json';
 import { cn } from '@/lib/cn';
 import { buttonClass } from '@/components/ui/Button';
+import { AdvertiseLink, SponsorTrackedLink } from '@/components/analytics/TrackedLinks';
 
 // FeaturedSponsorCard (DESIGN.md 8.8), the yellow box.
 // Reads data/sponsors.json, which stays an empty array until a real sponsor signs up.
@@ -92,14 +92,22 @@ export default function SponsorBlock({
             </p>
             <p className="mt-3 text-sm font-semibold text-pine-800" data-sponsor-callout>
               Own a local pet business?{' '}
-              <Link href="/advertise" className="underline underline-offset-2 hover:text-pine-900">
+              <AdvertiseLink
+                href="/advertise"
+                placement="sponsor_block_empty_inline"
+                className="underline underline-offset-2 hover:text-pine-900"
+              >
                 Sponsor this page.
-              </Link>
+              </AdvertiseLink>
             </p>
           </div>
-          <Link href="/advertise" className={buttonClass('primary', 'sm', cn('mt-5', layout === 'wide' && 'md:mt-0 md:shrink-0'))}>
+          <AdvertiseLink
+            href="/advertise"
+            placement="sponsor_block_empty_cta"
+            className={buttonClass('primary', 'sm', cn('mt-5', layout === 'wide' && 'md:mt-0 md:shrink-0'))}
+          >
             Advertise with us
-          </Link>
+          </AdvertiseLink>
         </div>
       </aside>
     );
@@ -127,8 +135,10 @@ export default function SponsorBlock({
                   <p className="mt-2 font-display text-xl font-bold leading-snug text-pine-900">{s.name}</p>
                   {s.blurb ? <p className="mt-1 text-sm text-ink-700">{s.blurb}</p> : null}
                   {live ? (
-                    <a
-                      href={s.url}
+                    <SponsorTrackedLink
+                      href={s.url!}
+                      sponsorName={s.name}
+                      placement="sponsor_block"
                       rel="sponsored noopener"
                       target="_blank"
                       className={buttonClass('primary', 'sm', 'mt-3')}
@@ -136,7 +146,7 @@ export default function SponsorBlock({
                       Visit {s.name}
                       <Icon icon={ArrowUpRight} size={16} />
                       <span className="sr-only">(opens in a new tab)</span>
-                    </a>
+                    </SponsorTrackedLink>
                   ) : null}
                 </div>
               </li>
@@ -145,9 +155,13 @@ export default function SponsorBlock({
         </ul>
         <p className="mt-5 text-xs text-ink-700">
           Sponsors pay to appear here. We do not rank dog runs by sponsorship.{' '}
-          <Link href="/advertise" className="font-semibold underline underline-offset-2 hover:text-pine-800">
+          <AdvertiseLink
+            href="/advertise"
+            placement="sponsor_block_filled_footer"
+            className="font-semibold underline underline-offset-2 hover:text-pine-800"
+          >
             Advertise with us
-          </Link>
+          </AdvertiseLink>
         </p>
       </div>
     </aside>

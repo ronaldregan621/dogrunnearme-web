@@ -9,6 +9,7 @@ import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import SimplePlaceMap from '@/components/westchester/SimplePlaceMap';
 import { pageMeta } from '@/lib/seo';
 import { NYC_STATIC } from '@/lib/nycSeo';
+import { DirectionsTrackedLink } from '@/components/analytics/TrackedLinks';
 
 const prospectPark = dogParks.find((p) => p.slug === 'prospect-park-dog-run');
 const swimSpot = dogSwimmingSpots.find((s) => s.slug === 'prospect-park-dog-beach');
@@ -132,15 +133,16 @@ export default function ProspectParkDogBeachPage() {
             <p className="text-gray-700">
               Use the Prospect Park entrances closest to Long Meadow; follow park signage to the dog friendly water access.
             </p>
-            <Link
+            <DirectionsTrackedLink
               href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`}
+              placeName="Prospect Park Dog Beach"
               target="_blank"
               rel="noreferrer"
               className="mt-3 inline-flex items-center gap-1.5 text-blue-600 hover:underline"
             >
               Open in Google Maps
               <Icon icon={ArrowRight} size={20} />
-            </Link>
+            </DirectionsTrackedLink>
           </div>
         </section>
 

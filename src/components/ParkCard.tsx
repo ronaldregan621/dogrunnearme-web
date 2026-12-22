@@ -5,6 +5,7 @@ import { DogPark } from '@/types/dogPark';
 import { TriangleAlert } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { ICONS } from '@/components/ui/icons';
+import { DirectionsTrackedLink } from '@/components/analytics/TrackedLinks';
 
 interface ParkCardProps {
   park: DogPark & { distance?: number };
@@ -90,8 +91,9 @@ export default function ParkCard({ park }: ParkCardProps) {
           >
             View Details
           </Link>
-          <a
+          <DirectionsTrackedLink
             href={`https://maps.google.com/maps?q=${encodeURIComponent(`${park.name}, ${park.location.address}`)}`}
+            placeName={park.name}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Directions to ${park.name}`}
@@ -99,7 +101,7 @@ export default function ParkCard({ park }: ParkCardProps) {
           >
             <Icon icon={ICONS.directions} size={16} />
             Directions
-          </a>
+          </DirectionsTrackedLink>
         </div>
       </div>
     </div>
