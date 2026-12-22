@@ -417,6 +417,10 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             <Link href="/westchester/best-dog-runs" className="font-semibold text-pine-700 underline underline-offset-4">
               best dog runs in Westchester
             </Link>
+            . For overnight care, see{' '}
+            <Link href="/emergency-vets/westchester" className="font-semibold text-pine-700 underline underline-offset-4">
+              emergency vets in Westchester
+            </Link>
             .
           </span>
         </p>
