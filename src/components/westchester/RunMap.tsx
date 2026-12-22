@@ -32,7 +32,8 @@ function thumbHtml(r: MapRun): string {
 }
 
 function popupHtml(r: MapRun): string {
-  return `${thumbHtml(r)}<div class="dr-popup-body"><div class="dr-popup-name">${escapeHtml(r.name)}</div><div class="dr-popup-meta">${escapeHtml(r.town)}, NY &middot; ${escapeHtml(r.statusText)}</div><div class="dr-popup-meta">${escapeHtml(r.typeText)}</div><a class="dr-popup-link" href="${escapeHtml(r.path)}">View details</a></div>`;
+  const state = r.state || 'NY';
+  return `${thumbHtml(r)}<div class="dr-popup-body"><div class="dr-popup-name">${escapeHtml(r.name)}</div><div class="dr-popup-meta">${escapeHtml(r.town)}, ${escapeHtml(state)} &middot; ${escapeHtml(r.statusText)}</div><div class="dr-popup-meta">${escapeHtml(r.typeText)}</div><a class="dr-popup-link" href="${escapeHtml(r.path)}">View details</a></div>`;
 }
 
 export default function RunMap({

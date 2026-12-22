@@ -435,6 +435,8 @@ export interface MapRun {
   features: Record<FilterKey, FeatureState>;
   /** Path of the run's illustrative photo (public/images/westchester), or null. */
   photo: string | null;
+  /** State abbreviation for map popups. Defaults to NY. */
+  state?: string;
 }
 
 export function toMapRun(run: RunWithSlugs): MapRun {
@@ -451,6 +453,7 @@ export function toMapRun(run: RunWithSlugs): MapRun {
     typeText: typeLabel(run.type),
     features: classifyAll(run),
     photo: runPhoto(run.id)?.src ?? null,
+    state: 'NY',
   };
 }
 

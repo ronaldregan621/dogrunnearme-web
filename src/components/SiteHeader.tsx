@@ -19,11 +19,32 @@ const NAV = [
     match: (p: string) => (p.startsWith('/westchester') && !p.startsWith('/westchester/best-dog-runs')) || p.startsWith('/dog-runs'),
   },
   { href: '/westchester/best-dog-runs', label: 'Best Dog Runs', match: (p: string) => p.startsWith('/westchester/best-dog-runs') },
-  { href: '/nyc', label: 'NYC', match: (p: string) => /^\/(parks|park|nyc)(\/|$)/.test(p) },
+  { href: '/parks', label: 'All Parks', match: (p: string) => p === '/parks' || p.startsWith('/parks/') },
+  {
+    href: '/dog-groomers',
+    label: 'Groomers',
+    match: (p: string) => p.startsWith('/dog-groomers') || p.startsWith('/self-serve-dog-wash'),
+  },
+  {
+    href: '/dog-daycare',
+    label: 'Daycare',
+    match: (p: string) => p.startsWith('/dog-daycare') || p.startsWith('/dog-boarding') || p.startsWith('/dog-training'),
+  },
+  {
+    href: '/dog-friendly-restaurants',
+    label: 'Restaurants',
+    match: (p: string) => p.startsWith('/dog-friendly-restaurants'),
+  },
+  {
+    href: '/low-cost-vets',
+    label: 'Low cost vets',
+    match: (p: string) => p.startsWith('/low-cost-vets'),
+  },
+  { href: '/nyc', label: 'NYC', match: (p: string) => /^\/(park|nyc)(\/|$)/.test(p) },
   { href: '/advertise', label: 'Advertise', match: (p: string) => p.startsWith('/advertise'), advertise: true },
 ];
 
-const NEAR_ME_HREF = '/westchester#near-me';
+const NEAR_ME_HREF = '/parks#near-me';
 
 export default function SiteHeader() {
   const pathname = usePathname() || '/';
