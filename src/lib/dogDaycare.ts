@@ -4,7 +4,7 @@ import fairfieldZipsFile from '../../data/emergency-vets/fairfield-zips.json';
 import townsFile from '../../data/westchester/towns.json';
 import zipsFile from '../../data/westchester/zips.json';
 import type { DirectoryMapPlace, DirectoryPlace, SearchCenter } from '@/lib/directoryTypes';
-import { fitTitle, pickFit } from '@/lib/seo';
+import { pickFit } from '@/lib/seo';
 import { allDogGroomers, dogGroomerPath } from '@/lib/dogGroomers';
 
 export type DaycareType = 'daycare' | 'boarding' | 'training';
@@ -355,6 +355,62 @@ const extraWestchesterCenters: SearchCenter[] = [
     county: 'Westchester',
     state: 'NY',
   },
+  {
+    name: 'Bedford',
+    slug: 'bedford',
+    lat: 41.2042,
+    lng: -73.6437,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Chappaqua',
+    slug: 'chappaqua',
+    lat: 41.1595,
+    lng: -73.7649,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Katonah',
+    slug: 'katonah',
+    lat: 41.259,
+    lng: -73.6854,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'South Salem',
+    slug: 'south-salem',
+    lat: 41.2526,
+    lng: -73.5537,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Goldens Bridge',
+    slug: 'goldens-bridge',
+    lat: 41.2937,
+    lng: -73.6774,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Cross River',
+    slug: 'cross-river',
+    lat: 41.2626,
+    lng: -73.6018,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Lewisboro',
+    slug: 'lewisboro',
+    lat: 41.2381511,
+    lng: -73.5226245,
+    county: 'Westchester',
+    state: 'NY',
+  },
 ];
 
 const fairfieldCenters = (file.search_centers?.fairfield ?? []).map((c) => ({
@@ -454,38 +510,23 @@ export function resolveDaycareSearchQuery(query: string): SearchCenter | null {
 }
 
 export function dogDaycareDetailTitle(b: DogDaycareBusiness): string {
-  const cores: string[] = [];
-  const primary = b.types.includes('daycare')
-    ? 'Dog Daycare'
-    : b.types.includes('boarding')
-      ? 'Dog Boarding'
-      : b.is_mobile
+  const main = b.types[0];
+  const primary =
+    main === 'training'
+      ? b.is_mobile
         ? 'Dog Trainer'
-        : 'Dog Training';
+        : 'Dog Training'
+      : main === 'boarding'
+        ? 'Dog Boarding'
+        : main === 'daycare'
+          ? 'Dog Daycare'
+          : b.is_mobile
+            ? 'Dog Trainer'
+            : 'Dog Training';
 
-  if (b.is_mobile) {
-    cores.push(
-      `${b.name}: Dog Trainer in ${b.state === 'CT' ? 'Fairfield County' : 'Westchester'}`,
-      `${b.name}: Dog Trainer, ${b.state === 'CT' ? 'Fairfield County' : 'Westchester'}`,
-      `${b.name}: Dog Trainer ${b.state}`,
-      `${b.name} Dog Trainer`,
-    );
-  } else if (b.types.length >= 2 && b.types.includes('daycare') && b.types.includes('boarding')) {
-    cores.push(
-      `${b.name}: Dog Daycare in ${b.town}, ${b.state}`,
-      `${b.name}: Dog Daycare and Boarding in ${b.town}, ${b.state}`,
-      `${b.name}: Dog Daycare in ${b.town} ${b.state}`,
-      `${b.name} Dog Daycare ${b.town}`,
-    );
-  } else {
-    cores.push(
-      `${b.name}: ${primary} in ${b.town}, ${b.state}`,
-      `${b.name}: ${primary} in ${b.town} ${b.state}`,
-      `${b.name} ${primary} in ${b.town}`,
-      `${b.name} ${primary} ${b.town}`,
-    );
-  }
-  return fitTitle(cores);
+  const core = `${b.name}: ${primary} in ${b.town}, ${b.state}`;
+  const branded = `${core} | DogRunNearMe`;
+  return branded.length <= 60 ? branded : core;
 }
 
 /** Meta description for a daycare detail page, kept between 150 and 160 characters. */

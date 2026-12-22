@@ -92,6 +92,7 @@ export default function DirectoryNearMe({
     const center = resolveQuery(query);
     if (!center) {
       setSearchError('No match for that town or ZIP. Try another town name, or use your location.');
+      setState({ kind: 'idle' });
       return;
     }
     setState({

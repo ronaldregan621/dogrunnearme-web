@@ -228,7 +228,9 @@ export default async function DogDaycareDetailPage({ params }: { params: Promise
           <p className="mt-8 rounded-md bg-cream px-4 py-3 text-sm text-ink-700 ring-1 ring-inset ring-line">
             {b.is_mobile
               ? 'This trainer travels to you, so there is no shop map pin here.'
-              : 'Call for the address before you visit. There is no map pin on this page.'}
+              : b.address
+                ? 'A map pin is not available for this address.'
+                : 'Call for the address before you visit. There is no map pin on this page.'}
           </p>
         )}
 
@@ -257,6 +259,7 @@ export default async function DogDaycareDetailPage({ params }: { params: Promise
                     milesLabel={formatMiles(miles)}
                     hasDetailPage={other.has_detail_page}
                     officialUrl={other.official_source_url}
+                    websiteLabel="Website"
                     callForAddress={!other.address && !other.is_mobile}
                   />
                 </li>

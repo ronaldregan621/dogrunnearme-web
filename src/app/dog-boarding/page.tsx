@@ -104,6 +104,7 @@ export default function DogBoardingPage() {
                       hoursLabel={typeStatusLabel(b)}
                       hasDetailPage={b.has_detail_page}
                       officialUrl={b.official_source_url}
+                      websiteLabel="Website"
                       callForAddress={!b.address && !b.is_mobile}
                     />
                   </li>

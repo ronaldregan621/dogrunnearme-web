@@ -2,21 +2,21 @@
   "verified_date": "2026-12-22",
   "daycare": {
     "title": "What to ask about dog daycare",
-    "intro": "Daycare is group play. Reputable facilities usually ask for up to date vaccines before a dog joins, and many require a temperament evaluation first. The American Veterinary Medical Association notes that vaccinations help protect pets in shared care settings.",
+    "intro": "The American Veterinary Medical Association says reputable boarding, daycare, grooming, and training services require up to date vaccinations to keep all pets safe. Bordetella and canine influenza vaccines are recommended for dogs that visit places where other dogs gather, including boarding, daycare, and training facilities. Ask each daycare which records it needs and whether a temperament evaluation comes first.",
     "source_name": "American Veterinary Medical Association",
     "source_url": "https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations",
     "checked_date": "2026-12-22",
     "ask_about": [
       "Which vaccine records they need, including rabies and Bordetella, and how to send proof before the first visit",
       "Whether a temperament evaluation or meet and greet is required before daycare",
-      "How dogs are grouped by size, age, or play style, and the staff to dog ratio",
+      "How dogs are grouped by size, age, or play style, and how many staff watch each group",
       "Full day and half day hours, late pickup fees, and whether you need a reservation",
       "How they handle food, medication, and dogs that are not spayed or neutered"
     ]
   },
   "boarding": {
     "title": "What to ask about dog boarding",
-    "intro": "Boarding keeps your dog overnight while you are away. Ask how nights are supervised, whether daycare play is included, and which vaccines are required. Shared kennels and play yards raise the same infection risks the American Veterinary Medical Association addresses in its vaccination guidance.",
+    "intro": "The American Veterinary Medical Association says reputable boarding, daycare, grooming, and training services require up to date vaccinations to keep all pets safe. Ask how overnight stays are supervised, whether daytime play is included, and which vaccine records the kennel or veterinary hospital needs before drop off.",
     "source_name": "American Veterinary Medical Association",
     "source_url": "https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations",
     "checked_date": "2026-12-22",
@@ -30,16 +30,16 @@
   },
   "training": {
     "title": "What to ask about dog training",
-    "intro": "Training styles and settings differ. Some trainers work in your home, some offer group classes, and some run board and train stays. Ask what methods they use, what is included, and whether they state any credentials on their own site.",
+    "intro": "The American Veterinary Medical Association describes socialization as preparing a dog to enjoy interactions and feel comfortable with other animals, people, places, and activities. It suggests well managed puppy socialization classes and says a veterinarian can recommend more help, including a referral to an animal behavior specialist. Ask a trainer what methods they use, where sessions happen, and what is included.",
     "source_name": "American Veterinary Medical Association",
-    "source_url": "https://www.avma.org/resources-tools/pet-owners/petcare/training-your-pet",
+    "source_url": "https://www.avma.org/resources-tools/animal-health-and-welfare/socialization-dogs-and-cats",
     "checked_date": "2026-12-22",
     "ask_about": [
       "Whether sessions are in home, at a facility, in group classes, or board and train",
       "Which behaviors they focus on, and how progress is measured between visits",
       "What credentials or certifications they state on their own website",
       "Package pricing, session length, and whether homework or follow up support is included",
-      "Vaccine or evaluation rules if training happens in a daycare or boarding facility"
+      "Vaccine or evaluation rules if training happens with other dogs"
     ]
   }
 }

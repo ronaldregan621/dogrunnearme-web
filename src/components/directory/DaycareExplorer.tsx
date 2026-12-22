@@ -108,6 +108,7 @@ export default function DaycareExplorer({
               milesLabel={milesLabel}
               hasDetailPage={listing.hasDetailPage}
               officialUrl={listing.officialUrl}
+              websiteLabel="Website"
               callForAddress={!listing.address && !listing.statusText.toLowerCase().includes('mobile')}
             />
           );
@@ -154,6 +155,7 @@ export default function DaycareExplorer({
                       hoursLabel={place.statusText}
                       hasDetailPage={place.hasDetailPage}
                       officialUrl={place.officialUrl}
+                      websiteLabel="Website"
                       callForAddress={!place.address && !place.statusText.toLowerCase().includes('mobile')}
                     />
                   </li>

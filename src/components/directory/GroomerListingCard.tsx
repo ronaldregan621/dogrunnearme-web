@@ -12,6 +12,7 @@ export default function GroomerListingCard({
   hasDetailPage,
   officialUrl,
   callForAddress = false,
+  websiteLabel = 'Shop website',
   className,
 }: {
   place: DirectoryPlace;
@@ -20,6 +21,7 @@ export default function GroomerListingCard({
   hasDetailPage: boolean;
   officialUrl: string;
   callForAddress?: boolean;
+  websiteLabel?: string;
   className?: string;
 }) {
   return (
@@ -74,7 +76,7 @@ export default function GroomerListingCard({
             rel="noopener noreferrer"
             className={buttonClass('outline', 'sm')}
           >
-            Shop website
+            {websiteLabel}
             <Icon icon={ArrowRight} size={16} />
           </a>
         )}
