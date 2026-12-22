@@ -3,6 +3,8 @@
 Branch: `cursor/low-cost-vets-eefe`
 Base: `cursor/dog-friendly-restaurants-1e34` (PR #14, head `ec522ba`)
 Verified date (America/New_York): 2026-12-22
+PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/16
+Head SHA: `cb7a587ee2b96ce6d85f01f51df8c4e63ab14df3`
 Do not merge or deploy without owner approval.
 
 ## Counts
