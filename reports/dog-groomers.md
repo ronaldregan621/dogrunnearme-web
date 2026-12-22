@@ -3,9 +3,9 @@
 Branch: `cursor/dog-groomers-directory-4e7d`
 Base: `main` at squash merge of PR #10 (`662552318ef8cb2e039b0d9c2f07fc582d009e69`)
 Verified date (America/New_York): 2026-12-21
-PR: (filled after open)
-Preview: (filled after Vercel preview)
-Final commit SHA: (filled after push)
+PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/12
+Preview: https://dogrunnearme-web-git-cursor-dog-groome-35a230-kamaal-s-projects.vercel.app/dog-groomers
+Final commit SHA: `870b6d9cd6cc3840bcf4adc0ebdbf0360046babb`
 
 ## Counts
 
