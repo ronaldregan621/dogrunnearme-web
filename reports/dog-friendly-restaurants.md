@@ -3,9 +3,9 @@
 Branch: `cursor/dog-friendly-restaurants-1e34`
 Base: `cursor/dog-daycare-directory-383c` (PR #13)
 Verified date (America/New_York): 2026-12-22
-PR: (filled after open)
+PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/14
 Preview: (filled after Vercel preview)
-Head SHA: (filled after push)
+Head SHA: `424fbd91c53b95cdfcf1bc616e129aba174209ea`
 
 ## Counts
 
