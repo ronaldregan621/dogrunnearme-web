@@ -1,0 +1,56 @@
+{
+  "verified_date": "2026-12-22",
+  "when_to_go": {
+    "title": "When to go now",
+    "intro": "This is not a diagnosis. If you are unsure, call an emergency hospital or your regular veterinarian. The signs below come from American Veterinary Medical Association pet safety and first aid materials.",
+    "source_name": "American Veterinary Medical Association",
+    "source_urls": [
+      "https://www.avma.org/resources-tools/pet-owners/petcare/holiday-pet-safety",
+      "https://www.avma.org/resources-tools/pet-owners/petcare/warm-weather-pet-safety",
+      "https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-pet-first-aid-2025.pdf"
+    ],
+    "checked_date": "2026-12-22",
+    "go_now_signs": [
+      "Difficulty breathing, choking, or continuous coughing and gagging",
+      "Collapse, loss of consciousness, or seizures",
+      "Severe bleeding that will not stop",
+      "Suspected poison or toxin exposure",
+      "Sudden behavior changes, pain, vomiting, or diarrhea after eating something unknown",
+      "Heat stress signs such as excessive panting, drooling, unsteadiness, abnormal gum color, or collapse"
+    ],
+    "what_to_bring": [
+      "Your pet's medical history if you have it, including current medications",
+      "The product package or label if you suspect poison exposure",
+      "Any vomited or chewed material sealed in a bag if the poison hotline or a veterinarian asks for it",
+      "A leash, carrier, and a towel or blanket for safe transport"
+    ],
+    "what_not_to_do": [
+      "Do not give home antidotes",
+      "Do not make your pet vomit unless a veterinarian or a poison hotline tells you to"
+    ]
+  },
+  "poison_hotlines": [
+    {
+      "name": "ASPCA Animal Poison Control",
+      "phone": "(888) 426-4435",
+      "phone_digits": "8884264435",
+      "hours": "Available 24 hours a day, 365 days a year",
+      "fee_text": "A consultation fee may apply. The ASPCA site does not list a fixed dollar amount on the page checked.",
+      "notes": "Follow up calls on an established case are described as free on ASPCA materials.",
+      "official_source_url": "https://www.aspca.org/pet-care/aspca-poison-control",
+      "source_name": "ASPCA Poison Control page",
+      "checked_date": "2026-12-22"
+    },
+    {
+      "name": "Pet Poison Helpline",
+      "phone": "(855) 764-7661",
+      "phone_digits": "8557647661",
+      "hours": "Available 24/7",
+      "fee_text": "$99 USD per incident fee. All follow up consultations for that incident are included.",
+      "notes": "The site also offers chat. Do not give home antidotes or induce vomiting without consulting a vet or Pet Poison Helpline.",
+      "official_source_url": "https://www.petpoisonhelpline.com/",
+      "source_name": "Pet Poison Helpline website",
+      "checked_date": "2026-12-22"
+    }
+  ]
+}

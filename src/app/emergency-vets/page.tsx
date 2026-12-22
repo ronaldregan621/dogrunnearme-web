@@ -1,0 +1,129 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Breadcrumbs from '@/components/westchester/Breadcrumbs';
+import JsonLd from '@/components/seo/JsonLd';
+import SponsorBlock from '@/components/westchester/SponsorBlock';
+import EmergencyGuidance from '@/components/directory/EmergencyGuidance';
+import EmergencyVetExplorer from '@/components/directory/EmergencyVetExplorer';
+import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
+import {
+  allEmergencyVets,
+  callBeforeDrivingNotice,
+  emergencyMapPlaces,
+  emergencySearchCenters,
+  emergencyVetHubPath,
+  emergencyVetPath,
+  emergencyVetsByRegion,
+  emergencyVetsVerifiedDate,
+  formatEmergencyDate,
+  sortEmergencyVets,
+} from '@/lib/emergencyVets';
+
+const westchester = emergencyVetsByRegion('westchester');
+const fairfield = emergencyVetsByRegion('fairfield');
+const listed = sortEmergencyVets(allEmergencyVets);
+
+export const metadata: Metadata = pageMeta({
+  title: fitTitle(['Emergency Vet Near Me Westchester CT']),
+  description: fitDescriptionVariants([
+    [
+      [
+        `Emergency and 24 hour vet hospitals in Westchester County NY and Fairfield County CT. Call first, get directions, and sort by town or location.`,
+      ],
+      [`${listed.length} hospitals verified from each hospital website.`],
+    ],
+  ]),
+  path: '/emergency-vets',
+});
+
+export default function EmergencyVetsHubPage() {
+  const checked = formatEmergencyDate(emergencyVetsVerifiedDate);
+
+  return (
+    <div className="bg-cream">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+        <JsonLd
+          data={itemListJsonLd(
+            'Emergency veterinary hospitals in Westchester and Fairfield County',
+            listed.map((h) => ({ name: h.name, path: emergencyVetPath(h.slug) })),
+          )}
+        />
+        <Breadcrumbs
+          path="/emergency-vets"
+          className="mb-6"
+          items={[{ name: 'Home', href: '/' }, { name: 'Emergency vets' }]}
+        />
+
+        <p className="rounded-md border border-sun-300 bg-sun-100 px-4 py-3 text-sm font-semibold text-pine-950">
+          {callBeforeDrivingNotice}
+        </p>
+
+        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
+          Emergency vet near me in Westchester and Fairfield County
+        </h1>
+        <p className="mt-4 text-lg text-ink-700">
+          {listed.length} emergency veterinary hospitals verified from each hospital website. Open 24 hours labels
+          appear only when the hospital site says so. Last checked {checked}. This site does not partner with these
+          hospitals and does not provide veterinary advice.
+        </p>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <Link
+            href={emergencyVetHubPath('westchester')}
+            className="rounded-xl border border-pine-200 bg-white p-5 shadow-1 transition-colors hover:border-pine-400"
+          >
+            <h2 className="font-semibold text-pine-950">Westchester County, NY</h2>
+            <p className="mt-2 text-sm text-ink-700">
+              {westchester.length} hospitals, including White Plains, Mamaroneck, and Yonkers, plus a nearby Putnam
+              County option.
+            </p>
+          </Link>
+          <Link
+            href={emergencyVetHubPath('fairfield')}
+            className="rounded-xl border border-pine-200 bg-white p-5 shadow-1 transition-colors hover:border-pine-400"
+          >
+            <h2 className="font-semibold text-pine-950">Fairfield County, CT</h2>
+            <p className="mt-2 text-sm text-ink-700">
+              {fairfield.length} hospitals in Norwalk, Stamford, Greenwich, Newtown, and Shelton.
+            </p>
+          </Link>
+        </div>
+
+        <div className="mt-12">
+          <EmergencyVetExplorer
+            places={emergencyMapPlaces}
+            centers={emergencySearchCenters}
+            mapLabel="Emergency veterinary hospitals in Westchester and Fairfield County"
+          />
+        </div>
+
+        <div className="mt-14">
+          <EmergencyGuidance />
+        </div>
+
+        <div className="mt-14">
+          <SponsorBlock layout="wide" />
+          <p className="mt-3 text-xs text-ink-600">
+            Sponsors are labeled and never change hospital order or emergency details.
+          </p>
+        </div>
+
+        <p className="mt-12 text-sm text-ink-700">
+          Looking for a dog run after your pet is home and well? See{' '}
+          <Link href="/westchester" className="font-semibold text-pine-800 hover:underline">
+            Westchester dog runs
+          </Link>
+          ,{' '}
+          <Link href="/trails" className="font-semibold text-pine-800 hover:underline">
+            dog friendly trails
+          </Link>
+          , or{' '}
+          <Link href="/parks" className="font-semibold text-pine-800 hover:underline">
+            NYC dog parks
+          </Link>
+          .
+        </p>
+      </div>
+    </div>
+  );
+}

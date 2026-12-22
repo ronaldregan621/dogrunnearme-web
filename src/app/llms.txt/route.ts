@@ -5,6 +5,7 @@ import { dogParks } from '@/data/dogParks';
 import { trailsByRegion } from '@/lib/trails';
 import { swimByRegion } from '@/lib/swimming';
 import { allLicenseTowns } from '@/lib/dogLicenses';
+import { allEmergencyVets, emergencyVetsByRegion } from '@/lib/emergencyVets';
 
 // /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
 // Built at build time from the same data as the pages, so every number here traces to data/westchester.
@@ -42,6 +43,9 @@ function body(): string {
     `- [Dog beaches and swimming](${url('/swimming')}): seasonal dog beaches in Westchester and Fairfield, plus NYC spots`,
     `- [Dog friendly beaches in Fairfield County](${url('/swimming/fairfield-county')}): ${swimByRegion('fairfield').length} town beaches with seasonal windows`,
     `- [Dog licenses by town](${url('/dog-licenses')}): fees and clerk links for ${allLicenseTowns.length} Westchester and Fairfield towns`,
+    `- [Emergency vets](${url('/emergency-vets')}): ${allEmergencyVets.length} emergency veterinary hospitals in Westchester and Fairfield County, verified from each hospital website`,
+    `- [Emergency vets in Westchester](${url('/emergency-vets/westchester')}): ${emergencyVetsByRegion('westchester').length} hospitals, with open 24 hours only when the hospital site says so`,
+    `- [Emergency vets in Fairfield County](${url('/emergency-vets/fairfield-county')}): ${emergencyVetsByRegion('fairfield').length} hospitals including Norwalk and Stamford`,
     `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
     `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
     '',
@@ -63,6 +67,7 @@ function body(): string {
     `- [Dog friendly trails](${url('/trails')})`,
     `- [Dog beaches and swimming](${url('/swimming')})`,
     `- [Dog licenses by town](${url('/dog-licenses')})`,
+    `- [Emergency vets](${url('/emergency-vets')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
     `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,
