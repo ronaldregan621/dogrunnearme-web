@@ -1,0 +1,1904 @@
+{
+  "verified_date": "2026-12-22",
+  "methodology": "Listings require strong proof from the venue own website, own social page, or own reservation listing that dogs are welcome, or reported proof from a dated local news or tourism article shown as Reported dog friendly. Call to confirm. BringFido, Yelp, and reviews alone are not enough. Addresses and phones come from the venue own site when available. Dog seating areas and seasonal patio notes appear only when a source states them. Closed or out of county places are left out.",
+  "coord_source": "OpenStreetMap Nominatim geocode of the published street address",
+  "notice": "Call ahead. Policies and patio seasons change.",
+  "businesses": [
+    {
+      "id": "dfr-001",
+      "slug": "horsefeathers-tarrytown",
+      "name": "Horsefeathers",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Tarrytown",
+      "address": "94 North Broadway, Tarrytown, NY 10591",
+      "latitude": 41.0794391,
+      "longitude": -73.8574437,
+      "phone": "(914) 631-6606",
+      "phone_digits": "9146316606",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Sidewalk patio when the weather is warm",
+      "seasonal_patio_note": "Outdoor seating depends on warm weather.",
+      "hours_text": "Tuesday to Thursday 11:30am to 9pm. Friday to Saturday 11:30am to 9:30pm. Sunday 11:30am to 9pm. Monday closed. Weekend brunch Saturdays and Sundays until 2:30pm.",
+      "services_stated": [
+        "Sidewalk patio when the weather is warm",
+        "Outdoor seating depends on warm weather."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the sidewalk patio when the weather is warm. Outdoor seating depends on warm weather.",
+      "official_source_url": "https://www.horsefeathersny.com/our-story",
+      "source_name": "Horsefeathers Our Story page",
+      "additional_sources": [],
+      "website_url": "https://www.horsefeathersny.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-002",
+      "slug": "toscana-on-main-eastchester",
+      "name": "Toscana on Main",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Eastchester",
+      "address": "214 Main Street, Eastchester, NY 10707",
+      "latitude": 40.949651,
+      "longitude": -73.8190005,
+      "phone": "(914) 361-1119",
+      "phone_digits": "9143611119",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Dog friendly dining with an outdoor patio",
+      "seasonal_patio_note": "Patio seating depends on weather and the restaurant schedule.",
+      "hours_text": null,
+      "services_stated": [
+        "Dog friendly dining with an outdoor patio",
+        "Patio seating depends on weather and the restaurant schedule."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome: dog friendly dining with an outdoor patio. Patio seating depends on weather and the restaurant schedule.",
+      "official_source_url": "https://toscana-eastchester.com/",
+      "source_name": "Toscana on Main homepage",
+      "additional_sources": [],
+      "website_url": "https://toscana-eastchester.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-003",
+      "slug": "red-horse-by-david-burke-white-plains",
+      "name": "Red Horse by David Burke",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "White Plains",
+      "address": "221 Main Street, White Plains, NY 10601",
+      "latitude": 41.032538,
+      "longitude": -73.7672079,
+      "phone": "(914) 467-5713",
+      "phone_digits": "9144675713",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor patio",
+      "seasonal_patio_note": null,
+      "hours_text": "Dinner Sunday to Thursday 3pm to 9:30pm. Friday and Saturday 3pm to 10pm. Lunch Thursday to Saturday 12pm to 3pm. Sunday brunch 10am to 3pm. Yappy Hour every day 3pm to 6pm on the patio.",
+      "services_stated": [
+        "Outdoor patio"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoor patio.",
+      "official_source_url": "https://redhorsebydb.com/restaurant-white-plains/menus/yappy-hour/",
+      "source_name": "Red Horse Yappy Hour page",
+      "additional_sources": [],
+      "website_url": "https://redhorsebydb.com/restaurant-white-plains/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-004",
+      "slug": "the-tasty-table-ossining",
+      "name": "The Tasty Table",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Ossining",
+      "address": "21 Campwoods Road, Ossining, NY 10562",
+      "latitude": 41.1690081,
+      "longitude": -73.8429655,
+      "phone": "(914) 762-4000",
+      "phone_digits": "9147624000",
+      "types": [
+        "restaurant",
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoors, with a Bone Appetit dog menu",
+      "seasonal_patio_note": null,
+      "hours_text": "Wednesday and Thursday brunch 9am to 2pm. Friday brunch 9am to 2pm and dinner 5pm to 9pm. Saturday and Sunday brunch 9am to 3pm. Saturday dinner 5pm to 9pm. Monday and Tuesday closed.",
+      "services_stated": [
+        "Outdoors, with a Bone Appetit dog menu"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoors, with a bone appetit dog menu.",
+      "official_source_url": "https://thetastytableny.com/our-story",
+      "source_name": "The Tasty Table Our Story page",
+      "additional_sources": [],
+      "website_url": "https://thetastytableny.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-005",
+      "slug": "river-outpost-brewing-co-peekskill",
+      "name": "River Outpost Brewing Co.",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Peekskill",
+      "address": "5 John Walsh Blvd, Peekskill, NY 10566",
+      "latitude": 41.2751924,
+      "longitude": -73.9420192,
+      "phone": "(914) 788-4555",
+      "phone_digits": "9147884555",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Beer garden area only",
+      "seasonal_patio_note": null,
+      "hours_text": "Thursday 5pm to 9pm. Friday 5pm to 11pm. Saturday 12pm to 11pm. Sunday 11am to 8pm. Monday to Wednesday closed.",
+      "services_stated": [
+        "Beer garden area only"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome in the beer garden area only.",
+      "official_source_url": "https://riveroutpostbrewing.com/rules-regulations/",
+      "source_name": "River Outpost Rules and Regulations",
+      "additional_sources": [],
+      "website_url": "https://riveroutpostbrewing.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-006",
+      "slug": "broken-bow-brewery-tuckahoe",
+      "name": "Broken Bow Brewery",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Tuckahoe",
+      "address": "173 Marbledale Road, Tuckahoe, NY 10707",
+      "latitude": 40.9550182,
+      "longitude": -73.819062,
+      "phone": "(914) 268-0900",
+      "phone_digits": "9142680900",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Covered atrium and grassy Bark N Bow outdoor area",
+      "seasonal_patio_note": "Beer garden with sliding glass walls and an adjustable roof.",
+      "hours_text": "Taproom Monday to Thursday 3pm to 10pm. Friday to Saturday 11am to 11pm. Sunday 11am to 8pm. Kitchen Monday to Thursday 3pm to 9pm. Friday to Saturday 11am to 10pm. Sunday 11am to 7pm.",
+      "services_stated": [
+        "Covered atrium and grassy Bark N Bow outdoor area",
+        "Beer garden with sliding glass walls and an adjustable roof."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the covered atrium and grassy bark n bow outdoor area. Beer garden with sliding glass walls and an adjustable roof.",
+      "official_source_url": "https://www.brokenbowbrewery.com/visiting-us",
+      "source_name": "Broken Bow Visiting Us FAQ",
+      "additional_sources": [],
+      "website_url": "https://www.brokenbowbrewery.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-007",
+      "slug": "marlowe-artisanal-ales-mamaroneck",
+      "name": "Marlowe Artisanal Ales",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Mamaroneck",
+      "address": "139 Hoyt Avenue, Mamaroneck, NY 10543",
+      "latitude": 40.9521783,
+      "longitude": -73.7390625,
+      "phone": "(914) 412-0016",
+      "phone_digits": "9144120016",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor patio only. Only service animals inside",
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [
+        "Outdoor patio only. Only service animals inside"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoor patio only. Only service animals inside.",
+      "official_source_url": "https://www.marloweales.com/faq",
+      "source_name": "Marlowe Artisanal Ales FAQ",
+      "additional_sources": [],
+      "website_url": "https://www.marloweales.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-008",
+      "slug": "sing-sing-kill-brewery-ossining",
+      "name": "Sing Sing Kill Brewery",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Ossining",
+      "address": "75 Spring Street, Ossining, NY 10562",
+      "latitude": 41.1586133,
+      "longitude": -73.8635249,
+      "phone": "(914) 502-0577",
+      "phone_digits": "9145020577",
+      "types": [
+        "brewery_bar"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor seating when available. Only service animals in the taproom",
+      "seasonal_patio_note": "Outdoor seating depends on availability.",
+      "hours_text": "Wednesday and Thursday 12pm to 10pm. Friday and Saturday 12pm to 11pm. Sunday 12pm to 8pm.",
+      "services_stated": [
+        "Outdoor seating when available. Only service animals in the taproom",
+        "Outdoor seating depends on availability."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on outdoor seating when available. Only service animals in the taproom. Outdoor seating depends on availability.",
+      "official_source_url": "https://www.singsingkillbrewery.com/faqs/",
+      "source_name": "Sing Sing Kill Brewery FAQs",
+      "additional_sources": [],
+      "website_url": "https://www.singsingkillbrewery.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-009",
+      "slug": "red-hat-on-the-river-irvington",
+      "name": "Red Hat on the River",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Irvington",
+      "address": "One Bridge Street, Irvington, NY 10533",
+      "latitude": 41.0409597,
+      "longitude": -73.8720581,
+      "phone": "(914) 591-5888",
+      "phone_digits": "9145915888",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor patio",
+      "seasonal_patio_note": null,
+      "hours_text": "Monday 4pm to 8:30pm. Lunch Wednesday to Friday 12pm to 3pm. Dinner Wednesday and Thursday 4:30pm to 8:30pm. Friday 4:30pm to 9pm. Saturday brunch 11:30am to 2pm and dinner 4pm to 9pm. Sunday brunch 11:30am to 2:30pm and dinner 4:30pm to 8pm.",
+      "services_stated": [
+        "Outdoor patio"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoor patio.",
+      "official_source_url": "https://www.opentable.com/r/red-hat-on-the-river-irvington",
+      "source_name": "Red Hat on the River OpenTable listing",
+      "additional_sources": [
+        "https://westchestermagazine.com/food/dog-friendly-dining/"
+      ],
+      "website_url": "https://www.redhatontheriver.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-010",
+      "slug": "179-bar-and-grill-new-rochelle",
+      "name": "179 Bar and Grill",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "New Rochelle",
+      "address": "179 East Main Street, New Rochelle, NY 10801",
+      "latitude": 40.9147415,
+      "longitude": -73.7720752,
+      "phone": "(914) 740-5734",
+      "phone_digits": "9147405734",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Sunday to Tuesday 12pm to 9pm. Wednesday and Thursday 12pm to 9:30pm. Friday and Saturday 12pm to 10pm.",
+      "services_stated": [],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dog friendly restaurant in New Rochelle.",
+      "official_source_url": "https://www.opentable.com/r/179-bar-and-grill-new-rochelle",
+      "source_name": "179 Bar and Grill OpenTable listing",
+      "additional_sources": [],
+      "website_url": "https://179barandgrill.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-011",
+      "slug": "jackie-b-s-scarsdale",
+      "name": "Jackie B's",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Scarsdale",
+      "address": "28 Garth Road, Scarsdale, NY 10583",
+      "latitude": 40.9882555,
+      "longitude": -73.8096789,
+      "phone": "(914) 874-5328",
+      "phone_digits": "9148745328",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor seating",
+      "seasonal_patio_note": null,
+      "hours_text": "Sunday 11am to 10pm with brunch 11am to 3pm. Monday and Tuesday 12pm to 10pm. Wednesday and Thursday 12pm to 11pm. Friday 12pm to 1am. Saturday 11am to 1am.",
+      "services_stated": [
+        "Outdoor seating"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "https://www.jackiebs.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-012",
+      "slug": "the-lazy-boy-saloon-white-plains",
+      "name": "The Lazy Boy Saloon",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "White Plains",
+      "address": "154 Mamaroneck Avenue, White Plains, NY 10601",
+      "latitude": 41.0287493,
+      "longitude": -73.7653163,
+      "phone": "(914) 761-0272",
+      "phone_digits": "9147610272",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in White Plains.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "http://www.lazyboysaloonwp.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-013",
+      "slug": "hudson-social-dobbs-ferry",
+      "name": "Hudson Social",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Dobbs Ferry",
+      "address": "11 Station Plaza, Dobbs Ferry, NY 10522",
+      "latitude": 41.0122653,
+      "longitude": -73.8795174,
+      "phone": "(914) 478-3634",
+      "phone_digits": "9144783634",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in Dobbs Ferry.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "http://hudsonsocial.com",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-014",
+      "slug": "stephen-s-green-tuckahoe",
+      "name": "Stephen's Green",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Tuckahoe",
+      "address": "12 Fisher Avenue, Tuckahoe, NY 10707",
+      "latitude": 40.9585588,
+      "longitude": -73.8204148,
+      "phone": "(914) 337-1027",
+      "phone_digits": "9143371027",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Covered patio",
+      "seasonal_patio_note": null,
+      "hours_text": "Open daily from 12pm. Kitchen Sunday and Monday until 7:45pm. Tuesday to Saturday until 8:45pm.",
+      "services_stated": [
+        "Covered patio"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the covered patio.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "https://www.stephensgreenpublichouse.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-015",
+      "slug": "wood-and-fire-pleasantville",
+      "name": "Wood & Fire Pleasantville",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Pleasantville",
+      "address": "59 Marble Avenue, Pleasantville, NY 10570",
+      "latitude": 41.1313921,
+      "longitude": -73.7908537,
+      "phone": "(914) 747-2611",
+      "phone_digits": "9147472611",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor seating",
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [
+        "Outdoor seating"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "https://www.woodandfirepizza.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-016",
+      "slug": "wood-and-fire-scarsdale",
+      "name": "Wood & Fire Scarsdale",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Scarsdale",
+      "address": "118 Brook Street, Scarsdale, NY 10583",
+      "latitude": 40.9776639,
+      "longitude": -73.8066899,
+      "phone": "(914) 722-4854",
+      "phone_digits": "9147224854",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor seating",
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [
+        "Outdoor seating"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "https://www.woodandfirepizza.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-017",
+      "slug": "rivermarket-bar-and-kitchen-tarrytown",
+      "name": "RiverMarket Bar and Kitchen",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Tarrytown",
+      "address": "127 West Main Street, Tarrytown, NY 10591",
+      "latitude": 41.0774929,
+      "longitude": -73.8658509,
+      "phone": "(914) 631-3100",
+      "phone_digits": "9146313100",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor patio",
+      "seasonal_patio_note": "Warm weather outdoor patio.",
+      "hours_text": "Monday to Saturday 12pm to 9pm. Sunday 12pm to 8pm.",
+      "services_stated": [
+        "Outdoor patio",
+        "Warm weather outdoor patio."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor patio. Warm weather outdoor patio.",
+      "official_source_url": "https://www.lohud.com/story/life/food/2022/06/13/westminster-kennel-club-dog-show-2022-where-to-eat-food-nearby/7503593001/",
+      "source_name": "lohud, June 13, 2022",
+      "additional_sources": [
+        "https://westchestermagazine.com/food/dog-friendly-dining/"
+      ],
+      "website_url": "https://rivermarketbarkitchen.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-018",
+      "slug": "yonkers-brewing-co",
+      "name": "Yonkers Brewing Co.",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers",
+      "address": "92 Main Street, Yonkers, NY 10701",
+      "latitude": 40.9346821,
+      "longitude": -73.9017675,
+      "phone": "(914) 226-8327",
+      "phone_digits": "9142268327",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor seating",
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [
+        "Outdoor seating"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "https://www.yonkersbrewing.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-019",
+      "slug": "wolf-and-warrior-brewing-company-white-plains",
+      "name": "Wolf & Warrior Brewing Company",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "White Plains",
+      "address": "195A East Post Road, White Plains, NY 10601",
+      "latitude": 41.0302367,
+      "longitude": -73.7628483,
+      "phone": "(914) 368-8617",
+      "phone_digits": "9143688617",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Beer garden only. Not inside",
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [
+        "Beer garden only. Not inside"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome in the beer garden only. Not inside.",
+      "official_source_url": "https://westchestermagazine.com/food/breweries-outdoor-seating/",
+      "source_name": "Westchester Magazine, June 24, 2025",
+      "additional_sources": [],
+      "website_url": "https://wolfandwarrior.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-020",
+      "slug": "walter-s-hot-dogs-mamaroneck",
+      "name": "Walter's Hot Dogs Mamaroneck",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Mamaroneck",
+      "address": "937 Palmer Avenue, Mamaroneck, NY 10543",
+      "latitude": 40.9429634,
+      "longitude": -73.746962,
+      "phone": "(914) 500-5029",
+      "phone_digits": "9145005029",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor seating",
+      "seasonal_patio_note": null,
+      "hours_text": "Monday to Friday 10:45am to 7:30pm. Saturday and Sunday 10:30am to 7:30pm.",
+      "services_stated": [
+        "Outdoor seating"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "http://www.waltershotdogs.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-021",
+      "slug": "walter-s-hot-dogs-white-plains",
+      "name": "Walter's Hot Dogs White Plains",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "White Plains",
+      "address": "186 Mamaroneck Avenue, White Plains, NY 10601",
+      "latitude": 41.0283107,
+      "longitude": -73.7651234,
+      "phone": "(914) 397-9406",
+      "phone_digits": "9143979406",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor seating",
+      "seasonal_patio_note": null,
+      "hours_text": "Monday to Saturday 11am to 7:30pm. Sunday 11am to 6pm.",
+      "services_stated": [
+        "Outdoor seating"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "http://www.waltershotdogs.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-022",
+      "slug": "the-dog-den-white-plains",
+      "name": "The Dog Den",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "White Plains",
+      "address": "1 Main Street, White Plains, NY 10606",
+      "latitude": 41.032011,
+      "longitude": -73.772305,
+      "phone": "(914) 328-3288",
+      "phone_digits": "9143283288",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in White Plains.",
+      "official_source_url": "https://westchestermagazine.com/food/dog-friendly-dining/",
+      "source_name": "Westchester Magazine, April 17, 2026",
+      "additional_sources": [],
+      "website_url": "http://www.thedogdenwhiteplains.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-023",
+      "slug": "mirabella-cocina-latina-dobbs-ferry",
+      "name": "Mirabella Cocina Latina",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Dobbs Ferry",
+      "address": "1 Hamilton Street, Dobbs Ferry, NY 10522",
+      "latitude": 41.0046604,
+      "longitude": -73.8573457,
+      "phone": "(929) 667-7898",
+      "phone_digits": "9296677898",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor patio",
+      "seasonal_patio_note": null,
+      "hours_text": "Monday to Wednesday 4pm to 9pm. Thursday and Friday 4pm to 11pm. Saturday 12pm to 11pm. Sunday 12pm to 9pm. Weekend brunch Saturday and Sunday 12pm to 4pm.",
+      "services_stated": [
+        "Outdoor patio"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor patio.",
+      "official_source_url": "https://rivertownscurrent.substack.com/p/mirabella-cucina-latina-now-open",
+      "source_name": "Rivertowns Current, September 4, 2024",
+      "additional_sources": [],
+      "website_url": "https://www.mirabellacocina.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-024",
+      "slug": "southern-table-kitchen-and-bar-pleasantville",
+      "name": "Southern Table Kitchen & Bar",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Pleasantville",
+      "address": "39 Marble Avenue, Pleasantville, NY 10570",
+      "latitude": 41.1319079,
+      "longitude": -73.7913016,
+      "phone": "(914) 618-3355",
+      "phone_digits": "9146183355",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in Pleasantville.",
+      "official_source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "additional_sources": [],
+      "website_url": "https://www.southern-table.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-025",
+      "slug": "bobo-s-cafe-chappaqua",
+      "name": "Bobo's Cafe Chappaqua",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Chappaqua",
+      "address": "1 Station Plaza, Chappaqua, NY 10514",
+      "latitude": 41.1572155,
+      "longitude": -73.7744301,
+      "phone": "(914) 861-8001",
+      "phone_digits": "9148618001",
+      "types": [
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "where_dogs": null,
+      "seasonal_patio_note": null,
+      "hours_text": "Monday to Friday 6am to 4pm. Saturday and Sunday 7am to 4pm.",
+      "services_stated": [],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dog friendly restaurant in Chappaqua.",
+      "official_source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "additional_sources": [],
+      "website_url": "https://www.boboscafe.net/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-026",
+      "slug": "basso-restaurant-and-wine-bar-westport",
+      "name": "Basso Restaurant & Wine Bar",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Westport",
+      "address": "33 Jesup Road, Westport, CT 06880",
+      "latitude": 41.1406062,
+      "longitude": -73.3606822,
+      "phone": "(203) 354-6566",
+      "phone_digits": "2033546566",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor dining, weather permitting. Small dogs welcome",
+      "seasonal_patio_note": "Outdoor dining is weather permitting.",
+      "hours_text": "Tuesday to Wednesday 5pm to 9pm. Thursday lunch 11:30am to 2:30pm and dinner 5pm to 10pm. Friday to Saturday lunch 11:30am to 2:30pm and dinner from 5pm. Sunday lunch 11:30am to 2:30pm and dinner 5pm to 9pm. Monday closed.",
+      "services_stated": [
+        "Outdoor dining, weather permitting. Small dogs welcome",
+        "Outdoor dining is weather permitting."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoor dining, weather permitting. small dogs welcome. Outdoor dining is weather permitting.",
+      "official_source_url": "https://www.bassobistrocafe.com/reservation.php",
+      "source_name": "Basso reservation page",
+      "additional_sources": [],
+      "website_url": "https://www.bassobistrocafe.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-027",
+      "slug": "sails-american-grill-norwalk",
+      "name": "Sails American Grill",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Norwalk",
+      "address": "148 Rowayton Avenue, Norwalk, CT 06853",
+      "latitude": 41.067889,
+      "longitude": -73.4435026,
+      "phone": "(203) 853-7245",
+      "phone_digits": "2038537245",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": "Seasonal outdoor seating.",
+      "hours_text": "Tuesday dinner 3pm to 8:30pm. Wednesday to Thursday dinner 3pm to 9pm. Friday to Saturday lunch 11am to 3pm and dinner 3pm to 9:30pm. Sunday brunch 11am to 3pm and dinner 3pm to 8pm. Monday closed.",
+      "services_stated": [
+        "Seasonal outdoor seating."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Seasonal outdoor seating.",
+      "official_source_url": "https://www.opentable.com/r/sails-american-grill-norwalk",
+      "source_name": "Sails American Grill OpenTable listing",
+      "additional_sources": [],
+      "website_url": "https://www.sailsamericangrill.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-028",
+      "slug": "sunset-grille-norwalk",
+      "name": "Sunset Grille",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Norwalk",
+      "address": "52 Calf Pasture Beach Road, Norwalk, CT 06855",
+      "latitude": 41.0914036,
+      "longitude": -73.3955797,
+      "phone": "(203) 866-4177",
+      "phone_digits": "2038664177",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": null,
+      "seasonal_patio_note": "Waterfront deck with heated enclosed tent service in cooler months.",
+      "hours_text": "Thursday to Friday dinner 4pm to 9pm. Saturday brunch 11:30am to 3pm and dinner 4pm to 9:30pm. Sunday brunch 11:30am to 3pm and dinner 4pm to 9pm. Monday to Wednesday closed.",
+      "services_stated": [
+        "Waterfront deck with heated enclosed tent service in cooler months."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Waterfront deck with heated enclosed tent service in cooler months.",
+      "official_source_url": "https://www.opentable.com/r/sunset-grille-norwalk-2",
+      "source_name": "Sunset Grille OpenTable listing",
+      "additional_sources": [],
+      "website_url": "https://sunsetgrille.net/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-029",
+      "slug": "milestone-georgetown-redding",
+      "name": "Milestone Georgetown",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Redding",
+      "address": "2 Main Street, Redding, CT 06896",
+      "latitude": 41.2567979,
+      "longitude": -73.4273617,
+      "phone": "(203) 587-1700",
+      "phone_digits": "2035871700",
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor patio only. Well behaved dogs welcome",
+      "seasonal_patio_note": "Seasonal patio seating.",
+      "hours_text": "Tuesday to Thursday 3pm to 10pm. Friday 3pm to 11pm. Saturday 11:30am to 12am. Sunday 11:30am to 8pm. Monday closed.",
+      "services_stated": [
+        "Outdoor patio only. Well behaved dogs welcome",
+        "Seasonal patio seating."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoor patio only. well behaved dogs welcome. Seasonal patio seating.",
+      "official_source_url": "https://www.milestonect.com/georgetown-faq/",
+      "source_name": "Milestone Georgetown FAQ",
+      "additional_sources": [],
+      "website_url": "https://www.milestonect.com/location/milestone-georgetown/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-030",
+      "slug": "frenchies-coffee-bar-stratford",
+      "name": "Frenchies Coffee Bar Stratford",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Stratford",
+      "address": "2420 Main Street, Stratford, CT 06615",
+      "latitude": 41.1939412,
+      "longitude": -73.1301337,
+      "phone": "(203) 296-4810",
+      "phone_digits": "2032964810",
+      "types": [
+        "cafe"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Dedicated Doggy Nook at the Stratford cafe",
+      "seasonal_patio_note": null,
+      "hours_text": "Monday to Thursday 8am to 4pm. Friday to Saturday 8am to 4:30pm. Sunday 8am to 1pm.",
+      "services_stated": [
+        "Dedicated Doggy Nook at the Stratford cafe"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome in the dedicated doggy nook at the stratford cafe.",
+      "official_source_url": "https://frenchiescoffeebar.com/stratford/",
+      "source_name": "Frenchies Stratford page",
+      "additional_sources": [],
+      "website_url": "https://frenchiescoffeebar.com/stratford/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-031",
+      "slug": "frenchies-coffee-bar-bridgeport",
+      "name": "Frenchies Coffee Bar Bridgeport",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Bridgeport",
+      "address": "45 East Main Street, Bridgeport, CT 06608",
+      "latitude": 41.1765338,
+      "longitude": -73.1809467,
+      "phone": "(475) 225-2044",
+      "phone_digits": "4752252044",
+      "types": [
+        "cafe"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "On site dog park and dog friendly cafe",
+      "seasonal_patio_note": null,
+      "hours_text": "Every day 7am to 3pm.",
+      "services_stated": [
+        "On site dog park and dog friendly cafe"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome in the on site dog park and dog friendly cafe.",
+      "official_source_url": "https://frenchiescoffeebar.com/bridgeport/",
+      "source_name": "Frenchies Bridgeport page",
+      "additional_sources": [],
+      "website_url": "https://frenchiescoffeebar.com/bridgeport/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-032",
+      "slug": "314-beer-garden-norwalk",
+      "name": "314 Beer Garden",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Norwalk",
+      "address": "314 Wilson Avenue, Norwalk, CT 06854",
+      "latitude": 41.0818751,
+      "longitude": -73.4210293,
+      "phone": "(203) 857-1516",
+      "phone_digits": "2038571516",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor beer garden only. Well behaved, leashed dogs. Indoor dining is not dog friendly",
+      "seasonal_patio_note": "Dogs are welcome when the outdoor patio is open. In colder months that depends on weather.",
+      "hours_text": "Wednesday to Friday 4pm to 11pm. Saturday 12pm to 11pm. Sunday 12pm to 8pm. Monday and Tuesday closed.",
+      "services_stated": [
+        "Outdoor beer garden only. Well behaved, leashed dogs. Indoor dining is not dog friendly",
+        "Dogs are welcome when the outdoor patio is open. In colder months that depends on weather."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoor beer garden only. well behaved, leashed dogs. indoor dining is not dog friendly. Dogs are welcome when the outdoor patio is open. In colder months that depends on weather.",
+      "official_source_url": "https://314beergarden.com/dog-friendly-beer-garden-norwalk-ct/",
+      "source_name": "314 Beer Garden dog friendly page",
+      "additional_sources": [],
+      "website_url": "https://314beergarden.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-033",
+      "slug": "elicit-brewing-company-danbury",
+      "name": "Elicit Brewing Company Danbury",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Danbury",
+      "address": "15 Backus Avenue, Danbury, CT 06810",
+      "latitude": 41.3766087,
+      "longitude": -73.4865387,
+      "phone": "(203) 616-5594",
+      "phone_digits": "2036165594",
+      "types": [
+        "brewery_bar",
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Patio only, leashed and well behaved. Not inside. 9pm curfew for dogs",
+      "seasonal_patio_note": "Patio access in winter depends on weather and outdoor seating being open.",
+      "hours_text": "Monday to Thursday 3pm to 11pm. Friday to Saturday 12pm to 12am. Sunday 12pm to 11pm.",
+      "services_stated": [
+        "Patio only, leashed and well behaved. Not inside. 9pm curfew for dogs",
+        "Patio access in winter depends on weather and outdoor seating being open."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the patio only, leashed and well behaved. Not inside. 9pm curfew for dogs. Patio access in winter depends on weather and outdoor seating being open.",
+      "official_source_url": "https://www.elicitbrewing.com/danbury/elicit-danbury---faqs",
+      "source_name": "Elicit Danbury FAQs",
+      "additional_sources": [],
+      "website_url": "https://www.elicitbrewing.com/danbury/location",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-034",
+      "slug": "nod-hill-brewery-ridgefield",
+      "name": "Nod Hill Brewery",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Ridgefield",
+      "address": "137 Ethan Allen Highway, Ridgefield, CT 06877",
+      "latitude": 41.2733446,
+      "longitude": -73.4447414,
+      "phone": "(203) 617-1191",
+      "phone_digits": "2036171191",
+      "types": [
+        "brewery_bar"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Seasonal outdoor Biergarten only. Indoor taproom does not permit dogs except service animals",
+      "seasonal_patio_note": "Biergarten is closed for winter and planned to reopen in April 2027.",
+      "hours_text": "Taproom Tuesday to Thursday 4pm to 9pm. Friday to Saturday 12pm to 9pm. Sunday 12pm to 7pm. Monday closed.",
+      "services_stated": [
+        "Seasonal outdoor Biergarten only. Indoor taproom does not permit dogs except service animals",
+        "Biergarten is closed for winter and planned to reopen in April 2027."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the seasonal outdoor Biergarten only. Indoor taproom does not permit dogs except service animals. Biergarten is closed for winter and planned to reopen in April 2027.",
+      "official_source_url": "https://www.nodhillbrewery.com/biergarten",
+      "source_name": "Nod Hill Biergarten page",
+      "additional_sources": [],
+      "website_url": "https://www.nodhillbrewery.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-035",
+      "slug": "two-roads-brewing-company-stratford",
+      "name": "Two Roads Brewing Company",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Stratford",
+      "address": "1700 Stratford Avenue, Stratford, CT 06615",
+      "latitude": 41.185552,
+      "longitude": -73.141897,
+      "phone": "(203) 335-2010",
+      "phone_digits": "2033352010",
+      "types": [
+        "brewery_bar"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor areas year round, dogs on leash. Excludes Area Two Patio and Rooftop. Indoor tasting rooms are service dogs only",
+      "seasonal_patio_note": "Outdoor areas including the Hop Yard and Beer Garden are open year round, with the stated exclusions.",
+      "hours_text": "Monday 12pm to 7pm. Tuesday to Thursday 12pm to 9pm. Friday 12pm to 10pm. Saturday 12pm to 9pm. Sunday 12pm to 6pm.",
+      "services_stated": [
+        "Outdoor areas year round, dogs on leash. Excludes Area Two Patio and Rooftop. Indoor tasting rooms are service dogs only",
+        "Outdoor areas including the Hop Yard and Beer Garden are open year round, with the stated exclusions."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome in outdoor areas year round, on leash. Excludes Area Two Patio and Rooftop. Indoor tasting rooms are service dogs only.",
+      "official_source_url": "https://tworoadsbrewing.com/two-roads-family-policy/",
+      "source_name": "Two Roads Family Policy",
+      "additional_sources": [],
+      "website_url": "https://tworoadsbrewing.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-036",
+      "slug": "third-place-by-half-full-brewery-stamford",
+      "name": "Third Place by Half Full Brewery",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Stamford",
+      "address": "575 Pacific Street, Stamford, CT 06902",
+      "latitude": 41.0455468,
+      "longitude": -73.5378661,
+      "phone": "(203) 973-7410",
+      "phone_digits": "2039737410",
+      "types": [
+        "brewery_bar",
+        "cafe"
+      ],
+      "proof_level": "strong",
+      "where_dogs": "Outdoor spaces only",
+      "seasonal_patio_note": "Small seasonal beer garden among the outdoor options.",
+      "hours_text": "Tuesday to Saturday 8am to 11pm. Sunday 8am to 9pm. Monday closed. Coffee shop Tuesday to Sunday 8am to 3pm.",
+      "services_stated": [
+        "Outdoor spaces only",
+        "Small seasonal beer garden among the outdoor options."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Dogs welcome on the outdoor spaces only. Small seasonal beer garden among the outdoor options.",
+      "official_source_url": "https://halffullbrewery.com/faqs/",
+      "source_name": "Half Full Brewery FAQs",
+      "additional_sources": [],
+      "website_url": "https://halffullbrewery.com/location/third-place/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dfr-037",
+      "slug": "flipside-burgers-and-bar-fairfield",
+      "name": "Flipside Burgers & Bar",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Fairfield",
+      "address": "1125 Post Road, Fairfield, CT 06824",
+      "latitude": 41.144262,
+      "longitude": -73.2529135,
+      "phone": "(203) 292-8233",
+      "phone_digits": "2032928233",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Seasonal outside lounge",
+      "seasonal_patio_note": "Patio open when the sun is out.",
+      "hours_text": "Monday to Thursday 11:30am to 9pm. Friday to Saturday 11:30am to 9:30pm. Sunday 11:30am to 9pm.",
+      "services_stated": [
+        "Seasonal outside lounge",
+        "Patio open when the sun is out."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the seasonal outside lounge. Patio open when the sun is out.",
+      "official_source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
+      "source_name": "CTvisit, updated July 2026",
+      "additional_sources": [],
+      "website_url": "https://flipsiderestaurant.com/fairfield",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-038",
+      "slug": "burger-bar-and-bistro-norwalk",
+      "name": "Burger Bar & Bistro",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Norwalk",
+      "address": "60 North Main Street, Norwalk, CT 06854",
+      "latitude": 41.1013806,
+      "longitude": -73.4198925,
+      "phone": "(203) 853-2037",
+      "phone_digits": "2038532037",
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outside seasonal dining",
+      "seasonal_patio_note": "Outside seasonal dining.",
+      "hours_text": null,
+      "services_stated": [
+        "Outside seasonal dining",
+        "Outside seasonal dining."
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome for outside seasonal dining. Outside seasonal dining.",
+      "official_source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
+      "source_name": "CTvisit, updated July 2026",
+      "additional_sources": [],
+      "website_url": "http://www.burgerbarsono.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dfr-039",
+      "slug": "reverie-brewing-company-newtown",
+      "name": "Reverie Brewing Company",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Newtown",
+      "address": "57B Church Hill Road, Newtown, CT 06470",
+      "latitude": 41.4186789,
+      "longitude": -73.2968543,
+      "phone": "(203) 872-2124",
+      "phone_digits": "2038722124",
+      "types": [
+        "brewery_bar"
+      ],
+      "proof_level": "reported",
+      "where_dogs": "Outdoor seating and tented patio",
+      "seasonal_patio_note": null,
+      "hours_text": null,
+      "services_stated": [
+        "Outdoor seating and tented patio"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Reported dog friendly. Call to confirm.",
+      "summary": "Reported dog friendly. Call to confirm. Dogs welcome on the outdoor seating and tented patio.",
+      "official_source_url": "https://ctvisit.com/articles/pet-friendly-places-fairfield-county",
+      "source_name": "CTvisit, updated July 2026",
+      "additional_sources": [],
+      "website_url": "https://www.reveriebrewing.com/",
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    }
+  ],
+  "left_out": [
+    {
+      "name": "Frenchies Coffee Bar Fairfield Beach",
+      "address": "323 Fairfield Beach Rd, Fairfield, CT 06824",
+      "phone": null,
+      "reason": "Seasonal beach stand. Official site says closed for the season as of December 2026.",
+      "source_urls": [
+        "https://frenchiescoffeebar.com/"
+      ]
+    },
+    {
+      "name": "The Restaurant at Captain's Cove",
+      "address": "1 Bostwick Ave, Bridgeport, CT 06605",
+      "phone": "(203) 335-7104",
+      "reason": "Waterfront restaurant is closed for the season as of late 2026. Official contact page welcomes leashed dogs when open.",
+      "source_urls": [
+        "http://www.captainscoveseaport.com/contact"
+      ]
+    },
+    {
+      "name": "Billy & Pete's Social",
+      "address": "121 Myrtle Boulevard, Larchmont, NY 10538",
+      "phone": "(914) 909-5289",
+      "reason": "Official Visit page uses past tense (Dogs were welcome) and does not publish current hours. Left out until a current dogs welcome statement and hours are posted.",
+      "source_urls": [
+        "https://billyandpetes.com/social/visit"
+      ]
+    },
+    {
+      "name": "Bridge View Tavern",
+      "address": "Sleepy Hollow",
+      "phone": null,
+      "reason": "Official beer garden policy is discouraging, not welcoming: We wold love to welcome dogs but the limited space and high volume may make our best friends a bit uncomfortable (bridgeviewtavern.com/beer-garden-policies/). Westchester Magazine April 2026 lists wrong address (94 N Broadway, which is Horsefeathers) and phone for Bridge View. BringFido / TripAdvisor reviews not enough alone.",
+      "source_urls": []
+    },
+    {
+      "name": "Captain Lawrence Brewing Co. (Elmsford and Mount Kisco)",
+      "address": "Elmsford / Mount Kisco",
+      "phone": null,
+      "reason": "Westchester Magazine June 24, 2025 explicitly: No dogs allowed.",
+      "source_urls": []
+    },
+    {
+      "name": "Half Moon",
+      "address": "Dobbs Ferry",
+      "phone": null,
+      "reason": "Official FAQ: Pets are NOT allowed in the restaurant unless it's a service animal with a vest (halfmoonhudson.com/faq/). Appears in some dog-friendly roundups incorrectly.",
+      "source_urls": []
+    },
+    {
+      "name": "Harvest on Hudson",
+      "address": "Hastings-on-Hudson",
+      "phone": null,
+      "reason": "No official site dog welcome found. BringFido says pets not allowed. Generic blog claim dogs welcome outside is not strong or dated local reported proof.",
+      "source_urls": []
+    },
+    {
+      "name": "Ocean House Oyster Bar & Grill",
+      "address": "Croton-on-Hudson",
+      "phone": null,
+      "reason": "Only realtor blog and Google-style pets tags; official site does not state dogs. No dated local news quote confirming dog policy found that meets reported bar.",
+      "source_urls": []
+    },
+    {
+      "name": "Le Jardin du Roi",
+      "address": "Chappaqua",
+      "phone": null,
+      "reason": "Only clear news mention found is lohud June 17, 2015. Too stale for Dec 2026 open-policy confidence; OpenTable profile does not list Dog Friendly amenity. No current official confirmation.",
+      "source_urls": []
+    },
+    {
+      "name": "North Street Tavern",
+      "address": "White Plains",
+      "phone": null,
+      "reason": "OpenTable FAQ paraphrases a guest dog anecdote; amenities do not list Dog Friendly. Examiner outdoor-dining piece does not confirm dogs. Insufficient proof.",
+      "source_urls": []
+    },
+    {
+      "name": "BeanRunner Cafe / Birdsall House / NY Firehouse Grill / Taco Dive Bar / RameNesque / Forno's (Peekskill cluster)",
+      "address": "Peekskill",
+      "phone": null,
+      "reason": "Appear on BringFido city list only. No official site or dated local news confirmation found in this pass.",
+      "source_urls": []
+    },
+    {
+      "name": "Mount Kisco Coach Diner",
+      "address": "Mount Kisco",
+      "phone": null,
+      "reason": "BringFido only. No official or reported proof found.",
+      "source_urls": []
+    },
+    {
+      "name": "Bark n Brews",
+      "address": "Nanuet",
+      "phone": null,
+      "reason": "Wrong county (Rockland). Mentioned in lohud May 2025 guide.",
+      "source_urls": []
+    },
+    {
+      "name": "Red Barn Cidery",
+      "address": "outside primary Westchester town sweep / verify later",
+      "phone": null,
+      "reason": "Mentioned in lohud May 2025 treat shoutout; not verified as Westchester address with strong/reported dog dining policy in this pass.",
+      "source_urls": []
+    },
+    {
+      "name": "Fortina Armonk / La Mer / Armonk Country Kitchen / Bedford Post Inn Barn / Encore Bistro Larchmont / Averna Rye / Playland Tiki Beach",
+      "address": "various",
+      "phone": null,
+      "reason": "Appear in secondary blogs, BringFido, or Apple Maps pets tags without official quote or dated local reported confirmation meeting proof rules.",
+      "source_urls": []
+    },
+    {
+      "name": "Saint George Bistro / Antoinette's / Wild Culture / Aussie's / Uncle Lefty's (Hastings cluster)",
+      "address": "Hastings-on-Hudson",
+      "phone": null,
+      "reason": "WebSearch synthesis suggested dog-friendly cafes; none verified on official sites or dated local articles in this pass.",
+      "source_urls": []
+    },
+    {
+      "name": "Wood & Fire / Jackie B's / Hudson Social / Lazy Boy / Stephen's Green / Walter's / Dog Den (as strong)",
+      "address": "various",
+      "phone": null,
+      "reason": "Not left out of reported list; left out of strong list because official sites lack an explicit dogs/pets welcome statement. Kept under confirmed_reported when magazine or lohud support exists.",
+      "source_urls": []
+    },
+    {
+      "name": "Places only on BringFido, Yelp Dogs allowed, DogPack, or Apple Maps Pets Welcome",
+      "address": "countywide",
+      "phone": null,
+      "reason": "Per brief: not enough alone without venue own statement or dated local news/tourism article.",
+      "source_urls": []
+    },
+    {
+      "name": "Putnam / Rockland / Bronx listings in mixed Hudson Valley guides",
+      "address": "n/a",
+      "phone": null,
+      "reason": "Out of county. Excluded by scope.",
+      "source_urls": []
+    },
+    {
+      "name": "Closed or seasonal beach concessions without restaurant confirmation",
+      "address": "various",
+      "phone": null,
+      "reason": "Skipped closed venues; Playland-area tiki claims not verified on official sources.",
+      "source_urls": []
+    },
+    {
+      "name": "Instagram-only anecdotes without venue-owned caption confirming standing policy",
+      "address": "various",
+      "phone": null,
+      "reason": "User-shared Instagram embeds in magazines are not treated as strong unless the venue's own account states the policy; magazine prose still counts as reported when dated.",
+      "source_urls": []
+    },
+    {
+      "name": "Brewport Brewing Co",
+      "address": "Bridgeport",
+      "phone": null,
+      "reason": "Official FAQ says only service dogs are permitted. CTvisit tourism copy that implied pets is outdated against the current site.",
+      "source_urls": [
+        "https://brewportct.com/plan-your-visit/"
+      ]
+    },
+    {
+      "name": "Frenchies Coffee Bar Milford Beach",
+      "address": "Milford",
+      "phone": null,
+      "reason": "Wrong county. Milford is New Haven County, not Fairfield County.",
+      "source_urls": [
+        "https://frenchiescoffeebar.com/"
+      ]
+    },
+    {
+      "name": "Flipside Burgers & Bar Milford",
+      "address": "Milford",
+      "phone": null,
+      "reason": "Wrong county. Milford is New Haven County.",
+      "source_urls": [
+        "https://flipsiderestaurant.com/"
+      ]
+    },
+    {
+      "name": "Little Barn",
+      "address": "Westport",
+      "phone": null,
+      "reason": "BringFido and third-party pages claim patio dogs. Own site describes a year-round patio but does not state dogs are welcome. Not enough under proof rules.",
+      "source_urls": [
+        "https://www.littlebarnct.com/westport/"
+      ]
+    },
+    {
+      "name": "Old Post Tavern",
+      "address": "Fairfield",
+      "phone": null,
+      "reason": "BringFido-only for dog policy. Own site does not state dogs welcome.",
+      "source_urls": [
+        "https://www.oldposttavern.com/"
+      ]
+    },
+    {
+      "name": "Allora Coffee and Bites",
+      "address": "Norwalk",
+      "phone": null,
+      "reason": "BringFido-only for dog policy. Own site does not state dogs welcome.",
+      "source_urls": [
+        "https://www.alloracoffeeshop.com/"
+      ]
+    },
+    {
+      "name": "Lock City Brewing",
+      "address": "Stamford",
+      "phone": null,
+      "reason": "BringFido and secondary brewery blogs claim dogs inside and on patio. Official lockcitybrew.com fetch did not yield an explicit dogs-welcome quote.",
+      "source_urls": [
+        "http://www.lockcitybrew.com/"
+      ]
+    },
+    {
+      "name": "Shake Shack Stamford",
+      "address": "Stamford",
+      "phone": null,
+      "reason": "Moffly Media reports outdoor patio welcomes pups. Official Shake Shack location page does not state a dog policy. Left out of confirmed to keep the reported set tight; recheck if Shake Shack or OpenTable publishes a dog policy.",
+      "source_urls": [
+        "https://shakeshack.com/location/stamford-ct"
+      ]
+    },
+    {
+      "name": "Shake Shack Westport",
+      "address": "Westport",
+      "phone": null,
+      "reason": "BringFido and secondary blogs only. Official Westport location page does not state dogs welcome.",
+      "source_urls": [
+        "https://shakeshack.com/location/westport-ct"
+      ]
+    },
+    {
+      "name": "Firehouse Deli",
+      "address": "Fairfield",
+      "phone": null,
+      "reason": "Pet-service blog and aggregator signals only. Own site does not state dogs welcome.",
+      "source_urls": [
+        "https://www.firehousedelifairfield.com/"
+      ]
+    },
+    {
+      "name": "SoNo 1420 American Craft Distillers",
+      "address": "Norwalk",
+      "phone": null,
+      "reason": "CTvisit says leashed pets are welcome, but own FAQs and contact pages fetched did not restate that.",
+      "source_urls": [
+        "https://sono1420.com/pages/faqs"
+      ]
+    },
+    {
+      "name": "Fifth State Distillery",
+      "address": "Bridgeport",
+      "phone": null,
+      "reason": "CTvisit tourism mention only, without a clear official dogs-welcome quote found on a business page.",
+      "source_urls": [
+        "https://ctvisit.com/articles/pet-friendly-places-fairfield-county"
+      ]
+    },
+    {
+      "name": "The Galley",
+      "address": "Norwalk",
+      "phone": null,
+      "reason": "Grouped with Sunset Grille in Moffly eat-with-your-dog list, but no standalone official or OpenTable Dog Friendly quote captured.",
+      "source_urls": [
+        "https://mofflylifestylemedia.com/the-best-dog-friendly-spots-in-fairfield-county/"
+      ]
+    },
+    {
+      "name": "Hair of the Dog",
+      "address": null,
+      "phone": null,
+      "reason": "Appeared in secondary roundups without a verified Fairfield County address or official dog-policy page in this pass.",
+      "source_urls": []
+    }
+  ],
+  "search_centers": {
+    "fairfield": [
+      {
+        "name": "Stamford",
+        "slug": "stamford",
+        "lat": 41.0534881,
+        "lng": -73.5386763,
+        "coord_source": "OpenStreetMap Nominatim, Stamford Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Greenwich",
+        "slug": "greenwich",
+        "lat": 41.0264862,
+        "lng": -73.6284598,
+        "coord_source": "OpenStreetMap Nominatim, Greenwich Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Norwalk",
+        "slug": "norwalk",
+        "lat": 41.1175966,
+        "lng": -73.4078968,
+        "coord_source": "OpenStreetMap Nominatim, Norwalk Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Westport",
+        "slug": "westport",
+        "lat": 41.1414855,
+        "lng": -73.3578955,
+        "coord_source": "OpenStreetMap Nominatim, Westport Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Wilton",
+        "slug": "wilton",
+        "lat": 41.1953739,
+        "lng": -73.4378988,
+        "coord_source": "OpenStreetMap Nominatim, Wilton Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "New Canaan",
+        "slug": "new-canaan",
+        "lat": 41.146763,
+        "lng": -73.4948446,
+        "coord_source": "OpenStreetMap Nominatim, New Canaan Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Fairfield",
+        "slug": "fairfield",
+        "lat": 41.1412078,
+        "lng": -73.2637258,
+        "coord_source": "OpenStreetMap Nominatim, Fairfield Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Riverside",
+        "slug": "riverside",
+        "lat": 41.0314897,
+        "lng": -73.5833604,
+        "coord_source": "OpenStreetMap Nominatim, Riverside Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Darien",
+        "slug": "darien",
+        "lat": 41.0787079,
+        "lng": -73.4692873,
+        "coord_source": "OpenStreetMap Nominatim, Darien Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Bethel",
+        "slug": "bethel",
+        "lat": 41.3712063,
+        "lng": -73.4140097,
+        "coord_source": "OpenStreetMap Nominatim, Bethel, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Monroe",
+        "slug": "monroe",
+        "lat": 41.3325962,
+        "lng": -73.2073358,
+        "coord_source": "OpenStreetMap Nominatim, Monroe, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Danbury",
+        "slug": "danbury",
+        "lat": 41.394817,
+        "lng": -73.4540111,
+        "coord_source": "OpenStreetMap Nominatim, Danbury, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Bridgeport",
+        "slug": "bridgeport",
+        "lat": 41.1792695,
+        "lng": -73.1887863,
+        "coord_source": "OpenStreetMap Nominatim, Bridgeport, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Stratford",
+        "slug": "stratford",
+        "lat": 41.1923646,
+        "lng": -73.1304917,
+        "coord_source": "OpenStreetMap Nominatim, Stratford, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Shelton",
+        "slug": "shelton",
+        "lat": 41.3546999,
+        "lng": -73.1383092,
+        "coord_source": "OpenStreetMap Nominatim, Shelton, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Trumbull",
+        "slug": "trumbull",
+        "lat": 41.2428742,
+        "lng": -73.2006687,
+        "coord_source": "OpenStreetMap Nominatim, Trumbull, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Ridgefield",
+        "slug": "ridgefield",
+        "lat": 41.3070074,
+        "lng": -73.5017114,
+        "coord_source": "OpenStreetMap Nominatim, Ridgefield, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Brookfield",
+        "slug": "brookfield",
+        "lat": 41.4824311,
+        "lng": -73.4095696,
+        "coord_source": "OpenStreetMap Nominatim, Brookfield, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Newtown",
+        "slug": "newtown",
+        "lat": 41.4134764,
+        "lng": -73.3086445,
+        "coord_source": "OpenStreetMap Nominatim, Newtown, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Redding",
+        "slug": "redding",
+        "lat": 41.3029342,
+        "lng": -73.3833661,
+        "coord_source": "OpenStreetMap Nominatim, Redding Connecticut USA, 2026-12-22"
+      },
+      {
+        "name": "Easton",
+        "slug": "easton",
+        "lat": 41.2528738,
+        "lng": -73.2973394,
+        "coord_source": "OpenStreetMap Nominatim, Easton Connecticut USA, 2026-12-22"
+      },
+      {
+        "name": "Weston",
+        "slug": "weston",
+        "lat": 41.2021302,
+        "lng": -73.3812743,
+        "coord_source": "OpenStreetMap Nominatim, Weston Connecticut USA, 2026-12-22"
+      },
+      {
+        "name": "New Fairfield",
+        "slug": "new-fairfield",
+        "lat": 41.4664832,
+        "lng": -73.4856789,
+        "coord_source": "OpenStreetMap Nominatim, New Fairfield Connecticut USA, 2026-12-22"
+      },
+      {
+        "name": "Sherman",
+        "slug": "sherman",
+        "lat": 41.5792607,
+        "lng": -73.4956795,
+        "coord_source": "OpenStreetMap Nominatim, Sherman Connecticut USA, 2026-12-22"
+      },
+      {
+        "name": "Sandy Hook",
+        "slug": "sandy-hook",
+        "lat": 41.4201499,
+        "lng": -73.2817075,
+        "coord_source": "OpenStreetMap Nominatim, Sandy Hook Connecticut USA, 2026-12-22"
+      }
+    ]
+  }
+}

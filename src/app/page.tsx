@@ -329,6 +329,9 @@ export default function Home() {
                   <Link href="/dog-daycare" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
                     Dog daycare
                   </Link>
+                  <Link href="/dog-friendly-restaurants" className="inline-flex min-h-12 items-center gap-2 rounded-md px-4 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10 focus-visible:outline-white">
+                    Dog friendly restaurants
+                  </Link>
                 </div>
               </div>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">

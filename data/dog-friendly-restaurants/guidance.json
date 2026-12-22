@@ -1,0 +1,30 @@
+{
+  "verified_date": "2026-12-22",
+  "patio_rules": {
+    "title": "Dogs on restaurant patios in New York and Connecticut",
+    "intro": "Pet dogs and service dogs follow different rules. A restaurant can choose to welcome pet dogs outdoors. Service dogs that help a person with a disability are covered by disability law and are not the same as companion pets.",
+    "new_york": {
+      "title": "New York",
+      "body": "In New York State, restaurants may allow companion dogs in outdoor dining areas if the owner chooses to and follows Public Health Law 1352-e. Companion dogs are not allowed in indoor dining or food preparation areas. Guide, hearing, and service dogs are treated separately from companion pets.",
+      "source_name": "New York State Department of Health food safety FAQs",
+      "source_url": "https://health.ny.gov/environmental/indoors/food_safety/food_faqs.htm",
+      "law_source_name": "N.Y. Public Health Law 1352-e",
+      "law_source_url": "https://www.nysenate.gov/legislation/laws/PBH/1352-E"
+    },
+    "connecticut": {
+      "title": "Connecticut",
+      "body": "In Connecticut, a restaurant may ask its local health department for approval to allow pet dogs in outdoor dining areas. Restaurants are not required to allow pet dogs outdoors. The state adopted the FDA Food Code on February 17, 2023, which lets local health directors approve pet dogs outdoors under Food Code section 6-501.115(D). Service animals remain a separate category.",
+      "source_name": "Connecticut General Assembly Office of Legislative Research, 2023-R-0158",
+      "source_url": "https://www.cga.ct.gov/2023/rpt/pdf/2023-R-0158.pdf",
+      "regs_source_name": "Connecticut Department of Public Health Food Protection regulations",
+      "regs_source_url": "https://portal.ct.gov/dph/food-protection-program/regulations"
+    },
+    "checked_date": "2026-12-22",
+    "ask_about": [
+      "Whether pet dogs are welcome today on the patio or beer garden you plan to use",
+      "Whether outdoor seating is open in winter or only in warm weather",
+      "Leash, water bowl, and waste rules the restaurant posts for companion dogs",
+      "How the restaurant treats service dogs, which are different from pet dogs"
+    ]
+  }
+}

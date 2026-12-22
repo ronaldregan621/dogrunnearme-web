@@ -429,6 +429,13 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
             <Link href="/dog-daycare/westchester" className="font-semibold text-pine-700 underline underline-offset-4">
               dog daycare in Westchester
             </Link>
+            , or{' '}
+            <Link
+              href="/dog-friendly-restaurants/westchester"
+              className="font-semibold text-pine-700 underline underline-offset-4"
+            >
+              dog friendly restaurants in Westchester
+            </Link>
             .
           </span>
         </p>
