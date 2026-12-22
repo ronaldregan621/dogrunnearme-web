@@ -1,0 +1,471 @@
+{
+  "researched_date": "2026-12-22",
+  "scope": "Westchester County NY and Fairfield County CT only. Rockland/Putnam skipped.",
+  "method_note": "strong = venue own site/social/OpenTable/Resy explicitly welcomes dogs (OpenTable Additional amenity Dog Friendly counts). reported = dated local news/tourism only. BringFido/Yelp/reviews alone not enough.",
+  "lohud_2025_05_09_westchester_entries": [
+    {
+      "name": "Bobo's Cafe",
+      "locations": [
+        "Chappaqua (already listed)",
+        "Baldwin Place (new lead, same brand; not separately verified beyond lohud list)",
+        "Somers (ADD candidate reported)"
+      ],
+      "status": "partially listed"
+    },
+    {
+      "name": "Hudson Social",
+      "status": "already listed"
+    },
+    {
+      "name": "Nadine's",
+      "status": "ADD candidate reported"
+    },
+    {
+      "name": "Our Place Kitchen & Bar",
+      "status": "ADD candidate reported"
+    },
+    {
+      "name": "Red Horse by David Burke",
+      "status": "already listed"
+    },
+    {
+      "name": "River Outpost Brewing Co.",
+      "status": "already listed"
+    },
+    {
+      "name": "Southern Table Kitchen & Bar",
+      "status": "already listed"
+    },
+    {
+      "name": "The Dog Den",
+      "status": "already listed"
+    },
+    {
+      "name": "Walter's Hot Dogs",
+      "status": "already listed (Mamaroneck; White Plains also listed)"
+    },
+    {
+      "name": "Wood & Fire",
+      "status": "already listed (Pleasantville and Scarsdale)"
+    },
+    {
+      "name": "Yonkers Brewing Co.",
+      "status": "already listed"
+    }
+  ],
+  "lohud_rockland_skipped": [
+    "Ambulance Brew House (Nanuet)",
+    "AquaTerra Grille (Pearl River)",
+    "Art Cafe (Nyack)",
+    "Bark n Brews (Nanuet) coming soon mention",
+    "Pita Greek (Nanuet)",
+    "Red Barn Cidery (Congers)",
+    "Round Table Brewing (Garnerville)"
+  ],
+  "westchester_magazine_2026_04_17": [
+    {
+      "name": "Bridge View Tavern",
+      "status": "left out (official policy + wrong address)"
+    },
+    {
+      "name": "Horsefeathers",
+      "status": "already listed"
+    },
+    {
+      "name": "The Dog Den",
+      "status": "already listed"
+    },
+    {
+      "name": "Hudson Social",
+      "status": "already listed"
+    },
+    {
+      "name": "Jackie B's",
+      "status": "already listed"
+    },
+    {
+      "name": "The Lazy Boy Saloon",
+      "status": "already listed"
+    },
+    {
+      "name": "The Tasty Table",
+      "status": "already listed"
+    },
+    {
+      "name": "Red Hat on the River",
+      "status": "already listed"
+    },
+    {
+      "name": "RiverMarket Bar and Kitchen",
+      "status": "already listed"
+    },
+    {
+      "name": "River Outpost Brewing Co.",
+      "status": "already listed"
+    },
+    {
+      "name": "Stephen's Green",
+      "status": "already listed"
+    },
+    {
+      "name": "Walter's Hot Dogs",
+      "status": "already listed (both)"
+    },
+    {
+      "name": "Wood & Fire",
+      "status": "already listed (both)"
+    },
+    {
+      "name": "Yonkers Brewing Co.",
+      "status": "already listed"
+    }
+  ],
+  "opentable_amenity_rechecks": {
+    "Red Hat on the River": {
+      "url": "https://www.opentable.com/r/red-hat-on-the-river-irvington",
+      "saw_dog_friendly_amenity": true,
+      "exact_additional_line": "Bar Dining, Bar/Lounge, Beer, Cocktails, Corkage Fee, Delivery, Dog Friendly, Full Bar, Gender Neutral Restroom, Gluten-free Options, Non-Smoking, Patio/Outdoor Dining, Patio/Outdoor Dining, Private Room, Vegan, View, Weekend Brunch, Wheelchair Access, Wine",
+      "note": "Scraped via treg crawl4ai Dec 22 2026. Dog Friendly appears in Additional amenities."
+    },
+    "179 Bar and Grill": {
+      "url": "https://www.opentable.com/r/179-bar-and-grill-new-rochelle",
+      "saw_dog_friendly_amenity": true,
+      "exact_additional_line": "Beer, BYO Wine, Cafe, Cocktails, Corkage Fee, Delivery, Dog Friendly, Full Bar, Gender Neutral Restroom, Gluten-free Options, High Tea, Late Night, Non-Smoking, Patio/Outdoor Dining, Patio/Outdoor Dining, Takeout, Vegan, Weekend Brunch, Wheelchair Access, Wine",
+      "note": "Scraped via treg crawl4ai Dec 22 2026. Dog Friendly appears in Additional amenities."
+    }
+  },
+  "add_candidates": [
+    {
+      "name": "Nadine's",
+      "town": "Yorktown Heights",
+      "county": "Westchester",
+      "address": "715 Saw Mill River Road, Yorktown Heights, NY 10598",
+      "phone": "(914) 962-4298",
+      "hours": "Mon to Thu 4pm to 9pm. Friday 4pm to 10pm. Saturday 12pm to 10pm. Sunday 12pm to 8pm. Closed Fri Dec 25 and Fri Jan 1 (per nadinesrestaurant.com Dec 2026).",
+      "website": "https://nadinesrestaurant.com/",
+      "where_dogs": "Outdoor beer garden / patio (reported)",
+      "seasonal_note": "Official site: Biergarten open seasonally.",
+      "types": [
+        "restaurant",
+        "brewery_bar"
+      ],
+      "proof_level": "reported",
+      "source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "quote": "Listed among Fido-friendly Lower Hudson Valley dining destinations (Nadine's, 715 Saw Mill River Road, Yorktown Heights).",
+      "has_detail_page": false,
+      "open_now": null,
+      "notes": "Official site does not state dogs welcome. OpenTable Additional amenities do NOT include Dog Friendly; AI FAQ paraphrases reviews only. Use reported, not strong."
+    },
+    {
+      "name": "Our Place Kitchen & Bar",
+      "town": "Yorktown Heights",
+      "county": "Westchester",
+      "address": "334 Underhill Avenue, Yorktown Heights, NY 10598",
+      "phone": "(914) 302-7900",
+      "hours": "Sun 11:30am to 7:30pm. Mon 11:30am to 8pm. Closed Tue. Wed to Thu 11:30am to 8pm. Fri to Sat 11:30am to 8:30pm (per ourplaceyorktown.com).",
+      "website": "https://ourplaceyorktown.com/",
+      "where_dogs": "Patio (reported; official site mentions patio but not dogs)",
+      "seasonal_note": null,
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "quote": "Listed among Fido-friendly destinations: Our Place Kitchen & Bar, 334 Underhill Ave., Yorktown Heights.",
+      "has_detail_page": false,
+      "open_now": null,
+      "notes": "Official site has no dogs/pets statement. Yelp Dogs allowed not enough alone."
+    },
+    {
+      "name": "Bobo's Cafe Somers",
+      "town": "Somers",
+      "county": "Westchester",
+      "address": "249 US-202, 6 Heritage Center, Somers, NY 10589",
+      "phone": "(914) 276-2233",
+      "hours": "Mon to Fri 6am to 4pm. Sat to Sun 7am to 4pm (per boboscafe.net/locations).",
+      "website": "https://www.boboscafe.net/",
+      "where_dogs": null,
+      "seasonal_note": null,
+      "types": [
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "reported",
+      "source_url": "https://www.lohud.com/story/life/food/restaurants/2025/05/09/westchester-rockland-ny-dog-friendly-restaurants-near-me-guide/83409564007/",
+      "source_name": "lohud, May 9, 2025",
+      "quote": "Bobo's Cafe listed with Somers address 249 US-202 6 Heritage Center among dog-friendly destinations.",
+      "has_detail_page": false,
+      "open_now": null,
+      "notes": "Chappaqua location already listed. Official site has no dog policy. Same lohud source as Chappaqua entry."
+    },
+    {
+      "name": "Averna Italian Steakhouse",
+      "town": "Rye",
+      "county": "Westchester",
+      "address": "17 Purdy Ave, Rye, NY 10580",
+      "phone": "(914) 305-5330",
+      "hours": "Lunch Tue to Fri 11:30am to 3pm. Dinner Tue to Thu 4pm to 9:45pm. Fri to Sat 4pm to 10:45pm. Sun 1pm to 8:45pm (OpenTable).",
+      "website": "http://www.avernasteakhouse.com/",
+      "where_dogs": "Not specified beyond OpenTable Dog Friendly amenity (Patio/Outdoor Dining also listed)",
+      "seasonal_note": null,
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/r/averna-italian-steakhouse-rye",
+      "source_name": "Averna OpenTable listing Additional amenities",
+      "quote": "Additional: Bar/Lounge, Beer, Cocktails, Counter Seating, Dog Friendly, Full Bar, Gluten-free Options, Happy Hour, Indoor Fireplace, Non-Smoking, Patio/Outdoor Dining, Private Room, Takeout, View, Wheelchair Access, Wine",
+      "has_detail_page": true,
+      "open_now": null,
+      "notes": "Previously left out for weak secondary signals; OpenTable now shows explicit Dog Friendly amenity."
+    },
+    {
+      "name": "The Granola Bar Darien",
+      "town": "Darien",
+      "county": "Fairfield",
+      "address": "1020 Boston Post Rd, Darien, CT 06820",
+      "phone": "(475) 328-0994",
+      "hours": "Mon 7am to 3pm. Tue to Thu 7am to 9pm. Fri 7am to 10pm. Sat 8am to 10pm. Sun 8am to 3pm (OpenTable; verify on thegranolabar.com).",
+      "website": "http://www.thegranolabar.com/",
+      "where_dogs": "Not specified beyond OpenTable Dog Friendly + Patio/Outdoor Dining",
+      "seasonal_note": null,
+      "types": [
+        "restaurant",
+        "cafe",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/r/the-granola-bar-darien",
+      "source_name": "The Granola Bar Darien OpenTable listing",
+      "quote": "Additional: Bar/Lounge, Beer, Cafe, Cocktails, Delivery, Dog Friendly, Full Bar, Gender Neutral Restroom, Gluten-free Options, Non-Smoking, Patio/Outdoor Dining, Takeout, Vegan, Weekend Brunch, Wheelchair Access, Wine",
+      "has_detail_page": true,
+      "open_now": null,
+      "notes": "OpenTable listing shows Not available on OpenTable booking network in some scrapes; amenity Dog Friendly still present."
+    },
+    {
+      "name": "Romanacci - Westport",
+      "town": "Westport",
+      "county": "Fairfield",
+      "address": "46 Railroad Pl, Westport, CT 06880",
+      "phone": "(203) 571-3301",
+      "hours": "Not fully captured from OpenTable scrape; call or check romanacci.com/westport/.",
+      "website": "https://romanacci.com/westport/",
+      "where_dogs": "Not specified beyond OpenTable Dog Friendly + Patio/Outdoor Dining",
+      "seasonal_note": null,
+      "types": [
+        "restaurant",
+        "cafe"
+      ],
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/r/romanacci-westport-train-station-westport",
+      "source_name": "Romanacci Westport OpenTable listing",
+      "quote": "Additional: Bar/Lounge, Beer, Cocktails, Corkage Fee, Delivery, Dog Friendly, Full Bar, Gluten-free Options, Happy Hour, Indoor Fireplace, Patio/Outdoor Dining, Private Room, Takeout, Weekend Brunch, Wine",
+      "has_detail_page": true,
+      "open_now": null,
+      "notes": null
+    },
+    {
+      "name": "Baldanza Cafe",
+      "town": "New Canaan",
+      "county": "Fairfield",
+      "address": "129 Elm St, New Canaan, CT 06840",
+      "phone": null,
+      "hours": "Mon to Fri 11am to 3:30pm and 5:30pm to 9pm. Sat 8:30am to 3pm and 5:30pm to 10pm. Sun 8:30am to 3:30pm (OpenTable).",
+      "website": "http://www.baldanzacafe.com/",
+      "where_dogs": "Not specified beyond OpenTable Dog Friendly + Patio/Outdoor Dining",
+      "seasonal_note": null,
+      "types": [
+        "restaurant",
+        "brunch",
+        "cafe"
+      ],
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/r/baldanza-cafe-new-canaan",
+      "source_name": "Baldanza Cafe OpenTable listing",
+      "quote": "Additional: ... Dog Friendly, ... Patio/Outdoor Dining ...",
+      "has_detail_page": true,
+      "open_now": null,
+      "notes": "CAUTION: OpenTable says not on booking network; visible reviews appear from 2020 only. Confirm still open before publishing."
+    },
+    {
+      "name": "Baldanza at the Schoolhouse",
+      "town": "Wilton",
+      "county": "Fairfield",
+      "address": "34 Cannon Rd, Wilton, CT 06897",
+      "phone": "(203) 309-5777",
+      "hours": "Brunch Sat to Sun 11am to 3pm. Lunch Wed to Fri 11am to 3pm. Dinner Wed to Sat 5pm to 9pm. Sun 5pm to 8pm (OpenTable).",
+      "website": "http://www.BaldanzaRestaurants.com/",
+      "where_dogs": "Not specified beyond OpenTable Dog Friendly + Patio/Outdoor Dining + Outdoor Firepit",
+      "seasonal_note": null,
+      "types": [
+        "restaurant",
+        "brunch"
+      ],
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/r/baldanza-at-the-schoolhouse-darien",
+      "source_name": "Baldanza at the Schoolhouse OpenTable listing",
+      "quote": "Additional: Beer, BYO Liquor, BYO Wine, Cafe, Cocktails, Corkage Fee, Dog Friendly, Entertainment, Full Bar, Gender Neutral Restroom, Gluten-free Options, Non-Smoking, Outdoor Firepit, Patio/Outdoor Dining, Patio/Outdoor Dining, Takeout, Vegan, View, Weekend Brunch, Wheelchair Access, Wine",
+      "has_detail_page": true,
+      "open_now": null,
+      "notes": "Wilton is Fairfield County CT. Recent Dec 2026 OpenTable reviews confirm active."
+    },
+    {
+      "name": "Caf\u00e9 on the Green",
+      "town": "Danbury",
+      "county": "Fairfield",
+      "address": "100 Aunt Hack Road, Danbury, CT 06811",
+      "phone": "(203) 791-0369",
+      "hours": "Lunch daily 11am to 5pm. Dinner nightly 5pm to 9pm (OpenTable).",
+      "website": "http://cafeonthegreenrestaurant.com/",
+      "where_dogs": "Veranda / patio (OpenTable FAQ + Dog Friendly amenity)",
+      "seasonal_note": null,
+      "types": [
+        "restaurant"
+      ],
+      "proof_level": "strong",
+      "source_url": "https://www.opentable.com/cafe-on-the-green",
+      "source_name": "Caf\u00e9 on the Green OpenTable listing",
+      "quote": "Additional includes Dog Friendly; FAQ: Yes, the veranda/patio welcomes dogs.",
+      "has_detail_page": true,
+      "open_now": null,
+      "notes": "Amenity list confirmed via WebSearch OpenTable page content."
+    }
+  ],
+  "left_outs": [
+    {
+      "name": "Lusardi's",
+      "town": "Larchmont",
+      "county": "Westchester",
+      "reason": "BringFido/Yelp Dogs allowed only. OpenTable amenities list Patio but NOT Dog Friendly. Official site dog statement not found."
+    },
+    {
+      "name": "Augie's",
+      "town": "Larchmont",
+      "county": "Westchester",
+      "reason": "BringFido/aggregator only. Official augiesitalian.com mentions Outdoor Seating but not dogs."
+    },
+    {
+      "name": "Stanz Cafe",
+      "town": "Larchmont",
+      "county": "Westchester",
+      "reason": "Yelp Dogs allowed / Apple Maps Pets Welcome only. Official stanzcafelarchmont.com has no dog policy."
+    },
+    {
+      "name": "Terra - Greenwich",
+      "town": "Greenwich",
+      "county": "Fairfield",
+      "reason": "BringFido and lifestyle blogs. OpenTable amenities lack Dog Friendly."
+    },
+    {
+      "name": "Doppio of Greenwich",
+      "town": "Greenwich",
+      "county": "Fairfield",
+      "reason": "BringFido only. OpenTable amenities lack Dog Friendly."
+    },
+    {
+      "name": "Eastend",
+      "town": "Greenwich",
+      "county": "Fairfield",
+      "reason": "BringFido only. OpenTable amenities lack Dog Friendly."
+    },
+    {
+      "name": "L'Escale",
+      "town": "Greenwich",
+      "county": "Fairfield",
+      "reason": "BringFido mentions. OpenTable Additional amenities scraped Dec 22 2026 have Patio/Outdoor Dining but NO Dog Friendly."
+    },
+    {
+      "name": "Tigin Irish Pub",
+      "town": "Stamford",
+      "county": "Fairfield",
+      "reason": "BringFido and Nextdoor anecdotes. Official tiginirishpub.com has no dogs statement. No OpenTable Dog Friendly amenity found."
+    },
+    {
+      "name": "Bedford Hall",
+      "town": "Stamford",
+      "county": "Fairfield",
+      "reason": "Google/Yelp pets tags and third-party listings. OpenTable amenities lack Dog Friendly. Official site no dog policy."
+    },
+    {
+      "name": "Winfield Street Coffee",
+      "town": "Stamford",
+      "county": "Fairfield",
+      "reason": "Customer reviews and Reddit only. Official winfieldcoffee.com has no dogs/pets policy."
+    },
+    {
+      "name": "Terrain Cafe Westport",
+      "town": "Westport",
+      "county": "Fairfield",
+      "reason": "Pup parade retail event and Google dogs-outside tags. Official cafe page and OpenTable amenities have patio but NO Dog Friendly amenity or dogs-welcome statement."
+    },
+    {
+      "name": "Spotted Horse Tavern",
+      "town": "Westport",
+      "county": "Fairfield",
+      "reason": "Yelp Dogs allowed and phone anecdotes. Official spottedhorsect.com contact page has no dog policy. No OpenTable Dog Friendly amenity confirmed."
+    },
+    {
+      "name": "Knot Norm's",
+      "town": "Norwalk",
+      "county": "Fairfield",
+      "reason": "BringFido and secondary blogs. Official site dog statement not found."
+    },
+    {
+      "name": "bartaco Westport / Port Chester",
+      "town": "Westport / Port Chester",
+      "county": "Fairfield / Westchester",
+      "reason": "Lifestyle blogs and Google dogs-outside tags. Chain Halloween 'pets welcome' is Boulder CO event only. Location pages do not explicitly welcome dogs."
+    },
+    {
+      "name": "Brick Walk Tavern",
+      "town": "Fairfield",
+      "county": "Fairfield",
+      "reason": "Google dogs-outside / aggregator only. Official brickwalktavern.com and Resy page fetch had no Dog Friendly / dogs welcome text."
+    },
+    {
+      "name": "Gruel Britannia Fairfield",
+      "town": "Fairfield",
+      "county": "Fairfield",
+      "reason": "Google Dogs allowed tags only. Official gruelbritannia.com has hours/locations but no dog policy."
+    },
+    {
+      "name": "Bailey's Backyard",
+      "town": "Ridgefield",
+      "county": "Fairfield",
+      "reason": "OpenTable amenities lack Dog Friendly; FAQ is review paraphrase only."
+    },
+    {
+      "name": "BJ Ryan's East",
+      "town": "Norwalk",
+      "county": "Fairfield",
+      "reason": "OpenTable amenities lack Dog Friendly; FAQ/reviews only."
+    },
+    {
+      "name": "The Magic 5 Pie Co.",
+      "town": "Norwalk",
+      "county": "Fairfield",
+      "reason": "OpenTable FAQ from reviews only; Dog Friendly amenity not confirmed in Additional list."
+    },
+    {
+      "name": "Bridge View Tavern",
+      "town": "Tarrytown",
+      "county": "Westchester",
+      "reason": "Already left out: official beer garden policy discourages dogs; Westchester Magazine April 2026 listed with wrong Horsefeathers address."
+    },
+    {
+      "name": "Half Moon",
+      "town": "Dobbs Ferry",
+      "county": "Westchester",
+      "reason": "Already left out: official FAQ pets NOT allowed except service animals. Appears in lohud outdoor dining context but not as dog-friendly list entry."
+    }
+  ],
+  "counts": {
+    "add_candidates": 9,
+    "add_strong": 6,
+    "add_reported": 3,
+    "left_outs": 21
+  }
+}
