@@ -1,0 +1,25 @@
+{
+  "verified_date": "2026-12-22",
+  "how_to_use": {
+    "title": "How to use this directory",
+    "intro": "These listings are nonprofit clinics, government programs, pop up vaccine clinics, and funds that help with bills. They are not a substitute for a full service veterinarian. For a sudden emergency, go to an emergency hospital.",
+    "points": [
+      "Confirm prices, eligibility, and the next clinic date on the official page before you go. Programs open and close as funding changes.",
+      "A price on this site is only what the official source stated on the date we checked. Ask the provider for the current fee.",
+      "Rabies proof is often required to license a dog. Free or low cost rabies clinics can help you meet that rule.",
+      "We do not give medical advice. Ask a veterinarian what your dog needs."
+    ]
+  },
+  "emergency": {
+    "title": "If this is an emergency",
+    "body": "Low cost clinics and funds are not emergency hospitals. If your dog needs urgent care now, use the emergency vet directory and call ahead when you can.",
+    "link_label": "Emergency vets near me",
+    "link_path": "/emergency-vets"
+  },
+  "license_note": {
+    "title": "Rabies and dog licenses",
+    "body": "Towns in Westchester and Fairfield require current rabies vaccination to license a dog. After you get a rabies certificate, use the dog license pages for fees and clerk links.",
+    "link_label": "Dog licenses by town",
+    "link_path": "/dog-licenses"
+  }
+}

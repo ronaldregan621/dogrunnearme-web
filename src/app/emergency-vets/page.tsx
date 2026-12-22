@@ -111,7 +111,11 @@ export default function EmergencyVetsHubPage() {
         </div>
 
         <p className="mt-12 text-sm text-ink-700">
-          Looking for a dog run after your pet is home and well? See{' '}
+          Looking for affordable wellness care, vaccines, or help with bills? See{' '}
+          <Link href="/low-cost-vets" className="font-semibold text-pine-800 hover:underline">
+            low cost vet care
+          </Link>
+          . Looking for a dog run after your pet is home and well? See{' '}
           <Link href="/westchester" className="font-semibold text-pine-800 hover:underline">
             Westchester dog runs
           </Link>
