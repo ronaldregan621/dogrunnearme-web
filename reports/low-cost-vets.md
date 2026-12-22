@@ -5,7 +5,7 @@ Base: `cursor/dog-friendly-restaurants-1e34`
 Verified date: 2026-12-22
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/16
 Preview: filled after the Vercel preview for this pass finishes
-Head SHA: filled after commit
+Head SHA: `d9e473532cb9f2876d44b07d58721bba4e269900`
 Do not merge or deploy without owner approval.
 
 ## Second pass
