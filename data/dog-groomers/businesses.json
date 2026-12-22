@@ -880,7 +880,7 @@
       "source_name": "Petco Larchmont grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -919,7 +919,7 @@
       "source_name": "Petco Hartsdale grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -958,7 +958,7 @@
       "source_name": "Petco Mount Vernon grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -997,7 +997,7 @@
       "source_name": "Petco Yonkers grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1036,7 +1036,7 @@
       "source_name": "Petco Mount Kisco grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1075,7 +1075,7 @@
       "source_name": "Petco Danbury grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1114,7 +1114,7 @@
       "source_name": "Petco Bridgeport grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1153,7 +1153,7 @@
       "source_name": "Petco Fairfield grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1192,7 +1192,7 @@
       "source_name": "Petco Norwalk grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1231,7 +1231,7 @@
       "source_name": "Petco Westport grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1270,7 +1270,7 @@
       "source_name": "Petco Stratford grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1309,7 +1309,7 @@
       "source_name": "Petco Brookfield grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1348,7 +1348,7 @@
       "source_name": "PetSmart Yonkers grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1387,7 +1387,7 @@
       "source_name": "PetSmart Greenburgh grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1426,7 +1426,7 @@
       "source_name": "PetSmart Pelham grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1465,7 +1465,7 @@
       "source_name": "PetSmart Norwalk grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1504,7 +1504,7 @@
       "source_name": "PetSmart Stamford grooming page",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
@@ -1830,46 +1830,6 @@
       "official_source_url": "https://choicepet.com/location/fairfield",
       "source_name": "Choice Pet Fairfield store page",
       "additional_sources": [],
-      "checked_date": "2026-12-22",
-      "has_detail_page": true,
-      "notes": null
-    },
-    {
-      "id": "dg-047",
-      "slug": "choice-pet-southbury",
-      "name": "Choice Pet Southbury",
-      "aka": [
-        "Choice Pet"
-      ],
-      "region": "fairfield",
-      "county": "Fairfield",
-      "state": "CT",
-      "town": "Southbury",
-      "address": "100 Main Street North, Suite 11, Southbury, CT 06488",
-      "latitude": 41.4796113,
-      "longitude": -73.210114,
-      "phone": "(203) 405-1303",
-      "phone_digits": "2034051303",
-      "types": [
-        "groomer",
-        "self_serve_wash"
-      ],
-      "is_mobile": false,
-      "service_area": null,
-      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
-      "services_stated": [
-        "Dog grooming",
-        "Self wash baths"
-      ],
-      "booking_url": null,
-      "price_notes": null,
-      "requirements_stated": "Call the grooming center at (203) 405-3381 to book a groom.",
-      "summary": "A Southbury pet store with a grooming center and self wash baths.",
-      "official_source_url": "https://choicepet.com/location/southbury",
-      "source_name": "Choice Pet Southbury store page",
-      "additional_sources": [
-        "https://choicepet.com/faqs"
-      ],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "notes": null
@@ -3530,7 +3490,7 @@
       "requirements_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null,
       "id": "dg-089",
       "slug": "petsmart-mohegan-lake",
@@ -3971,6 +3931,15 @@
       "source_urls": [
         "https://www.petpuragrooming.com/"
       ]
+    },
+    {
+      "name": "Choice Pet Southbury",
+      "address": "100 Main Street North, Suite 11, Southbury, CT 06488",
+      "phone": "(203) 405-1303",
+      "reason": "Southbury is in New Haven County, outside Westchester County and Fairfield County.",
+      "source_urls": [
+        "https://choicepet.com/location/southbury"
+      ]
     }
   ],
   "search_centers": {
@@ -4093,13 +4062,6 @@
         "lat": 41.3070074,
         "lng": -73.5017114,
         "coord_source": "OpenStreetMap Nominatim, Ridgefield, Connecticut, 2026-12-22"
-      },
-      {
-        "name": "Southbury",
-        "slug": "southbury",
-        "lat": 41.4814848,
-        "lng": -73.2131693,
-        "coord_source": "OpenStreetMap Nominatim, Southbury, Connecticut, 2026-12-22"
       },
       {
         "name": "Brookfield",

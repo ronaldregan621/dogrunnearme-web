@@ -4,7 +4,7 @@ import fairfieldZipsFile from '../../data/emergency-vets/fairfield-zips.json';
 import townsFile from '../../data/westchester/towns.json';
 import zipsFile from '../../data/westchester/zips.json';
 import type { DirectoryMapPlace, DirectoryPlace, SearchCenter } from '@/lib/directoryTypes';
-import { fitTitle, pickFit } from '@/lib/seo';
+import { pickFit } from '@/lib/seo';
 
 export type GroomerType = 'groomer' | 'self_serve_wash' | 'mobile_groomer';
 
@@ -162,6 +162,11 @@ export function dogGroomersByRegion(region: 'westchester' | 'fairfield'): DogGro
       return region === 'fairfield' && b.is_mobile && servesGreenwich(b);
     }),
   );
+}
+
+/** Count each listing in its home region only, so county cards add up to the directory total. */
+export function dogGroomersInHomeRegion(region: 'westchester' | 'fairfield'): DogGroomer[] {
+  return sortDogGroomers(allDogGroomers.filter((b) => b.region === region));
 }
 
 export function dogGroomersByType(type: GroomerType, list: DogGroomer[] = allDogGroomers): DogGroomer[] {
@@ -406,39 +411,17 @@ export function mobileServesTown(b: DogGroomer, townName: string): boolean {
 }
 
 export function dogGroomerDetailTitle(b: DogGroomer): string {
-  const cores: string[] = [];
+  let service = 'Dog Groomer';
   if (b.types.includes('self_serve_wash') && !b.types.includes('groomer')) {
-    cores.push(
-      `${b.name}: Self Serve Dog Wash in ${b.town}, ${b.state}`,
-      `${b.name}: Self Serve Dog Wash in ${b.town} ${b.state}`,
-      `${b.name}: Dog Wash in ${b.town}, ${b.state}`,
-      `${b.name}: Dog Wash in ${b.town} ${b.state}`,
-      `${b.name} Dog Wash ${b.town}`,
-    );
+    service = 'Self Serve Dog Wash';
   } else if (b.is_mobile) {
-    cores.push(
-      `${b.name}: Mobile Dog Groomer in ${b.state === 'CT' ? 'Fairfield County' : 'Westchester'}`,
-      `${b.name}: Mobile Dog Groomer, ${b.state === 'CT' ? 'Fairfield County' : 'Westchester'}`,
-      `${b.name}: Mobile Dog Groomer ${b.state}`,
-      `${b.name} Mobile Groomer`,
-    );
+    service = 'Mobile Dog Groomer';
   } else if (b.types.includes('self_serve_wash') && b.types.includes('groomer')) {
-    cores.push(
-      `${b.name}: Dog Groomer and Wash in ${b.town}, ${b.state}`,
-      `${b.name}: Dog Groomer and Wash in ${b.town} ${b.state}`,
-      `${b.name}: Dog Groomer in ${b.town}, ${b.state}`,
-      `${b.name}: Dog Groomer in ${b.town} ${b.state}`,
-      `${b.name} Groomer ${b.town}`,
-    );
-  } else {
-    cores.push(
-      `${b.name}: Dog Groomer in ${b.town}, ${b.state}`,
-      `${b.name}: Dog Groomer in ${b.town} ${b.state}`,
-      `${b.name} Dog Groomer in ${b.town}`,
-      `${b.name} Groomer ${b.town}`,
-    );
+    service = 'Dog Groomer and Wash';
   }
-  return fitTitle(cores);
+  const core = `${b.name}: ${service} in ${b.town}, ${b.state}`;
+  const branded = `${core} | DogRunNearMe`;
+  return branded.length <= 60 ? branded : core;
 }
 
 /** Meta description for a groomer detail page, kept between 150 and 160 characters. */
