@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { LocateFixed, LoaderCircle, List, Map as MapIcon } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
-import { ICONS } from '@/components/ui/icons';
 import FilterChips from '@/components/westchester/FilterChips';
 import RunMap from '@/components/westchester/RunMap';
 import { buttonClass } from '@/components/ui/Button';
