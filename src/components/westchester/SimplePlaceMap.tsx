@@ -36,14 +36,25 @@ export default function SimplePlaceMap({
 
   useEffect(() => {
     let cancelled = false;
+    const timers: number[] = [];
+
     import('leaflet').then((L) => {
       if (cancelled || !el.current || map.current) return;
       const m = L.map(el.current, { scrollWheelZoom: false, zoomControl: false });
       L.control.zoom({ position: 'topright' }).addTo(m);
       const tiles = L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 16 }).addTo(m);
       L.tileLayer(LABEL_URL, { maxZoom: 16, pane: 'shadowPane' }).addTo(m);
-      tiles.once('load', () => !cancelled && setReady(true));
-      window.setTimeout(() => !cancelled && setReady(true), 2500);
+
+      const markReady = () => {
+        if (cancelled) return;
+        m.invalidateSize();
+        setReady(true);
+      };
+
+      tiles.once('load', markReady);
+      // Do not leave the skeleton up forever if tiles are slow or blocked.
+      timers.push(window.setTimeout(markReady, 2500));
+
       const icon = L.divIcon({
         className: 'dr-pin-wrap',
         html: `<span class="dr-pin is-active">${PIN_SVG}</span>`,
@@ -52,10 +63,22 @@ export default function SimplePlaceMap({
       });
       L.marker([lat, lng], { icon, title: label, alt: label, keyboard: true }).addTo(m);
       m.setView([lat, lng], zoom);
+      // Absolute containers often need a second pass once layout settles.
+      timers.push(
+        window.setTimeout(() => {
+          if (!cancelled) m.invalidateSize();
+        }, 100),
+      );
+      timers.push(
+        window.setTimeout(() => {
+          if (!cancelled) m.invalidateSize();
+        }, 500),
+      );
       map.current = m;
     });
     return () => {
       cancelled = true;
+      for (const id of timers) window.clearTimeout(id);
       map.current?.remove();
       map.current = null;
     };
@@ -67,7 +90,7 @@ export default function SimplePlaceMap({
       aria-label={label}
       className={cn('relative isolate z-0 h-[240px] overflow-hidden rounded-xl border border-line bg-cream shadow-2 sm:h-[320px]', className)}
     >
-      <div ref={el} className="absolute inset-0" />
+      <div ref={el} className="absolute inset-0 z-0" data-map-root />
       <div
         aria-hidden="true"
         className={cn(

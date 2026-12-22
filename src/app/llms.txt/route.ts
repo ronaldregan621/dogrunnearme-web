@@ -2,6 +2,9 @@ import { formatDate, listedRuns, marketVerifiedDate, recommendableRuns, statusLa
 import { SITE_URL } from '@/lib/seo';
 import { bestRuns } from '@/lib/westchesterSeo';
 import { dogParks } from '@/data/dogParks';
+import { trailsByRegion } from '@/lib/trails';
+import { swimByRegion } from '@/lib/swimming';
+import { allLicenseTowns } from '@/lib/dogLicenses';
 
 // /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
 // Built at build time from the same data as the pages, so every number here traces to data/westchester.
@@ -33,6 +36,12 @@ function body(): string {
     `- [Westchester dog park rules by town](${url('/westchester/dog-park-rules')}): permits, access, and posted rules from town and county sources`,
     `- [Seasonal conditions](${url('/westchester/seasonal-conditions')}): Playland Dog Beach dates, closed runs, dawn to dusk hours`,
     `- [Fairfield County, CT dog parks](${url('/fairfield-county')}): guide to parks verified from official Stamford, Greenwich, and Norwalk pages`,
+    `- [Dog friendly trails](${url('/trails')}): Westchester, Fairfield County, and NYC walks with leash rules and official sources`,
+    `- [Dog friendly trails in Westchester](${url('/trails/westchester')}): ${trailsByRegion('westchester').length} county parks and trailways`,
+    `- [Dog friendly trails in Fairfield County](${url('/trails/fairfield-county')}): ${trailsByRegion('fairfield').length} state, town, and land trust places`,
+    `- [Dog beaches and swimming](${url('/swimming')}): seasonal dog beaches in Westchester and Fairfield, plus NYC spots`,
+    `- [Dog friendly beaches in Fairfield County](${url('/swimming/fairfield-county')}): ${swimByRegion('fairfield').length} town beaches with seasonal windows`,
+    `- [Dog licenses by town](${url('/dog-licenses')}): fees and clerk links for ${allLicenseTowns.length} Westchester and Fairfield towns`,
     `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
     `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
     '',
@@ -51,8 +60,9 @@ function body(): string {
     '## Optional',
     '',
     `- [Dog park questions and answers](${url('/questions')})`,
-    `- [Dog friendly trails near NYC](${url('/trails')})`,
-    `- [Where dogs can swim near NYC](${url('/swimming')})`,
+    `- [Dog friendly trails](${url('/trails')})`,
+    `- [Dog beaches and swimming](${url('/swimming')})`,
+    `- [Dog licenses by town](${url('/dog-licenses')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
     `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,

@@ -66,10 +66,10 @@ function faqs(): Faq[] {
           stamford
             ? `${stamford.name} is listed by the City of Stamford at ${stamford.address} with separate large and small dog areas.`
             : 'Check the City of Stamford facility page.',
-          'Local discussion in 2026 described a long renovation closure, so confirm open status on the city page before you go.',
+          'We have seen reports of a renovation closure in 2026, but we have not found a clear city update that says the park is open again.',
         ],
         [
-          'We do not mark Fairfield parks as open or closed without an official status line we can cite.',
+          'Confirm on the city facility page before you go. We do not mark Fairfield parks as open or closed without an official status line we can cite.',
           stamford ? `Source: ${stamford.source_name}.` : '',
         ],
       ),
@@ -148,7 +148,7 @@ export default function FairfieldCountyPage() {
             id="list-heading"
             eyebrow="Verified from town pages"
             title={`${fairfieldRuns.length} Fairfield County parks we can cite`}
-            intro="Each card links to the official source. We do not invent hours or ratings."
+            intro="Each listing links to its official source. Confirm details before you go."
           />
           <ul className="mt-10 space-y-6">
             {fairfieldRuns.map((r) => (
@@ -183,6 +183,18 @@ export default function FairfieldCountyPage() {
       <Container className="pb-16">
         <p className="text-sm text-ink-500">
           Related:{' '}
+          <Link href="/trails/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield County trails
+          </Link>
+          {' · '}
+          <Link href="/swimming/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield County dog beaches
+          </Link>
+          {' · '}
+          <Link href="/dog-licenses/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield dog licenses
+          </Link>
+          {' · '}
           <Link href="/westchester/dog-park-rules" className="font-semibold text-pine-700 underline underline-offset-4">
             Westchester dog park rules
           </Link>

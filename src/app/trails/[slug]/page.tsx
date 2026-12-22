@@ -1,125 +1,177 @@
-import { dogFriendlyTrails } from '@/data/dogFriendlyTrails';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { pageMeta } from '@/lib/seo';
-import { TRAIL_SEO } from '@/lib/nycSeo';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import SimplePlaceMap from '@/components/westchester/SimplePlaceMap';
+import { fitDescriptionVariants, fitTitle, pageMeta } from '@/lib/seo';
+import { TRAIL_SEO } from '@/lib/nycSeo';
+import {
+  allTrails,
+  formatCheckedDate,
+  getTrail,
+  trailHubPath,
+  trailPath,
+} from '@/lib/trails';
 
 type PageParams = { slug: string };
 
 export const dynamicParams = false;
 
 export function generateStaticParams(): PageParams[] {
-  return dogFriendlyTrails.map((t) => ({ slug: t.slug }));
+  return allTrails.map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
   const { slug } = await params;
-  const trail = dogFriendlyTrails.find((t) => t.slug === slug);
+  const trail = getTrail(slug);
   if (!trail) return {};
-  const seo = TRAIL_SEO[trail.slug] ?? { title: trail.seo.title, description: trail.seo.description };
-  return pageMeta({ ...seo, path: `/trails/${trail.slug}` });
+  const nycSeo = TRAIL_SEO[trail.slug];
+  if (nycSeo) return pageMeta({ ...nycSeo, path: trailPath(trail.slug) });
+  const place =
+    trail.region === 'fairfield'
+      ? `${trail.town} CT`
+      : trail.region === 'westchester'
+        ? `${trail.town} NY`
+        : trail.town;
+  return pageMeta({
+    title: fitTitle([`${trail.name}: Dog Friendly Trail`, `Dog Friendly Hike at ${trail.name}`]),
+    description: fitDescriptionVariants([
+      [
+        [
+          `${trail.name} in ${place}. ${trail.length}. ${trail.leash_rule.slice(0, 80)}${trail.leash_rule.length > 80 ? '.' : ''}`,
+        ],
+        [trail.summary.slice(0, 90), 'Confirm rules on the official source before you go.'],
+      ],
+    ]),
+    path: trailPath(trail.slug),
+  });
+}
+
+function Fact({ label, value }: { label: string; value: string | null | undefined }) {
+  if (!value) return null;
+  return (
+    <div>
+      <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">{label}</dt>
+      <dd className="mt-1 text-ink-900">{value}</dd>
+    </div>
+  );
 }
 
 export default async function TrailDetailsPage({ params }: { params: Promise<PageParams> }) {
   const { slug } = await params;
-  const trail = dogFriendlyTrails.find((t) => t.slug === slug);
+  const trail = getTrail(slug);
   if (!trail) return notFound();
 
-  const { lat, lng } = trail.location.coordinates;
-  const others = dogFriendlyTrails.filter((t) => t.slug !== trail.slug);
+  const hub =
+    trail.region === 'westchester'
+      ? { href: trailHubPath('westchester'), label: 'Westchester trails' }
+      : trail.region === 'fairfield'
+        ? { href: trailHubPath('fairfield'), label: 'Fairfield County trails' }
+        : { href: '/trails', label: 'All trails' };
+
+  const related = allTrails
+    .filter((t) => t.slug !== trail.slug && t.region === trail.region)
+    .slice(0, 4);
+
+  const checked = formatCheckedDate(trail.checked_date);
 
   return (
-    <div className="bg-gray-50 py-12">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div className="bg-cream py-12">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
-          path={`/trails/${trail.slug}`}
+          path={trailPath(trail.slug)}
           className="mb-6"
-          items={[{ name: 'Home', href: '/' }, { name: 'Trails', href: '/trails' }, { name: trail.name }]}
+          items={[
+            { name: 'Home', href: '/' },
+            { name: 'Trails', href: '/trails' },
+            { name: hub.label, href: hub.href },
+            { name: trail.name },
+          ]}
         />
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900">{trail.name}</h1>
-          <p className="mt-2 text-lg text-gray-600">{trail.location.area}</p>
-        </div>
 
-        {Number.isFinite(lat) && Number.isFinite(lng) ? (
-          <SimplePlaceMap lat={lat} lng={lng} label={`Map of ${trail.name}`} className="mb-8" />
+        <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950">{trail.name}</h1>
+        <p className="mt-2 text-lg text-ink-700">
+          {trail.town}
+          {trail.state ? `, ${trail.state}` : ''}
+        </p>
+
+        {trail.latitude != null && trail.longitude != null ? (
+          <SimplePlaceMap
+            lat={trail.latitude}
+            lng={trail.longitude}
+            label={`Map of ${trail.name}`}
+            className="mt-8"
+          />
         ) : null}
 
-        <div className="mb-8 grid grid-cols-1 gap-8 text-center md:grid-cols-3">
-          <div>
-            <div className="text-sm font-semibold uppercase text-gray-500">Length</div>
-            <div className="text-2xl font-bold text-gray-900">{trail.length}</div>
-          </div>
-          <div>
-            <div className="text-sm font-semibold uppercase text-gray-500">Difficulty</div>
-            <div className="text-2xl font-bold text-gray-900">{trail.difficulty}</div>
-          </div>
-          <div>
-            <div className="text-sm font-semibold uppercase text-gray-500">Leash Rules</div>
-            <div className="text-lg text-gray-900">{trail.leash_rules}</div>
-          </div>
+        <p className="mt-8 text-ink-800 leading-relaxed">{trail.summary}</p>
+
+        <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+          <Fact label="Length" value={trail.length} />
+          <Fact label="Difficulty" value={trail.difficulty} />
+          <Fact label="Surface" value={trail.surface} />
+          <Fact label="Leash rule" value={trail.leash_rule} />
+          <Fact label="Parking or pass" value={trail.parking} />
+          <Fact label="Water" value={trail.water} />
+          <Fact label="Shade" value={trail.shade} />
+          <Fact label="Hours" value={trail.hours} />
+          <Fact label="Address" value={trail.address || null} />
+        </dl>
+
+        {trail.notes ? <p className="mt-6 text-sm text-ink-700">{trail.notes}</p> : null}
+
+        <div className="mt-8 border-t border-ink-100 pt-6 text-sm text-ink-700 space-y-2">
+          {trail.official_source_url ? (
+            <p>
+              Official source
+              {trail.source_name ? ` (${trail.source_name})` : ''}:{' '}
+              <a
+                href={trail.official_source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-pine-800 hover:underline"
+              >
+                {trail.official_source_url.replace(/^https?:\/\//, '')}
+              </a>
+            </p>
+          ) : null}
+          {checked ? <p>Last checked {checked}.</p> : null}
         </div>
 
-        <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
-          <p>{trail.description}</p>
+        <div className="mt-10 space-y-3 text-ink-800">
           <p>
-            {trail.name} is listed for {trail.location.area}
-            {trail.location.address ? ` at ${trail.location.address}` : ''}.
-            Our trail data records length as {trail.length} and difficulty as {trail.difficulty}.
-            Leash rules for this trail: {trail.leash_rules}
-            Carry that leash rule with you even when the path feels quiet, and yield to other park users.
-          </p>
-          <p>
-            Map pin for {trail.name}: latitude {trail.location.coordinates.lat}, longitude {trail.location.coordinates.lng}.
-            Field summary for {trail.name}: area {trail.location.area}; address {trail.location.address || 'not listed'}; length {trail.length}; difficulty {trail.difficulty}; leash rules as stored above.
-            Pack water and waste bags even on short loops. The length and difficulty values above come from our trail data file for this slug only.
-            This walk is one of {dogFriendlyTrails.length} trails on the{' '}
-            <Link href="/trails" className="text-pine-700 font-semibold hover:underline">
+            Back to{' '}
+            <Link href={hub.href} className="font-semibold text-pine-800 hover:underline">
+              {hub.label}
+            </Link>{' '}
+            or the{' '}
+            <Link href="/trails" className="font-semibold text-pine-800 hover:underline">
               trails hub
             </Link>
-            {others.length > 0 && (
-              <>
-                . Other trails in the directory:{' '}
-                {others.map((t, i) => (
-                  <span key={t.id}>
-                    {i > 0 ? '; ' : ''}
-                    <Link href={`/trails/${t.slug}`} className="text-pine-700 hover:underline">
-                      {t.name}
-                    </Link>
-                    {' '}({t.location.area}, {t.length}, {t.difficulty})
-                  </span>
-                ))}
-              </>
-            )}
             .
           </p>
+          {related.length > 0 ? (
+            <p>
+              Nearby listings:{' '}
+              {related.map((t, i) => (
+                <span key={t.id}>
+                  {i > 0 ? '; ' : ''}
+                  <Link href={trailPath(t.slug)} className="font-semibold text-pine-800 hover:underline">
+                    {t.name}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          ) : null}
           <p>
-            For fenced off leash play after the hike, use the{' '}
-            <Link href="/parks" className="text-pine-700 font-semibold hover:underline">
-              NYC dog parks directory
-            </Link>
-            . County leash length and park bans are summarized on{' '}
-            <Link href="/westchester/dog-park-rules" className="text-pine-700 font-semibold hover:underline">
-              Westchester dog park rules
-            </Link>
-            . Seasonal water access is listed under{' '}
-            <Link href="/swimming" className="text-pine-700 font-semibold hover:underline">
-              dog swimming spots
-            </Link>
-            {' '}and{' '}
-            <Link href="/westchester/seasonal-conditions" className="text-pine-700 font-semibold hover:underline">
-              Westchester seasonal conditions
-            </Link>
-            .
-          </p>
-          <p>
-            Bring water, pick up waste, and follow posted signs. Length and difficulty figures on this page match our trails data and are not crowd sourced ratings.
-            Citywide off leash hour windows for parks like Central Park are outlined on{' '}
-            <Link href="/dog-rules" className="text-pine-700 font-semibold hover:underline">
-              NYC dog rules
+            Prefer a fenced run? See{' '}
+            <Link href="/westchester" className="font-semibold text-pine-800 hover:underline">
+              Westchester dog runs
+            </Link>{' '}
+            or{' '}
+            <Link href="/swimming" className="font-semibold text-pine-800 hover:underline">
+              dog beaches and swimming
             </Link>
             .
           </p>

@@ -1,0 +1,675 @@
+{
+  "verified_date": "2026-12-21",
+  "methodology": "Facts taken from Westchester County Parks park pages and the 2026 Parks Map and Guide, CT DEEP state park pet policy, and CT Parks park pages. Distances come only from those official pages or official trail maps. Coordinates from OpenStreetMap Nominatim of the published address when available.",
+  "county_policy_urls": {
+    "westchester": "https://parks.westchestercountyny.gov/be-informed/overview",
+    "connecticut_state_parks": "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests"
+  },
+  "county_policy_notes": {
+    "westchester": "Dogs are allowed in most parks, but they must be leashed; leash not to exceed 6 feet in length. Limit of 3 dogs per person. No dogs in county nature preserves or sanctuaries, Lasdon Public Gardens, Muscoot Farm, Playland, the Sportsman Center or Washington's Headquarters. Dogs are not permitted in picnic areas or playgrounds.",
+    "connecticut_state_parks": "Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas. DEEP also states that according to state regulations the dogs must be on a leash no longer than 7 feet and under the control of the owner or keeper at all times."
+  },
+  "trails": [
+    {
+      "id": "trail-001",
+      "slug": "ward-pound-ridge-reservation",
+      "name": "Ward Pound Ridge Reservation",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Cross River",
+      "address": "Route 35 and 121 South, Cross River, NY 10576",
+      "length": "More than 35 miles of hiking trails. Main loops: Yellow 2.6, Green 3.1, Red 5.6, Blue 3.8, Brown 3.7, Orange 1.5 miles",
+      "surface": "Wooded trails and unpaved roads",
+      "leash_rule": "Dogs must be leashed. Service animals welcome. Trail brochure: Dogs must be picked up after and leashed at all times. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Parking fee $5 with Park Pass, $10 without: every day Memorial Day to Labor Day, weekends the rest of the year. No park pass needed for admission.",
+      "summary": "The largest county park, with miles of wooded trails and several marked loops. Dog friendly on leash. Dogs are not allowed in the wildflower garden near the Trailside Nature Museum or in picnic areas.",
+      "official_source_url": "https://parks.westchestercountyny.gov/ward-pound-ridge-reservation",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2023wardpndrdgbroada4.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Trail distances come from the 2023 county trail brochure."
+    },
+    {
+      "id": "trail-002",
+      "slug": "blue-mountain-reservation",
+      "name": "Blue Mountain Reservation",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Peekskill",
+      "address": "435 Welcher Avenue, Peekskill, NY 10566",
+      "length": "More than 20 miles of trails",
+      "leash_rule": "Dogs must be leashed. Service animals welcome. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Parking fee $5 with Park Pass, $10 without: weekends only in May and September; daily May 23 to Labor Day (dates as posted for the 2026 season). No park pass needed for admission.",
+      "difficulty": "Official page notes challenging hikes to two peaks",
+      "summary": "A large park with trails for walking and mountain biking and hikes up Blue Mountain and Mt. Spitzenberg. Dog friendly on leash. Expect bikes on the trails.",
+      "official_source_url": "https://parks.westchestercountyny.gov/blue-mountain-reservation",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2026BlueMtnBrochMap.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "The Sportsman Center target range inside this park does not allow dogs."
+    },
+    {
+      "id": "trail-003",
+      "slug": "croton-gorge-park",
+      "name": "Croton Gorge Park",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Cortlandt (Croton-on-Hudson)",
+      "address": "350 Yorktown Road (Route 129), Croton-on-Hudson, NY 10520",
+      "length": "Not listed",
+      "leash_rule": "Dogs must be leashed. Service animals welcome. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Parking fee $5 with Park Pass, $10 without: weekends only in May and September; daily May 23 to Labor Day (dates as posted for the 2026 season). No park pass needed for admission. The park page says cash only.",
+      "summary": "A small park at the base of the Croton Dam with foot paths up to the top and direct access to the Old Croton Aqueduct trail. Dog friendly on leash.",
+      "official_source_url": "https://parks.westchestercountyny.gov/croton-gorge-park",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/be-informed/overview",
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2026parksmapnguideadahdeq.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-004",
+      "slug": "croton-point-park",
+      "name": "Croton Point Park",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Croton-on-Hudson",
+      "address": "1A Croton Point Avenue, Croton-on-Hudson, NY 10520",
+      "length": "Not listed",
+      "leash_rule": "Dogs must be leashed. Service animals welcome. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Parking fee $5 with Park Pass, $10 without: weekends only in May and September; daily May 23 to Labor Day (dates as posted for the 2026 season). No park pass needed for admission.",
+      "summary": "A peninsula park on the Hudson River with hiking trails. Dog friendly on leash.",
+      "official_source_url": "https://parks.westchestercountyny.gov/croton-point-park",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2026crotonpointtrailmap.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-005",
+      "slug": "georges-island-park",
+      "name": "George's Island Park",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Montrose",
+      "address": "Dutch Street, Montrose, NY 10548",
+      "length": "Nature Trail 1.5 miles, Whoopee Lake 0.5, Boney Hollow 0.75, Dugan Point 0.5 miles",
+      "leash_rule": "Dogs must be leashed. Service animals welcome. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Parking fee $5 with Park Pass, $10 without: weekends only in May and September; daily May 23 to Labor Day (dates as posted for the 2026 season). No park pass needed for admission.",
+      "difficulty": "Nature Trail and Whoopee Lake: flat and easy. Boney Hollow and Dugan Point: rough and sloped",
+      "summary": "A riverfront park with short wooded trails and Hudson River views. Good for a quick walk with a leashed dog.",
+      "official_source_url": "https://parks.westchestercountyny.gov/georges-island-park",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/georgesislandtrailmap.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Trail distances come from a county map dated July 1993 that is still linked from the park page."
+    },
+    {
+      "id": "trail-006",
+      "slug": "bronx-river-pathway",
+      "name": "Bronx River Pathway",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Bronxville to Valhalla",
+      "address": "Palmer Road, Bronxville to Kensico Dam Plaza, Valhalla",
+      "latitude": 41.0419268,
+      "longitude": -73.7768419,
+      "length": "11.2 miles, plus a 1 mile loop in Mount Vernon",
+      "surface": "Paved",
+      "leash_rule": "Dogs must be leashed and you must pick up after your pet. No dogs allowed in picnic areas. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "County park pass is not required for admission.",
+      "summary": "A paved path along the Bronx River past ponds and footbridges. Dog friendly on leash and shared with bikes and runners.",
+      "official_source_url": "https://parks.westchestercountyny.gov/bronx-river-reservation",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/find-a-park/trailways",
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2024bronxriverpathwaymap.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Closure posted Dec. 3, 2026: section between Hamilton Ave. and Main St. closed until further notice. A site banner describes it as County Center to Main Street."
+    },
+    {
+      "id": "trail-007",
+      "slug": "orourke-county-trailway",
+      "name": "Andrew P. O'Rourke Westchester County Trailway (North and South County Trailway)",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers to Somers",
+      "address": "Multiple access points. North section lots include Eastview, Millwood, Kitchawan and Yorktown Heights",
+      "length": "36.2 miles",
+      "surface": "Paved",
+      "leash_rule": "Dogs are allowed in most parks, but they must be leashed; leash not to exceed 6 feet in length. Limit of 3 dogs per person.",
+      "parking": "Several trailhead lots. See the county north section parking page.",
+      "summary": "A long paved rail trail running from the Bronx line to the Putnam County line. Dog friendly on leash. Watch for bikes and keep your dog close.",
+      "official_source_url": "https://parks.westchestercountyny.gov/find-a-park/trailways",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2026parksmapnguideadahdeq.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview",
+        "https://parks.westchestercountyny.gov/trailways/north-section-parking"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "The 2026 county parks map marks this trailway as allowing leashed dogs."
+    },
+    {
+      "id": "trail-008",
+      "slug": "briarcliff-peekskill-trailway",
+      "name": "Briarcliff-Peekskill Trailway",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Ossining to Cortlandt",
+      "address": "Accessible from the Blue Mountain Reservation trail system",
+      "latitude": 41.267086,
+      "longitude": -73.9156451,
+      "length": "12 miles",
+      "surface": "Unpaved",
+      "leash_rule": "Dogs are allowed in most parks, but they must be leashed; leash not to exceed 6 feet in length. Limit of 3 dogs per person.",
+      "parking": "Not listed",
+      "summary": "An unpaved trail for walkers and joggers with no bikes allowed. Dog friendly on leash.",
+      "official_source_url": "https://parks.westchestercountyny.gov/find-a-park/trailways",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2026parksmapnguideadahdeq.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview",
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/briarcliffpeekskilltrailwaymapada.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "The 2026 county parks map marks this trailway as allowing leashed dogs."
+    },
+    {
+      "id": "trail-009",
+      "slug": "mountain-lakes-park",
+      "name": "Sal J. Prezioso Mountain Lakes Park",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "North Salem",
+      "address": "201 Hawley Road, North Salem, NY 10560",
+      "length": "Marked trails include Orange 3.6, Old Sib 2.1, Blue 2.0, Yellow 1.7, White 1.2 miles",
+      "leash_rule": "Dogs: Must be leashed. No dogs allowed in picnic areas. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "County park pass is not required for admission.",
+      "summary": "A northern county park with five lakes, rocky woods and an overlook. Dog friendly on leash for day hikes.",
+      "official_source_url": "https://parks.westchestercountyny.gov/sal-j-prezioso-mountain-lakes",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2026mtnlakesbrchmapada.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-010",
+      "slug": "saxon-woods-park",
+      "name": "Saxon Woods Park",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "White Plains",
+      "address": "1800 Mamaroneck Avenue, White Plains, NY 10605",
+      "length": "White Trail 3.0 mile loop, Yellow Trail 2.9 mile loop",
+      "leash_rule": "Dogs must be leashed. Service animals welcome. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Westchester residents only: county Park Pass or NY driver's license with a Westchester address. Picnic area parking fee on summer weekends and holidays.",
+      "summary": "A wooded park with two marked loops of about 3 miles each. Dog friendly on leash. Residency proof is required.",
+      "official_source_url": "https://parks.westchestercountyny.gov/saxon-woods-park",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2026saxonwoodsmap4.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-011",
+      "slug": "hilltop-hanover-hiking-trails",
+      "name": "Hilltop Hanover Hiking Trails",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yorktown Heights",
+      "address": "1271 Hanover Street, Yorktown Heights, NY 10598",
+      "length": "3.5 miles of trails. Hilltop Loop 1.8 miles",
+      "surface": "Unpaved",
+      "leash_rule": "Dogs: Allowed on hiking trails only (east side of Hanover Street), not on farm, farm stand, and pasture. Must be leashed. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Trail parking is on the east side of Hanover Street across from the farm. No park pass needed.",
+      "summary": "Quiet woods with stone walls, vernal ponds and rock outcrops. Dog friendly on the hiking trails only, never on the farm side.",
+      "official_source_url": "https://parks.westchestercountyny.gov/hilltophanoverfarm",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/images/stories/pdfs/2025hilltophanoverfarmtrailmap.pdf",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-012",
+      "slug": "sprain-ridge-park",
+      "name": "Sprain Ridge Park",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers",
+      "address": "149 Jackson Avenue, Yonkers, NY 10705",
+      "length": "5 miles of mountain bike trails, plus hiking trails",
+      "leash_rule": "Dogs must be leashed. Service animals welcome. County rule: leash not to exceed 6 feet in length, limit of 3 dogs per person.",
+      "parking": "Westchester residents only: county Park Pass or NY driver's license with a Westchester address.",
+      "summary": "A heavily wooded ridge park with hiking and bike trails. Dog friendly on leash. Residency proof is required.",
+      "official_source_url": "https://parks.westchestercountyny.gov/sprain-ridge-park",
+      "source_name": "Westchester County Parks",
+      "additional_sources": [
+        "https://parks.westchestercountyny.gov/find-a-park/trailways",
+        "https://parks.westchestercountyny.gov/be-informed/overview"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-013",
+      "slug": "rockefeller-state-park-preserve",
+      "name": "Rockefeller State Park Preserve",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Pleasantville",
+      "address": "125 Phelps Way, Pleasantville, NY 10570",
+      "latitude": 41.1133269,
+      "longitude": -73.83481331,
+      "length": "45 miles of carriage roads",
+      "surface": "Crushed stone carriage roads",
+      "leash_rule": "Dogs must be leashed. A maximum of two pets are allowed in day use areas. Pets must be crated or on a leash not more than 6 feet in length. Proof of rabies inoculation shall be produced if requested by staff.",
+      "parking": "Vehicle fee $6.00, collected daily 8:00am to 4:30pm. Free weekdays for NYS seniors 62 and over with NY ID.",
+      "difficulty": "Wide and easy to walk",
+      "summary": "Wide, easy carriage roads through woods, fields and streams. Very dog friendly for leashed walks. Bring waste bags.",
+      "official_source_url": "https://parks.ny.gov/visit/state-parks/rockefeller-state-park-preserve",
+      "source_name": "New York State Parks",
+      "checked_date": "2026-12-21"
+    },
+    {
+      "id": "trail-014",
+      "slug": "old-croton-aqueduct-trail",
+      "name": "Old Croton Aqueduct State Historic Park",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers to Cortlandt",
+      "address": "Park office: 15 Walnut Street, Dobbs Ferry, NY 10522 (not a trailhead)",
+      "length": "26.2 miles",
+      "surface": "Unpaved, natural surface for most of the trail",
+      "leash_rule": "Management plan: walking dogs off leash is prohibited. The park page does not state a leash length.",
+      "parking": "No parking areas of its own. Street parking is available near many crossings. No charge to use the trail.",
+      "shade": "Management plan describes a tree covered path through most of Westchester",
+      "summary": "A long grassy and dirt path through river towns. Dog walking is a listed activity. Keep your dog leashed.",
+      "official_source_url": "https://parks.ny.gov/visit/state-parks/old-croton-aqueduct-state-historic-park",
+      "source_name": "New York State Parks",
+      "additional_sources": [
+        "https://parks.ny.gov/sites/default/files/OCAFinalManagementPlan.pdf",
+        "https://parks.ny.gov/sites/default/files/2025-12/Winter%20Activities%202025-2026.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Dog permission comes from the official winter activities sheet (lists Dog Walking) and the 2016 management plan."
+    },
+    {
+      "id": "trail-015",
+      "slug": "teatown-lake-reservation",
+      "name": "Teatown Lake Reservation",
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Ossining",
+      "address": "1600 Spring Valley Road, Ossining, NY 10562",
+      "length": "Nearly 15 miles of trails",
+      "leash_rule": "Dogs must be leashed at all times. Owners must bag dog waste and dispose of it in a trash receptacle.",
+      "parking": "$7 parking for non members. Free for members.",
+      "water": "No public water refill while the Nature Center is closed for renovations. Bottled water sold for $1",
+      "difficulty": "Easy to moderately difficult",
+      "summary": "A preserve with nearly 15 miles of trails. Dogs are welcome on a leash and on marked trails only.",
+      "official_source_url": "https://www.teatown.org/policies/dog-policy/",
+      "source_name": "Teatown Lake Reservation",
+      "additional_sources": [
+        "https://www.teatown.org/visitors/hike-teatown/",
+        "https://www.teatown.org/policies/preserve-use-guidelines/"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Professional dog walkers with more than 2 dogs are not allowed."
+    },
+    {
+      "id": "trail-016",
+      "slug": "collis-p-huntington-state-park",
+      "name": "Collis P. Huntington State Park",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Redding, Bethel, Newtown",
+      "address": "9 Dodgingtown Rd., Redding, CT 06896",
+      "length": "Ten miles of trails",
+      "leash_rule": "Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas . DEEP also states: according to state regulations the dogs must be on a leash no longer than 7 feet and under the control of the owner or keeper at all times.",
+      "parking": "Free",
+      "summary": "Fields, woods and ponds with sculptures at the entrance. Dog friendly on leash. Do not take dogs onto the Aspetuck Trail into the state forest.",
+      "official_source_url": "https://ctparks.com/parks/cp-huntington-state-park",
+      "source_name": "CT DEEP State Parks",
+      "additional_sources": [
+        "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests",
+        "https://portal.ct.gov/-/media/DEEP/stateparks/maps/aspetuckvalleytrailpdf.pdf",
+        "https://portal.ct.gov/deep/natural-resources/responsible-recreation"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Park page: Pets Yes, on leash. Pets are not allowed on the Aspetuck Trail in Centennial Watershed State Forest. Deer archery season Sep. 15 to Dec. 31."
+    },
+    {
+      "id": "trail-017",
+      "slug": "putnam-memorial-state-park",
+      "name": "Putnam Memorial State Park",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Redding",
+      "address": "499 Black Rock Turnpike, Redding, CT 06896",
+      "length": "Not listed",
+      "leash_rule": "Pets: Picnic Areas and Hiking Trails, Yes, on leash. Pets on a leash are permitted in most state parks and forests, except in buildings, swimming areas and camping areas . DEEP also states: according to state regulations the dogs must be on a leash no longer than 7 feet and under the control of the owner or keeper at all times.",
+      "parking": "Free",
+      "summary": "A Revolutionary War encampment site with an interpretive walking trail. Dog friendly on leash on the trails.",
+      "official_source_url": "https://ctparks.com/parks/putnam-memorial-state-park",
+      "source_name": "CT DEEP State Parks",
+      "additional_sources": [
+        "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests",
+        "https://portal.ct.gov/deep/natural-resources/responsible-recreation"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-018",
+      "slug": "sherwood-island-state-park",
+      "name": "Sherwood Island State Park",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Westport",
+      "address": "Sherwood Island Connector, Westport, CT 06880",
+      "length": "Not listed",
+      "leash_rule": "Pets on a leash are allowed October 1 to April 14. Pets are not permitted April 15 to September 30. Leash no longer than 7 feet. Stay out of buildings and designated swimming areas.",
+      "parking": "Free for CT registered vehicles. Out of state fees apply.",
+      "summary": "Pets on a leash are allowed October 1 to April 14. Pets are not permitted April 15 to September 30. Long Island Sound shoreline and salt marsh walking. Dog friendly only from October 1 to April 14.",
+      "official_source_url": "https://ctparks.com/parks/sherwood-island-state-park",
+      "source_name": "CT DEEP State Parks",
+      "additional_sources": [
+        "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests",
+        "https://portal.ct.gov/deep/natural-resources/responsible-recreation"
+      ],
+      "checked_date": "2026-12-21"
+    },
+    {
+      "id": "trail-019",
+      "slug": "trout-brook-valley",
+      "name": "Trout Brook Valley Preserve",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Easton and Weston",
+      "address": "Entrances include Wells Hill Road, Freeborn Road and Bradley Road",
+      "length": "Nearly 14 miles of trails. 20 miles including Jump Hill and Crow Hill preserves",
+      "leash_rule": "Dogs must be leashed (with exception of the off-leash pink trail in the Crow Hill section). Leashes must be 6 feet or less.",
+      "parking": "Trailhead lots and limited street parking. Policy says it is illegal to park on Bradley and Freeborn Roads.",
+      "difficulty": "Easy to difficult",
+      "summary": "A large woodland preserve with overlooks and orchards. Dog friendly on a short leash, with one off leash trail in the Crow Hill section.",
+      "official_source_url": "https://www.aspetucklandtrust.org/dog-policy-phase3",
+      "source_name": "Aspetuck Land Trust",
+      "additional_sources": [
+        "https://www.aspetucklandtrust.org/trout-brook-valley-preserve",
+        "https://www.aspetucklandtrust.org/land-use-policies"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Official pages name the off leash loop differently. Check trailhead signs for the current off leash loop marking."
+    },
+    {
+      "id": "trail-020",
+      "slug": "weir-farm-and-weir-preserve",
+      "name": "Weir Farm National Historical Park and Weir Preserve",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Wilton and Ridgefield",
+      "address": "735 Nod Hill Road, Wilton, CT 06897",
+      "length": "Weir Preserve trail system is over 3 miles",
+      "leash_rule": "Pets are required to always be on a 6 foot or shorter leash.",
+      "parking": "Free. Parking is limited. Groups with more than two cars must reserve.",
+      "summary": "Historic farm grounds joined to wooded preserve trails. Dog friendly on leash, with waste stations. Buildings and restrooms close November to April.",
+      "official_source_url": "https://www.nps.gov/wefa/planyourvisit/basicinfo.htm",
+      "source_name": "National Park Service",
+      "additional_sources": [
+        "https://www.nps.gov/wefa/planyourvisit/bark-ranger.htm",
+        "https://nps.gov/places/weir-preserve.htm"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-021",
+      "slug": "tarrywile-park",
+      "name": "Tarrywile Park",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Danbury",
+      "address": "70 Southern Boulevard, Danbury, CT 06810",
+      "length": "21 miles of hiking trails",
+      "leash_rule": "Danbury City Ordinance, Section 12.3, mandates and requires that dogs must be on leash at all times",
+      "parking": "Free",
+      "summary": "A big city park with ponds, fields and forest trails. Dog friendly on leash, open sunrise to sunset.",
+      "official_source_url": "https://tarrywile.com/the-park/",
+      "source_name": "Tarrywile Park Authority",
+      "additional_sources": [
+        "https://danbury-ct.gov/267/Tarrywile-Park-Authority",
+        "https://library.municode.com/ct/danbury/codes/code_of_ordinances?nodeId=PTIICOOR_CH4AN"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "The city code now numbers this dog leash ordinance Sec. 4-23."
+    },
+    {
+      "id": "trail-022",
+      "slug": "norwalk-river-valley-trail-wilton",
+      "name": "Norwalk River Valley Trail, Wilton Loop",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Wilton",
+      "address": "Southern trailhead lot at Route 7 and Wolfpit Road (Route 106), Wilton, CT",
+      "length": "6.2 mile loop",
+      "surface": "Gravel or crushed stone, boardwalk and paved",
+      "leash_rule": "Pet Friendly Trail. Leashed Dogs ONLY.",
+      "parking": "Free. Paved lot at southern trailhead and gravel lot at Allen's Meadows Park.",
+      "summary": "A loop with boardwalks by the river and some road segments. Dog friendly on a leash. Waste stations on the east side.",
+      "official_source_url": "https://www.nrvt.org/trail-section-wilton",
+      "source_name": "Friends of the Norwalk River Valley Trail",
+      "additional_sources": [
+        "https://www.nrvt.org/trail-guidelines"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Parts of the west side follow roads."
+    },
+    {
+      "id": "trail-023",
+      "slug": "woodcock-nature-center",
+      "name": "Woodcock Nature Center",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Wilton and Ridgefield",
+      "address": "56 Deer Run Road, Wilton, CT 06897",
+      "length": "Nearly four miles of trails",
+      "leash_rule": "Dogs must be leashed on all areas of the property at all times.",
+      "parking": "Free. Lower lot and driveway parking.",
+      "difficulty": "Mostly short trails, some steep sections",
+      "summary": "Short marked trails through woods, wetlands and a pond. Dog friendly on leash. Pack out your dog's waste.",
+      "official_source_url": "https://www.woodcocknaturecenter.org/visit-wnc",
+      "source_name": "Woodcock Nature Center",
+      "additional_sources": [
+        "https://www.woodcocknaturecenter.org/_files/ugd/0f9e98_082a9059c24a41d9aa474302161c4e61.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": ""
+    },
+    {
+      "id": "trail-024",
+      "slug": "watson-symington-preserve",
+      "name": "Watson-Symington Preserve",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "New Canaan",
+      "address": "Wellesley Drive, just north of Sherwood Lane, New Canaan, CT",
+      "length": "Trail length listed as 1.6 (the page prints no unit)",
+      "leash_rule": "Off leash allowed from sunrise to noon under strict voice control, on trail and within 25 feet. Leashes are required from noon onwards.",
+      "parking": "Parking area on Wellesley Drive. Do not park at the West Road access.",
+      "summary": "A wooded preserve with very large tulip trees. Dog friendly, with off leash mornings and leashes from noon. Bring no more than 2 dogs.",
+      "official_source_url": "https://newcanaanlandtrust.org/watson-symington/",
+      "source_name": "New Canaan Land Trust",
+      "additional_sources": [
+        "https://newcanaanlandtrust.org/all-properties/"
+      ],
+      "checked_date": "2026-12-21"
+    },
+    {
+      "id": "trail-025",
+      "slug": "mianus-river-park",
+      "name": "Mianus River Park and State Park",
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Greenwich and Stamford",
+      "address": "450 Cognewaugh Road, Greenwich or 71 Merriebrook Lane, Stamford",
+      "length": "Not listed",
+      "leash_rule": "Leash your dogs at all times. Pick up your dog's waste.",
+      "parking": "Designated lots at both entrances. No street parking.",
+      "summary": "Riverside woods shared by two towns and the state. Dog friendly on leash. No commercial dog walking.",
+      "official_source_url": "https://www.friendsofmianusriverpark.org/explore/rules",
+      "source_name": "Friends of Mianus River Park",
+      "additional_sources": [
+        "https://www.friendsofmianusriverpark.org/explore/directions",
+        "https://portal.ct.gov/DEEP/State-Parks/Policies---CT-State-Parks-and-Forests",
+        "https://library.municode.com/ct/stamford/codes/code_of_ordinances?nodeId=COOR_CH111PUSAANWE_S111-6DO"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Source is the park's volunteer Friends group, backed by Stamford leash ordinance Sec. 111-6 and the CT state pet policy."
+    }
+  ],
+  "left_out": [
+    {
+      "name": "Pocantico Lake Park",
+      "reason": "Named candidate. The 2026 county parks map does not mark it for dogs and no park page was found."
+    },
+    {
+      "name": "Kensico Dam Plaza",
+      "reason": "Dogs allowed on leash (6 feet, 3 per person), but it is a plaza and event lawn rather than a trail. The Bronx River Pathway entry reaches it."
+    },
+    {
+      "name": "V.E. Macy Park",
+      "reason": "Dogs allowed on leash, but the official page describes picnic areas and ballfields, not its own trail. Trailway access is covered by the O'Rourke entry."
+    },
+    {
+      "name": "Willson's Woods Park",
+      "reason": "Dogs allowed on leash, but it is a pool, picnic and fishing park with no trail described."
+    },
+    {
+      "name": "Tibbetts Brook Park",
+      "reason": "Verified dogs allowed on leash and has a trail map, but no trail distance found and residents only. Good reserve pick."
+    },
+    {
+      "name": "Twin Lakes Park and Nature Study Woods",
+      "reason": "Verified dogs allowed on leash, but no trail distance and a bridge near Webster Avenue is closed. Heavy horse use. Reserve pick."
+    },
+    {
+      "name": "Graham Hills Park",
+      "reason": "Verified dogs allowed on leash, but the 5 miles of trails are geared to experienced mountain bikers. Reserve pick."
+    },
+    {
+      "name": "Ridge Road Park",
+      "reason": "Verified dogs allowed on leash, but no trail detail or distance. Residents only. Reserve pick."
+    },
+    {
+      "name": "Kitchawan Preserve",
+      "reason": "Park page and county map allow leashed dogs, but the county overview bans dogs in nature preserves and the page calls it a natural preserve. Confirm with County Parks before adding."
+    },
+    {
+      "name": "Colonial Greenway",
+      "reason": "15 mile route, but its official brochure says nothing about dogs."
+    },
+    {
+      "name": "Merestead",
+      "reason": "Has 2.3 miles of trails, but neither the park page nor the county map marks it for dogs."
+    },
+    {
+      "name": "Cranberry Lake Preserve",
+      "reason": "Nature preserve. County policy bans dogs."
+    },
+    {
+      "name": "Hillside Woods, Hart's Brook, Lenoir, Silver Lake, Marshlands, Edith G. Read, Lasdon sanctuary",
+      "reason": "County nature preserves or sanctuaries. No dogs."
+    },
+    {
+      "name": "Lasdon Public Gardens, Muscoot Farm, Sportsman Center, Washington's Headquarters, Playland",
+      "reason": "Dogs banned by county policy."
+    },
+    {
+      "name": "John E. Hand Park at Bald Mountain, Oscawana",
+      "reason": "County parks map does not mark them for dogs."
+    },
+    {
+      "name": "Lucius Pond Ordway Devil's Den Preserve",
+      "reason": "The Nature Conservancy rules: No dogs, horses or other pets."
+    },
+    {
+      "name": "Centennial Watershed State Forest, Aspetuck Trail",
+      "reason": "Official trail rules: pets are not allowed."
+    },
+    {
+      "name": "Indian Well State Park",
+      "reason": "Pet rule on the official page is ambiguous (Memorial Day to Labor Day not permitted; Maples Area on leash). Confirm with CT DEEP."
+    },
+    {
+      "name": "Squantz Pond State Park",
+      "reason": "Dogs banned April 15 to September 30, and hiking details were not verified."
+    },
+    {
+      "name": "Babcock Preserve",
+      "reason": "7 miles of trails, but the town page does not mention dogs. Town code only bans dogs running loose, which does not clearly confirm dogs are welcome here. Likely addable after a call to Greenwich Parks."
+    },
+    {
+      "name": "Pequonnock River Trail (Trumbull)",
+      "reason": "Town code requires a 6 foot leash on town trails, but no official town trail page with route details was found. Town parking sticker required. Good follow up."
+    },
+    {
+      "name": "Ridgefield open space and Wilton Town Forest",
+      "reason": "Town rules confirm leashed dogs, but no single trail page was verified for distance and parking. Good follow up."
+    },
+    {
+      "name": "Wooster Mountain State Park, Paugussett State Forest",
+      "reason": "Official individual park pages could not be loaded."
+    }
+  ]
+}

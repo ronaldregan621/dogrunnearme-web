@@ -1,0 +1,968 @@
+{
+  "verified_date": "2026-12-21",
+  "methodology": "Fees and rules come from official city or town clerk pages, linked application PDFs, municipal code, and the Connecticut state fee schedule where a town uses it.",
+  "statewide_notes": {
+    "NY": "New York has no single statewide dog license fee. Each city or town sets its own fees, and the unaltered fee must stay higher than the altered fee. Open a town page below for local fees, renewal timing, and the clerk link.",
+    "CT": "Connecticut sets a statewide fee of $8 for a spayed or neutered dog and $19 for an unaltered dog. Town clerks collect the fee, usually by June 30 each year. Open a town page below for how that town takes applications."
+  },
+  "towns": [
+    {
+      "slug": "white-plains",
+      "name": "White Plains",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$10 for 1 year, $17 for 2 years",
+      "fee_intact": "$18 for 1 year, $27 for 2 years",
+      "renewal_timing": "1 or 2 year license. A 2 year license needs rabies coverage that lasts past the license period.",
+      "how_to_apply": "Mail (check or money order) or in person (cash or card) to the City Clerk, 255 Main Street, Room 100. Include current rabies certificate and spay or neuter proof if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.cityofwhiteplains.com/380/Dog-Licenses",
+      "source_name": "City of White Plains dog license application",
+      "additional_sources": [
+        "https://www.cityofwhiteplains.com/DocumentCenter/View/4925/Application-for-Dog-License"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Guide, hearing, service, war, police, detection, therapy and working search dogs: no fee. Late fee: check with the town."
+    },
+    {
+      "slug": "yonkers",
+      "name": "Yonkers",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$12.50 per year; owners 65 or older $2.50",
+      "fee_intact": "$20.50 per year; owners 65 or older $10.50",
+      "renewal_timing": "One year, starting the first day of the month after issue. Renew before it expires.",
+      "how_to_apply": "Online, in person or by mail to the City Clerk, City Hall, 40 South Broadway, Room 102. Rabies certificate and spay or neuter certificate if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.yonkersny.gov/172/Dog-License",
+      "source_name": "Yonkers City Code, Chapter 65",
+      "additional_sources": [
+        "https://ecode360.com/36613923"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "The city page and city code differ on licensing age (6 months vs 4 months). Follow the clerk page when you apply. Replacement tag $5. Late fee: check with the town."
+    },
+    {
+      "slug": "new-rochelle",
+      "name": "New Rochelle",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16 through December 31, 2026; $18 from January 1, 2027",
+      "fee_intact": "$23 through December 31, 2026; $26 from January 1, 2027",
+      "renewal_timing": "Renew every year. $5 late fee after expiration.",
+      "how_to_apply": "Online renewal, in person, by mail or email to the City Clerk, 515 North Avenue. Current rabies certificate and spay or neuter certificate if it applies. New licenses also need proof of residency.",
+      "rabies_required": true,
+      "clerk_url": "https://www.newrochelleny.gov/364/Dog-Licenses",
+      "source_name": "New Rochelle City Council agenda packet and minutes, December 8, 2026, item 2026-168",
+      "additional_sources": [
+        "https://newrochelleny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=6364,plainText=false)"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "City pages still showed $16 and $23 on the checked date. The December 8, 2026 council minutes adopt the new amounts listed above."
+    },
+    {
+      "slug": "mount-vernon",
+      "name": "Mount Vernon",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "Confirm the current fee with the City Clerk.",
+      "fee_intact": "Confirm the current fee with the City Clerk.",
+      "renewal_timing": "check with the town",
+      "how_to_apply": "Online application through the city license portal. In person or mail: check with the town. Current rabies certificate and spay or neuter proof if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.mountvernonny.gov/191/Office-of-the-City-Clerk",
+      "source_name": "City of Mount Vernon online license portal data, Dog License record type",
+      "additional_sources": [
+        "https://api-east.viewpointcloud.com/v2/mountvernonny/record_types"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Confirm the current fee with the City Clerk before you pay."
+    },
+    {
+      "slug": "rye",
+      "name": "City of Rye",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$22 per year",
+      "fee_intact": "$30 per year",
+      "renewal_timing": "One year, expiring at the end of the month one year from issue.",
+      "how_to_apply": "Online application and renewal, or contact the City Clerk, 1051 Boston Post Road. Current rabies certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://www.ryeny.gov/government/city-clerk/dogs",
+      "source_name": "City of Rye City Clerk dog page",
+      "checked_date": "2026-12-21",
+      "notes": "City code says dogs owned by seniors 65 or older are exempt from city fees. The code also mentions a $10 additional fee that the city page and fee schedule do not show; confirm with the clerk. 2027 fees not verified.",
+      "additional_sources": []
+    },
+    {
+      "slug": "peekskill",
+      "name": "Peekskill",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15",
+      "fee_intact": "$25",
+      "renewal_timing": "One year from the first day of the month after issue. Renewals of 1 to 3 years may follow the rabies vaccine term.",
+      "how_to_apply": "Apply to the City Clerk, City Hall, 840 Main Street. Rabies vaccination statement and spay or neuter certificate unless on file. Mail or online: check with the town.",
+      "rabies_required": true,
+      "clerk_url": "https://www.cityofpeekskillny.gov/158/City-Clerk",
+      "source_name": "Peekskill 2027 adopted fee schedule",
+      "additional_sources": [
+        "https://www.cityofpeekskillny.gov/DocumentCenter/View/3830/2027-Adopted-Fee-Schedule-Reso-J10-10-26-26"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Same fees for 2026 and 2027. Replacement tag $3. Late fee: check with the town."
+    },
+    {
+      "slug": "harrison",
+      "name": "Harrison",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$13",
+      "fee_intact": "$21",
+      "renewal_timing": "Valid one year. Renewal forms are mailed each year.",
+      "how_to_apply": "At the Town Clerk office, 1 Heineman Place. Current rabies vaccination and spay or neuter certificate if it applies. Mail or online: check with the town.",
+      "rabies_required": true,
+      "clerk_url": "https://www.harrison-ny.gov/town-clerk/pages/dog-license",
+      "source_name": "Town of Harrison dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Late fee: check with the town.",
+      "additional_sources": []
+    },
+    {
+      "slug": "town-of-mamaroneck",
+      "name": "Town of Mamaroneck",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$26 ($25 plus $1 state surcharge)",
+      "fee_intact": "$33 ($30 plus $3 state surcharge)",
+      "renewal_timing": "Expires on the last day of the twelfth month after issue; rabies expiration may shorten it.",
+      "how_to_apply": "Online portal of the Town Clerk, 740 West Boston Post Road, Room 103. Rabies certificate and spay or neuter proof.",
+      "rabies_required": true,
+      "clerk_url": "https://townofmamaroneckny.gov/258/Dog-Licenses",
+      "source_name": "Town of Mamaroneck fee schedule",
+      "additional_sources": [
+        "https://www.townofmamaroneckny.gov/DocumentCenter/View/6523/Fee-Schedule"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Older table in the online code still shows $21 and $28 totals. Late fee: check with the town."
+    },
+    {
+      "slug": "larchmont",
+      "name": "Larchmont",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$26 ($25 plus $1 state surcharge)",
+      "fee_intact": "$33 ($30 plus $3 state surcharge)",
+      "renewal_timing": "check with the town",
+      "how_to_apply": "Town of Mamaroneck online portal. Larchmont residents license with the Town of Mamaroneck Town Clerk, not the village clerk. Rabies certificate and spay or neuter proof.",
+      "rabies_required": true,
+      "clerk_url": "https://townofmamaroneckny.gov/258/Dog-Licenses",
+      "source_name": "Town of Mamaroneck dog license page and fee schedule",
+      "additional_sources": [
+        "https://www.townofmamaroneckny.gov/DocumentCenter/View/6523/Fee-Schedule"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "The town page says its application is for Town of Mamaroneck and Village of Larchmont residents only."
+    },
+    {
+      "slug": "mamaroneck",
+      "name": "Village of Mamaroneck",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$24",
+      "fee_intact": "$30",
+      "renewal_timing": "Yearly. Village page says renewals are mailed before May 1.",
+      "how_to_apply": "Online, by mail, or drop box at 123 Mamaroneck Avenue. Rabies certificate and spay or neuter proof if it applies. Check payable to Village of Mamaroneck.",
+      "rabies_required": true,
+      "clerk_url": "https://www.villageofmamaroneckny.gov/392/Dog-Licenses",
+      "source_name": "Village of Mamaroneck dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Page does not say whether the state surcharge is included; confirm. Late fee: check with the town.",
+      "additional_sources": []
+    },
+    {
+      "slug": "scarsdale",
+      "name": "Scarsdale",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$21 per year",
+      "fee_intact": "$29 per year for dogs 4 months or older; $23 under 4 months",
+      "renewal_timing": "Valid one year. Renewal notices are mailed. $5 late fee.",
+      "how_to_apply": "In person or by mail to the Village Clerk, 1001 Post Road. Cash or check only. Current rabies certificate and spay or neuter certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://www.scarsdale.gov/152/Village-Clerk",
+      "source_name": "Scarsdale Village Wide Fees and Charges Schedule, FY 2026 to 2027",
+      "additional_sources": [
+        "https://www.scarsdale.gov/DocumentCenter/View/11521/Village-Wide-Fees-and-Charges-Schedule"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Replacement tag $5. Fee waived for guide, police work and service dogs with proof."
+    },
+    {
+      "slug": "port-chester",
+      "name": "Port Chester",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$12.50 for 1 year, $20 for 2 years",
+      "fee_intact": "$20.50 for 1 year, $35 for 2 years",
+      "renewal_timing": "Annual or two year license. Reminder notice is mailed.",
+      "how_to_apply": "Return the application and fee to the Town of Rye Town Clerk, 222 Grace Church Street, 3rd floor. Check, money order or cash; no cards. Rabies vaccination and spay or neuter certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://www.ryetownny.gov/departments/town_clerk/dog_licenses.php",
+      "source_name": "Town of Rye dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Licensed by the Town of Rye, which is not the City of Rye. Replacement tag $3. Late fee: check with the town.",
+      "additional_sources": []
+    },
+    {
+      "slug": "greenburgh",
+      "name": "Greenburgh",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16",
+      "fee_intact": "$23",
+      "renewal_timing": "Renew every year. Late fee $10 for applications 15 days or more after expiration.",
+      "how_to_apply": "Apply in person or by mail to the Greenburgh Town Clerk, 177 Hillside Ave. Cash, check or money order. Send a stamped self addressed envelope if mailing.",
+      "rabies_required": true,
+      "clerk_url": "https://www.greenburghny.com/436/Town-Clerk",
+      "source_name": "Town of Greenburgh dog license FAQ",
+      "additional_sources": [
+        "https://greenburghny.com/DocumentCenter/View/12561/FAQ"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Town licenses unincorporated Greenburgh and its villages. Replacement tag $5. Service and working dogs: no fee."
+    },
+    {
+      "slug": "tarrytown",
+      "name": "Tarrytown",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16",
+      "fee_intact": "$23",
+      "renewal_timing": "Renew every year. Late fee $10 for applications 15 days or more after expiration.",
+      "how_to_apply": "Apply in person or by mail to the Greenburgh Town Clerk, 177 Hillside Ave. Cash, check or money order. Send a stamped self addressed envelope if mailing.",
+      "rabies_required": true,
+      "clerk_url": "https://www.greenburghny.com/436/Town-Clerk",
+      "source_name": "Town of Greenburgh dog license FAQ",
+      "additional_sources": [
+        "https://greenburghny.com/DocumentCenter/View/12561/FAQ"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Village site says Greenburgh issues licenses, but an older village code section still names the village clerk. Replacement tag $5. Service and working dogs: no fee."
+    },
+    {
+      "slug": "irvington",
+      "name": "Irvington",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16",
+      "fee_intact": "$23",
+      "renewal_timing": "Renew every year. Late fee $10 for applications 15 days or more after expiration.",
+      "how_to_apply": "Apply in person or by mail to the Greenburgh Town Clerk, 177 Hillside Ave. Cash, check or money order. Send a stamped self addressed envelope if mailing.",
+      "rabies_required": true,
+      "clerk_url": "https://www.greenburghny.com/436/Town-Clerk",
+      "source_name": "Town of Greenburgh dog license FAQ",
+      "additional_sources": [
+        "https://greenburghny.com/DocumentCenter/View/12561/FAQ"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Village page says the Greenburgh Town Clerk issues Irvington dog licenses. Replacement tag $5. Service and working dogs: no fee."
+    },
+    {
+      "slug": "dobbs-ferry",
+      "name": "Dobbs Ferry",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16",
+      "fee_intact": "$23",
+      "renewal_timing": "Renew every year. Late fee $10 for applications 15 days or more after expiration.",
+      "how_to_apply": "Apply in person or by mail to the Greenburgh Town Clerk, 177 Hillside Ave. Cash, check or money order. Send a stamped self addressed envelope if mailing.",
+      "rabies_required": true,
+      "clerk_url": "https://www.greenburghny.com/436/Town-Clerk",
+      "source_name": "Town of Greenburgh dog license FAQ",
+      "additional_sources": [
+        "https://greenburghny.com/DocumentCenter/View/12561/FAQ"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Greenburgh names its six villages in its licensing program; no Dobbs Ferry page states the issuing office. Replacement tag $5. Service and working dogs: no fee."
+    },
+    {
+      "slug": "hastings-on-hudson",
+      "name": "Hastings-on-Hudson",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16",
+      "fee_intact": "$23",
+      "renewal_timing": "Renew every year. Late fee $10 for applications 15 days or more after expiration.",
+      "how_to_apply": "Apply in person or by mail to the Greenburgh Town Clerk, 177 Hillside Ave. Cash, check or money order. Send a stamped self addressed envelope if mailing.",
+      "rabies_required": true,
+      "clerk_url": "https://www.greenburghny.com/436/Town-Clerk",
+      "source_name": "Town of Greenburgh dog license FAQ",
+      "additional_sources": [
+        "https://greenburghny.com/DocumentCenter/View/12561/FAQ"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Village site says dog licenses are obtained through the Town of Greenburgh. Replacement tag $5. Service and working dogs: no fee."
+    },
+    {
+      "slug": "ardsley",
+      "name": "Ardsley",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16",
+      "fee_intact": "$23",
+      "renewal_timing": "Renew every year. Late fee $10 for applications 15 days or more after expiration.",
+      "how_to_apply": "Apply in person or by mail to the Greenburgh Town Clerk, 177 Hillside Ave. Cash, check or money order. Send a stamped self addressed envelope if mailing.",
+      "rabies_required": true,
+      "clerk_url": "https://www.greenburghny.com/436/Town-Clerk",
+      "source_name": "Town of Greenburgh dog license FAQ",
+      "additional_sources": [
+        "https://greenburghny.com/DocumentCenter/View/12561/FAQ"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Village page says the village clerk no longer issues dog licenses. Replacement tag $5. Service and working dogs: no fee."
+    },
+    {
+      "slug": "sleepy-hollow",
+      "name": "Sleepy Hollow",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15",
+      "fee_intact": "$20",
+      "renewal_timing": "One year, expiring at the end of the month one year from issue.",
+      "how_to_apply": "Online or by application to the Mount Pleasant Town Clerk, One Town Hall Plaza, Valhalla. Current rabies certificate or exemption letter and spay or neuter proof if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.mtpleasantny.gov/437/Dog-Licenses",
+      "source_name": "Town of Mount Pleasant dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Town code lists a $5 senior fee for owners 65 or older. A $3 tag fee is listed; confirm whether it applies to a first license. Late fee: check with the town.",
+      "additional_sources": []
+    },
+    {
+      "slug": "pleasantville",
+      "name": "Pleasantville",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15 for a spayed or neutered dog. Dog tag $3 for a new or replacement tag.",
+      "fee_intact": "$20 for an intact dog. Dog tag $3 for a new or replacement tag.",
+      "renewal_timing": "One year, expiring at the end of the month one year from issue.",
+      "how_to_apply": "Online through the Mount Pleasant Online Service Center, or contact the Mount Pleasant Town Clerk, One Town Hall Plaza, Valhalla. Current rabies certificate and spay or neuter proof if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.mtpleasantny.gov/437/Dog-Licenses",
+      "source_name": "Town of Mount Pleasant dog license page and town code",
+      "checked_date": "2026-12-21",
+      "notes": "Village of Pleasantville licenses are issued by the Town of Mount Pleasant Town Clerk. Confirm any senior discount with the clerk before you pay.",
+      "additional_sources": [
+        "https://www.pleasantville-ny.gov/DocumentCenter/View/193/Dog-Licenses-PDF"
+      ]
+    },
+    {
+      "slug": "briarcliff-manor",
+      "name": "Briarcliff Manor",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$20 for 1 year, $60 for 3 years; owners over 65 $10 or $30",
+      "fee_intact": "$25 for 1 year, $75 for 3 years; owners over 65 $15 or $45",
+      "renewal_timing": "1 or 3 year license; expires with the rabies vaccination.",
+      "how_to_apply": "Online with an account, or application form to the Village Clerk, 1111 Pleasantville Road. Rabies certificate and, the first time, spay or neuter certificate if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://briarcliffmanor.gov/517/Dog-License",
+      "source_name": "Briarcliff Manor dog license page and master fee schedule",
+      "additional_sources": [
+        "https://www.briarcliffmanor.gov/DocumentCenter/View/451/Master-Fee-Schedule-PDF"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Fee schedule is dated October 2022; the web page gives 2026 examples. Late fee: check with the town."
+    },
+    {
+      "slug": "ossining",
+      "name": "Ossining (Town and Village)",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15 for a spayed or neutered dog. Seniors over age 60 are exempt from the local fee.",
+      "fee_intact": "$23 for an unspayed or unneutered dog. Seniors over age 60 are exempt from the local fee.",
+      "renewal_timing": "June 1 to May 31. Renew before June 1.",
+      "how_to_apply": "Online (3% card fee), or check by mail or hand delivery to the Town Clerk, 16 Croton Ave. Rabies certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://www.townofossiningny.gov/cms/departments/town-clerk",
+      "source_name": "Town of Ossining dog license forms and 2026 fee schedule",
+      "additional_sources": [
+        "https://ossiningny.seamlessdocs.com/f/DogRenewal",
+        "https://www.townofossiningny.gov/cms/publications/town-budget/fee-schedule/3787-2026-fee-schedule-updated-07-01-26/file"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Village residents should confirm with the town clerk."
+    },
+    {
+      "slug": "croton-on-hudson",
+      "name": "Croton-on-Hudson",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15",
+      "fee_intact": "$25",
+      "renewal_timing": "Annual. A renewal form is mailed.",
+      "how_to_apply": "New licenses by mail or in person to the Village Clerk, 1 Van Wyck St. Renewals online. Current rabies certificate and spay or neuter certificate if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.crotononhudson-ny.gov/170/Clerk",
+      "source_name": "Croton-on-Hudson Master Fee Schedule, 2026 to 2027",
+      "additional_sources": [
+        "https://www.crotononhudson-ny.gov/DocumentCenter/View/3242/master_fee_2026-2027_0-revised-10-27-26"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Replacement tag $5. Late fee: check with the town."
+    },
+    {
+      "slug": "cortlandt",
+      "name": "Cortlandt",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$10 per year for a spayed or neutered dog.",
+      "fee_intact": "$18 per year for an unaltered dog.",
+      "renewal_timing": "One year from issue. Reminders are mailed.",
+      "how_to_apply": "New licenses to the Town Clerk, 1 Heady St, Cortlandt Manor: in person, by mail, or by email with card payment by phone. Renewals also online ($1.80 fee). Current rabies certificate and spay or neuter proof if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.townofcortlandtny.gov/cn/webpage.cfm?TPID=18735",
+      "source_name": "Town of Cortlandt dog license page and Master Fee List adopted February 2026",
+      "checked_date": "2026-12-21",
+      "notes": "Replacement tag $5. Guide, war, police, hearing and service dogs: no fee.",
+      "additional_sources": [
+        "https://www.townofcortlandtny.gov/cn/faq/?tpid=2450",
+        "https://www.townofcortlandtny.gov/documents/Town%20Clerk/RESOLUTION-Master%20Fee%20List%2026-68-2026.pdf",
+        "https://www.townofcortlandtny.gov/documents/Town%20Clerk/FORM%20-%20Dog%20License%20Application%20FILLABLE%20PDF(1).pdf"
+      ]
+    },
+    {
+      "slug": "yorktown",
+      "name": "Yorktown",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15",
+      "fee_intact": "$20",
+      "renewal_timing": "Valid one year. Renew each year.",
+      "how_to_apply": "First license by online form or at the Town Clerk, 363 Underhill Avenue. Renew online ($1.75 fee). Current rabies vaccination and spay or neuter proof.",
+      "rabies_required": true,
+      "clerk_url": "https://www.yorktownny.gov/town-departments/town-clerk/licensepermit-applications/dog-licenses/",
+      "source_name": "Yorktown master fee schedule",
+      "additional_sources": [
+        "https://www.yorktownny.gov/media/aq2ixdo5/master_fee_schedule_march_4_2025.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Replacement tag $3. The renewal portal says first time applicants must come in person; the town page offers an online form. Late fee: check with the town."
+    },
+    {
+      "slug": "bedford-hills",
+      "name": "Bedford",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$20; age 65 or older $10",
+      "fee_intact": "$25; age 65 or older $12.50",
+      "renewal_timing": "Valid one year, expiring on the last day of the month.",
+      "how_to_apply": "Mail or in person to the Town Clerk, 321 Bedford Road, with form, rabies certificate and check to Town of Bedford. Renew online ($2 fee).",
+      "rabies_required": true,
+      "clerk_url": "https://www.bedfordny.gov/695/Dog-Licenses-and-Park-Permits",
+      "source_name": "2026 Town of Bedford fee schedule",
+      "additional_sources": [
+        "https://bedfordny.gov/DocumentCenter/View/110/Fee-Schedule-PDF?bidId="
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Replacement tag $3. On the checked date the town page warned that card payment was unavailable. Late fee: check with the town."
+    },
+    {
+      "slug": "eastchester",
+      "name": "Eastchester",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$10",
+      "fee_intact": "$18",
+      "renewal_timing": "Renew every year. The tag is issued once for the life of the dog.",
+      "how_to_apply": "Return the application, fee and current rabies certificate to the Eastchester Town Clerk, 40 Mill Road. Check payable to Town of Eastchester. Proof of spay or neuter for the lower fee. Online: check with the town.",
+      "rabies_required": true,
+      "clerk_url": "https://www.eastchester.gov/departments/dog_license/index.php",
+      "source_name": "Town of Eastchester dog license application (undated)",
+      "additional_sources": [
+        "https://cms5.revize.com/revize/eastchester/departments/docs/dog_application.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Town Clerk licenses town, Bronxville and Tuckahoe residents. The application is undated, so confirm the fee is current. Late fee: check with the town."
+    },
+    {
+      "slug": "bronxville",
+      "name": "Bronxville",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$10",
+      "fee_intact": "$18",
+      "renewal_timing": "Renew every year. The tag is issued once for the life of the dog.",
+      "how_to_apply": "Return the application, fee and current rabies certificate to the Eastchester Town Clerk, 40 Mill Road. Check payable to Town of Eastchester. Proof of spay or neuter for the lower fee. Online: check with the town.",
+      "rabies_required": true,
+      "clerk_url": "https://www.eastchester.gov/departments/dog_license/index.php",
+      "source_name": "Town of Eastchester dog license application (undated)",
+      "additional_sources": [
+        "https://cms5.revize.com/revize/eastchester/departments/docs/dog_application.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Village page says licenses are issued by the Town of Eastchester. The application is undated, so confirm the fee is current. Late fee: check with the town."
+    },
+    {
+      "slug": "tuckahoe",
+      "name": "Tuckahoe",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$10",
+      "fee_intact": "$18",
+      "renewal_timing": "Renew every year. The tag is issued once for the life of the dog.",
+      "how_to_apply": "Return the application, fee and current rabies certificate to the Eastchester Town Clerk, 40 Mill Road. Check payable to Town of Eastchester. Proof of spay or neuter for the lower fee. Online: check with the town.",
+      "rabies_required": true,
+      "clerk_url": "https://www.eastchester.gov/departments/dog_license/index.php",
+      "source_name": "Town of Eastchester dog license application (undated)",
+      "additional_sources": [
+        "https://cms5.revize.com/revize/eastchester/departments/docs/dog_application.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Eastchester says its Town Clerk licenses Tuckahoe residents. The application is undated, so confirm the fee is current. Late fee: check with the town."
+    },
+    {
+      "slug": "pelham",
+      "name": "Village of Pelham",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$16",
+      "fee_intact": "$23",
+      "renewal_timing": "check with the town",
+      "how_to_apply": "At the Town of Pelham Town Clerk, 34 Fifth Avenue, with application, owner ID, current rabies information and spay or neuter proof. Village of Pelham residents only.",
+      "rabies_required": true,
+      "clerk_url": "https://townofpelhamny.gov/town-clerk/",
+      "source_name": "Town of Pelham Town Clerk page",
+      "checked_date": "2026-12-21",
+      "notes": "Lost tag $5. Pelham Manor residents license through their own village clerk.",
+      "additional_sources": []
+    },
+    {
+      "slug": "mount-kisco",
+      "name": "Mount Kisco",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$12 for 1 year, $30 for 3 years",
+      "fee_intact": "$20 for 1 year, $50 for 3 years",
+      "renewal_timing": "Renewal follows the rabies expiration date. A letter arrives about 30 days before expiry.",
+      "how_to_apply": "In person (cash or check) or by mail to the Receiver of Taxes, 104 Main Street, with application, driver license copy, rabies certificate and spay or neuter certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://www.mountkiscony.gov/departments/receiver_of_taxes/additional_services.php",
+      "source_name": "Mount Kisco Receiver of Taxes page, prices as of June 1, 2026",
+      "checked_date": "2026-12-21",
+      "notes": "The 3 year option is for renewals with a 3 year rabies vaccine. Senior (60 or older) rates conflict between the web page and the form and code; check with the village. Tag $3. Late fee: check with the town.",
+      "additional_sources": []
+    },
+    {
+      "slug": "millwood",
+      "name": "New Castle (Chappaqua and Millwood)",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15 ($14 local plus $1 state); age 65 or older $1",
+      "fee_intact": "$25 ($22 local plus $3 state); senior rate: check with the town",
+      "renewal_timing": "One year, expiring at the end of the month one year from issue. Renewal is mailed.",
+      "how_to_apply": "In person or by mail to the New Castle Town Clerk, 200 South Greeley Avenue, Chappaqua. Current rabies certificate and spay or neuter certificate if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.mynewcastleny.gov/209/Dog-License-Application",
+      "source_name": "New Castle dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Senior unaltered fee conflicts: web page $3, application $1. Replacement tag $3. Late fee: check with the town.",
+      "additional_sources": []
+    },
+    {
+      "slug": "armonk",
+      "name": "North Castle (Armonk)",
+      "county": "Westchester",
+      "state": "NY",
+      "fee_altered": "$15; age 65 or older $0",
+      "fee_intact": "$22; age 65 or older $0",
+      "renewal_timing": "One year, expiring at the end of the month one year from issue.",
+      "how_to_apply": "Online form, in person or by mail to the Town Clerk, 15 Bedford Road, Armonk. Renew by mail or online ($1.75 fee). Current rabies vaccination.",
+      "rabies_required": true,
+      "clerk_url": "https://www.northcastleny.gov/601/Dog-Licenses",
+      "source_name": "North Castle Master Fee Schedule, revised September 29, 2026",
+      "additional_sources": [
+        "https://ny-northcastle.civicplus.com/DocumentCenter/View/217/Master-Fee-Schedule-PDF"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Service dogs: $0. Late fee: check with the town."
+    },
+    {
+      "slug": "stamford",
+      "name": "Stamford",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Due before July 1. $1 per month late. Online renewal June 1 to August 31.",
+      "how_to_apply": "Mail (with stamped self addressed envelope), drop box at Government Center, or in person at 888 Washington Boulevard. Online renewal if licensed last tag year. Current rabies certificate; spay or neuter certificate the first time.",
+      "rabies_required": true,
+      "clerk_url": "https://www.stamfordct.gov/government/town-clerk/other-services/dog-license",
+      "source_name": "Stamford Town Clerk dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Online fee: check with the town.",
+      "additional_sources": []
+    },
+    {
+      "slug": "greenwich",
+      "name": "Greenwich",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "July 1 to June 30. Renew by June 30. $1 per month late.",
+      "how_to_apply": "Online through ClerkXpress, in person at 101 Field Point Road, or by mail. Current rabies certificate; spay or neuter certificate the first time.",
+      "rabies_required": true,
+      "clerk_url": "https://greenwichct.gov/2251/Dog-Licenses",
+      "source_name": "Greenwich dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Service dogs: no fee. Replacement tag $0.50.",
+      "additional_sources": []
+    },
+    {
+      "slug": "norwalk",
+      "name": "Norwalk",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "July 1 to June 30. Renew in June. $1 per month late.",
+      "how_to_apply": "Town Clerk, 125 East Avenue: in person, mail, drop box, or online renewal. Vet proof of rabies vaccination; spay or neuter certificate the first time.",
+      "rabies_required": true,
+      "clerk_url": "https://www.norwalkct.gov/159/Dog-Licenses",
+      "source_name": "Norwalk dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Page lists a $1 convenience fee for online payment; confirm it is current.",
+      "additional_sources": []
+    },
+    {
+      "slug": "fairfield",
+      "name": "Fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Due before July 1. $1 per month late after June 30. Online renewal June 1 to July 31.",
+      "how_to_apply": "In person or by mail to the Town Clerk, 611 Old Post Road (check or cash in person). Online for renewals. Current rabies certificate; spay or neuter certificate the first time.",
+      "rabies_required": true,
+      "clerk_url": "https://www.fairfieldct.gov/service/town_clerk/dog_licensing.php",
+      "source_name": "Fairfield Town Clerk dog licensing page",
+      "checked_date": "2026-12-21",
+      "notes": "The online window runs into July, but the late fee starts July 1.",
+      "additional_sources": []
+    },
+    {
+      "slug": "westport",
+      "name": "Westport",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 per year",
+      "fee_intact": "$19 per year",
+      "renewal_timing": "July 1 to June 30. Renew in June. $1 per month late.",
+      "how_to_apply": "Online portal (new and renewal), walk in, drop box, or mail to 110 Myrtle Avenue. Rabies certificate; spay or neuter certificate if altered.",
+      "rabies_required": true,
+      "clerk_url": "https://www.westportct.gov/government/departments-a-z/town-clerk-s-office/get-dog-licenses",
+      "source_name": "Westport Town Clerk dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Online fees: credit card $1.50, debit $3.50, E check $0.95, plus $1 mailing. Replacement tag $0.50.",
+      "additional_sources": []
+    },
+    {
+      "slug": "darien",
+      "name": "Darien",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "July 1 to June 30. Renew by June 30. $1 per month late.",
+      "how_to_apply": "Online (Permitium portal), in person at 2 Renshaw Road, Room 101, or by mail. Current rabies certificate; spay or neuter certificate the first time.",
+      "rabies_required": true,
+      "clerk_url": "https://www.darienct.gov/324/Dog-Licensing",
+      "source_name": "Darien dog licensing page and town documents",
+      "checked_date": "2026-12-21",
+      "notes": "Online service fee $3 plus a card fee. The town late fee chart has arithmetic errors in later months, so use the $1 per month rule.",
+      "additional_sources": []
+    },
+    {
+      "slug": "new-canaan",
+      "name": "New Canaan",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog (Connecticut state fee schedule).",
+      "fee_intact": "$19 for an unaltered dog (Connecticut state fee schedule).",
+      "renewal_timing": "July 1 to June 30. Renew in June. $1 per month late after June 30.",
+      "how_to_apply": "Mail to Town Clerk, P.O. Box 447, or in person at 77 Main Street. Online for renewals ($1.75 fee). Current rabies certificate; application says no photocopies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.newcanaan.info/government/boards_councils___elected_officials/town_clerk/dog_licenses.php",
+      "source_name": "New Canaan Town Clerk press release and 2024 application",
+      "additional_sources": [
+        "https://www.newcanaan.info/press_releases.php",
+        "https://portal.ct.gov/-/media/DOAG/Animal_Control/2015/DogLicenseApplication2015cpdf.pdf",
+        "https://portal.ct.gov/doag/knowledge-base/articles/animals/dog-licensing-information",
+        "https://www.newcanaan.info/_T8_R520.php"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "The town clerk page does not print dollar amounts. Fees follow the Connecticut Department of Agriculture dog license application schedule."
+    },
+    {
+      "slug": "bridgeport",
+      "name": "Bridgeport",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Due on or before June 30. $1 per month late.",
+      "how_to_apply": "Town Clerk, 45 Lyon Terrace, Room 122 (in person or mail), or the Bridgeport Animal Shelter. Rabies certificate; spay or neuter proof if it applies. Online: check with the town.",
+      "rabies_required": true,
+      "clerk_url": "https://www.bridgeportct.gov/government/departments/town-clerk/dog-licenses",
+      "source_name": "Bridgeport Town Clerk dog license page",
+      "checked_date": "2026-12-21",
+      "additional_sources": [],
+      "notes": null
+    },
+    {
+      "slug": "shelton",
+      "name": "Shelton",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog.",
+      "fee_intact": "$19 for an unaltered dog.",
+      "renewal_timing": "Licensing starts June 1. Online renewal June 1 to August 31. Due date and late fee: check with the town.",
+      "how_to_apply": "In person at City Hall, 54 Hill Street (cash, check or card), or online renewal. Rabies and spay or neuter proof rules are not on the town page.",
+      "rabies_required": true,
+      "clerk_url": "https://shelton-ct.gov/p/city-town-clerk",
+      "source_name": "City of Shelton dog license flyer and clerk page",
+      "additional_sources": [
+        "https://cityofshelton.org/Home/DownloadDocument?docId=abff0cd2-1e5c-431f-8c1f-18a4b4647c73",
+        "https://portal.ct.gov/-/media/DOAG/Animal_Control/2015/DogLicenseApplication2015cpdf.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": null
+    },
+    {
+      "slug": "stratford",
+      "name": "Stratford",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog (Connecticut state fee schedule).",
+      "fee_intact": "$19 for an unaltered dog (Connecticut state fee schedule).",
+      "renewal_timing": "July 1 through June 30. Renew before July 1. Online renewal June 1 to August 31.",
+      "how_to_apply": "Town Clerk, 2725 Main Street, Room 106: in person, mail, or online renewal. Current rabies certificate and spay or neuter certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://www.stratfordct.gov/page/town-clerk/",
+      "source_name": "Stratford dog license application",
+      "additional_sources": [
+        "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3632/Stratford/2742881/Dog_License_Application.pdf",
+        "https://portal.ct.gov/-/media/DOAG/Animal_Control/2015/DogLicenseApplication2015cpdf.pdf",
+        "https://portal.ct.gov/doag/knowledge-base/articles/animals/dog-licensing-information"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": "Stratford links a dog license application. Dollar amounts follow the Connecticut Department of Agriculture fee schedule on that form."
+    },
+    {
+      "slug": "trumbull",
+      "name": "Trumbull",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "July 1 to June 30. Renew June 1 to June 30. $1 per month late.",
+      "how_to_apply": "In person or mail to the Town Clerk, 5866 Main Street. Current rabies certificate and spay or neuter proof. Online: check with the town.",
+      "rabies_required": true,
+      "clerk_url": "https://www.trumbull-ct.gov/685/Dog-Licenses",
+      "source_name": "Trumbull dog license page",
+      "checked_date": "2026-12-21",
+      "additional_sources": [],
+      "notes": null
+    },
+    {
+      "slug": "wilton",
+      "name": "Wilton",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "July 1 to June 30. Renew by June 30. $1 per month late.",
+      "how_to_apply": "In person or mail to the Town Clerk, 238 Danbury Road. Online renewal, then email the rabies certificate to the clerk. Spay or neuter certificate if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.wiltonct.gov/town-clerk/pages/dog-licenses",
+      "source_name": "Wilton dog license page",
+      "checked_date": "2026-12-21",
+      "notes": "Online fees: $1.95 bank transfer; 2.95% (minimum $2.95) card.",
+      "additional_sources": []
+    },
+    {
+      "slug": "ridgefield",
+      "name": "Ridgefield",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Renew in June. $1 per month per dog late after June 30.",
+      "how_to_apply": "In person or mail to the Town Clerk, 400 Main Street. Online renewal June 1 to August 31. Rabies certificate and spay or neuter proof if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.ridgefieldct.gov/departments/town_clerk/licenses.php",
+      "source_name": "Ridgefield Town Clerk licenses page",
+      "checked_date": "2026-12-21",
+      "notes": "Online renewal has a small convenience fee; amount not stated.",
+      "additional_sources": []
+    },
+    {
+      "slug": "bethel",
+      "name": "Bethel",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Renew June 1 to June 30. $1 per dog per month late.",
+      "how_to_apply": "In person, mail or drop box to the Town Clerk, 1 School Street; a renewal link is online. First time: rabies certificate and vet proof of spay or neuter (invoice not enough).",
+      "rabies_required": true,
+      "clerk_url": "https://bethel-ct.gov/dog-licensing",
+      "source_name": "Bethel dog licensing page",
+      "checked_date": "2026-12-21",
+      "notes": "Page says cash or check only but also links online renewal; confirm.",
+      "additional_sources": []
+    },
+    {
+      "slug": "danbury",
+      "name": "Danbury",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Renew June 1 to June 30. $1 per month late from July 1.",
+      "how_to_apply": "In person or mail to the Town Clerk, 155 Deer Hill Avenue. First time: current rabies vaccination and vet proof of spay or neuter.",
+      "rabies_required": true,
+      "clerk_url": "https://www.danbury-ct.gov/265/Town-Clerk",
+      "source_name": "Danbury Town Clerk page",
+      "checked_date": "2026-12-21",
+      "notes": null,
+      "additional_sources": []
+    },
+    {
+      "slug": "newtown",
+      "name": "Newtown",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8 for a spayed or neutered dog.",
+      "fee_intact": "$19 for an unaltered dog.",
+      "renewal_timing": "check with the town",
+      "how_to_apply": "Mail the application to the Town Clerk, 3 Primrose Street, with a stamped self addressed envelope, rabies certificate and spay or neuter certificate if it applies.",
+      "rabies_required": true,
+      "clerk_url": "https://www.newtown-ct.gov/town-clerk",
+      "source_name": "Newtown hosted state dog license application",
+      "additional_sources": [
+        "https://www.newtown-ct.gov/sites/g/files/vyhlif12216/f/uploads/dog_license_app_26_0.pdf",
+        "https://portal.ct.gov/-/media/DOAG/Animal_Control/2015/DogLicenseApplication2015cpdf.pdf"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": null
+    },
+    {
+      "slug": "monroe",
+      "name": "Monroe",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Renew by June 30. $1 per month late; town sources differ on whether it starts after June or after July 1.",
+      "how_to_apply": "Mail (preferred), drop off or in person at the Town Clerk, 7 Fan Hill Road, Room 201. Current rabies certificate and spay or neuter certificate.",
+      "rabies_required": true,
+      "clerk_url": "https://monroect.gov/p/dog-license-renewal",
+      "source_name": "Monroe dog license renewal page",
+      "checked_date": "2026-12-21",
+      "additional_sources": [],
+      "notes": null
+    },
+    {
+      "slug": "easton",
+      "name": "Easton",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "Renew by June 30. $1 per month late after June.",
+      "how_to_apply": "In person or mail to the Town Clerk, 225 Center Road, or online renewal. First time: rabies and spay or neuter certificates.",
+      "rabies_required": true,
+      "clerk_url": "https://eastonct.gov/1653/Dog-Licenses",
+      "source_name": "Easton dog license page",
+      "checked_date": "2026-12-21",
+      "additional_sources": [],
+      "notes": null
+    },
+    {
+      "slug": "redding",
+      "name": "Redding",
+      "county": "Fairfield",
+      "state": "CT",
+      "fee_altered": "$8",
+      "fee_intact": "$19",
+      "renewal_timing": "July 1 to June 30. Renew by June 30. $1 per month late.",
+      "how_to_apply": "In person or mail to the Town Clerk, 100 Hill Road. Online renewal June 1 to August 31 ($4.24 fee). First license cannot be done online. Rabies and spay or neuter proof.",
+      "rabies_required": true,
+      "clerk_url": "https://reddingct.gov/government/town-administration/town-clerk/",
+      "source_name": "Redding dog license how to page",
+      "additional_sources": [
+        "https://reddingct.gov/how-do-i/obtain-dog-license/"
+      ],
+      "checked_date": "2026-12-21",
+      "notes": null
+    }
+  ],
+  "left_out": [
+    {
+      "name": "Somers, NY",
+      "reason": "No fee published. Town code says the fee schedule is on file at town offices. Call the Town Clerk, 914-277-3323. Do not use Somers, Connecticut documents."
+    },
+    {
+      "name": "Pelham Manor, NY",
+      "reason": "No fee published. Town of Pelham sends residents to the village clerk, 914-738-8820. Town of Pelham fees do not apply."
+    },
+    {
+      "name": "Elmsford, NY",
+      "reason": "Conflict. A Greenburgh form on the village site shows $16 and $23 through Greenburgh, but village code says file with the village clerk and pay a $10 village fee. Call the village clerk, 914-592-6555."
+    },
+    {
+      "name": "Brookfield, CT",
+      "reason": "Official page could not be opened directly (timeout, 403, browser check). Search text of https://www.brookfieldct.gov/393/Dog-License-Information shows $8 and $19; confirm on the town page before listing fees."
+    }
+  ],
+  "statewide_rules": {
+    "NY": [
+      "Dogs 4 months or older need a license.",
+      "Bring a current rabies certificate, or a veterinarian exemption statement.",
+      "The lower altered fee needs proof of spay or neuter, or an owner affidavit.",
+      "Late penalties are set by each municipality. Check your town page.",
+      "Service dogs may have special fee rules. Confirm with your clerk."
+    ],
+    "CT": [
+      "Dogs 6 months or older need a license with the town clerk.",
+      "Bring a current rabies certificate, or a state exemption certificate.",
+      "The first altered license needs a veterinarian certificate of spay or neuter.",
+      "Late penalty is $1 for each month or part of a month unlicensed.",
+      "Service dogs of people with a disability are licensed with no fee."
+    ]
+  },
+  "statewide_sources": {
+    "NY": [
+      {
+        "label": "New York Agriculture and Markets Law, dog licensing",
+        "url": "https://www.nysenate.gov/legislation/laws/AGM/109"
+      },
+      {
+        "label": "New York Agriculture and Markets Law, license fees",
+        "url": "https://www.nysenate.gov/legislation/laws/AGM/110"
+      }
+    ],
+    "CT": [
+      {
+        "label": "Connecticut General Statutes, Chapter 435",
+        "url": "https://www.cga.ct.gov/current/pub/chap_435.htm"
+      },
+      {
+        "label": "Connecticut Department of Agriculture dog licensing",
+        "url": "https://portal.ct.gov/doag/knowledge-base/articles/animals/dog-licensing-information"
+      }
+    ]
+  }
+}

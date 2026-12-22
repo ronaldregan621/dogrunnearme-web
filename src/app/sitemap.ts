@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { dogParks } from '@/data/dogParks';
-import { dogFriendlyTrails } from '@/data/dogFriendlyTrails';
-import { dogSwimmingSpots } from '@/data/dogSwimmingSpots';
 import { dogParkQuestions } from '@/data/dogParkQuestions';
 import { allRuns, marketVerifiedDate, townPath, towns } from '@/lib/westchester';
 import { BOROUGHS } from '@/lib/nycSeo';
 import { absUrl } from '@/lib/seo';
+import { allTrails, trailsVerifiedDate } from '@/lib/trails';
+import { allSwimSpots, swimmingVerifiedDate } from '@/lib/swimming';
+import { allLicenseTowns, licensesVerifiedDate } from '@/lib/dogLicenses';
 
 // Every prerendered page, and nothing else. scripts/verify-m4.mjs checks this list against the build output,
 // so a page that is added without a sitemap entry (or an entry that would 404) fails the done tests.
@@ -27,16 +28,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allRuns.map((r) => page(r.path, 0.8, 'weekly', r.verified_date)),
   ];
 
+  const trails: MetadataRoute.Sitemap = [
+    page('/trails', 0.7, 'monthly', trailsVerifiedDate),
+    page('/trails/westchester', 0.7, 'monthly', trailsVerifiedDate),
+    page('/trails/fairfield-county', 0.7, 'monthly', trailsVerifiedDate),
+    ...allTrails.map((t) => page(`/trails/${t.slug}`, 0.5, 'monthly', t.checked_date ?? trailsVerifiedDate)),
+  ];
+
+  const swimming: MetadataRoute.Sitemap = [
+    page('/swimming', 0.7, 'monthly', swimmingVerifiedDate),
+    page('/swimming/westchester', 0.6, 'monthly', swimmingVerifiedDate),
+    page('/swimming/fairfield-county', 0.7, 'monthly', swimmingVerifiedDate),
+    ...allSwimSpots.map((s) =>
+      page(`/swimming/${s.slug}`, 0.5, 'monthly', s.checked_date ?? swimmingVerifiedDate),
+    ),
+  ];
+
+  const licenses: MetadataRoute.Sitemap = [
+    page('/dog-licenses', 0.7, 'monthly', licensesVerifiedDate),
+    page('/dog-licenses/westchester', 0.6, 'monthly', licensesVerifiedDate),
+    page('/dog-licenses/fairfield-county', 0.6, 'monthly', licensesVerifiedDate),
+    ...allLicenseTowns.map((t) => page(`/dog-licenses/${t.slug}`, 0.5, 'monthly', t.checked_date)),
+  ];
+
   const nyc: MetadataRoute.Sitemap = [
     page('/nyc', 0.8, 'weekly'),
     page('/parks', 0.8, 'weekly'),
     ...dogParks.map((p) => page(`/park/${p.slug}`, 0.7, 'monthly')),
     page('/park/prospect-park-dog-run/dog-beach', 0.5, 'monthly'),
     ...BOROUGHS.map((b) => page(`/nyc/${b.slug}`, 0.6, 'monthly')),
-    page('/trails', 0.5, 'monthly'),
-    ...dogFriendlyTrails.map((t) => page(`/trails/${t.slug}`, 0.4, 'monthly')),
-    page('/swimming', 0.5, 'monthly'),
-    ...dogSwimmingSpots.map((s) => page(`/swimming/${s.slug}`, 0.4, 'monthly')),
     page('/dog-rules', 0.5, 'monthly'),
   ];
 
@@ -49,5 +69,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/privacy', 0.3, 'yearly', '2026-12-21'),
   ];
 
-  return [page('/', 1, 'weekly', marketVerifiedDate), ...westchester, ...nyc, ...guides];
+  return [
+    page('/', 1, 'weekly', marketVerifiedDate),
+    ...westchester,
+    ...trails,
+    ...swimming,
+    ...licenses,
+    ...nyc,
+    ...guides,
+  ];
 }

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight, Footprints, Home, Mail, Megaphone, Store, Truck } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { IconTile } from '@/components/ui/FeatureBadge';
-import { recommendableRuns, towns } from '@/lib/westchester';
+import { listedRuns, recommendableRuns, towns } from '@/lib/westchester';
 import { fitDescriptionVariants, fitTitle, pageMeta } from '@/lib/seo';
 import { dogParks } from '@/data/dogParks';
 import { CONTACT_EMAIL, FORMSPREE_ENDPOINT } from '@/lib/site';
@@ -17,6 +17,7 @@ import Reveal from '@/components/ui/Reveal';
 import SectionHeader from '@/components/ui/SectionHeader';
 
 const openRunTowns = new Set(recommendableRuns.map((r) => r.town)).size;
+const listedTownCount = new Set(listedRuns.map((r) => r.town)).size;
 
 export const metadata: Metadata = pageMeta({
   title: fitTitle(['Sponsor a Dog Run Page in Westchester, NY', 'Sponsor a Dog Run Page | DogRunNearMe', 'Sponsor a Dog Run Page']),
@@ -106,8 +107,9 @@ export default function AdvertisePage() {
             <h1 className="text-display-xl hero-in-block mt-4 text-white">Sponsor a dog run page</h1>
             <p className="text-body-lg hero-in-block mt-5 max-w-2xl text-pine-100" style={{ animationDelay: '120ms' }}>
               Local groomers, vets, trainers, pet stores and daycares get a featured slot on Westchester town and dog run pages.
-              DogRunNearMe lists {recommendableRuns.length} open dog runs across {openRunTowns} towns, with a page for each of{' '}
-              {towns.length} towns and {dogParks.length} New York City dog parks.
+              DogRunNearMe lists {listedRuns.length} Westchester dog runs across {listedTownCount} towns. {recommendableRuns.length}{' '}
+              are open now in {openRunTowns} towns. Closed runs stay listed and are never recommended. We also cover a page for each
+              of {towns.length} towns and {dogParks.length} New York City dog parks.
             </p>
             <div className="hero-in-block mt-8 flex flex-wrap gap-3" style={{ animationDelay: '220ms' }}>
               <a href="#tiers" className={buttonClass('accent', 'lg')}>
@@ -129,8 +131,8 @@ export default function AdvertisePage() {
       <Container className="relative z-10 -mt-16">
         <Reveal as="ul" stagger className="grid gap-4 sm:grid-cols-3">
           {[
-            { n: recommendableRuns.length, label: 'Open dog runs listed in Westchester' },
-            { n: towns.length, label: 'Westchester town pages' },
+            { n: listedRuns.length, label: 'Westchester dog runs we list' },
+            { n: recommendableRuns.length, label: 'Open now (closed stays listed)' },
             { n: dogParks.length, label: 'New York City dog parks' },
           ].map((s) => (
             <div key={s.label} className="h-full rounded-xl border border-line bg-white p-6 shadow-3">

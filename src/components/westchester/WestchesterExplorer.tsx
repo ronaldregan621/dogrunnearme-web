@@ -221,6 +221,7 @@ function Split({
     <div ref={wrapRef}>
       {chips}
       {status}
+      {note}
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
         <div ref={mapRef} className={cn('scroll-mt-[calc(var(--header-h)+72px)] lg:sticky lg:order-last', stickyTop)}>
           <RunMap
@@ -230,11 +231,9 @@ function Split({
             onPinHover={setHovered}
             className="h-[55vh] min-h-[320px] lg:h-full"
           />
-          <div className="mt-3 hidden lg:block">{note}</div>
         </div>
 
         <div ref={listRef} className="scroll-mt-[calc(var(--header-h)+72px)]">
-          <div className="lg:hidden">{note}</div>
           {visible.length === 0 ? (
             <div className="mt-4 rounded-lg border border-dashed border-line bg-cream p-6 text-ink-700">
               No run confirms all of those features. Try turning one filter off.
