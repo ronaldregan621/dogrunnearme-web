@@ -64,6 +64,7 @@ function body(): string {
     `- [Dog beaches and swimming](${url('/swimming')})`,
     `- [Dog licenses by town](${url('/dog-licenses')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
+    `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,
     '',
   ];

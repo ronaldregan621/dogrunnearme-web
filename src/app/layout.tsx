@@ -6,6 +6,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/ui/MotionProvider";
 import JsonLd from "@/components/seo/JsonLd";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 // Display: Fraunces (variable, opsz and SOFT axes). Body and UI: Plus Jakarta Sans. Both self hosted by next/font.
@@ -99,6 +100,7 @@ export default function RootLayout({
           <Footer />
         </MotionProvider>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

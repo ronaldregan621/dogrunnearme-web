@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn';
 import { buttonClass } from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { IconTile } from '@/components/ui/FeatureBadge';
+import { OutboundTrackedLink } from '@/components/analytics/TrackedLinks';
 
 // Generic gear picks from data/affiliate.json. An item whose url does not start with https:// is a placeholder
 // and renders as plain text with no link. The disclosure line always shows, under the heading and above the picks.
@@ -52,8 +53,10 @@ export default function GearBlock({ headingId = 'gear-heading', className }: { h
               <p className="mt-1.5 text-sm text-ink-700">{g.why}</p>
               {live ? (
                 <div className="mt-auto pt-4">
-                  <a
+                  <OutboundTrackedLink
                     href={g.url}
+                    destination={g.url}
+                    placement={`affiliate_${g.id}`}
                     rel="sponsored nofollow noopener"
                     target="_blank"
                     data-affiliate-link
@@ -62,7 +65,7 @@ export default function GearBlock({ headingId = 'gear-heading', className }: { h
                     See price
                     <Icon icon={ArrowUpRight} size={16} />
                     <span className="sr-only"> for {g.name} (opens {g.retailer} in a new tab)</span>
-                  </a>
+                  </OutboundTrackedLink>
                   <p className="mt-2 text-center text-xs text-ink-500">At {g.retailer}</p>
                 </div>
               ) : null}

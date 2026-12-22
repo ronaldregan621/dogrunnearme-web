@@ -81,12 +81,29 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-.font-display {
-  font-family: var(--font-display);
-  font-variation-settings: "SOFT" 50, "opsz" 72;
-  color: var(--color-ink-900);
+/*
+  Heading and eyebrow defaults live in @layer base so Tailwind color / font
+  utilities (text-white, text-sun-400, font-sans, …) can override them.
+  Unlayered rules beat utilities and left dark ink on pine-800 heroes and the
+  footer, which failed contrast on /advertise, /privacy, and every page footer.
+*/
+@layer base {
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "opsz" 72;
+    color: var(--color-ink-900);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: var(--color-pine-600);
+  }
 }
 
 /* Type scale */
@@ -120,14 +137,6 @@ h2,
 .text-body-lg {
   font-size: 1.125rem;
   line-height: 1.65;
-}
-.eyebrow {
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  color: var(--color-pine-600);
 }
 .prose-width {
   max-width: 68ch;

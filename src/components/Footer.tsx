@@ -4,6 +4,7 @@ import { ICONS } from '@/components/ui/icons';
 import { formatDate, listedRuns, marketVerifiedDate, townPath, towns } from '@/lib/westchester';
 import { CONTACT_EMAIL } from '@/lib/site';
 import Logo from '@/components/Logo';
+import { AdvertiseLink, OutboundTrackedLink } from '@/components/analytics/TrackedLinks';
 
 // The 8 towns with the most listed dog runs, ties by name.
 const topTowns = towns
@@ -87,9 +88,9 @@ export default function Footer() {
 
             <Column id="footer-business" title="For businesses">
               <li>
-                <Link href="/advertise" className={linkClass}>
+                <AdvertiseLink href="/advertise" placement="footer" className={linkClass}>
                   Advertise with us
-                </Link>
+                </AdvertiseLink>
               </li>
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
@@ -97,20 +98,37 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <Link href="/privacy" className={linkClass}>
+                  Privacy
+                </Link>
+              </li>
+              <li>
                 <Link href="/#about" className={linkClass}>
                   Our story
                 </Link>
               </li>
               <li>
-                <a href="https://github.com/ronaldregan621/dogrunnearme-web" target="_blank" rel="noreferrer" className={linkClass}>
+                <OutboundTrackedLink
+                  href="https://github.com/ronaldregan621/dogrunnearme-web"
+                  destination="https://github.com/ronaldregan621/dogrunnearme-web"
+                  placement="footer_github"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={linkClass}
+                >
                   GitHub
-                </a>
+                </OutboundTrackedLink>
               </li>
             </Column>
           </div>
 
           <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-cream/65 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {new Date().getFullYear()} DogRunNearMe. All rights reserved.</p>
+            <p>
+              <Link href="/privacy" className="rounded-sm underline-offset-4 hover:text-white hover:underline focus-visible:outline-sun-400">
+                Privacy
+              </Link>
+            </p>
             <p className="inline-flex items-center gap-1.5">
               <Icon icon={ICONS.verified} size={16} className="text-pine-300" />
               Westchester data last verified {formatDate(marketVerifiedDate)}

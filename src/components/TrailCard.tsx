@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { DogFriendlyTrail } from '@/types/dogFriendlyTrail';
 import Icon from '@/components/ui/Icon';
 import { ICONS } from '@/components/ui/icons';
+import { DirectionsTrackedLink } from '@/components/analytics/TrackedLinks';
 
 interface TrailCardProps {
   trail: DogFriendlyTrail;
@@ -36,8 +37,9 @@ export default function TrailCard({ trail }: TrailCardProps) {
           >
             View Details
           </Link>
-          <a
+          <DirectionsTrackedLink
             href={`https://maps.google.com/maps?q=${encodeURIComponent(`${trail.name}, ${trail.location.address}`)}`}
+            placeName={trail.name}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Directions to ${trail.name}`}
@@ -45,7 +47,7 @@ export default function TrailCard({ trail }: TrailCardProps) {
           >
             <Icon icon={ICONS.directions} size={16} />
             Directions
-          </a>
+          </DirectionsTrackedLink>
         </div>
       </div>
     </div>

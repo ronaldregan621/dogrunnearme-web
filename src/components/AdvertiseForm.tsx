@@ -10,6 +10,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { cn } from '@/lib/cn';
 import { buttonClass } from '@/components/ui/Button';
+import { trackSponsorInquirySubmit } from '@/lib/analytics';
 
 export const SPONSOR_TIERS = [
   { value: 'town-spotlight', label: 'Town Spotlight', price: '$99/mo' },
@@ -91,7 +92,10 @@ export default function AdvertiseForm({
 
   async function send(values: Values) {
     // One line switch: when FORMSPREE_ENDPOINT is a real URL, POST; otherwise open mailto.
+    // mailto: we cannot know if the email was sent, so fire at the honest point (mail client opened).
+    // Never send names, emails, phone numbers, or message text to analytics.
     if (!endpoint) {
+      trackSponsorInquirySubmit('mailto');
       window.location.href = buildMailto(contactEmail, values);
       setStatus('mailto');
       return;
@@ -104,6 +108,7 @@ export default function AdvertiseForm({
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
+        trackSponsorInquirySubmit('formspree');
         setStatus('sent');
         reset();
       } else {
