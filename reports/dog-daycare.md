@@ -4,7 +4,7 @@ Branch: `cursor/dog-daycare-directory-383c`
 Base: `cursor/dog-groomers-directory-4e7d` (PR #12). Latest fetched tip is still `f1d6ae2`. No newer PR #12 commits were available.
 Verified date (America/New_York): 2026-12-22
 PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/13
-This is the second pass before the owner review. Do not merge or deploy.
+This is the second pass cleanup before the owner review. Do not merge or deploy.
 
 ## Counts
 
@@ -16,14 +16,14 @@ This is the second pass before the owner review. Do not merge or deploy.
 | Daycare type | 74 |
 | Boarding type | 93 |
 | Training type | 79 |
-| Detail pages | 128 |
-| Card only listings | 23 |
+| Detail pages | 116 |
+| Card only listings | 35 |
 | Map pins | 108 |
 | Left out | 44 |
 
 Some businesses carry more than one type. Type counts overlap.
 
-Card only listings: PetSmart Doggie Day Camp Greenburgh, PetSmart Doggie Day Camp Pelham, PetSmart Stamford, PetSmart Dog Training Yonkers, PetSmart Dog Training Norwalk, Petco Dog Training Mount Vernon, Petco Dog Training Yonkers, Petco Dog Training Larchmont, Petco Dog Training Mount Kisco, Petco Dog Training Hartsdale, Petco Dog Training Norwalk, Petco Dog Training Brookfield, Petco Dog Training Fairfield, Petco Dog Training Danbury, Petco Dog Training Westport, Petco Dog Training Bridgeport, Petco Dog Training Stratford, Ludworth Kennels, Dogtopia of Fairfield, Dogtopia of Shelton, Dogtopia of Port Chester, Dogtopia of Norwalk, Dogtopia of Mount Kisco.
+Card only listings: Dogtopia of Fairfield, Dogtopia of Norwalk, Dogtopia of Shelton, PetSmart Doggie Day Camp Greenburgh, Ludworth Kennels, Dogtopia of Mount Kisco, PetSmart Doggie Day Camp Pelham, Dogtopia of Port Chester, Bark Busters Westchester, Dog Training Elite Westchester, Dogs That Shine, Petco Dog Training Mount Vernon, Empire State K9 Services, Port Chester Obedience Training Club, Canine Dimensions Westchester, The Polite Pooch, Canine Kindergarten, Petco Dog Training Yonkers, Petco Dog Training Larchmont, Petco Dog Training Mount Kisco, Petco Dog Training Hartsdale, PetSmart Dog Training Yonkers, PetSmart Stamford, PetSmart Dog Training Norwalk, Canine Diplomat, Michele Wan Dog Training, Spodnick's K-9, Vincent DeMaio Dog Training, Petco Dog Training Norwalk, Petco Dog Training Brookfield, Petco Dog Training Fairfield, Petco Dog Training Danbury, Petco Dog Training Westport, Petco Dog Training Bridgeport, Petco Dog Training Stratford.
 
 ## Second pass changes
 
@@ -44,6 +44,21 @@ Earlier second pass additions: Wag Central, TownHouse for Dogs and Cats, Lone Pi
 Coverage additions after those town searches: Playdates for Pets, Pets a Go Go Briarcliff Manor, Reining Cats and Dogs, Caleb's Canine Care, Port Chester Obedience Training Club, Rye Harrison Veterinary Hospital, Yorktown Animal Hospital, Family Dog Care, Pelham Animal Hospital, Canine Dimensions Westchester, The Polite Pooch, Casey's Canine Adventures, K9 Training, Pleasantville Animal Hospital, Mamaroneck Veterinary Hospital, Pets Alive Westchester, Canine Kindergarten, Roxia's Dog Training, Petchester Veterinary, The Family Dog, Petco Dog Training Yonkers, Petco Dog Training Larchmont, Petco Dog Training Mount Kisco, Petco Dog Training Hartsdale, PetSmart Dog Training Yonkers, Harbor Pets, Pets a Go Go Stamford, PetSmart Stamford, Bull's Head Pet Hospital, Hope Veterinary Group, Kindred Canine Co, The Boarding House, Norwalk Animal Hospital, PetSmart Dog Training Norwalk, Bethel Veterinary Hospital, Brookfield Animal Hospital, Roxy's Retreat, The Exceptional Pet, Canine Diplomat, All 4 PAWSitive, Mt. Pleasant Hospital for Animals, Engelberg Kristy Animal Hospital, Highway Animal Hospital, The Balanced K-9, Hat City Vets, Reid Veterinary Center, Trumbull Animal Hospital, Creature Comfort, Schulhof Animal Hospital, Michele Wan Dog Training, Instinct Canine, Spodnick's K-9, Ridgefield Veterinary Center, Positive Vibes Dogs, One Smart Dog, Greenwich Animal Hospital, Vincent DeMaio Dog Training, Ash Creek Animal Hospital, Blue Cross Animal Hospital, 203 Pet Service, Petco Dog Training Norwalk, Petco Dog Training Brookfield, Petco Dog Training Fairfield, Petco Dog Training Danbury, Petco Dog Training Westport, Petco Dog Training Bridgeport, and Petco Dog Training Stratford.
 
 PetSmart Greenburgh and PetSmart Pelham now also carry the training type, because each store publishes a dog training page. Both stay card only.
+
+## Thin page cleanup
+
+Twenty seven detail pages had no hours, prices, rules, or evaluation facts. Each official site was opened once.
+
+Fifteen kept a detail page after published facts were added: Croton Pet Station, Westchester Animal Behavior, K9 Strategies, Pelham Animal Hospital, K9 Training, Pleasantville Animal Hospital, Brookfield Animal Hospital, All 4 PAWSitive, Mt. Pleasant Hospital for Animals, Highway Animal Hospital, Hat City Vets, One Smart Dog, Ash Creek Animal Hospital, Blue Cross Animal Hospital, and 203 Pet Service.
+
+Twelve are now card only, with no detail URL in the sitemap: Bark Busters Westchester, Dog Training Elite Westchester, Dogs That Shine, Empire State K9 Services, Port Chester Obedience Training Club, Canine Dimensions Westchester, The Polite Pooch, Canine Kindergarten, Canine Diplomat, Michele Wan Dog Training, Spodnick's K-9, and Vincent DeMaio Dog Training.
+
+Other copy fixes in this cleanup:
+
+- Marta's Vineyard no longer says summer 2026. Summary and rules say call to ask whether new clients are being accepted.
+- Central Animal Hospital says it offers pet boarding.
+- Public "The site says" phrases were rewritten as direct statements or "According to the business."
+- Dog Tails Canine Services moved the full schedule note out of price text. The summary now says call to ask about openings.
 
 ## Removals and reductions
 
@@ -106,14 +121,14 @@ The full left out table is in `data/dog-daycare/businesses.json`. Notable exclus
 | --- | --- | --- |
 | `npx tsc --noEmit` | Pass | No errors |
 | `npm run lint` | Pass | No ESLint warnings. verify-local-content ok |
-| `npm run build` | Pass | 435 static pages, including 128 daycare detail pages |
+| `npm run build` | Pass | 423 static pages, including 116 daycare detail pages |
 | Browser 1280 hub | Pass | 151 listings. Filters All 151, Daycare 74, Boarding 93, Training 79. Map 108 pins |
 | Browser 390 hub | Pass | Filters, search, and cards usable. No horizontal overflow |
 | County pages | Pass | Westchester 69 listings. Fairfield 82 listings |
 | Boarding page | Pass | 93 boarding listings, including boarding only kennels |
 | Training page | Pass | 79 training listings |
-| Detail pages | Pass | Harbor Pets, Pets a Go Go Briarcliff Manor, and The Family Dog load. Titles use Name: Service in Town, ST. The Family Dog says call for the address |
-| Card only URLs | Pass | Petco Dog Training Yonkers returns 404 |
+| Detail pages | Pass | 116 detail pages. Thin pages without published facts are card only |
+| Card only URLs | Pass | Card only slugs are not generated. Cards link to county hubs |
 | Town and ZIP search | Pass | White Plains and 06830 resolve. A nonsense query shows the no match message and clears earlier results |
 | Near me denied | Pass | Graceful message when location is blocked |
 | Public copy scan | Pass | No em dashes, en dashes, or leftover research phrases in the daycare data and pages |

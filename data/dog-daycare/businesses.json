@@ -1673,7 +1673,7 @@
       "source_name": "Bark Busters",
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null
     },
@@ -2177,7 +2177,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "latitude": null,
@@ -2460,7 +2460,7 @@
         "Pet boarding",
         "Veterinary care"
       ],
-      "summary": "Veterinary hospital at 317 Ardsley Road in Scarsdale that publishes a pet boarding release form for boarding stays.",
+      "summary": "Veterinary hospital at 317 Ardsley Road in Scarsdale that offers pet boarding.",
       "official_source_url": "https://www.bestvets.net/",
       "source_name": "Central Animal Hospital of Scarsdale"
     },
@@ -2551,7 +2551,7 @@
       "hours_text": "The office is open 7:30am to 6pm and is closed from 12pm to 2pm Monday to Friday.",
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": "As of June 1, 2026, the resort is not accepting new boarding or daycare clients for the summer.",
+      "requirements_stated": "Call to ask whether new clients are being accepted.",
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
@@ -2580,7 +2580,7 @@
         "Cat boarding",
         "Baths"
       ],
-      "summary": "Daycare and boarding at 519 Federal Road in Brookfield. New boarding and daycare clients are not being accepted for summer 2026.",
+      "summary": "Daycare and boarding at 519 Federal Road in Brookfield. Call to ask whether new clients are being accepted.",
       "official_source_url": "https://martasvineyard.com/",
       "source_name": "Marta's Vineyard Canine Resort"
     },
@@ -2772,15 +2772,15 @@
       "longitude": -73.8800514,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Daycare is Monday to Friday 7am to 6pm. Saturday and Sunday daycare is by event reservation only. Socialization hours are Monday to Friday 7am to 3pm.",
       "services_stated": [
         "Dog daycare",
         "Half day daycare",
         "Three hour stop and play"
       ],
       "booking_url": null,
-      "price_notes": null,
-      "requirements_stated": null,
+      "price_notes": "Full day daycare of 6 hours or more is $50 plus tax. A 5 day full day pass is $225 plus tax. A 10 day full day pass is $450 plus tax. Half day daycare up to 6 hours is $40 plus tax. A 3 hour stop and play visit is $30 plus tax. Socialization full day with pickup by 3pm is $45 plus tax.",
+      "requirements_stated": "Daycare drop off is by 10am.",
       "temperament_test_stated": null,
       "additional_sources": [
         "https://www.crotonpetstation.com/daycare"
@@ -2801,7 +2801,7 @@
       "types": [
         "daycare"
       ],
-      "summary": "Pet store at 420 South Riverside Avenue in Croton-on-Hudson that offers dog daycare. Daycare drop off is by 10am.",
+      "summary": "Pet store at 420 South Riverside Avenue in Croton-on-Hudson that offers dog daycare.",
       "official_source_url": "https://www.crotonpetstation.com/daycare",
       "source_name": "Croton Pet Station"
     },
@@ -2991,7 +2991,7 @@
         "Private walks"
       ],
       "booking_url": null,
-      "price_notes": "A 30 minute training walk is $51. The current schedule is full.",
+      "price_notes": "A 30 minute training walk is $51.",
       "requirements_stated": null,
       "temperament_test_stated": "Training starts with a 1 hour 30 minute consultation and assessment.",
       "additional_sources": [
@@ -3013,7 +3013,7 @@
       "types": [
         "training"
       ],
-      "summary": "Dog training and training walks based in Tarrytown, serving Tarrytown, Irvington, and Sleepy Hollow. Call for the address.",
+      "summary": "Dog training and training walks based in Tarrytown, serving Tarrytown, Irvington, and Sleepy Hollow. Call to ask about openings. Call for the address.",
       "official_source_url": "https://dogtailsservices.com/?page_id=16",
       "source_name": "Dog Tails Canine Services"
     },
@@ -3039,7 +3039,7 @@
         "https://dogsthatshine.com/contact"
       ],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "id": "dd-072",
@@ -3111,11 +3111,12 @@
       ],
       "hours_text": null,
       "booking_url": null,
-      "price_notes": null,
+      "price_notes": "An in home D.O.G.S Protocol session is $299 and is the first session before other training. A private training session is $299. A 3 month unlimited package is $2,499. A 6 month unlimited package is $3,399.",
       "requirements_stated": null,
       "temperament_test_stated": null,
       "additional_sources": [
-        "https://www.westchesterdogtrainers.co/dog-training/westchester-ny"
+        "https://www.westchesterdogtrainers.co/dog-training/westchester-ny",
+        "https://www.westchesterdogtrainers.co/pricing"
       ],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
@@ -3334,7 +3335,7 @@
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "temperament_test_stated": null,
+      "temperament_test_stated": "An initial evaluation comes before a custom training program. The evaluation covers temperament, behavior, stress responses, current training, and handler goals.",
       "additional_sources": [
         "https://k9-strategies.com/contactus"
       ],
@@ -3472,7 +3473,7 @@
         "https://empirestatek9.com/contact/"
       ],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "id": "dd-082",
@@ -3782,7 +3783,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "port-chester-obedience-training-club",
@@ -3891,7 +3892,7 @@
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "temperament_test_stated": "The site says it accepts docile and easygoing dogs.",
+      "temperament_test_stated": "According to the business, it accepts docile and easygoing dogs.",
       "additional_sources": [],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
@@ -3921,7 +3922,7 @@
       "longitude": -73.8088428,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Monday to Friday 9am to 5:30pm. Saturday 9am to 1pm. Closed Sunday.",
       "services_stated": [
         "Pet boarding",
         "Bathing during a boarding stay"
@@ -3974,7 +3975,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "canine-dimensions-westchester",
@@ -4014,7 +4015,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "the-polite-pooch-cortlandt",
@@ -4100,7 +4101,7 @@
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "temperament_test_stated": null,
+      "temperament_test_stated": "A free evaluation is offered before training.",
       "additional_sources": [],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
@@ -4129,7 +4130,7 @@
       "longitude": -73.7820919,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Monday to Friday 8am to 5:30pm. Saturday 8am to 1pm. Closed Sunday.",
       "services_stated": [
         "Medical boarding",
         "Doggie daycare",
@@ -4256,7 +4257,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "canine-kindergarten-verplanck",
@@ -4386,7 +4387,7 @@
         "boarding",
         "daycare"
       ],
-      "summary": "Boarding and daycare in Yorktown Heights. The site says it takes up to 4 dogs at a time. Call for the address.",
+      "summary": "Boarding and daycare in Yorktown Heights. According to the business, it takes up to 4 dogs at a time. Call for the address.",
       "official_source_url": "https://www.thefamilydoggy.com/",
       "source_name": "The Family Dog website",
       "id": "dd-104"
@@ -4989,7 +4990,7 @@
       "longitude": -73.401285,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Monday to Friday 8am to 6pm. Saturday 8am to 1pm. Closed Sunday.",
       "services_stated": [
         "Dog boarding",
         "Cat boarding"
@@ -5114,7 +5115,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "canine-diplomat-newtown",
@@ -5148,11 +5149,12 @@
         "Overnight care"
       ],
       "booking_url": null,
-      "price_notes": null,
+      "price_notes": "An AKC S.T.A.R. Puppy and Adult Beginner Level 1 group class is $250 for 6 weeks. Classes meet once a week for 1 hour.",
       "requirements_stated": null,
       "temperament_test_stated": null,
       "additional_sources": [
-        "https://www.all4pawsitive.com/contact"
+        "https://www.all4pawsitive.com/contact",
+        "https://www.all4pawsitive.com/dog-training-services"
       ],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
@@ -5183,7 +5185,7 @@
       "longitude": -73.3565384,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Monday to Friday 8am to 6pm. Saturday 8am to 3pm. Closed Sunday.",
       "services_stated": [
         "Day boarding",
         "Overnight boarding"
@@ -5256,7 +5258,7 @@
       "longitude": -73.2297999,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Weekdays 8:30am to 5pm. Friday is closed from 1pm to 2pm. Saturday 8:30am to 12pm.",
       "services_stated": [
         "Pet boarding",
         "Veterinary care"
@@ -5332,7 +5334,7 @@
       "longitude": -73.5005373,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Monday to Thursday 9am to 4pm. Friday 9am to 1pm. Closed Saturday and Sunday.",
       "services_stated": [
         "Pet boarding",
         "Pet daycare"
@@ -5539,7 +5541,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "michele-wan-dog-training-westport",
@@ -5553,7 +5555,7 @@
       "types": [
         "training"
       ],
-      "summary": "Reward based dog training based in Westport. The site says new training clients start in May 2027. Call for the address.",
+      "summary": "Reward based dog training based in Westport. According to the business, new training clients start in May 2027. Call for the address.",
       "official_source_url": "https://dogbehavioranswers.com/",
       "source_name": "Michele Wan dog training website",
       "id": "dd-134"
@@ -5622,7 +5624,7 @@
         "https://www.spodnicksk9.com/training"
       ],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "spodnicks-k9-monroe",
@@ -5733,10 +5735,12 @@
         "Group classes"
       ],
       "booking_url": null,
-      "price_notes": null,
+      "price_notes": "A private consultation is $150 for 60 minutes. A behavior consultation is $200 for 60 minutes. A puppy foundations package with 3 follow up visits is $375, or $525 with the consultation. A private training package with 3 follow up visits is $425, or $575 with the consultation. Prices are before Connecticut sales tax.",
       "requirements_stated": null,
       "temperament_test_stated": null,
-      "additional_sources": [],
+      "additional_sources": [
+        "https://onesmartdogct.com/in-home-private-training"
+      ],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "related_groomer_slug": null,
@@ -5817,7 +5821,7 @@
       "temperament_test_stated": null,
       "additional_sources": [],
       "checked_date": "2026-12-22",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "related_groomer_slug": null,
       "notes": null,
       "slug": "vincent-demaio-dog-training-greenwich",
@@ -5843,7 +5847,7 @@
       "longitude": -73.234157,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Monday to Friday 8am to 5pm. Closed Saturday and Sunday.",
       "services_stated": [
         "Pet boarding",
         "Veterinary care"
@@ -5880,7 +5884,7 @@
       "longitude": -73.6053628,
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Monday to Friday 8:30am to 5pm. Saturday 9am to 1:30pm. Closed Sunday.",
       "services_stated": [
         "Pet boarding",
         "Veterinary care"
@@ -5889,7 +5893,9 @@
       "price_notes": null,
       "requirements_stated": null,
       "temperament_test_stated": null,
-      "additional_sources": [],
+      "additional_sources": [
+        "http://www.bluecrosspetvet.com/"
+      ],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "related_groomer_slug": null,
@@ -5926,10 +5932,12 @@
         "Online training"
       ],
       "booking_url": null,
-      "price_notes": null,
+      "price_notes": "A single in home training session is $150 for one hour. A six session package is $780, or $130 per session.",
       "requirements_stated": null,
       "temperament_test_stated": null,
-      "additional_sources": [],
+      "additional_sources": [
+        "https://203pet.com/dog-training"
+      ],
       "checked_date": "2026-12-22",
       "has_detail_page": true,
       "related_groomer_slug": null,
