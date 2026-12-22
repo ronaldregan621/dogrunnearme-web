@@ -24,6 +24,18 @@ function matchesFilter(place: RestaurantExplorerPlace, filter: FilterKey): boole
   return (place.types ?? []).includes(filter);
 }
 
+function groupByTown(places: RestaurantExplorerPlace[]): Array<[string, RestaurantExplorerPlace[]]> {
+  const map = new Map<string, RestaurantExplorerPlace[]>();
+  for (const place of places) {
+    const arr = map.get(place.town) ?? [];
+    arr.push(place);
+    map.set(place.town, arr);
+  }
+  return [...map.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([town, townPlaces]) => [town, [...townPlaces].sort((a, b) => a.name.localeCompare(b.name))]);
+}
+
 export default function RestaurantExplorer({
   places,
   centers,
@@ -48,24 +60,8 @@ export default function RestaurantExplorer({
 
   const hoursLabelFor = useMemo(() => (place: DirectoryMapPlace) => place.statusText, []);
 
-  const byTown = useMemo(() => {
-    const map = new Map<string, RestaurantExplorerPlace[]>();
-    for (const place of filtered) {
-      const key = place.town;
-      const arr = map.get(key) ?? [];
-      arr.push(place);
-      map.set(key, arr);
-    }
-    return [...map.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([town, townPlaces]) => [
-        town,
-        [...townPlaces].sort((a, b) => {
-          if (a.proofLevel !== b.proofLevel) return a.proofLevel === 'strong' ? -1 : 1;
-          return a.name.localeCompare(b.name);
-        }),
-      ] as [string, RestaurantExplorerPlace[]]);
-  }, [filtered]);
+  const confirmedByTown = useMemo(() => groupByTown(filtered.filter((p) => p.proofLevel === 'strong')), [filtered]);
+  const reportedByTown = useMemo(() => groupByTown(filtered.filter((p) => p.proofLevel === 'reported')), [filtered]);
 
   return (
     <div className="space-y-10">
@@ -129,49 +125,86 @@ export default function RestaurantExplorer({
       </div>
 
       <div>
-        <h2 className="font-display text-2xl font-bold text-pine-950">By town</h2>
+        <h2 className="font-display text-2xl font-bold text-pine-950">Confirmed listings</h2>
         <p className="mt-2 text-sm text-ink-700">
-          {filtered.length} listing{filtered.length === 1 ? '' : 's'}
-          {filter === 'all' ? '' : ` in this filter`}.
+          {filtered.filter((p) => p.proofLevel === 'strong').length} confirmed listing
+          {filtered.filter((p) => p.proofLevel === 'strong').length === 1 ? '' : 's'}
+          {filter === 'all' ? '' : ' in this filter'}. These come first.
         </p>
-        <div className="mt-6 space-y-10">
-          {byTown.map(([town, townPlaces]) => (
-            <section key={town} aria-labelledby={`town-${town.replace(/\s+/g, '-').toLowerCase()}`}>
-              <h3
-                id={`town-${town.replace(/\s+/g, '-').toLowerCase()}`}
-                className="font-display text-xl font-bold text-pine-950"
-              >
-                {town}
-              </h3>
-              <ul className="mt-4 grid gap-4 md:grid-cols-2">
-                {townPlaces.map((place) => (
-                  <li
-                    key={place.id}
-                    onMouseEnter={() => setActiveId(place.id)}
-                    onMouseLeave={() => setActiveId(null)}
-                    onFocus={() => setActiveId(place.id)}
-                    onBlur={() => setActiveId(null)}
-                  >
-                    <GroomerListingCard
-                      place={place}
-                      hoursLabel={place.statusText}
-                      hasDetailPage={place.hasDetailPage}
-                      officialUrl={place.officialUrl}
-                      callForAddress={!place.address}
-                      websiteLabel="Website"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-          {byTown.length === 0 ? (
-            <p className="rounded-md bg-cream px-4 py-3 text-sm text-ink-700 ring-1 ring-inset ring-line">
-              No listings match this filter.
-            </p>
-          ) : null}
-        </div>
+        <TownGroups
+          groups={confirmedByTown}
+          idPrefix="confirmed"
+          onActive={setActiveId}
+          emptyLabel="No confirmed listings match this filter."
+        />
       </div>
+
+      <div>
+        <h2 className="font-display text-2xl font-bold text-pine-950">Reported listings</h2>
+        <p className="mt-2 text-sm text-ink-700">
+          {filtered.filter((p) => p.proofLevel === 'reported').length} reported listing
+          {filtered.filter((p) => p.proofLevel === 'reported').length === 1 ? '' : 's'}
+          {filter === 'all' ? '' : ' in this filter'}. Each card carries the call to confirm label.
+        </p>
+        <TownGroups
+          groups={reportedByTown}
+          idPrefix="reported"
+          onActive={setActiveId}
+          emptyLabel="No reported listings match this filter."
+        />
+      </div>
+    </div>
+  );
+}
+
+function TownGroups({
+  groups,
+  idPrefix,
+  onActive,
+  emptyLabel,
+}: {
+  groups: Array<[string, RestaurantExplorerPlace[]]>;
+  idPrefix: string;
+  onActive: (id: string | null) => void;
+  emptyLabel: string;
+}) {
+  if (groups.length === 0) {
+    return (
+      <p className="mt-6 rounded-md bg-cream px-4 py-3 text-sm text-ink-700 ring-1 ring-inset ring-line">{emptyLabel}</p>
+    );
+  }
+  return (
+    <div className="mt-6 space-y-10">
+      {groups.map(([town, townPlaces]) => (
+        <section key={`${idPrefix}-${town}`} aria-labelledby={`${idPrefix}-town-${town.replace(/\s+/g, '-').toLowerCase()}`}>
+          <h3
+            id={`${idPrefix}-town-${town.replace(/\s+/g, '-').toLowerCase()}`}
+            className="font-display text-xl font-bold text-pine-950"
+          >
+            {town}
+          </h3>
+          <ul className="mt-4 grid gap-4 md:grid-cols-2">
+            {townPlaces.map((place) => (
+              <li
+                key={place.id}
+                onMouseEnter={() => onActive(place.id)}
+                onMouseLeave={() => onActive(null)}
+                onFocus={() => onActive(place.id)}
+                onBlur={() => onActive(null)}
+              >
+                <GroomerListingCard
+                  place={place}
+                  hoursLabel={place.statusText}
+                  hasDetailPage={place.hasDetailPage}
+                  officialUrl={place.officialUrl}
+                  callForAddress={!place.address}
+                  websiteLabel="Website"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
