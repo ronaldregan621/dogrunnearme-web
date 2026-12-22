@@ -3,10 +3,10 @@
 Branch: `cursor/dog-daycare-directory-383c`
 Base: `cursor/dog-groomers-directory-4e7d` (PR #12), including its latest commits through `f1d6ae2`
 Verified date (America/New_York): 2026-12-22
-PR: (filled after open)
-Preview: (filled after Vercel preview)
-Feature commit: (filled after final report commit)
-Head SHA: (filled after final report commit)
+PR: https://github.com/ronaldregan621/dogrunnearme-web/pull/13
+Preview: https://dogrunnearme-web-git-cursor-dog-daycar-7dee36-kamaal-s-projects.vercel.app/dog-daycare
+Feature commit: `74ce04c7c92d5209b3fccac2c42870dbdbdcf399`
+Head SHA: 
 
 ## Counts
 
@@ -145,7 +145,7 @@ Screenshots and walkthrough video live under `/opt/cursor/artifacts/`, including
 3. Bark Busters uses the published national booking number from the Westchester page. Local trainer identity is Nicole Martel on that page.
 4. PR #12 (groomers) is still open and may keep changing. This branch was rebased onto its latest tip before finish; another groomer follow up may need a later merge.
 5. Sponsor prices and Formspree were not changed. Sponsor blocks stay empty labeled spots.
-6. Preview URL depends on Vercel building this branch after push.
+6. Vercel preview for `74ce04c` is READY at the branch alias above. A follow up push of this report will create a newer preview for the report commit.
 
 ## Questions for the architect
 
