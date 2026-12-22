@@ -33,6 +33,16 @@ export const metadata: Metadata = {
   },
   description:
     'Find a dog run near you in Westchester County or New York City. Search by town or ZIP, see hours, permit costs, small dog areas and directions for each run.',
+  // App Router also ships favicon.ico, icon.svg, icon.png, and apple-icon.png from src/app/.
+  // These public paths cover direct requests and the sized PNG fallbacks.
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: { siteName: SITE_NAME, type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
 };
@@ -51,7 +61,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/favicon.ico`,
+    logo: `${SITE_URL}/apple-touch-icon.png`,
     description:
       "Local directory of public dog runs in Westchester County, New York, with a New York City guide and a Fairfield County, CT overview.",
     areaServed: [
@@ -73,7 +83,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.ico" />
         <JsonLd data={orgJsonLd} />
         <JsonLd data={siteJsonLd} />
       </head>
