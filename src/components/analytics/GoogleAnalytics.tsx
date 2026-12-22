@@ -6,35 +6,66 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import {
   GA_MEASUREMENT_ID,
   flushGaQueue,
+  gtagHistoryPageViewsActive,
   installGaDebugTrackApi,
   isGaDebugMode,
   shouldLoadGtag,
   syncGaDebugFromLocation,
   trackPageView,
+  waitForDocumentTitle,
 } from '@/lib/analytics';
 
 /**
- * Loads gtag only on the production host. Page views are sent manually with
- * send_page_view: false so client navigations are counted once. In the GA4 Admin
- * UI, turn off Enhanced measurement "Page changes based on browser history events"
- * so history listeners do not double-count those same navigations.
+ * Loads gtag only on the production host.
+ *
+ * Landing page_view comes from gtag config. Client navigations (Link, Back,
+ * query-only changes such as ?from= and ?near=) are counted once:
+ * - If gtag wrapped history.pushState, Enhanced measurement sends that view.
+ * - Otherwise this listener sends one manual page_view after the title updates.
  *
  * Safe local test: NEXT_PUBLIC_GA_DEBUG=1 or ?ga_debug=1 records to window.__DRNM_GA__
  * and never contacts Google.
  */
-function GaPageViews() {
+function GaPageViews({ production }: { production: boolean }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const lastPath = useRef<string | null>(null);
+  const lastTitle = useRef<string>('');
+  const isFirst = useRef(true);
 
   useEffect(() => {
     syncGaDebugFromLocation();
     const search = searchParams?.toString();
     const path = `${pathname || '/'}${search ? `?${search}` : ''}`;
     if (lastPath.current === path) return;
+    const previousTitle = lastTitle.current || (typeof document !== 'undefined' ? document.title : '');
     lastPath.current = path;
-    trackPageView(path);
-  }, [pathname, searchParams]);
+
+    if (isFirst.current) {
+      isFirst.current = false;
+      lastTitle.current = typeof document !== 'undefined' ? document.title : '';
+      // Debug mode has no gtag config hit, so record the landing view locally.
+      if (!production) trackPageView(path);
+      return;
+    }
+
+    let cancelled = false;
+    void (async () => {
+      try {
+        await waitForDocumentTitle(previousTitle);
+        if (cancelled) return;
+        lastTitle.current = document.title;
+        if (production && gtagHistoryPageViewsActive()) return;
+        trackPageView(path);
+      } catch {
+        // never block navigation
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname, searchParams, production]);
 
   return null;
 }
@@ -57,7 +88,7 @@ function GaLoader() {
   if (debug) {
     return (
       <Suspense fallback={null}>
-        <GaPageViews />
+        <GaPageViews production={false} />
       </Suspense>
     );
   }
@@ -85,11 +116,11 @@ function GaLoader() {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false, anonymize_ip: true });
+          gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });
         `}
       </Script>
       <Suspense fallback={null}>
-        <GaPageViews />
+        <GaPageViews production={true} />
       </Suspense>
     </>
   );

@@ -4,6 +4,14 @@
  * Production hits go only to G-NPFY9MFW3B from www.dogrunnearme.com / dogrunnearme.com.
  * Local and preview environments never load gtag. Set NEXT_PUBLIC_GA_DEBUG=1 or visit with
  * ?ga_debug=1 to record events to window.__DRNM_GA__ (and the console) without sending them.
+ *
+ * Page views:
+ * - gtag('config') sends the landing page_view (send_page_view defaults to true).
+ * - Later App Router views are counted once: if gtag has wrapped history.pushState
+ *   (Enhanced measurement history listener), that listener sends the hit and we do not.
+ *   If history is still native or the Next.js wrapper, we send one manual page_view
+ *   after the document title updates. That covers the case where the stream setting
+ *   is on but the listener is not actually counting Next.js client navigations.
  */
 
 export const GA_MEASUREMENT_ID = 'G-NPFY9MFW3B';
@@ -53,7 +61,7 @@ type QueuedCall = { kind: 'event'; name: string; params: GaEventParams } | { kin
 
 const pendingCalls: QueuedCall[] = [];
 
-/** Flush events that fired before gtag finished loading. */
+/** Flush hits that fired before gtag finished loading. */
 export function flushGaQueue(): void {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   while (pendingCalls.length > 0) {
@@ -62,11 +70,7 @@ export function flushGaQueue(): void {
     if (call.kind === 'event') {
       window.gtag('event', call.name, call.params);
     } else {
-      window.gtag('event', 'page_view', {
-        page_path: call.path,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
+      sendPageViewNow(call.path);
     }
   }
 }
@@ -129,6 +133,31 @@ function safePath(): string {
 }
 
 /**
+ * True when gtag (or another tag) has wrapped history.pushState.
+ * Next.js App Router leaves its own wrapper (__NA / _N). Native or Next wrappers
+ * mean Enhanced measurement is not the thing currently intercepting navigations.
+ */
+export function gtagHistoryPageViewsActive(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const src = Function.prototype.toString.call(window.history.pushState);
+    if (src.includes('[native code]')) return false;
+    if (src.includes('__NA') || src.includes('_N')) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function sendPageViewNow(path: string): void {
+  window.gtag?.('event', 'page_view', {
+    page_path: path,
+    page_location: window.location.href,
+    page_title: document.title,
+  });
+}
+
+/**
  * Fire a custom event. Never throws. Never includes form field values.
  * In debug mode, records locally. On production, calls gtag when available.
  */
@@ -159,7 +188,11 @@ export function trackEvent(name: GaEventName | string, params: GaEventParams = {
   }
 }
 
-/** Manual page_view. Used with send_page_view: false to avoid double counting. */
+/**
+ * Manual page_view for client navigations that Enhanced measurement is not counting.
+ * Callers must skip the landing view (gtag config already sends that) and skip
+ * navigations when gtagHistoryPageViewsActive() is true.
+ */
 export function trackPageView(pagePath: string): void {
   try {
     const path = pagePath || safePath();
@@ -169,17 +202,34 @@ export function trackPageView(pagePath: string): void {
     }
     if (!isProductionAnalyticsHost()) return;
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', {
-        page_path: path,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
+      sendPageViewNow(path);
     } else {
       pendingCalls.push({ kind: 'page_view', path });
     }
   } catch {
     // ignore
   }
+}
+
+/** Wait briefly for Next.js to apply the next document title after a client navigation. */
+export function waitForDocumentTitle(previousTitle: string, timeoutMs = 1200): Promise<string> {
+  if (typeof document === 'undefined') return Promise.resolve(previousTitle);
+  if (document.title && document.title !== previousTitle) return Promise.resolve(document.title);
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const tick = () => {
+      if (document.title && document.title !== previousTitle) {
+        resolve(document.title);
+        return;
+      }
+      if (Date.now() - start >= timeoutMs) {
+        resolve(document.title);
+        return;
+      }
+      window.setTimeout(tick, 40);
+    };
+    tick();
+  });
 }
 
 export function trackSponsorInquirySubmit(method: 'formspree' | 'mailto'): void {
