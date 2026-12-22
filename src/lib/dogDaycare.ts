@@ -411,6 +411,22 @@ const extraWestchesterCenters: SearchCenter[] = [
     county: 'Westchester',
     state: 'NY',
   },
+  {
+    name: 'Verplanck',
+    slug: 'verplanck',
+    lat: 41.2561895,
+    lng: -73.9611121,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Thornwood',
+    slug: 'thornwood',
+    lat: 41.1187775,
+    lng: -73.7770788,
+    county: 'Westchester',
+    state: 'NY',
+  },
 ];
 
 const fairfieldCenters = (file.search_centers?.fairfield ?? []).map((c) => ({
