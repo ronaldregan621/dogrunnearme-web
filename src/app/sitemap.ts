@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...dogParkQuestions.map((q) => page(`/questions/${q.slug}`, 0.4, 'monthly')),
     page('/faq', 0.4, 'monthly'),
     page('/advertise', 0.4, 'monthly'),
+    page('/privacy', 0.3, 'yearly', '2026-12-21'),
   ];
 
   return [page('/', 1, 'weekly', marketVerifiedDate), ...westchester, ...nyc, ...guides];

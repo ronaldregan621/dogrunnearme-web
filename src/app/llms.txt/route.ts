@@ -54,6 +54,7 @@ function body(): string {
     `- [Dog friendly trails near NYC](${url('/trails')})`,
     `- [Where dogs can swim near NYC](${url('/swimming')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
+    `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,
     '',
   ];

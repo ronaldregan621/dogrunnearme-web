@@ -95,6 +95,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <Link href="/privacy" className={linkClass}>
+                  Privacy
+                </Link>
+              </li>
+              <li>
                 <Link href="/#about" className={linkClass}>
                   Our story
                 </Link>
@@ -116,6 +121,11 @@ export default function Footer() {
 
           <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-cream/65 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {new Date().getFullYear()} DogRunNearMe. All rights reserved.</p>
+            <p>
+              <Link href="/privacy" className="rounded-sm underline-offset-4 hover:text-white hover:underline focus-visible:outline-sun-400">
+                Privacy
+              </Link>
+            </p>
             <p className="inline-flex items-center gap-1.5">
               <Icon icon={ICONS.verified} size={16} className="text-pine-300" />
               Westchester data last verified {formatDate(marketVerifiedDate)}
