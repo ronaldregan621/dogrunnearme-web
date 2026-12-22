@@ -5,6 +5,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
 import {
   allSwimSpots,
+  formatSwimCheckedDate,
   swimByRegion,
   swimHubPath,
   swimPath,
@@ -71,7 +72,7 @@ export default function SwimmingPage() {
         </h1>
         <p className="mt-4 text-lg text-ink-700">
           Seasonal dog beaches and shoreline access where towns publish clear rules. {swimmingNote}{' '}
-          Last checked {swimmingVerifiedDate}.
+          Last checked {formatSwimCheckedDate(swimmingVerifiedDate)}.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
@@ -87,7 +88,10 @@ export default function SwimmingPage() {
           >
             Fairfield County dog beaches
           </Link>
-          <Link href="/trails" className="rounded-md px-4 py-2 font-semibold text-pine-800 hover:underline">
+          <Link
+            href="/trails"
+            className="rounded-md border border-pine-800 px-4 py-2 font-semibold text-pine-900 hover:bg-pine-50"
+          >
             Dog friendly trails
           </Link>
         </div>

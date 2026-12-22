@@ -183,6 +183,18 @@ export default function FairfieldCountyPage() {
       <Container className="pb-16">
         <p className="text-sm text-ink-500">
           Related:{' '}
+          <Link href="/trails/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield County trails
+          </Link>
+          {' · '}
+          <Link href="/swimming/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield County dog beaches
+          </Link>
+          {' · '}
+          <Link href="/dog-licenses/fairfield-county" className="font-semibold text-pine-700 underline underline-offset-4">
+            Fairfield dog licenses
+          </Link>
+          {' · '}
           <Link href="/westchester/dog-park-rules" className="font-semibold text-pine-700 underline underline-offset-4">
             Westchester dog park rules
           </Link>

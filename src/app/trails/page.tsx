@@ -5,6 +5,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
 import {
   allTrails,
+  formatCheckedDate,
   trailHubPath,
   trailPath,
   trailsByRegion,
@@ -71,7 +72,7 @@ export default function TrailsPage() {
         <p className="mt-4 text-lg text-ink-700">
           Walks and hikes where dogs are welcome under posted leash rules. We list Westchester and
           Fairfield County first, then a few NYC paths. Facts come from county, state, town, and land
-          trust pages. Last checked {trailsVerifiedDate}.
+          trust pages. Last checked {formatCheckedDate(trailsVerifiedDate)}.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
@@ -87,10 +88,16 @@ export default function TrailsPage() {
           >
             Fairfield County trails
           </Link>
-          <Link href="/swimming" className="rounded-md px-4 py-2 font-semibold text-pine-800 hover:underline">
+          <Link
+            href="/swimming"
+            className="rounded-md border border-pine-800 px-4 py-2 font-semibold text-pine-900 hover:bg-pine-50"
+          >
             Dog beaches and swimming
           </Link>
-          <Link href="/dog-licenses" className="rounded-md px-4 py-2 font-semibold text-pine-800 hover:underline">
+          <Link
+            href="/dog-licenses"
+            className="rounded-md border border-pine-800 px-4 py-2 font-semibold text-pine-900 hover:bg-pine-50"
+          >
             Dog licenses by town
           </Link>
         </div>
