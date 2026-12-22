@@ -1,0 +1,45 @@
+{
+  "verified_date": "2026-12-22",
+  "daycare": {
+    "title": "What to ask about dog daycare",
+    "intro": "The American Veterinary Medical Association says reputable boarding, daycare, grooming, and training services require up to date vaccinations to keep all pets safe. Bordetella and canine influenza vaccines are recommended for dogs that visit places where other dogs gather, including boarding, daycare, and training facilities. Ask each daycare which records it needs and whether a temperament evaluation comes first.",
+    "source_name": "American Veterinary Medical Association",
+    "source_url": "https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations",
+    "checked_date": "2026-12-22",
+    "ask_about": [
+      "Which vaccine records they need, including rabies and Bordetella, and how to send proof before the first visit",
+      "Whether a temperament evaluation or meet and greet is required before daycare",
+      "How dogs are grouped by size, age, or play style, and how many staff watch each group",
+      "Full day and half day hours, late pickup fees, and whether you need a reservation",
+      "How they handle food, medication, and dogs that are not spayed or neutered"
+    ]
+  },
+  "boarding": {
+    "title": "What to ask about dog boarding",
+    "intro": "The American Veterinary Medical Association says reputable boarding, daycare, grooming, and training services require up to date vaccinations to keep all pets safe. Ask how overnight stays are supervised, whether daytime play is included, and which vaccine records the kennel or veterinary hospital needs before drop off.",
+    "source_name": "American Veterinary Medical Association",
+    "source_url": "https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations",
+    "checked_date": "2026-12-22",
+    "ask_about": [
+      "Whether a daycare day or orientation visit is required before the first overnight stay",
+      "How overnight rooms or suites are set up, and whether staff stay on site after closing",
+      "Which vaccines and flea and tick prevention they require for boarding",
+      "Feeding schedules, medication handling, and what you should pack",
+      "Holiday booking windows, cancellation rules, and pickup and drop off hours"
+    ]
+  },
+  "training": {
+    "title": "What to ask about dog training",
+    "intro": "The American Veterinary Medical Association describes socialization as preparing a dog to enjoy interactions and feel comfortable with other animals, people, places, and activities. It suggests well managed puppy socialization classes and says a veterinarian can recommend more help, including a referral to an animal behavior specialist. Ask a trainer what methods they use, where sessions happen, and what is included.",
+    "source_name": "American Veterinary Medical Association",
+    "source_url": "https://www.avma.org/resources-tools/animal-health-and-welfare/socialization-dogs-and-cats",
+    "checked_date": "2026-12-22",
+    "ask_about": [
+      "Whether sessions are in home, at a facility, in group classes, or board and train",
+      "Which behaviors they focus on, and how progress is measured between visits",
+      "What credentials or certifications they state on their own website",
+      "Package pricing, session length, and whether homework or follow up support is included",
+      "Vaccine or evaluation rules if training happens with other dogs"
+    ]
+  }
+}

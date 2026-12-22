@@ -42,6 +42,22 @@ const PHRASES = [
   'official fee pages we checked',
 ];
 
+const DAYCARE_PHRASES = [
+  'per about page',
+  'search summary',
+  'per services page',
+  'per faq',
+  'per location faq',
+  'per site',
+  'per petsmart',
+  'described as',
+  'rates not listed',
+  'call the location to confirm',
+  'home based',
+  'home-based',
+  'private homes',
+];
+
 const FILES = [
   {
     path: 'data/trails/regional-trails.json',
@@ -129,6 +145,29 @@ const FILES = [
       return [before.intro, ...(before.ask_about || [])].filter(Boolean);
     },
   },
+  {
+    path: 'data/dog-daycare/businesses.json',
+    listKey: 'businesses',
+    fields: [
+      'summary',
+      'hours_text',
+      'price_notes',
+      'requirements_stated',
+      'temperament_test_stated',
+      'notes',
+      'address',
+    ],
+    extra: (data) => [data.methodology, data.notice].filter(Boolean),
+  },
+  {
+    path: 'data/dog-daycare/guidance.json',
+    listKey: 'ask_about',
+    fields: [],
+    extra: (data) => {
+      const sections = [data.daycare, data.boarding, data.training].filter(Boolean);
+      return sections.flatMap((section) => [section.intro, ...(section.ask_about || [])]).filter(Boolean);
+    },
+  },
 ];
 
 const PAGE_GLOBS = [
@@ -139,6 +178,9 @@ const PAGE_GLOBS = [
   'src/app/emergency-vets',
   'src/app/dog-groomers',
   'src/app/self-serve-dog-wash',
+  'src/app/dog-daycare',
+  'src/app/dog-boarding',
+  'src/app/dog-training',
 ];
 
 const hits = [];
@@ -152,7 +194,10 @@ for (const file of FILES) {
       const value = row[field];
       if (value == null || value === '') continue;
       const text = String(value);
-      for (const phrase of PHRASES) {
+      const phrases = file.path.startsWith('data/dog-daycare/')
+        ? [...PHRASES, ...DAYCARE_PHRASES]
+        : PHRASES;
+      for (const phrase of phrases) {
         if (text.toLowerCase().includes(phrase.toLowerCase())) {
           hits.push(`${file.path} ${id}.${field}: contains "${phrase}"`);
         }
@@ -160,8 +205,11 @@ for (const file of FILES) {
     }
   }
   if (file.extra) {
+    const phrases = file.path.startsWith('data/dog-daycare/')
+      ? [...PHRASES, ...DAYCARE_PHRASES]
+      : PHRASES;
     for (const text of file.extra(data)) {
-      for (const phrase of PHRASES) {
+      for (const phrase of phrases) {
         if (String(text).toLowerCase().includes(phrase.toLowerCase())) {
           hits.push(`${file.path} (top-level): contains "${phrase}"`);
         }
@@ -181,8 +229,12 @@ function walkTsx(dir) {
     }
     if (!name.endsWith('.tsx') && !name.endsWith('.ts')) continue;
     const text = readFileSync(full, 'utf8');
-    // Only check string literals that look like visitor copy (skip imports).
-    for (const phrase of PHRASES) {
+    const daycarePage =
+      dir.startsWith('src/app/dog-daycare') ||
+      dir.startsWith('src/app/dog-boarding') ||
+      dir.startsWith('src/app/dog-training');
+    const phrases = daycarePage ? [...PHRASES, ...DAYCARE_PHRASES] : PHRASES;
+    for (const phrase of phrases) {
       if (text.toLowerCase().includes(phrase.toLowerCase())) {
         hits.push(`${dir}/${name}: contains "${phrase}"`);
       }
