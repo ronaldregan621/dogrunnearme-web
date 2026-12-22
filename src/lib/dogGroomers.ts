@@ -4,7 +4,7 @@ import fairfieldZipsFile from '../../data/emergency-vets/fairfield-zips.json';
 import townsFile from '../../data/westchester/towns.json';
 import zipsFile from '../../data/westchester/zips.json';
 import type { DirectoryMapPlace, DirectoryPlace, SearchCenter } from '@/lib/directoryTypes';
-import { fitTitle } from '@/lib/seo';
+import { fitTitle, pickFit } from '@/lib/seo';
 
 export type GroomerType = 'groomer' | 'self_serve_wash' | 'mobile_groomer';
 
@@ -151,8 +151,17 @@ export function sortDogGroomers(list: DogGroomer[]): DogGroomer[] {
   });
 }
 
+function servesGreenwich(b: DogGroomer): boolean {
+  return Boolean(b.service_area?.some((area) => area.toLowerCase() === 'greenwich'));
+}
+
 export function dogGroomersByRegion(region: 'westchester' | 'fairfield'): DogGroomer[] {
-  return sortDogGroomers(allDogGroomers.filter((b) => b.region === region));
+  return sortDogGroomers(
+    allDogGroomers.filter((b) => {
+      if (b.region === region) return true;
+      return region === 'fairfield' && b.is_mobile && servesGreenwich(b);
+    }),
+  );
 }
 
 export function dogGroomersByType(type: GroomerType, list: DogGroomer[] = allDogGroomers): DogGroomer[] {
@@ -177,6 +186,12 @@ export function dogGroomerPath(b: DogGroomer): string {
   return b.region === 'westchester' ? '/dog-groomers/westchester' : '/dog-groomers/fairfield-county';
 }
 
+/** Unique URL for ItemList schema. Thin listings point at their card on the county page. */
+export function dogGroomerItemPath(b: DogGroomer): string {
+  if (b.has_detail_page) return dogGroomerPath(b);
+  return `${dogGroomerPath(b)}#${b.slug}`;
+}
+
 export function dogGroomerHubPath(region: 'westchester' | 'fairfield'): string {
   return region === 'westchester' ? '/dog-groomers/westchester' : '/dog-groomers/fairfield-county';
 }
@@ -189,14 +204,19 @@ export function formatGroomerDate(iso: string | null | undefined): string | null
 }
 
 export function typeStatusLabel(b: DogGroomer): string {
-  if (b.types.includes('mobile_groomer') || b.is_mobile) return 'Mobile groomer';
+  if (b.is_mobile || (b.types.includes('mobile_groomer') && !b.types.includes('groomer'))) return 'Mobile groomer';
+  if (b.types.includes('mobile_groomer') && b.types.includes('groomer')) return 'Groomer and mobile';
   if (b.types.includes('self_serve_wash') && b.types.includes('groomer')) return 'Groomer and self serve wash';
   if (b.types.includes('self_serve_wash')) return 'Self serve wash';
   return 'Groomer';
 }
 
 export function hasMapPin(b: DogGroomer): boolean {
-  return typeof b.latitude === 'number' && typeof b.longitude === 'number' && !b.is_mobile;
+  return typeof b.latitude === 'number' && typeof b.longitude === 'number' && !b.is_mobile && Boolean(b.address);
+}
+
+export function needsAddressByPhone(b: DogGroomer): boolean {
+  return !b.is_mobile && !b.address;
 }
 
 export function toDirectoryPlace(b: DogGroomer): DirectoryPlace {
@@ -229,12 +249,18 @@ export function toMapPlace(b: DogGroomer): DirectoryMapPlace {
   };
 }
 
-export type GroomerExplorerPlace = DirectoryMapPlace & { types: GroomerType[] };
+export type GroomerExplorerPlace = DirectoryMapPlace & {
+  types: GroomerType[];
+  hasDetailPage: boolean;
+  officialUrl: string;
+};
 
 export function toExplorerPlace(b: DogGroomer): GroomerExplorerPlace {
   return {
     ...toMapPlace(b),
     types: b.types,
+    hasDetailPage: b.has_detail_page,
+    officialUrl: b.official_source_url,
   };
 }
 
@@ -246,6 +272,33 @@ export const groomerMapPlaces: DirectoryMapPlace[] = groomerExplorerPlaces.filte
 );
 
 const westchesterTowns = (townsFile as { towns: Array<{ name: string; slug: string; lat: number; lng: number }> }).towns;
+
+const extraWestchesterCenters: SearchCenter[] = [
+  {
+    name: 'Hartsdale',
+    slug: 'hartsdale',
+    lat: 41.0130865,
+    lng: -73.8089743,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Yorktown Heights',
+    slug: 'yorktown-heights',
+    lat: 41.26986,
+    lng: -73.81787,
+    county: 'Westchester',
+    state: 'NY',
+  },
+  {
+    name: 'Mohegan Lake',
+    slug: 'mohegan-lake',
+    lat: 41.314821,
+    lng: -73.8461971,
+    county: 'Westchester',
+    state: 'NY',
+  },
+];
 
 const fairfieldCenters = (file.search_centers?.fairfield ?? []).map((c) => ({
   name: c.name,
@@ -265,6 +318,7 @@ export const groomerSearchCenters: SearchCenter[] = [
     county: 'Westchester' as const,
     state: 'NY' as const,
   })),
+  ...extraWestchesterCenters,
   ...fairfieldCenters,
 ];
 
@@ -354,13 +408,92 @@ export function mobileServesTown(b: DogGroomer, townName: string): boolean {
 export function dogGroomerDetailTitle(b: DogGroomer): string {
   const cores: string[] = [];
   if (b.types.includes('self_serve_wash') && !b.types.includes('groomer')) {
-    cores.push(`Self Serve Dog Wash in ${b.town}`, `${b.name}: Self Serve Dog Wash`);
+    cores.push(
+      `${b.name}: Self Serve Dog Wash in ${b.town}, ${b.state}`,
+      `${b.name}: Self Serve Dog Wash in ${b.town} ${b.state}`,
+      `${b.name}: Dog Wash in ${b.town}, ${b.state}`,
+      `${b.name}: Dog Wash in ${b.town} ${b.state}`,
+      `${b.name} Dog Wash ${b.town}`,
+    );
   } else if (b.is_mobile) {
-    cores.push(`${b.name}: Mobile Dog Groomer`, `Mobile Dog Groomer ${b.state}`);
+    cores.push(
+      `${b.name}: Mobile Dog Groomer in ${b.state === 'CT' ? 'Fairfield County' : 'Westchester'}`,
+      `${b.name}: Mobile Dog Groomer, ${b.state === 'CT' ? 'Fairfield County' : 'Westchester'}`,
+      `${b.name}: Mobile Dog Groomer ${b.state}`,
+      `${b.name} Mobile Groomer`,
+    );
+  } else if (b.types.includes('self_serve_wash') && b.types.includes('groomer')) {
+    cores.push(
+      `${b.name}: Dog Groomer and Wash in ${b.town}, ${b.state}`,
+      `${b.name}: Dog Groomer and Wash in ${b.town} ${b.state}`,
+      `${b.name}: Dog Groomer in ${b.town}, ${b.state}`,
+      `${b.name}: Dog Groomer in ${b.town} ${b.state}`,
+      `${b.name} Groomer ${b.town}`,
+    );
   } else {
-    cores.push(`Dog Groomer in ${b.town} ${b.state}`, `${b.name}: Dog Groomer`);
+    cores.push(
+      `${b.name}: Dog Groomer in ${b.town}, ${b.state}`,
+      `${b.name}: Dog Groomer in ${b.town} ${b.state}`,
+      `${b.name} Dog Groomer in ${b.town}`,
+      `${b.name} Groomer ${b.town}`,
+    );
   }
   return fitTitle(cores);
+}
+
+/** Meta description for a groomer detail page, kept between 150 and 160 characters. */
+export function dogGroomerDetailDescription(b: DogGroomer): string {
+  const phone = b.phone ? ` Phone ${b.phone}.` : '';
+  const lead = `${b.name} in ${b.town}, ${b.state}.${phone}`;
+  const actions = b.is_mobile
+    ? [
+        'Call to book mobile grooming and confirm your town is served.',
+        'Call to book a mobile groom and confirm the service area.',
+        'Call to book mobile grooming.',
+      ]
+    : b.types.includes('self_serve_wash') && b.types.includes('groomer')
+      ? [
+          'Call ahead to book a groom or a self serve wash.',
+          'Call ahead to book grooming or a self serve wash and confirm hours.',
+          'Call ahead to book a groom or wash.',
+        ]
+      : b.types.includes('self_serve_wash')
+        ? [
+            'Call ahead to check self serve wash hours before you visit.',
+            'Call ahead to check wash hours before you visit.',
+            'Call ahead to check wash hours.',
+          ]
+        : !b.address
+          ? [
+              'Call for the address and to book an appointment.',
+              'Call for the address before you visit.',
+              'Call to book an appointment.',
+            ]
+          : [
+              'Call ahead to book a groom and confirm hours.',
+              'Call ahead to book a groom and confirm hours before you visit.',
+              'Call ahead to book a groom.',
+            ];
+  const tails = [
+    '',
+    ' Hours are listed on this page.',
+    ' Services and hours are listed here.',
+    ' Confirm hours with the shop before you go.',
+    ' Check the listed services before you call.',
+    ' Booking details are listed for local dog owners.',
+    ' Use the phone number on this page to book.',
+    ' See the shop details before you visit.',
+  ];
+  const candidates: string[] = [];
+  for (const action of actions) {
+    for (const first of tails) {
+      for (const second of tails) {
+        if (second && second === first) continue;
+        candidates.push(`${lead} ${action}${first}${second}`.replace(/\s+/g, ' ').trim());
+      }
+    }
+  }
+  return pickFit(candidates, 150, 160);
 }
 
 export function googleMapsDirectionsUrl(b: DogGroomer): string | null {

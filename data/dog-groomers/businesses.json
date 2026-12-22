@@ -1,14 +1,16 @@
 {
-  "verified_date": "2026-12-21",
-  "methodology": "Facts come from each business's own website. Name, address, phone, hours, services, booking links, and prices are printed only when that site states them. Coordinates come from OpenStreetMap Nominatim of the published street address. Mobile groomers without a public street address have no map pin.",
-  "coord_source": "OpenStreetMap Nominatim of the published street address, queried 2026-12-21",
+  "verified_date": "2026-12-22",
+  "methodology": "Facts come from each business's own website or official chain location page. Name, address, phone, hours, services, booking links, and prices are printed only when that page states them. Coordinates come from OpenStreetMap Nominatim of the published street address. Mobile groomers and studios that do not publish a street address have no map pin.",
+  "coord_source": "OpenStreetMap Nominatim of the published street address. New pins queried 2026-12-22. Earlier pins queried 2026-12-21.",
   "notice": "Call or book ahead. Hours and prices can change.",
   "businesses": [
     {
       "id": "dg-001",
       "slug": "wipe-your-paws-mount-kisco",
       "name": "Wipe Your Paws Mount Kisco",
-      "aka": ["Wipe Your Paws"],
+      "aka": [
+        "Wipe Your Paws"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -18,7 +20,9 @@
       "longitude": -73.7193658,
       "phone": "(914) 242-7297",
       "phone_digits": "9142427297",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": null,
@@ -35,7 +39,9 @@
       "summary": "A Mount Kisco grooming salon with bath, trim, and full haircut packages. Bring rabies proof before the appointment.",
       "official_source_url": "https://www.wipeyourpawsny.com/grooming.html",
       "source_name": "Wipe Your Paws grooming page",
-      "additional_sources": ["https://www.wipeyourpawsny.com/"],
+      "additional_sources": [
+        "https://www.wipeyourpawsny.com/"
+      ],
       "checked_date": "2026-12-21",
       "has_detail_page": true,
       "notes": null
@@ -44,7 +50,9 @@
       "id": "dg-002",
       "slug": "wipe-your-paws-yorktown",
       "name": "Wipe Your Paws Yorktown",
-      "aka": ["Wipe Your Paws Yorktown Heights"],
+      "aka": [
+        "Wipe Your Paws Yorktown Heights"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -54,7 +62,9 @@
       "longitude": -73.7838591,
       "phone": "(914) 214-5022",
       "phone_digits": "9142145022",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": null,
@@ -70,7 +80,9 @@
       "summary": "The Yorktown Heights location of Wipe Your Paws, with the same bath, trim, and full groom packages as Mount Kisco.",
       "official_source_url": "https://www.wipeyourpawsny.com/grooming.html",
       "source_name": "Wipe Your Paws grooming page",
-      "additional_sources": ["https://www.wipeyourpawsny.com/"],
+      "additional_sources": [
+        "https://www.wipeyourpawsny.com/"
+      ],
       "checked_date": "2026-12-21",
       "has_detail_page": true,
       "notes": null
@@ -84,15 +96,17 @@
       "county": "Westchester",
       "state": "NY",
       "town": "White Plains",
-      "address": "10 Manor Place, White Plains, NY 10605",
-      "latitude": 40.9938801,
-      "longitude": -73.7442475,
+      "address": null,
+      "latitude": null,
+      "longitude": null,
       "phone": "(347) 327-4308",
       "phone_digits": "3473274308",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
-      "hours_text": "By appointment only. No walk ins.",
+      "hours_text": "Open Tuesdays, Fridays, and Saturdays. By appointment only. No walk ins. Call for the address.",
       "services_stated": [
         "Grooming for dogs of all types and sizes",
         "Regular haircut",
@@ -101,19 +115,23 @@
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
-      "summary": "An appointment only White Plains studio that grooms one dog at a time, with wash and dry or a regular cut.",
+      "summary": "An appointment only White Plains studio that grooms one dog at a time. Call for the address before you visit.",
       "official_source_url": "https://www.dog-groom.com/",
       "source_name": "The Grooming Room website",
-      "additional_sources": [],
-      "checked_date": "2026-12-21",
+      "additional_sources": [
+        "https://www.dog-groom.com/about"
+      ],
+      "checked_date": "2026-12-22",
       "has_detail_page": true,
-      "notes": "The site says the studio is in the lower level of the owner's home and that dogs are kept separate."
+      "notes": null
     },
     {
       "id": "dg-004",
       "slug": "ny-breeder-white-plains",
       "name": "NY Breeder Pet Grooming",
-      "aka": ["NY Breeder"],
+      "aka": [
+        "NY Breeder"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -123,7 +141,9 @@
       "longitude": -73.780705,
       "phone": "(914) 949-7877",
       "phone_digits": "9149497877",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Saturday: 11am to 8pm. Sunday: 11am to 7pm.",
@@ -157,7 +177,9 @@
       "longitude": -73.7815694,
       "phone": "(914) 633-7387",
       "phone_digits": "9146337387",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Tuesday to Saturday: 9:00 am to 5:00 pm. Closed Monday and Sunday.",
@@ -173,7 +195,9 @@
       "summary": "A New Rochelle salon with certified groomers offering baths, deshedding, and full service grooming Tuesday through Saturday.",
       "official_source_url": "https://www.forpetssakegrooming.com/contact/3138808",
       "source_name": "For Pet's Sake Grooming contact page",
-      "additional_sources": ["https://www.forpetssakegrooming.com/"],
+      "additional_sources": [
+        "https://www.forpetssakegrooming.com/"
+      ],
       "checked_date": "2026-12-21",
       "has_detail_page": true,
       "notes": null
@@ -182,7 +206,9 @@
       "id": "dg-006",
       "slug": "dogtopia-new-rochelle",
       "name": "Dogtopia of New Rochelle Spa",
-      "aka": ["Dogtopia New Rochelle"],
+      "aka": [
+        "Dogtopia New Rochelle"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -192,7 +218,9 @@
       "longitude": -73.7816898,
       "phone": "(914) 908-4707",
       "phone_digits": "9149084707",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Sunday: 7:00 am to 7:00 pm.",
@@ -211,7 +239,9 @@
       "summary": "Spa and grooming services at Dogtopia of New Rochelle, open seven days a week with baths, haircuts, and nail care.",
       "official_source_url": "https://www.dogtopia.com/new-rochelle/dog-spa/",
       "source_name": "Dogtopia New Rochelle spa page",
-      "additional_sources": ["https://www.dogtopia.com/new-rochelle/"],
+      "additional_sources": [
+        "https://www.dogtopia.com/new-rochelle/"
+      ],
       "checked_date": "2026-12-21",
       "has_detail_page": true,
       "notes": null
@@ -220,7 +250,9 @@
       "id": "dg-007",
       "slug": "pet-pantry-rye",
       "name": "Pet Pantry Rye",
-      "aka": ["Pet Pantry"],
+      "aka": [
+        "Pet Pantry"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -230,27 +262,35 @@
       "longitude": -73.6843951,
       "phone": "(914) 967-0444",
       "phone_digits": "9149670444",
-      "types": ["self_serve_wash"],
+      "types": [
+        "self_serve_wash"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 9am to 7pm. Saturday: 9am to 6pm. Sunday: 10am to 6pm.",
-      "services_stated": ["Self serve pet wash"],
+      "services_stated": [
+        "Self serve pet wash"
+      ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
       "summary": "A Rye pet supply store with a self serve pet wash on site.",
       "official_source_url": "https://www.ppwpet.com/locations-hours",
       "source_name": "Pet Pantry locations and hours page",
-      "additional_sources": ["https://www.ppwpet.com/"],
+      "additional_sources": [
+        "https://www.ppwpet.com/"
+      ],
       "checked_date": "2026-12-21",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
       "id": "dg-008",
       "slug": "pet-pantry-scarsdale",
       "name": "Pet Pantry Scarsdale",
-      "aka": ["Pet Pantry"],
+      "aka": [
+        "Pet Pantry"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -260,27 +300,35 @@
       "longitude": -73.8047028,
       "phone": "(914) 612-4355",
       "phone_digits": "9146124355",
-      "types": ["self_serve_wash"],
+      "types": [
+        "self_serve_wash"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 9am to 7pm. Saturday: 9am to 6pm. Sunday: 10am to 6pm.",
-      "services_stated": ["Self serve pet wash"],
+      "services_stated": [
+        "Self serve pet wash"
+      ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
       "summary": "A Scarsdale pet supply store with a self serve pet wash on site.",
       "official_source_url": "https://www.ppwpet.com/locations-hours",
       "source_name": "Pet Pantry locations and hours page",
-      "additional_sources": ["https://www.ppwpet.com/"],
+      "additional_sources": [
+        "https://www.ppwpet.com/"
+      ],
       "checked_date": "2026-12-21",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
       "id": "dg-009",
       "slug": "sparky-suds-mobile",
       "name": "Sparky Suds Mobile Grooming",
-      "aka": ["Sparky Suds"],
+      "aka": [
+        "Sparky Suds"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -290,7 +338,9 @@
       "longitude": null,
       "phone": "(914) 222-3535",
       "phone_digits": "9142223535",
-      "types": ["mobile_groomer"],
+      "types": [
+        "mobile_groomer"
+      ],
       "is_mobile": true,
       "service_area": [
         "Bedford",
@@ -359,7 +409,9 @@
       "longitude": null,
       "phone": "(914) 291-3075",
       "phone_digits": "9142913075",
-      "types": ["mobile_groomer"],
+      "types": [
+        "mobile_groomer"
+      ],
       "is_mobile": true,
       "service_area": [
         "Scarsdale",
@@ -403,7 +455,9 @@
       "id": "dg-011",
       "slug": "muddy-buddies-mobile",
       "name": "Muddy Buddies Mobile Dog Grooming",
-      "aka": ["Muddy Buddies"],
+      "aka": [
+        "Muddy Buddies"
+      ],
       "region": "westchester",
       "county": "Westchester",
       "state": "NY",
@@ -413,9 +467,13 @@
       "longitude": null,
       "phone": "(914) 509-5459",
       "phone_digits": "9145095459",
-      "types": ["mobile_groomer"],
+      "types": [
+        "mobile_groomer"
+      ],
       "is_mobile": true,
-      "service_area": ["Westchester County"],
+      "service_area": [
+        "Westchester County"
+      ],
       "hours_text": null,
       "services_stated": [
         "Massaging baths",
@@ -432,13 +490,15 @@
       "additional_sources": [],
       "checked_date": "2026-12-21",
       "has_detail_page": true,
-      "notes": "The site describes Westchester service but does not publish a town by town list."
+      "notes": null
     },
     {
       "id": "dg-012",
       "slug": "groom-to-bloom-stamford",
       "name": "Groom to Bloom Dog Grooming",
-      "aka": ["Groom To Bloom"],
+      "aka": [
+        "Groom To Bloom"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -448,7 +508,9 @@
       "longitude": -73.5094275,
       "phone": "(475) 619-9786",
       "phone_digits": "4756199786",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 8:00 am to 4:30 pm.",
@@ -457,13 +519,13 @@
         "Coat and skin care focused on reducing matting"
       ],
       "booking_url": null,
-      "price_notes": "Services are priced starting at. Final price is set after an assessment of breed, size, coat, age, and needs, and shared before work begins.",
+      "price_notes": "Final price depends on breed, size, coat, age, and needs, and is shared before grooming begins.",
       "requirements_stated": null,
       "summary": "A Stamford salon that grooms at an unhurried pace, with weekday hours and pricing set after assessing your dog.",
       "official_source_url": "https://www.groomtobloom.com/",
       "source_name": "Groom to Bloom website",
       "additional_sources": [],
-      "checked_date": "2026-12-21",
+      "checked_date": "2026-12-22",
       "has_detail_page": true,
       "notes": null
     },
@@ -481,7 +543,9 @@
       "longitude": -73.4051084,
       "phone": "(203) 354-4491",
       "phone_digits": "2033544491",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Thursday and Saturday: 9am to 6pm. Closed Friday and Sunday.",
@@ -516,7 +580,9 @@
       "longitude": -73.4164306,
       "phone": "(203) 807-4303",
       "phone_digits": "2038074303",
-      "types": ["groomer"],
+      "types": [
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Tuesday to Saturday: 9:30 am to 5:30 pm. Closed Sunday and Monday.",
@@ -527,13 +593,15 @@
         "Add ons such as teeth brushing, deshedding, and skin soother treatment"
       ],
       "booking_url": null,
-      "price_notes": "Full menu and pricing are on the Grooming page. A card on file is required to book.",
+      "price_notes": "A card on file is required to book. Ask the salon for the current price for your dog.",
       "requirements_stated": null,
       "summary": "A full service Norwalk grooming salon with full, mini, and bath packages, open Tuesday through Saturday.",
       "official_source_url": "https://www.theneondog.com/",
       "source_name": "Neon Dog website",
-      "additional_sources": ["https://www.theneondog.com/contact-us"],
-      "checked_date": "2026-12-21",
+      "additional_sources": [
+        "https://www.theneondog.com/contact-us"
+      ],
+      "checked_date": "2026-12-22",
       "has_detail_page": true,
       "notes": null
     },
@@ -541,7 +609,10 @@
       "id": "dg-015",
       "slug": "strawberry-hill-norwalk",
       "name": "Strawberry Hill Groom and Board",
-      "aka": ["The Dog Wash", "Strawberry Hill Groom & Board"],
+      "aka": [
+        "The Dog Wash",
+        "Strawberry Hill Groom & Board"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -551,13 +622,18 @@
       "longitude": -73.3925962,
       "phone": "(203) 846-8592",
       "phone_digits": "2038468592",
-      "types": ["groomer", "self_serve_wash"],
+      "types": [
+        "groomer",
+        "self_serve_wash"
+      ],
       "is_mobile": false,
       "service_area": null,
-      "hours_text": null,
+      "hours_text": "Office: Monday, Tuesday, Thursday, and Friday 8am to 6pm. Wednesday 8am to 6pm, with phones off from 12pm to 2pm. Saturday 8am to 1pm. Sunday 2pm to 3pm for boarding pickup and drop off. Dog wash: Monday to Friday 10am to 4:30pm. Saturday and Sunday 10am to 3:30pm.",
       "services_stated": [
         "Full service dog grooming",
-        "Self service dog wash",
+        "Self service dog wash with supplies provided",
+        "Walk in dog wash, no appointment needed",
+        "Last dog wash about 30 minutes before closing",
         "Nail trims",
         "Ear cleaning",
         "Shampooing, conditioning, brushing, and dematting",
@@ -565,14 +641,18 @@
       ],
       "booking_url": null,
       "price_notes": null,
-      "requirements_stated": null,
-      "summary": "A Norwalk kennel with a groomer on staff and a self service dog wash if you prefer to bathe your dog yourself.",
-      "official_source_url": "https://groomandboard.com/",
-      "source_name": "Strawberry Hill Groom and Board website",
-      "additional_sources": [],
-      "checked_date": "2026-12-21",
+      "requirements_stated": "Call the dog wash at (203) 846-8655 if you want to check how busy the wash is. Weekends are the busiest.",
+      "summary": "A Norwalk kennel with a groomer on staff and a self service dog wash. Wash supplies are provided, and no appointment is needed for the wash.",
+      "official_source_url": "https://groomandboard.com/services/dog-wash",
+      "source_name": "Strawberry Hill dog wash page",
+      "additional_sources": [
+        "https://groomandboard.com/",
+        "https://groomandboard.com/location",
+        "https://groomandboard.com/contact"
+      ],
+      "checked_date": "2026-12-22",
       "has_detail_page": true,
-      "notes": "The site also lists The Dog Wash at (203) 846-8655. Hours were not confirmed on the homepage during this check."
+      "notes": null
     },
     {
       "id": "dg-016",
@@ -588,7 +668,10 @@
       "longitude": -73.3786824,
       "phone": "(203) 557-9444",
       "phone_digits": "2035579444",
-      "types": ["self_serve_wash", "groomer"],
+      "types": [
+        "self_serve_wash",
+        "groomer"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 10am to 5pm. Saturday to Sunday: 9am to 3pm.",
@@ -613,7 +696,9 @@
       "id": "dg-017",
       "slug": "pet-pantry-riverside",
       "name": "Pet Pantry Riverside",
-      "aka": ["Pet Pantry"],
+      "aka": [
+        "Pet Pantry"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -623,27 +708,35 @@
       "longitude": -73.5802669,
       "phone": "(203) 344-9295",
       "phone_digits": "2033449295",
-      "types": ["self_serve_wash"],
+      "types": [
+        "self_serve_wash"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 9am to 7pm. Saturday: 9am to 6pm. Sunday: 10am to 6pm.",
-      "services_stated": ["Self serve pet wash"],
+      "services_stated": [
+        "Self serve pet wash"
+      ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
       "summary": "A Riverside pet supply store with a self serve pet wash on site.",
       "official_source_url": "https://www.ppwpet.com/locations-hours",
       "source_name": "Pet Pantry locations and hours page",
-      "additional_sources": ["https://www.ppwpet.com/"],
+      "additional_sources": [
+        "https://www.ppwpet.com/"
+      ],
       "checked_date": "2026-12-21",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
       "id": "dg-018",
       "slug": "pet-pantry-wilton",
       "name": "Pet Pantry Wilton",
-      "aka": ["Pet Pantry"],
+      "aka": [
+        "Pet Pantry"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -653,27 +746,35 @@
       "longitude": -73.431611,
       "phone": "(203) 761-0444",
       "phone_digits": "2037610444",
-      "types": ["self_serve_wash"],
+      "types": [
+        "self_serve_wash"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 9am to 7pm. Saturday: 9am to 6pm. Sunday: 10am to 6pm.",
-      "services_stated": ["Self serve pet wash"],
+      "services_stated": [
+        "Self serve pet wash"
+      ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
       "summary": "A Wilton pet supply store with a self serve pet wash on site.",
       "official_source_url": "https://www.ppwpet.com/locations-hours",
       "source_name": "Pet Pantry locations and hours page",
-      "additional_sources": ["https://www.ppwpet.com/"],
+      "additional_sources": [
+        "https://www.ppwpet.com/"
+      ],
       "checked_date": "2026-12-21",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
       "id": "dg-019",
       "slug": "pet-pantry-new-canaan",
       "name": "Pet Pantry New Canaan",
-      "aka": ["Pet Pantry"],
+      "aka": [
+        "Pet Pantry"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -683,27 +784,35 @@
       "longitude": -73.4998858,
       "phone": "(203) 801-0444",
       "phone_digits": "2038010444",
-      "types": ["self_serve_wash"],
+      "types": [
+        "self_serve_wash"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 9am to 7pm. Saturday: 9am to 6pm. Sunday: 10am to 6pm.",
-      "services_stated": ["Self serve pet wash"],
+      "services_stated": [
+        "Self serve pet wash"
+      ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
       "summary": "A New Canaan pet supply store with a self serve pet wash on site.",
       "official_source_url": "https://www.ppwpet.com/locations-hours",
       "source_name": "Pet Pantry locations and hours page",
-      "additional_sources": ["https://www.ppwpet.com/"],
+      "additional_sources": [
+        "https://www.ppwpet.com/"
+      ],
       "checked_date": "2026-12-21",
-      "has_detail_page": true,
+      "has_detail_page": false,
       "notes": null
     },
     {
       "id": "dg-020",
       "slug": "pet-pantry-fairfield",
       "name": "Pet Pantry Fairfield",
-      "aka": ["Pet Pantry"],
+      "aka": [
+        "Pet Pantry"
+      ],
       "region": "fairfield",
       "county": "Fairfield",
       "state": "CT",
@@ -713,65 +822,3155 @@
       "longitude": -73.2475369,
       "phone": "(203) 900-1235",
       "phone_digits": "2039001235",
-      "types": ["self_serve_wash"],
+      "types": [
+        "self_serve_wash"
+      ],
       "is_mobile": false,
       "service_area": null,
       "hours_text": "Monday to Friday: 9am to 7pm. Saturday: 9am to 6pm. Sunday: 10am to 6pm.",
-      "services_stated": ["Self serve pet wash"],
+      "services_stated": [
+        "Self serve pet wash"
+      ],
       "booking_url": null,
       "price_notes": null,
       "requirements_stated": null,
       "summary": "A Fairfield pet supply store with a self serve pet wash on site.",
       "official_source_url": "https://www.ppwpet.com/locations-hours",
       "source_name": "Pet Pantry locations and hours page",
-      "additional_sources": ["https://www.ppwpet.com/"],
+      "additional_sources": [
+        "https://www.ppwpet.com/"
+      ],
       "checked_date": "2026-12-21",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-021",
+      "slug": "petco-larchmont",
+      "name": "Petco Larchmont",
+      "aka": [
+        "Petco"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Larchmont",
+      "address": "1275 Boston Post Road, Larchmont, NY 10538",
+      "latitude": 40.9225524,
+      "longitude": -73.7622113,
+      "phone": "(914) 834-4974",
+      "phone_digits": "9148344974",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 8pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Larchmont, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ny/larchmont/full-service-grooming-larchmont-ny-3719.html",
+      "source_name": "Petco Larchmont grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
       "has_detail_page": true,
       "notes": null
+    },
+    {
+      "id": "dg-022",
+      "slug": "petco-hartsdale",
+      "name": "Petco Hartsdale",
+      "aka": [
+        "Petco"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Hartsdale",
+      "address": "324 North Central Avenue, Hartsdale, NY 10530",
+      "latitude": 41.0279342,
+      "longitude": -73.789493,
+      "phone": "(914) 421-0900",
+      "phone_digits": "9144210900",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Daily: 8am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Hartsdale, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ny/hartsdale/full-service-grooming-hartsdale-ny-787.html",
+      "source_name": "Petco Hartsdale grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-023",
+      "slug": "petco-mount-vernon",
+      "name": "Petco Mount Vernon",
+      "aka": [
+        "Petco"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Mount Vernon",
+      "address": "500 East Sandford Boulevard, Mount Vernon, NY 10550",
+      "latitude": 40.9005209,
+      "longitude": -73.8184518,
+      "phone": "(914) 699-3270",
+      "phone_digits": "9146993270",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 8pm. Sunday: 8am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Mount Vernon, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ny/mt-vernon/full-service-grooming-mtvernon-ny-1781.html",
+      "source_name": "Petco Mount Vernon grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-024",
+      "slug": "petco-yonkers",
+      "name": "Petco Yonkers",
+      "aka": [
+        "Petco"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers",
+      "address": "2350 Central Park Avenue, Yonkers, NY 10710",
+      "latitude": 40.9770182,
+      "longitude": -73.8296273,
+      "phone": "(914) 961-8287",
+      "phone_digits": "9149618287",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 6pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Yonkers, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ny/yonkers/full-service-grooming-yonkers-ny-1714.html",
+      "source_name": "Petco Yonkers grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-025",
+      "slug": "petco-mount-kisco",
+      "name": "Petco Mount Kisco",
+      "aka": [
+        "Petco"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Mount Kisco",
+      "address": "360 North Bedford Road, Mount Kisco, NY 10549",
+      "latitude": 41.2196703,
+      "longitude": -73.7160563,
+      "phone": "(914) 244-7247",
+      "phone_digits": "9142447247",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Daily: 8am to 4pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Mount Kisco, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ny/mount-kisco/full-service-grooming-mountkisco-ny-3720.html",
+      "source_name": "Petco Mount Kisco grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-026",
+      "slug": "petco-danbury",
+      "name": "Petco Danbury",
+      "aka": [
+        "Petco"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Danbury",
+      "address": "5 Sugar Hollow Road, Danbury, CT 06810",
+      "latitude": 41.3777656,
+      "longitude": -73.4761468,
+      "phone": "(203) 748-0120",
+      "phone_digits": "2037480120",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 6pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Danbury, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ct/danbury/full-service-grooming-danbury-ct-3743.html",
+      "source_name": "Petco Danbury grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-027",
+      "slug": "petco-bridgeport",
+      "name": "Petco Bridgeport",
+      "aka": [
+        "Petco"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Bridgeport",
+      "address": "4559 Main Street, Bridgeport, CT 06606",
+      "latitude": 41.2221001,
+      "longitude": -73.2195652,
+      "phone": "(203) 690-3774",
+      "phone_digits": "2036903774",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Bridgeport, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ct/bridgeport/full-service-grooming-bridgeport-ct-3778.html",
+      "source_name": "Petco Bridgeport grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-028",
+      "slug": "petco-fairfield",
+      "name": "Petco Fairfield",
+      "aka": [
+        "Petco"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Fairfield",
+      "address": "340 Grasmere Avenue, Fairfield, CT 06824",
+      "latitude": 41.1573005,
+      "longitude": -73.2404367,
+      "phone": "(203) 255-7770",
+      "phone_digits": "2032557770",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 6pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Fairfield, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ct/fairfield/full-service-grooming-fairfield-ct-3727.html",
+      "source_name": "Petco Fairfield grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-029",
+      "slug": "petco-norwalk",
+      "name": "Petco Norwalk",
+      "aka": [
+        "Petco"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Norwalk",
+      "address": "431 Westport Avenue, Norwalk, CT 06851",
+      "latitude": 41.12689,
+      "longitude": -73.3894324,
+      "phone": "(203) 840-0331",
+      "phone_digits": "2038400331",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday, Tuesday, and Friday: 8am to 8pm. Wednesday, Thursday, and Saturday: 8am to 6pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Norwalk, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ct/norwalk/full-service-grooming-norwalk-ct-752.html",
+      "source_name": "Petco Norwalk grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-030",
+      "slug": "petco-westport",
+      "name": "Petco Westport",
+      "aka": [
+        "Petco"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Westport",
+      "address": "1850 Post Road East, Westport, CT 06880",
+      "latitude": 41.1373891,
+      "longitude": -73.2987598,
+      "phone": "(203) 418-9352",
+      "phone_digits": "2034189352",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 6pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Westport, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ct/westport/full-service-grooming-westport-ct-3787.html",
+      "source_name": "Petco Westport grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-031",
+      "slug": "petco-stratford",
+      "name": "Petco Stratford",
+      "aka": [
+        "Petco"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Stratford",
+      "address": "955 Ferry Boulevard, Stratford, CT 06614",
+      "latitude": 41.2034477,
+      "longitude": -73.1116024,
+      "phone": "(203) 378-9004",
+      "phone_digits": "2033789004",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Daily: 9am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Stratford, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ct/stratford/full-service-grooming-stratford-ct-728.html",
+      "source_name": "Petco Stratford grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-032",
+      "slug": "petco-brookfield",
+      "name": "Petco Brookfield",
+      "aka": [
+        "Petco"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Brookfield",
+      "address": "169 Federal Road, Brookfield, CT 06804",
+      "latitude": 41.4400676,
+      "longitude": -73.4056243,
+      "phone": "(203) 775-3337",
+      "phone_digits": "2037753337",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 6pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Bath only",
+        "Bath and haircut",
+        "Nail trim, ear cleaning, and gland expression",
+        "Walk in mini makeover services"
+      ],
+      "booking_url": null,
+      "price_notes": "Bath only starts at $22. Bath and haircut starts at $38. Other prices vary by size and coat.",
+      "requirements_stated": "Dogs 16 weeks and older need a rabies vaccine. Call the salon to confirm current vaccine rules before the visit.",
+      "summary": "Full service dog grooming at the Petco store in Brookfield, with baths, haircuts, and nail care.",
+      "official_source_url": "https://stores.petco.com/ct/brookfield/full-service-grooming-brookfield-ct-784.html",
+      "source_name": "Petco Brookfield grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-033",
+      "slug": "petsmart-yonkers",
+      "name": "PetSmart Yonkers",
+      "aka": [
+        "PetSmart"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers",
+      "address": "2458 Central Park Road, Yonkers, NY 10710",
+      "latitude": 40.9835665,
+      "longitude": -73.8272919,
+      "phone": "(914) 771-5756",
+      "phone_digits": "9147715756",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Sunday: 8am to 6pm. Monday, Tuesday, Thursday, Friday, and Saturday: 7am to 9pm. Wednesday: 7am to 7pm.",
+      "services_stated": [
+        "Bath and groom",
+        "Breed specific haircut",
+        "Walk in nail trim, teeth brushing, and ear cleaning",
+        "De shedding treatment"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "PetSmart grooming salon in Yonkers with bath and groom appointments and walk in quick services.",
+      "official_source_url": "https://stores.petsmart.com/ny/yonkers/north-yonkers/grooming",
+      "source_name": "PetSmart Yonkers grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-034",
+      "slug": "petsmart-greenburgh",
+      "name": "PetSmart Greenburgh",
+      "aka": [
+        "PetSmart"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Greenburgh",
+      "address": "369 Tarrytown Road, Greenburgh, NY 10607",
+      "latitude": 41.0420151,
+      "longitude": -73.796521,
+      "phone": "(914) 461-2306",
+      "phone_digits": "9144612306",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Sunday: 8am to 6pm. Monday to Saturday: 7am to 9pm.",
+      "services_stated": [
+        "Bath and groom",
+        "Breed specific haircut",
+        "Walk in nail trim, teeth brushing, and ear cleaning",
+        "De shedding treatment"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "PetSmart grooming salon in Greenburgh with bath and groom appointments and walk in quick services.",
+      "official_source_url": "https://stores.petsmart.com/ny/greenburgh/greenburgh/grooming",
+      "source_name": "PetSmart Greenburgh grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-035",
+      "slug": "petsmart-pelham",
+      "name": "PetSmart Pelham",
+      "aka": [
+        "PetSmart"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Pelham",
+      "address": "830 Pelham Parkway, Pelham, NY 10803",
+      "latitude": 40.8931615,
+      "longitude": -73.8178594,
+      "phone": "(914) 235-0796",
+      "phone_digits": "9142350796",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Sunday: 8am to 6pm. Monday to Saturday: 7am to 9pm.",
+      "services_stated": [
+        "Bath and groom",
+        "Breed specific haircut",
+        "Walk in nail trim, teeth brushing, and ear cleaning",
+        "De shedding treatment"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "PetSmart grooming salon in Pelham with bath and groom appointments and walk in quick services.",
+      "official_source_url": "https://stores.petsmart.com/ny/pelham/pelham/grooming",
+      "source_name": "PetSmart Pelham grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-036",
+      "slug": "petsmart-norwalk",
+      "name": "PetSmart Norwalk",
+      "aka": [
+        "PetSmart"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Norwalk",
+      "address": "525 Connecticut Avenue, Norwalk, CT 06854",
+      "latitude": 41.0974028,
+      "longitude": -73.4434013,
+      "phone": "(203) 854-1772",
+      "phone_digits": "2038541772",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Sunday: 8am to 6pm. Monday: 7am to 9pm. Tuesday to Saturday: 7am to 7pm.",
+      "services_stated": [
+        "Bath and groom",
+        "Breed specific haircut",
+        "Walk in nail trim, teeth brushing, and ear cleaning",
+        "De shedding treatment"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "PetSmart grooming salon in Norwalk with bath and groom appointments and walk in quick services.",
+      "official_source_url": "https://stores.petsmart.com/ct/norwalk/norwalk/grooming",
+      "source_name": "PetSmart Norwalk grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-037",
+      "slug": "petsmart-stamford",
+      "name": "PetSmart Stamford",
+      "aka": [
+        "PetSmart"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Stamford",
+      "address": "288 West Avenue, Stamford, CT 06902",
+      "latitude": 41.0432966,
+      "longitude": -73.5579552,
+      "phone": "(203) 353-9807",
+      "phone_digits": "2033539807",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Sunday: 8am to 6pm. Monday: 7am to 9pm. Tuesday to Saturday: 7am to 7pm.",
+      "services_stated": [
+        "Bath and groom",
+        "Breed specific haircut",
+        "Walk in nail trim, teeth brushing, and ear cleaning",
+        "De shedding treatment"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "PetSmart grooming salon in Stamford with bath and groom appointments and walk in quick services.",
+      "official_source_url": "https://stores.petsmart.com/ct/stamford/stamford/grooming",
+      "source_name": "PetSmart Stamford grooming page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-038",
+      "slug": "pet-supplies-plus-yorktown",
+      "name": "Pet Supplies Plus Yorktown Heights",
+      "aka": [
+        "Pet Supplies Plus"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yorktown Heights",
+      "address": "3333 Crompond Road, Yorktown Heights, NY 10598",
+      "latitude": 41.2911539,
+      "longitude": -73.8311958,
+      "phone": "(914) 930-8585",
+      "phone_digits": "9149308585",
+      "types": [
+        "groomer",
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 9am to 9pm. Sunday: 10am to 6pm.",
+      "services_stated": [
+        "Full service dog grooming",
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Call the store to book a grooming appointment.",
+      "summary": "A Yorktown Heights pet store with a grooming salon and a self serve dog wash.",
+      "official_source_url": "https://www.petsuppliesplus.com/store/ny/yorktown-heights/4056",
+      "source_name": "Pet Supplies Plus Yorktown Heights store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-039",
+      "slug": "pet-supplies-plus-shelton",
+      "name": "Pet Supplies Plus Shelton",
+      "aka": [
+        "Pet Supplies Plus"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Shelton",
+      "address": "675 Bridgeport Avenue, Shelton, CT 06484",
+      "latitude": 41.2778281,
+      "longitude": -73.121996,
+      "phone": "(203) 926-8422",
+      "phone_digits": "2039268422",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 8pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Shelton pet store with a self serve dog wash on site.",
+      "official_source_url": "https://www.petsuppliesplus.com/store/ct/shelton/4214",
+      "source_name": "Pet Supplies Plus Shelton store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-040",
+      "slug": "choice-pet-hartsdale",
+      "name": "Choice Pet Hartsdale",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Hartsdale",
+      "address": "241 North Central Avenue, Hartsdale, NY 10530",
+      "latitude": 41.0262702,
+      "longitude": -73.7933434,
+      "phone": "(914) 684-1444",
+      "phone_digits": "9146841444",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Hartsdale pet store with self wash baths.",
+      "official_source_url": "https://choicepet.com/location/hartsdale",
+      "source_name": "Choice Pet Hartsdale store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-041",
+      "slug": "choice-pet-westport",
+      "name": "Choice Pet Westport",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Westport",
+      "address": "374 Post Road East, Westport, CT 06880",
+      "latitude": 41.139944,
+      "longitude": -73.3523495,
+      "phone": "(203) 226-1111",
+      "phone_digits": "2032261111",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Westport pet store with self wash baths.",
+      "official_source_url": "https://choicepet.com/location/westport",
+      "source_name": "Choice Pet Westport store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-042",
+      "slug": "choice-pet-shelton",
+      "name": "Choice Pet Shelton",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Shelton",
+      "address": "785 Bridgeport Avenue, Suite K, Shelton, CT 06484",
+      "latitude": 41.2755355,
+      "longitude": -73.1238253,
+      "phone": "(203) 513-2103",
+      "phone_digits": "2035132103",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 9am to 8pm. Sunday: 9am to 6pm.",
+      "services_stated": [
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Shelton pet store with self wash baths.",
+      "official_source_url": "https://choicepet.com/location/shelton",
+      "source_name": "Choice Pet Shelton store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-043",
+      "slug": "choice-pet-ridgefield",
+      "name": "Choice Pet Ridgefield",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Ridgefield",
+      "address": "125 Danbury Road, Suite 6, Ridgefield, CT 06877",
+      "latitude": 41.2944905,
+      "longitude": -73.4954262,
+      "phone": "(203) 244-5025",
+      "phone_digits": "2032445025",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Ridgefield pet store with self wash baths.",
+      "official_source_url": "https://choicepet.com/location/ridgefield",
+      "source_name": "Choice Pet Ridgefield store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-044",
+      "slug": "choice-pet-darien",
+      "name": "Choice Pet Darien",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Darien",
+      "address": "86 Heights Road, Darien, CT 06820",
+      "latitude": 41.0691798,
+      "longitude": -73.4949838,
+      "phone": "(475) 328-9610",
+      "phone_digits": "4753289610",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Darien pet store with self wash baths.",
+      "official_source_url": "https://choicepet.com/location/darien",
+      "source_name": "Choice Pet Darien store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-045",
+      "slug": "choice-pet-trumbull",
+      "name": "Choice Pet Trumbull",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Trumbull",
+      "address": "37 Monroe Turnpike, Trumbull, CT 06611",
+      "latitude": 41.2902459,
+      "longitude": -73.2347479,
+      "phone": "(203) 220-8786",
+      "phone_digits": "2032208786",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Self serve dog wash"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Trumbull pet store with self wash baths.",
+      "official_source_url": "https://choicepet.com/location/trumbull",
+      "source_name": "Choice Pet Trumbull store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": false,
+      "notes": null
+    },
+    {
+      "id": "dg-046",
+      "slug": "choice-pet-fairfield",
+      "name": "Choice Pet Fairfield",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Fairfield",
+      "address": "2248 Black Rock Turnpike, Fairfield, CT 06825",
+      "latitude": 41.1829602,
+      "longitude": -73.2529261,
+      "phone": "(203) 334-4242",
+      "phone_digits": "2033344242",
+      "types": [
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Self wash baths",
+        "Self wash bath stations at the Lake Hills Plaza store"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "The Fairfield Choice Pet store in Lake Hills Plaza, next to Trader Joe's, with self wash bath stations.",
+      "official_source_url": "https://choicepet.com/location/fairfield",
+      "source_name": "Choice Pet Fairfield store page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-047",
+      "slug": "choice-pet-southbury",
+      "name": "Choice Pet Southbury",
+      "aka": [
+        "Choice Pet"
+      ],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Southbury",
+      "address": "100 Main Street North, Suite 11, Southbury, CT 06488",
+      "latitude": 41.4796113,
+      "longitude": -73.210114,
+      "phone": "(203) 405-1303",
+      "phone_digits": "2034051303",
+      "types": [
+        "groomer",
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 9pm. Sunday: 9am to 7pm.",
+      "services_stated": [
+        "Dog grooming",
+        "Self wash baths"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Call the grooming center at (203) 405-3381 to book a groom.",
+      "summary": "A Southbury pet store with a grooming center and self wash baths.",
+      "official_source_url": "https://choicepet.com/location/southbury",
+      "source_name": "Choice Pet Southbury store page",
+      "additional_sources": [
+        "https://choicepet.com/faqs"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-048",
+      "slug": "shampooch-mamaroneck",
+      "name": "Shampooch Dog Salon",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Mamaroneck",
+      "address": "390 Palmer Avenue, Mamaroneck, NY 10543",
+      "latitude": 40.9488378,
+      "longitude": -73.7385203,
+      "phone": "(914) 698-2468",
+      "phone_digits": "9146982468",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Dog grooming for all breeds",
+        "Puppy cuts",
+        "Terrier and poodle trims"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Mamaroneck salon that grooms all breeds, from puppy cuts to terrier and poodle trims.",
+      "official_source_url": "https://shampoochdogsalon.com/",
+      "source_name": "Shampooch Dog Salon website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-049",
+      "slug": "wellingtons-port-chester",
+      "name": "Wellingtons Dog Grooming",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Port Chester",
+      "address": "135 Willett Avenue, Port Chester, NY 10573",
+      "latitude": 41.0035283,
+      "longitude": -73.6629186,
+      "phone": "(914) 939-4512",
+      "phone_digits": "9149394512",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "By appointment. Call the landline. Do not text.",
+      "services_stated": [
+        "Bath and blowout",
+        "Hand scissoring",
+        "Nail clipping",
+        "Ear cleaning",
+        "Dematting",
+        "Medicated bath",
+        "Flea bath"
+      ],
+      "booking_url": null,
+      "price_notes": "Price depends on the type, size, and condition of the dog. A same day cancel fee is $75, or the full grooming fee if the groom costs over $100.",
+      "requirements_stated": "Proof of current vaccinations is required. Call before you come for nail cutting.",
+      "summary": "A Port Chester salon that grooms by appointment in a no cage room. Dogs need to get along with other dogs.",
+      "official_source_url": "https://wellingtonsdoggrooming.com/",
+      "source_name": "Wellingtons dog grooming website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-050",
+      "slug": "crotons-pampered-pet",
+      "name": "Croton's Pampered Pet",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Croton-on-Hudson",
+      "address": "35 North Riverside Avenue, Croton-on-Hudson, NY 10520",
+      "latitude": 41.2068312,
+      "longitude": -73.8927952,
+      "phone": "(914) 862-4009",
+      "phone_digits": "9148624009",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Tuesday to Saturday: 8:45am to 4:30pm.",
+      "services_stated": [
+        "Dog grooming salon"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Croton-on-Hudson grooming salon. The entrance is on Bank Street.",
+      "official_source_url": "https://crotonspamperedpet.com/",
+      "source_name": "Croton's Pampered Pet website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-051",
+      "slug": "jauja-pet-greenwich",
+      "name": "Jauja Pet Greenwich",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Greenwich",
+      "address": "17 Glenville Street, Greenwich, CT 06831",
+      "latitude": 41.0388217,
+      "longitude": -73.6664754,
+      "phone": "(203) 952-3287",
+      "phone_digits": "2039523287",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 7:30am to 5:00pm.",
+      "services_stated": [
+        "Full haircut and grooming",
+        "Bath and brush",
+        "Nail trim",
+        "Ear cleaning",
+        "De shedding for double coated breeds"
+      ],
+      "booking_url": null,
+      "price_notes": "Full haircut and grooming is listed from $80 to $300 by size. Bath and brush is listed from $55 to $200 by size.",
+      "requirements_stated": null,
+      "summary": "A Greenwich grooming salon with bath, haircut, and nail services. A second shop is in Rye.",
+      "official_source_url": "https://www.jaujapet.com/",
+      "source_name": "Jauja Pet website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-052",
+      "slug": "jauja-pet-rye",
+      "name": "Jauja Pet Rye",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Rye",
+      "address": "280A Purchase Street, Rye, NY 10580",
+      "latitude": 40.9921366,
+      "longitude": -73.6843503,
+      "phone": "(475) 257-8403",
+      "phone_digits": "4752578403",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 7:30am to 5:00pm.",
+      "services_stated": [
+        "Full haircut and grooming",
+        "Bath and brush",
+        "Calm grooming for senior pets"
+      ],
+      "booking_url": null,
+      "price_notes": "Full haircut and grooming is listed from $80 to $300 by size. Bath and brush is listed from $55 to $200 by size.",
+      "requirements_stated": null,
+      "summary": "The Rye shop of Jauja Pet, described as a pet spa for senior pets and calm grooming.",
+      "official_source_url": "https://www.jaujapet.com/",
+      "source_name": "Jauja Pet website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-053",
+      "slug": "k9-studio-greenwich",
+      "name": "K9 Studio",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Greenwich",
+      "address": "360 West Putnam Avenue, Greenwich, CT 06830",
+      "latitude": 41.0221541,
+      "longitude": -73.6390183,
+      "phone": "(203) 557-3696",
+      "phone_digits": "2035573696",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8:30am to 4:30pm.",
+      "services_stated": [
+        "Dog grooming for all breeds"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Greenwich grooming studio. Call (203) 557-3696, call or text (203) 517-8393, or send an appointment request.",
+      "official_source_url": "https://k9doggroomers.com/",
+      "source_name": "K9 Studio website",
+      "additional_sources": [
+        "https://www.k9doggroomers.com/info",
+        "https://dogfathergrooming.com/greenwich-salon/"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-054",
+      "slug": "woof-to-purrfection-stamford",
+      "name": "Woof To Purrfection",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Stamford",
+      "address": "327 Greenwich Avenue, Stamford, CT 06902",
+      "latitude": 41.0404743,
+      "longitude": -73.5483172,
+      "phone": "(203) 219-2689",
+      "phone_digits": "2032192689",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Full groom with bath, blow dry, brush out, nail trim, ear cleaning, and haircut",
+        "Bath, brush, and trim",
+        "Bath and brush"
+      ],
+      "booking_url": null,
+      "price_notes": "Full groom starts at $85. Bath, brush, and trim starts at $65. Bath and brush starts at $55. Prices may vary by dog size.",
+      "requirements_stated": null,
+      "summary": "A Stamford salon with full groom, bath and trim, and bath and brush packages.",
+      "official_source_url": "https://wooftopurr.com/",
+      "source_name": "Woof To Purrfection website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-055",
+      "slug": "groomer-has-it-newtown",
+      "name": "Groomer Has It",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Newtown",
+      "address": "123 South Main Street, Newtown, CT 06470",
+      "latitude": 41.3895053,
+      "longitude": -73.2872647,
+      "phone": "(203) 304-9540",
+      "phone_digits": "2033049540",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Pet grooming"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Newtown grooming shop under new ownership since September 1, 2024.",
+      "official_source_url": "https://groomerhasitct.com/",
+      "source_name": "Groomer Has It website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-056",
+      "slug": "get-groomed-ossining",
+      "name": "Get Groomed Pet Salon",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Ossining",
+      "address": "176 North Highland Avenue, Ossining, NY 10562",
+      "latitude": 41.1705939,
+      "longitude": -73.8643902,
+      "phone": "(845) 637-9834",
+      "phone_digits": "8456379834",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Friday: 7am to 6pm. Saturday: 8am to 5pm. Sunday: closed.",
+      "services_stated": [
+        "Dog grooming",
+        "Nail clipping",
+        "Ear cleaning",
+        "Teeth cleaning",
+        "De shedding",
+        "Flea and tick treatment"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Arrive on time. If you are more than 15 minutes late, the appointment may need to be rescheduled. Severely matted coats are cut short rather than brushed out.",
+      "summary": "An Ossining salon for dog grooming, with daycare also listed. Call or text to book.",
+      "official_source_url": "https://getgroomedpetsalon.com/",
+      "source_name": "Get Groomed Pet Salon website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-057",
+      "slug": "your-pets-paradise-yonkers",
+      "name": "Your Pet's Paradise",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers",
+      "address": "791 Yonkers Avenue, Yonkers, NY 10704",
+      "latitude": 40.9223808,
+      "longitude": -73.8631347,
+      "phone": "(914) 613-4169",
+      "phone_digits": "9146134169",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Bath, haircut, ear cleaning, and nail clipping",
+        "Basic groom with face and sanitary trim",
+        "Teeth brushing"
+      ],
+      "booking_url": null,
+      "price_notes": "Grooming price depends on size, coat condition, and knots.",
+      "requirements_stated": "All pets must have up to date vaccines.",
+      "summary": "A Yonkers shop with dog grooming and daycare. Vaccines must be up to date.",
+      "official_source_url": "https://yourpetsparadiseny.com/",
+      "source_name": "Your Pet's Paradise website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-058",
+      "slug": "dogs-world-yonkers",
+      "name": "Dogs World Grooming",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers",
+      "address": "77 Glen Road, Yonkers, NY 10704",
+      "latitude": 40.9083087,
+      "longitude": -73.8587083,
+      "phone": "(914) 776-7913",
+      "phone_digits": "9147767913",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday and Wednesday to Saturday: 8:30am to 3pm. Closed Tuesday and Sunday.",
+      "services_stated": [
+        "Full groom with haircut, bath, nail clipping, and ear cleaning",
+        "Bath with sanitary, paw, and face trim",
+        "Nail clipping"
+      ],
+      "booking_url": null,
+      "price_notes": "Listed full groom averages are $70 to $80 for a small breed, $80 to $90 for a medium breed, and $90 to $150 for a large breed. Doodles range from $85 to $225. Cash only.",
+      "requirements_stated": "No walk ins. Call to book. Drop off is 9am to 9:30am and pickup is 2pm to 2:30pm unless arranged otherwise. Tell them ahead if the coat is badly matted.",
+      "summary": "A one person Yonkers salon. Appointments are by phone only, and payment is cash only.",
+      "official_source_url": "https://dogsworldgrooming.wixsite.com/dogsworldgrooming-1",
+      "source_name": "Dogs World Grooming website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-059",
+      "slug": "pampered-pooch-bethel",
+      "name": "The Pampered Pooch",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Bethel",
+      "address": "32 Stony Hill Road, Unit D, Bethel, CT 06801",
+      "latitude": 41.4174468,
+      "longitude": -73.3911658,
+      "phone": "(203) 456-6813",
+      "phone_digits": "2034566813",
+      "types": [
+        "groomer",
+        "self_serve_wash"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Professional grooming: daily 9am to 5pm. Self service wash: Wednesday to Saturday 9am to 4:30pm.",
+      "services_stated": [
+        "Full service grooming by appointment",
+        "Bath and brush",
+        "Self service dog wash with walk ins welcome"
+      ],
+      "booking_url": null,
+      "price_notes": "Self service wash is $20 per dog. Haircut package is listed at $80 to $115 and up. Bath package is listed at $55 to $95 and up.",
+      "requirements_stated": null,
+      "summary": "A Bethel salon with appointment grooming and a self service dog wash on Wednesday through Saturday.",
+      "official_source_url": "https://thepamperedpoochbethel.com/",
+      "source_name": "The Pampered Pooch website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-060",
+      "slug": "fluffy-puppy-bethel",
+      "name": "Fluffy Puppy Dog Grooming",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Bethel",
+      "address": "19 Stony Hill Road, Bethel, CT",
+      "latitude": 41.4165027,
+      "longitude": -73.3977701,
+      "phone": "(475) 206-5137",
+      "phone_digits": "4752065137",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Bath only package",
+        "Full grooming",
+        "Nail trimming, with walk ins welcome",
+        "Skin therapy"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Bethel grooming shop with bath, full groom, and nail trim services.",
+      "official_source_url": "https://fluffypuppydoggrooming.com/",
+      "source_name": "Fluffy Puppy Dog Grooming website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-061",
+      "slug": "continental-monroe",
+      "name": "Continental Dog Grooming Salon",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Monroe",
+      "address": "477 Main Street, Building 4, Unit 11, Monroe, CT 06468",
+      "latitude": 41.3253971,
+      "longitude": -73.267947,
+      "phone": "(203) 445-8083",
+      "phone_digits": "2034458083",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Friday: 8am to 4pm. Saturday: 8am to 2pm. Sunday: closed.",
+      "services_stated": [
+        "Full service grooming",
+        "Bath and brush",
+        "Nail trimming",
+        "Ear cleaning",
+        "Medicated shampoo and de flea bath"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Monroe salon with full grooming, bath and brush, and nail and ear care.",
+      "official_source_url": "https://continentaldoggrooming.com/",
+      "source_name": "Continental Dog Grooming website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-062",
+      "slug": "haus-of-dog-monroe",
+      "name": "Haus of Dog",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Monroe",
+      "address": "115 Main Street, Monroe, CT 06468",
+      "latitude": 41.3018681,
+      "longitude": -73.2531967,
+      "phone": "(203) 880-5746",
+      "phone_digits": "2038805746",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Bath with ear cleaning, nail clip, and brush out",
+        "Full groom",
+        "Walk in nail service",
+        "De shed"
+      ],
+      "booking_url": null,
+      "price_notes": "Walk in nail service is listed at $10 to $15. Full de shed is listed at $15 to $30.",
+      "requirements_stated": null,
+      "summary": "A Monroe grooming shop and pet boutique. Appointment requests are confirmed by the shop.",
+      "official_source_url": "https://hausofdogct.com/",
+      "source_name": "Haus of Dog website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-063",
+      "slug": "furever-zen-monroe",
+      "name": "FurEver Zen",
+      "aka": [],
+      "region": "fairfield",
+      "county": "Fairfield",
+      "state": "CT",
+      "town": "Monroe",
+      "address": "650 Main Street, Unit 9, Monroe, CT 06468",
+      "latitude": 41.3359144,
+      "longitude": -73.2629357,
+      "phone": "(203) 590-3092",
+      "phone_digits": "2035903092",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Tuesday to Saturday: 9am to 5pm. Closed Sunday and Monday.",
+      "services_stated": [
+        "Baths",
+        "Breed specific haircuts",
+        "Gentle grooming for senior dogs"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "A Monroe grooming spa with baths, breed cuts, and extra care for senior dogs.",
+      "official_source_url": "https://fureverzengrooming.com/",
+      "source_name": "FurEver Zen website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-064",
+      "slug": "latina-paws-yonkers",
+      "name": "Latina Paws",
+      "aka": [],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Yonkers",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "phone": "(929) 225-6683",
+      "phone_digits": "9292256683",
+      "types": [
+        "groomer"
+      ],
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "By appointment. Call for the address.",
+      "services_stated": [
+        "Full groom",
+        "Mini groom",
+        "Bath and blowout",
+        "Puppy trim for pups 4 months and under"
+      ],
+      "booking_url": null,
+      "price_notes": "A matting fee may apply.",
+      "requirements_stated": "Call for the address before you visit.",
+      "summary": "A Yonkers grooming service that works with one dog at a time. Call for the address.",
+      "official_source_url": "https://www.latinapaws.com/",
+      "source_name": "Latina Paws website",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "id": "dg-065",
+      "slug": "bark-and-mane-westchester",
+      "name": "Bark and Mane Westchester",
+      "aka": [
+        "Bark and Mane",
+        "Bark & Mane",
+        "Bark and Mane of Central and Northern Westchester"
+      ],
+      "region": "westchester",
+      "county": "Westchester",
+      "state": "NY",
+      "town": "Westchester County",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "phone": "(914) 729-7077",
+      "phone_digits": "9147297077",
+      "types": [
+        "mobile_groomer"
+      ],
+      "is_mobile": true,
+      "service_area": [
+        "Amawalk",
+        "Armonk",
+        "Bedford",
+        "Bedford Hills",
+        "Briarcliff Manor",
+        "Chappaqua",
+        "Cross River",
+        "Croton Falls",
+        "Croton-on-Hudson",
+        "Elmsford",
+        "Goldens Bridge",
+        "Granite Springs",
+        "Hawthorne",
+        "Irvington",
+        "Katonah",
+        "Lincolndale",
+        "Millwood",
+        "Mount Kisco",
+        "North Salem",
+        "Ossining",
+        "Pleasantville",
+        "Port Chester",
+        "Pound Ridge",
+        "Purchase",
+        "Purdy's",
+        "Shenorock",
+        "Somers",
+        "South Salem",
+        "Tarrytown",
+        "Thornwood",
+        "Valhalla",
+        "Waccabuc",
+        "West Harrison",
+        "White Plains",
+        "Yorktown Heights"
+      ],
+      "hours_text": null,
+      "services_stated": [
+        "Mobile dog and cat grooming",
+        "Bath and haircut in a grooming van"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "summary": "Mobile van grooming for dogs and cats in central and northern Westchester towns, including Tarrytown, Pleasantville, and Somers.",
+      "official_source_url": "https://www.barkandmane.com/pet-groomers/central-northern-westchester-ny/",
+      "source_name": "Bark and Mane Central and Northern Westchester page",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": "51 Babbitt Road #4, Bedford Hills, NY 10507",
+      "latitude": 41.236458,
+      "longitude": -73.6989454,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "In studio dog grooming"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-066",
+      "slug": "lucky-paws-bedford-hills",
+      "name": "Lucky Paws Bedford Hills",
+      "region": "westchester",
+      "town": "Bedford Hills",
+      "phone": "(914) 242-8422",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Bedford Hills grooming salon listed on the Lucky Paws booking page, with in studio appointments.",
+      "official_source_url": "https://luckypawsusa.com/online-booking/",
+      "source_name": "Lucky Paws booking page",
+      "phone_digits": "9142428422"
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": true,
+      "service_area": [
+        "Armonk",
+        "Bedford",
+        "Bronxville",
+        "Chappaqua",
+        "Eastchester",
+        "Harrison",
+        "Larchmont",
+        "Mamaroneck",
+        "Mount Kisco",
+        "Mount Vernon",
+        "New Rochelle",
+        "Port Chester",
+        "Pound Ridge",
+        "Rye",
+        "Scarsdale",
+        "Tarrytown",
+        "Tuckahoe",
+        "White Plains",
+        "Yonkers"
+      ],
+      "hours_text": "Monday to Sunday: 8am to 8pm.",
+      "services_stated": [
+        "Bath, blow dry, brush out, nail trim, and ear cleaning",
+        "Bath with a full body haircut",
+        "Bath with a full haircut, gland expression, and teeth brushing"
+      ],
+      "booking_url": null,
+      "price_notes": "Pricing varies by breed, size, and coat condition. The price is shown before you confirm.",
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-067",
+      "slug": "lucky-dog-westchester",
+      "name": "Lucky Dog Mobile Groomers Westchester",
+      "region": "westchester",
+      "town": "Westchester County",
+      "phone": "(914) 240-2000",
+      "types": [
+        "mobile_groomer"
+      ],
+      "summary": "Mobile dog grooming that comes to homes in listed Westchester towns, including Tarrytown, Yonkers, and Port Chester.",
+      "official_source_url": "https://luckydogmobilegroomers.com/westchester-county-ny/",
+      "source_name": "Lucky Dog Westchester page",
+      "phone_digits": "9142402000"
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": true,
+      "service_area": [
+        "Armonk",
+        "Bedford",
+        "Bedford Hills",
+        "Briarcliff Manor",
+        "Chappaqua",
+        "Elmsford",
+        "Hawthorne",
+        "Millwood",
+        "Mount Kisco",
+        "Ossining",
+        "Pleasantville",
+        "Tarrytown",
+        "Thornwood",
+        "Valhalla"
+      ],
+      "hours_text": null,
+      "services_stated": [
+        "Mobile spa and grooming",
+        "Nail trimming",
+        "Bathing and washing",
+        "Deshedding"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-068",
+      "slug": "zoomin-groomin-pleasantville",
+      "name": "Zoomin Groomin Pleasantville",
+      "region": "westchester",
+      "town": "Pleasantville",
+      "phone": "(914) 252-3090",
+      "types": [
+        "mobile_groomer"
+      ],
+      "summary": "Mobile dog and cat grooming serving Pleasantville, Tarrytown, Bedford Hills, and nearby towns listed on the location page.",
+      "official_source_url": "https://www.zoomingroomin.com/locations/new-york/pleasantville/",
+      "source_name": "Zoomin Groomin Pleasantville page",
+      "phone_digits": "9142523090"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "115 Mill Plain Road, Danbury, CT 06811",
+      "latitude": 41.3932581,
+      "longitude": -73.5174837,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 9am to 6pm. Sunday: 10am to 5pm.",
+      "services_stated": [
+        "Full groom",
+        "Mini groom",
+        "Luxury bath",
+        "Classic bath",
+        "Walk in nail trim and grind"
+      ],
+      "booking_url": "https://woofgangbakery.com/pages/locations/danbury",
+      "price_notes": "A classic bath for a dog up to 20 pounds starts at $60. A full groom for a dog up to 20 pounds starts at $100. Prices rise with size and curly coats.",
+      "requirements_stated": "Vaccinations should be up to date. Puppies 12 weeks and older can be bathed.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-069",
+      "slug": "woof-gang-danbury",
+      "name": "Woof Gang Danbury",
+      "region": "fairfield",
+      "town": "Danbury",
+      "phone": "(203) 404-0054",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Danbury pet store with a grooming salon. Appointments are recommended, and walk ins are accepted on occasion.",
+      "official_source_url": "https://woofgangbakery.com/pages/locations/danbury",
+      "source_name": "Woof Gang Danbury location page",
+      "phone_digits": "2034040054"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "47 Miry Brook Road, Danbury, CT 06810",
+      "latitude": 41.3679797,
+      "longitude": -73.4841641,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Bath and brush",
+        "Bath, brush, and trim",
+        "Full grooming with haircut",
+        "Nail trim"
+      ],
+      "booking_url": null,
+      "price_notes": "A nail trim for a dog is listed at $12.",
+      "requirements_stated": "Send a photo, breed, weight, and date of the last groom by text or email if you want a price quote.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-070",
+      "slug": "wags-danbury",
+      "name": "Wags Danbury Grooming",
+      "region": "fairfield",
+      "town": "Danbury",
+      "phone": "(203) 744-9247",
+      "types": [
+        "groomer"
+      ],
+      "summary": "Grooming at the Wags daycare and boarding facility in Danbury, with bath, trim, and full haircut appointments.",
+      "official_source_url": "https://wagsdaycamp.com/grooming/",
+      "source_name": "Wags grooming page",
+      "phone_digits": "2037449247"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "55 Kenosia Avenue, Danbury, CT 06810",
+      "latitude": 41.3753561,
+      "longitude": -73.4892916,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Spa bath",
+        "Mini groom",
+        "Full groom",
+        "Nail trim",
+        "Ear cleaning",
+        "Teeth brushing"
+      ],
+      "booking_url": null,
+      "price_notes": "A spa bath starts at $45. A mini groom starts at $60. A full groom starts at $75. The final quote is given at the time of service.",
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-071",
+      "slug": "central-bark-danbury",
+      "name": "Central Bark Danbury",
+      "region": "fairfield",
+      "town": "Danbury",
+      "phone": "(203) 616-5144",
+      "types": [
+        "groomer"
+      ],
+      "summary": "Dog grooming at Central Bark in Danbury, with baths, mini grooms, and full grooms.",
+      "official_source_url": "https://www.centralbarkusa.com/danbury/dog-grooming/",
+      "source_name": "Central Bark Danbury grooming page",
+      "phone_digits": "2036165144"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "78 Lake Avenue, Danbury, CT 06811",
+      "latitude": 41.388571,
+      "longitude": -73.470518,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Basic bath and blowout",
+        "Deluxe bath",
+        "Bath and tidy",
+        "Full grooming",
+        "Puppy groom",
+        "Nail trim"
+      ],
+      "booking_url": null,
+      "price_notes": "A $25 deposit is collected at the consultation to reserve the first appointment. Cancellations need 24 hour notice or the deposit is forfeited.",
+      "requirements_stated": "Services are by appointment only. Walk ins are discouraged. New clients start with a consultation.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-072",
+      "slug": "natural-dog-salon-danbury",
+      "name": "The Natural Dog Salon",
+      "region": "fairfield",
+      "town": "Danbury",
+      "phone": "(203) 744-9421",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Danbury grooming spa that books by appointment and asks new clients to come in for a consultation first.",
+      "official_source_url": "http://www.naturaldogsalon.com/",
+      "source_name": "The Natural Dog Salon website",
+      "phone_digits": "2037449421"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "30 Germantown Plaza, Unit 16, Danbury, CT 06811",
+      "latitude": 41.4113203,
+      "longitude": -73.4364862,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Tuesday to Saturday: 8am to 4pm. Closed Sunday and Monday.",
+      "services_stated": [
+        "Basic bath and blowout",
+        "Luxurious bath and blowout",
+        "Cut and clip salon service",
+        "Nail trim"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Appointments are recommended. Call for a consultation or to book.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-073",
+      "slug": "beyond-the-flea-danbury",
+      "name": "Beyond The Flea",
+      "region": "fairfield",
+      "town": "Danbury",
+      "phone": "(203) 743-3474",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Danbury grooming shop that also serves Bethel, with baths, haircuts, and nail care Tuesday through Saturday.",
+      "official_source_url": "http://beyondtheflea.com/",
+      "source_name": "Beyond The Flea website",
+      "phone_digits": "2037433474"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "264 Hope Street, Stamford, CT 06906",
+      "latitude": 41.069864,
+      "longitude": -73.5262079,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Friday: 8:30am to 4pm. Saturday: 8:30am to 2pm.",
+      "services_stated": [
+        "Signature groom with bath, haircut, nail trim, ear cleaning, and brushing",
+        "Bath and brush",
+        "Tidy up trims",
+        "Walk in nail trims"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Send vaccination records before a first appointment. Most drop offs are between 8:30am and 9:30am.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-074",
+      "slug": "k9-petz-stamford",
+      "name": "K9 Petz",
+      "region": "fairfield",
+      "town": "Stamford",
+      "phone": "(203) 359-2199",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Stamford grooming salon with full grooms, bath and brush visits, and walk in nail trims.",
+      "official_source_url": "https://k9petz.com/",
+      "source_name": "K9 Petz website",
+      "phone_digits": "2033592199"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "1051 Long Ridge Road, Stamford, CT 06903",
+      "latitude": 41.1049957,
+      "longitude": -73.5670875,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Friday: 8am to 4pm. Saturday: 8am to 2pm. Sunday closed.",
+      "services_stated": [
+        "Dog grooming for all breeds"
+      ],
+      "booking_url": null,
+      "price_notes": "Listed prices are approximate and can change with breed, size, coat, and temperament. Designer and show cuts cost more.",
+      "requirements_stated": "Complete the client intake form before the appointment. If you cannot use a desktop, call the salon.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-075",
+      "slug": "pawlor-fur-dogs-stamford",
+      "name": "Pawlor Fur Dogs",
+      "region": "fairfield",
+      "town": "Stamford",
+      "phone": "(203) 998-7733",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Stamford grooming salon near Merritt Parkway exit 34. New clients complete an intake form before the visit.",
+      "official_source_url": "https://www.pawlorfurdogs.com/",
+      "source_name": "Pawlor Fur Dogs website",
+      "phone_digits": "2039987733"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "1023 Hope Street, Stamford, CT 06907",
+      "latitude": 41.0935834,
+      "longitude": -73.5176269,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Tuesday to Friday: 7am to 4pm. Saturday: 7am to 12pm. Closed Sunday and Monday.",
+      "services_stated": [
+        "Bathing and brush outs",
+        "Haircuts and sanitary trims",
+        "Nail trims",
+        "Ear cleaning",
+        "Flea baths",
+        "Teeth brushing"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [
+        "https://www.doggiedepotstamford.com/",
+        "https://www.doggiedepotstamford.com/about"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-076",
+      "slug": "doggie-depot-stamford",
+      "name": "Doggie Depot",
+      "region": "fairfield",
+      "town": "Stamford",
+      "phone": "(203) 323-2008",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Stamford dog grooming shop with baths, haircuts, and nail care. Closed Sunday and Monday.",
+      "official_source_url": "https://www.doggiedepotstamford.com/contact",
+      "source_name": "Doggie Depot contact page",
+      "phone_digits": "2033232008"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "1269 Main Street, Suite 101, Bridgeport, CT 06604",
+      "latitude": 41.181898,
+      "longitude": -73.1905989,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Friday: 9am to 5pm. Saturday: 9am to 2pm. Sunday closed.",
+      "services_stated": [
+        "Full style grooms",
+        "Baths and tidy ups",
+        "Puppy grooming",
+        "Nail care",
+        "Deshedding"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Grooming is by appointment. Vaccinations should be up to date.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-077",
+      "slug": "pawtero-bridgeport",
+      "name": "Pawtero Bridgeport",
+      "region": "fairfield",
+      "town": "Bridgeport",
+      "phone": "(203) 873-9406",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A one on one dog and cat grooming salon in Bridgeport. Appointments run Monday through Saturday.",
+      "official_source_url": "https://www.pawtero.com/bridgeport/",
+      "source_name": "Pawtero Bridgeport page",
+      "phone_digits": "2038739406"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "25 Washington Terrace, Bridgeport, CT 06604",
+      "latitude": 41.17761,
+      "longitude": -73.2002571,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Open 9am to 6pm. The last dog is received at 4pm.",
+      "services_stated": [
+        "Puppy groom",
+        "Bathing",
+        "Full grooming",
+        "Self wash membership with tub, shampoo, towel, and dryer"
+      ],
+      "booking_url": "https://booking.moego.pet/ol/landing?name=BlancaLamarGroomingStudio",
+      "price_notes": "Puppy groom is listed at $55. Bath and full groom prices depend on weight. A self wash membership is listed at $30 per month.",
+      "requirements_stated": "The self wash membership is one bath a week, Tuesday to Friday, with a reservation. Dogs with fleas are not accepted for self wash.",
+      "additional_sources": [
+        "https://booking.moego.pet/ol/landing?name=BlancaLamarGroomingStudio"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-078",
+      "slug": "lamar-grooming-bridgeport",
+      "name": "Lamar Grooming Studio",
+      "region": "fairfield",
+      "town": "Bridgeport",
+      "phone": "(203) 540-3934",
+      "types": [
+        "groomer",
+        "self_serve_wash"
+      ],
+      "summary": "A Bridgeport grooming studio with baths, full grooms, and a self wash membership. Call or book online.",
+      "official_source_url": "https://lamargroomingstudioct.com",
+      "source_name": "Lamar Grooming Studio website",
+      "phone_digits": "2035403934"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "210 Leavenworth Road, Shelton, CT 06484",
+      "latitude": 41.3344805,
+      "longitude": -73.1656365,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 5pm.",
+      "services_stated": [
+        "Dog and cat grooming",
+        "Warm water bath",
+        "Brush out and de shedding",
+        "Full body haircut",
+        "Nail clipping",
+        "Ear cleaning"
+      ],
+      "booking_url": "https://dogfathergrooming.com/doggie-styles-shelton/",
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-079",
+      "slug": "doggie-styles-shelton",
+      "name": "Doggie Styles Shelton",
+      "region": "fairfield",
+      "town": "Shelton",
+      "phone": "(203) 929-0075",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Shelton dog and cat grooming salon. Call the salon directly, or book through Dogfather Grooming.",
+      "official_source_url": "https://dogfathergrooming.com/doggie-styles-shelton/",
+      "source_name": "Doggie Styles Shelton page",
+      "phone_digits": "2039290075"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "360 East Main Street, Stratford, CT 06614",
+      "latitude": 41.2049988,
+      "longitude": -73.1179863,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Tuesday to Saturday: 8am to 5pm.",
+      "services_stated": [
+        "Warm water bath",
+        "Brush out and de shedding",
+        "Full body haircut",
+        "Nail clipping",
+        "Ear cleaning"
+      ],
+      "booking_url": "https://dogfathergrooming.com/stratford-salon-online-booking/",
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-080",
+      "slug": "dogfather-stratford",
+      "name": "Dogfather Stratford",
+      "region": "fairfield",
+      "town": "Stratford",
+      "phone": "(203) 612-1160",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Stratford dog grooming salon. Call, text, or book online.",
+      "official_source_url": "https://dogfathergrooming.com/stratford-salon-online-booking/",
+      "source_name": "Dogfather Stratford page",
+      "phone_digits": "2036121160"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "1125 Post Road, Fairfield, CT 06824",
+      "latitude": 41.144262,
+      "longitude": -73.2529135,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Saturday: 8am to 5pm.",
+      "services_stated": [
+        "Dog grooming"
+      ],
+      "booking_url": "https://dogfathergrooming.com/fairfield-salon-online-booking/",
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-081",
+      "slug": "dogfather-fairfield",
+      "name": "Dogfather Fairfield",
+      "region": "fairfield",
+      "town": "Fairfield",
+      "phone": "(475) 330-3372",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Fairfield dog grooming salon on Post Road. Call or book online.",
+      "official_source_url": "https://dogfathergrooming.com/fairfield-salon-online-booking/",
+      "source_name": "Dogfather Fairfield page",
+      "phone_digits": "4753303372"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "15 Catoonah Street, Ridgefield, CT",
+      "latitude": 41.28135,
+      "longitude": -73.4993179,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Full service grooming",
+        "Bath and refresh",
+        "Nail care",
+        "Ultrasonic dental care when appropriate"
+      ],
+      "booking_url": null,
+      "price_notes": "Grooming prices vary by breed, size, coat condition, service, and time required.",
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-082",
+      "slug": "treated-groom-ridgefield",
+      "name": "Treated Groom Spa",
+      "region": "fairfield",
+      "town": "Ridgefield",
+      "phone": "(203) 733-0579",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Ridgefield grooming salon in downtown, with full grooms, bath visits, and a treat shop inside.",
+      "official_source_url": "https://treatsdogcompany.com/pages/treated-groom-spa",
+      "source_name": "Treated Groom Spa page",
+      "phone_digits": "2037330579"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "4244 Madison Avenue, Trumbull, CT",
+      "latitude": 41.2341575,
+      "longitude": -73.2305332,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Dog and cat grooming"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-083",
+      "slug": "wet-paws-trumbull",
+      "name": "Wet Paws Dog Grooming",
+      "region": "fairfield",
+      "town": "Trumbull",
+      "phone": "(203) 665-0083",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Trumbull grooming shop for dogs and cats. Call to confirm today's hours before you visit.",
+      "official_source_url": "https://wetpawsdogrooming.com/",
+      "source_name": "Wet Paws website",
+      "phone_digits": "2036650083"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": "100 Corporate Drive B101, Trumbull, CT 06611",
+      "latitude": 41.294596,
+      "longitude": -73.227043,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Dog grooming",
+        "Daycare",
+        "Training"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-084",
+      "slug": "pet-degree-trumbull",
+      "name": "Pet Degree Trumbull",
+      "region": "fairfield",
+      "town": "Trumbull",
+      "phone": "(203) 268-2275",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Trumbull training center that also offers a grooming salon and daycare.",
+      "official_source_url": "https://petdegreedogtraining.com/",
+      "source_name": "Pet Degree website",
+      "phone_digits": "2032682275"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": true,
+      "service_area": [
+        "Redding",
+        "Bridgeport",
+        "Ridgefield",
+        "Darien",
+        "Shelton",
+        "Easton",
+        "Southport",
+        "Fairfield",
+        "Stratford",
+        "Greenwich",
+        "Trumbull",
+        "Monroe",
+        "Weston",
+        "New Canaan",
+        "Westport",
+        "Newtown",
+        "Norwalk",
+        "Wilton"
+      ],
+      "hours_text": "Monday to Saturday: 8am to 5pm. Sunday closed.",
+      "services_stated": [
+        "Bath with shampoo and conditioner",
+        "Blow dry and brushing",
+        "Breed specific haircut or custom trim",
+        "Nail trimming and filing",
+        "Ear cleaning"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Call to confirm service at your address before booking. Text 203-231-7694.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-085",
+      "slug": "dogfather-mobile",
+      "name": "Dogfather Mobile Grooming",
+      "region": "fairfield",
+      "town": "Fairfield County",
+      "phone": "(203) 907-3626",
+      "types": [
+        "mobile_groomer"
+      ],
+      "summary": "Mobile van grooming for listed Fairfield County towns, including Greenwich, Darien, and Ridgefield.",
+      "official_source_url": "https://dogfathergrooming.com/mobile-dog-grooming/",
+      "source_name": "Dogfather mobile grooming page",
+      "phone_digits": "2039073626"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": true,
+      "service_area": [
+        "Bethel",
+        "Bridgeport",
+        "Brookfield",
+        "Danbury",
+        "Darien",
+        "Easton",
+        "Fairfield",
+        "Greenwich",
+        "Monroe",
+        "New Canaan",
+        "Norwalk",
+        "Ridgefield",
+        "Stamford",
+        "Stratford",
+        "Trumbull",
+        "Weston",
+        "Westport",
+        "Wilton"
+      ],
+      "hours_text": "Monday to Sunday: 8am to 8pm.",
+      "services_stated": [
+        "Bath, blow dry, brush out, nail trim, and ear cleaning",
+        "Bath with a full body haircut",
+        "Bath with a full haircut, gland expression, and teeth brushing"
+      ],
+      "booking_url": null,
+      "price_notes": "Pricing varies by breed, size, and coat condition. The price is shown before you confirm.",
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-086",
+      "slug": "lucky-dog-fairfield",
+      "name": "Lucky Dog Mobile Groomers Fairfield",
+      "region": "fairfield",
+      "town": "Fairfield County",
+      "phone": "(203) 745-2000",
+      "types": [
+        "mobile_groomer"
+      ],
+      "summary": "Mobile dog grooming that comes to homes in listed Fairfield County towns, including Greenwich, Stamford, and Danbury.",
+      "official_source_url": "https://luckydogmobilegroomers.com/fairfield-county-ct/",
+      "source_name": "Lucky Dog Fairfield County page",
+      "phone_digits": "2037452000"
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": "262 Boston Post Road, Port Chester, NY 10573",
+      "latitude": 40.9967637,
+      "longitude": -73.672304,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday and Saturday: 8:30am to 5pm. Tuesday to Friday: 8am to 7pm. Sunday hours are not listed.",
+      "services_stated": [
+        "Dog grooming",
+        "Dog bath",
+        "Geriatric pet grooming",
+        "Hand stripping",
+        "Cat grooming",
+        "Cat bath"
+      ],
+      "booking_url": null,
+      "price_notes": "Dog bath starts at $85 and dog groom starts at $105 for small to medium dogs. Larger sizes start higher.",
+      "requirements_stated": "A booking request is not a confirmed time. The shop calls to confirm the day and the hour.",
+      "additional_sources": [
+        "https://petspacenter.com/contato"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-087",
+      "slug": "pet-spa-center-port-chester",
+      "name": "Pet Spa Center",
+      "region": "westchester",
+      "town": "Port Chester",
+      "phone": "(914) 939-6060",
+      "phone_digits": "9149396060",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A cage free Port Chester salon for dog and cat grooming. Call to confirm a requested appointment time.",
+      "official_source_url": "https://petspacenter.com/",
+      "source_name": "Pet Spa Center website"
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": "138 Gramatan Ave, Mount Vernon, NY 10550",
+      "latitude": 40.9148344,
+      "longitude": -73.8375128,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Monday to Friday: 9am to 5pm. Saturday: 10am to 5pm. Sunday: 12pm to 4pm.",
+      "services_stated": [
+        "Dog grooming cut and style",
+        "Dog bath",
+        "Trim only",
+        "Cat grooming"
+      ],
+      "booking_url": null,
+      "price_notes": "Dog cut and style starts at $75. Bath only starts at $45. Trim only starts at $55.",
+      "requirements_stated": null,
+      "additional_sources": [
+        "https://puppyplaygroundmv.com/get-in-touch",
+        "https://puppyplaygroundmv.com/pricing"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-088",
+      "slug": "puppy-playground-mount-vernon",
+      "name": "Puppy Playground",
+      "region": "westchester",
+      "town": "Mount Vernon",
+      "phone": "(914) 863-0002",
+      "phone_digits": "9148630002",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Mount Vernon pet shop that grooms dogs and cats. Call to book a grooming visit.",
+      "official_source_url": "https://puppyplaygroundmv.com/",
+      "source_name": "Puppy Playground website"
+    },
+    {
+      "aka": [
+        "PetSmart"
+      ],
+      "county": "Westchester",
+      "state": "NY",
+      "address": "3131 E Main St, Mohegan Lake, NY 10547",
+      "latitude": 41.3101254,
+      "longitude": -73.8675843,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": "Sunday: 8am to 6pm. Monday to Saturday: 7am to 9pm.",
+      "services_stated": [
+        "Bath and groom",
+        "Haircut",
+        "Walk in nail grind and teeth brushing",
+        "De shedding treatment"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-089",
+      "slug": "petsmart-mohegan-lake",
+      "name": "PetSmart Mohegan Lake",
+      "region": "westchester",
+      "town": "Mohegan Lake",
+      "phone": "(914) 528-4478",
+      "phone_digits": "9145284478",
+      "types": [
+        "groomer"
+      ],
+      "summary": "PetSmart grooming salon in Mohegan Lake, near Peekskill, with bath and groom appointments and walk in quick services.",
+      "official_source_url": "https://stores.petsmart.com/ny/mohegan-lake/cortlandt/grooming",
+      "source_name": "PetSmart Mohegan Lake grooming page"
+    },
+    {
+      "aka": [
+        "Woofz 'N Wagz",
+        "Woofz N Wagz"
+      ],
+      "county": "Westchester",
+      "state": "NY",
+      "address": "217 Harrison Ave, Harrison, NY 10528",
+      "latitude": 40.9679305,
+      "longitude": -73.7123927,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Dog grooming with bath, haircut, nail trim, ear cleaning, and styling",
+        "Cat grooming",
+        "Pet bathing"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Proof of rabies vaccination must be on file. Grooming is booked by appointment.",
+      "additional_sources": [
+        "https://www.woofznwagz.com/doggy-daycare/ossining/"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-090",
+      "slug": "woofz-n-wagz-harrison",
+      "name": "Woofz N Wagz",
+      "region": "westchester",
+      "town": "Harrison",
+      "phone": "(914) 529-0722",
+      "phone_digits": "9145290722",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A Harrison salon for dog and cat grooming, with bathing, daycare, and boarding on the same property.",
+      "official_source_url": "https://www.woofznwagz.com/",
+      "source_name": "Woofz N Wagz website"
+    },
+    {
+      "aka": [],
+      "county": "Fairfield",
+      "state": "CT",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": true,
+      "service_area": [
+        "Redding",
+        "Greenwich",
+        "Rye",
+        "New Canaan",
+        "Darien",
+        "Stamford",
+        "Cos Cob",
+        "Riverside",
+        "Belle Haven",
+        "Weston",
+        "Easton",
+        "Fairfield County"
+      ],
+      "hours_text": null,
+      "services_stated": [
+        "Mobile bath and brush",
+        "Mobile haircut or de shedding",
+        "Nail trimming and filing",
+        "Ear cleaning"
+      ],
+      "booking_url": null,
+      "price_notes": "The Standard starts at $125 for dogs under 15 pounds. The Supermodel starts at $140 for dogs under 15 pounds. The shop may adjust the price after the first visit.",
+      "requirements_stated": "Please give 24 hours notice to cancel. A no show or a cancellation within 24 hours is charged the full fee.",
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-091",
+      "slug": "h-williams-mobile",
+      "name": "H. Williams Mobile Pet Spa",
+      "region": "fairfield",
+      "town": "Fairfield County",
+      "phone": "(203) 900-7704",
+      "phone_digits": "2039007704",
+      "types": [
+        "mobile_groomer"
+      ],
+      "summary": "Mobile dog grooming based in Greenwich that comes to listed towns, including Rye, Stamford, Darien, and New Canaan.",
+      "official_source_url": "https://hwilliamsmobilepet.com/",
+      "source_name": "H. Williams Mobile Pet Spa website"
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": true,
+      "service_area": [
+        "Peekskill"
+      ],
+      "hours_text": null,
+      "services_stated": [
+        "Mobile dog grooming",
+        "Deshedding",
+        "Haircut",
+        "Flea and tick therapy",
+        "Cat grooming"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": null,
+      "additional_sources": [],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-092",
+      "slug": "precision-mobile-peekskill",
+      "name": "Precision Mobile Pet Grooming",
+      "region": "westchester",
+      "town": "Peekskill",
+      "phone": "(845) 857-0388",
+      "phone_digits": "8458570388",
+      "types": [
+        "mobile_groomer"
+      ],
+      "summary": "Mobile pet grooming based in Peekskill. Call to set up a visit.",
+      "official_source_url": "https://precisiongrooming.wixsite.com/website",
+      "source_name": "Precision Mobile Pet Grooming website"
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": false,
+      "service_area": [
+        "Ossining",
+        "Chappaqua",
+        "Peekskill",
+        "Tarrytown",
+        "Thornwood",
+        "Dobbs Ferry",
+        "Cortlandt",
+        "Irvington",
+        "Briarcliff Manor",
+        "Bedford Hills",
+        "Pleasantville",
+        "Croton-on-Hudson"
+      ],
+      "hours_text": "Monday to Saturday: 8am to 6pm. Sunday: closed.",
+      "services_stated": [
+        "In salon dog grooming",
+        "Mobile dog grooming",
+        "Breed standard haircuts",
+        "De shedding",
+        "Puppy grooming",
+        "Senior dog grooming",
+        "Nail trimming"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Call for the address before you visit the salon.",
+      "additional_sources": [
+        "https://www.poochparlor.dog/contact"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-093",
+      "slug": "pooch-parlor-briarcliff",
+      "name": "Pooch Parlor",
+      "region": "westchester",
+      "town": "Briarcliff Manor",
+      "phone": "(914) 208-6131",
+      "phone_digits": "9142086131",
+      "types": [
+        "groomer",
+        "mobile_groomer"
+      ],
+      "summary": "A Briarcliff Manor salon with mobile grooming for nearby towns, including Tarrytown, Pleasantville, and Peekskill. Call for the address.",
+      "official_source_url": "https://www.poochparlor.dog/",
+      "source_name": "Pooch Parlor website"
+    },
+    {
+      "aka": [],
+      "county": "Westchester",
+      "state": "NY",
+      "address": null,
+      "latitude": null,
+      "longitude": null,
+      "is_mobile": false,
+      "service_area": null,
+      "hours_text": null,
+      "services_stated": [
+        "Bathing and brushing",
+        "Haircut and styling",
+        "De shedding",
+        "Nail trimming",
+        "Ear cleaning",
+        "Teeth cleaning as an add on"
+      ],
+      "booking_url": null,
+      "price_notes": null,
+      "requirements_stated": "Call for the address. The shop says a more permanent facility is under construction.",
+      "additional_sources": [
+        "https://www.chelitasgrooming.com/services"
+      ],
+      "checked_date": "2026-12-22",
+      "has_detail_page": true,
+      "notes": null,
+      "id": "dg-094",
+      "slug": "chelitas-grooming-white-plains",
+      "name": "Chelita's Grooming",
+      "region": "westchester",
+      "town": "White Plains",
+      "phone": "(914) 830-5220",
+      "phone_digits": "9148305220",
+      "types": [
+        "groomer"
+      ],
+      "summary": "A White Plains groomer offering one on one dog grooming. Call for the current address.",
+      "official_source_url": "https://www.chelitasgrooming.com/",
+      "source_name": "Chelita's Grooming website"
     }
   ],
   "left_out": [
     {
-      "name": "Chelita's Grooming",
-      "address": null,
-      "phone": "(914) 830-5220",
-      "reason": "Official site lists White Plains, NY 10603 and a phone, but no street address for a map pin or directions.",
-      "source_urls": ["https://www.chelitasgrooming.com/"]
-    },
-    {
-      "name": "Latina Paws",
-      "address": null,
-      "phone": "(929) 225-6683",
-      "reason": "Site describes an in home Yonkers salon and Westchester service but does not publish a public street address.",
-      "source_urls": ["https://www.latinapaws.com/"]
-    },
-    {
       "name": "4 Paws Dog Grooming Yonkers",
       "address": "650 Tuckahoe Road, Yonkers, NY 10710",
       "phone": "(914) 961-0350",
-      "reason": "Official website could not be loaded during this check (SSL connection failed).",
-      "source_urls": ["https://www.4pawsyonkers.com/"]
+      "reason": "A browser retry on 2026-12-22 could not open the official website, so the listing was not added.",
+      "source_urls": [
+        "https://www.4pawsyonkers.com/"
+      ]
     },
     {
       "name": "Doggie Do Stamford",
       "address": "253 Hope Street, Stamford, CT 06906",
       "phone": "(203) 322-2976",
-      "reason": "Official website returned empty replies during this check, so facts could not be reconfirmed from the business site.",
-      "source_urls": ["http://www.doggiedo.net/"]
+      "reason": "A browser retry on 2026-12-22 could not open the official website, so the listing was not added.",
+      "source_urls": [
+        "http://www.doggiedo.net/"
+      ]
     },
     {
-      "name": "Choice Pet self serve wash locations",
+      "name": "The Cut Above Larchmont",
       "address": null,
       "phone": null,
-      "reason": "Choice Pet FAQ says some stores offer self service washing and that services vary by store, but the official locations list does not mark which stores have a wash.",
-      "source_urls": ["https://choicepet.com/faqs", "https://choicepet.com/locations"]
+      "reason": "thecutabovedoggrooming.com returned a site not found page in a browser check on 2026-12-22.",
+      "source_urls": [
+        "https://www.thecutabovedoggrooming.com/"
+      ]
+    },
+    {
+      "name": "K9 Kutters and Kats Larchmont",
+      "address": null,
+      "phone": null,
+      "reason": "k9kutters.com did not load, so facts could not be confirmed from the business site.",
+      "source_urls": [
+        "https://k9kutters.com/"
+      ]
+    },
+    {
+      "name": "Cleaner Tails Bethel",
+      "address": null,
+      "phone": null,
+      "reason": "cleanertails.com did not load, so facts could not be confirmed from the business site.",
+      "source_urls": [
+        "https://cleanertails.com/"
+      ]
+    },
+    {
+      "name": "The Hairy Barker Darien",
+      "address": null,
+      "phone": null,
+      "reason": "thehairybarker.com did not load in a browser retry on 2026-12-22, so facts could not be confirmed from the business site.",
+      "source_urls": [
+        "https://www.thehairybarker.com/"
+      ]
+    },
+    {
+      "name": "The Bougie Poodle Peekskill",
+      "address": "1875 Main Street, Peekskill, NY 10566",
+      "phone": "(914) 221-0048",
+      "reason": "Official site says the studio opens February 6, 2027, so it is not listed as open yet.",
+      "source_urls": [
+        "https://thebougiepoodleny.com/"
+      ]
+    },
+    {
+      "name": "The Groom Room Ridgefield",
+      "address": null,
+      "phone": "203-648-6985",
+      "reason": "Official homepage states grooming in Ridgefield and a phone, but no street address.",
+      "source_urls": [
+        "https://www.thegroomroomct.com/"
+      ]
+    },
+    {
+      "name": "Choice Pet Stamford",
+      "address": "949 High Ridge Road, Stamford, CT 06905",
+      "phone": "(203) 968-2600",
+      "reason": "Official store page does not list self wash baths or grooming.",
+      "source_urls": [
+        "https://choicepet.com/location/stamford"
+      ]
+    },
+    {
+      "name": "Choice Pet Greenwich",
+      "address": "80 East Putnam Avenue, Greenwich, CT 06830",
+      "phone": "(203) 869-4999",
+      "reason": "Official store page does not list self wash baths or grooming.",
+      "source_urls": [
+        "https://choicepet.com/location/greenwich"
+      ]
+    },
+    {
+      "name": "Choice Pet Scarsdale",
+      "address": "1 Palmer Avenue, Scarsdale, NY 10583",
+      "phone": "(914) 725-3022",
+      "reason": "Official store page does not list self wash baths or grooming.",
+      "source_urls": [
+        "https://choicepet.com/location/scarsdale"
+      ]
     },
     {
       "name": "Pet Pantry Larchmont",
       "address": "2444 Boston Post Road, Larchmont, NY 10538",
       "phone": "(914) 833-3444",
       "reason": "Official locations page does not mark pet wash as available at Larchmont.",
-      "source_urls": ["https://www.ppwpet.com/locations-hours"]
+      "source_urls": [
+        "https://www.ppwpet.com/locations-hours"
+      ]
+    },
+    {
+      "name": "Pleasantville Grooming",
+      "address": null,
+      "phone": null,
+      "reason": "The listed website redirected and returned a forbidden page in a browser check, so facts could not be confirmed.",
+      "source_urls": [
+        "http://www.pleasantvillegrooming.com/"
+      ]
+    },
+    {
+      "name": "The Pink Dogue Pet Salon",
+      "address": null,
+      "phone": null,
+      "reason": "The listed website did not load in a browser check, so facts could not be confirmed.",
+      "source_urls": [
+        "http://www.thepinkdoguepetsalon.com/"
+      ]
+    },
+    {
+      "name": "Paws and Play Pet Resort salon",
+      "address": "72 Marbledale Road, Tuckahoe, NY 10707",
+      "phone": "(914) 337-2948",
+      "reason": "The salon page describes spa care for resort guests and lists two different phone numbers, so it was not added as a public groomer.",
+      "source_urls": [
+        "https://pawsandplaypetresort.com/salon-services/"
+      ]
+    },
+    {
+      "name": "Professional Dog Grooming Greenwich",
+      "address": null,
+      "phone": null,
+      "reason": "The website uses generic placeholder reviews and does not read as a verified local salon page.",
+      "source_urls": [
+        "https://www.professionaldoggroomingct.com/"
+      ]
+    },
+    {
+      "name": "Woof Gang Rye",
+      "address": null,
+      "phone": null,
+      "reason": "The official Rye location page returned 404, so the store was not confirmed from the chain site.",
+      "source_urls": [
+        "https://woofgangbakery.com/pages/locations/rye"
+      ]
+    },
+    {
+      "name": "Puparazzi Grooming",
+      "address": null,
+      "phone": null,
+      "reason": "The listed website returned 404, so facts could not be confirmed.",
+      "source_urls": [
+        "https://www.puparazzigrooming.org/"
+      ]
+    },
+    {
+      "name": "Pamper 4 Paws Mount Vernon",
+      "address": null,
+      "phone": null,
+      "reason": "pamper4paws.com did not load in a browser check on 2026-12-22, so facts could not be confirmed from the business site.",
+      "source_urls": [
+        "https://www.pamper4paws.com/"
+      ]
+    },
+    {
+      "name": "PetSmart Scarsdale",
+      "address": "777 White Plains Rd, Scarsdale, NY 10583",
+      "phone": "(914) 574-4407",
+      "reason": "The official Scarsdale store page does not state that this location has a grooming salon, and the guessed grooming page returned a missing page.",
+      "source_urls": [
+        "https://stores.petsmart.com/us/ny/scarsdale"
+      ]
+    },
+    {
+      "name": "The Grooming Spot Newtown",
+      "address": null,
+      "phone": null,
+      "reason": "No official business website was found. Directory pages are not used as a source.",
+      "source_urls": []
+    },
+    {
+      "name": "Petpura Mobile Pet Grooming",
+      "address": null,
+      "phone": "(203) 349-1227",
+      "reason": "The official site says the mobile service is fully booked and not accepting new clients.",
+      "source_urls": [
+        "https://www.petpuragrooming.com/"
+      ]
     }
   ],
   "search_centers": {
@@ -838,6 +4037,83 @@
         "lat": 41.0787079,
         "lng": -73.4692873,
         "coord_source": "OpenStreetMap Nominatim, Darien Connecticut USA, 2026-12-21"
+      },
+      {
+        "name": "Bethel",
+        "slug": "bethel",
+        "lat": 41.3712063,
+        "lng": -73.4140097,
+        "coord_source": "OpenStreetMap Nominatim, Bethel, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Monroe",
+        "slug": "monroe",
+        "lat": 41.3325962,
+        "lng": -73.2073358,
+        "coord_source": "OpenStreetMap Nominatim, Monroe, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Danbury",
+        "slug": "danbury",
+        "lat": 41.394817,
+        "lng": -73.4540111,
+        "coord_source": "OpenStreetMap Nominatim, Danbury, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Bridgeport",
+        "slug": "bridgeport",
+        "lat": 41.1792695,
+        "lng": -73.1887863,
+        "coord_source": "OpenStreetMap Nominatim, Bridgeport, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Stratford",
+        "slug": "stratford",
+        "lat": 41.1923646,
+        "lng": -73.1304917,
+        "coord_source": "OpenStreetMap Nominatim, Stratford, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Shelton",
+        "slug": "shelton",
+        "lat": 41.3546999,
+        "lng": -73.1383092,
+        "coord_source": "OpenStreetMap Nominatim, Shelton, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Trumbull",
+        "slug": "trumbull",
+        "lat": 41.2428742,
+        "lng": -73.2006687,
+        "coord_source": "OpenStreetMap Nominatim, Trumbull, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Ridgefield",
+        "slug": "ridgefield",
+        "lat": 41.3070074,
+        "lng": -73.5017114,
+        "coord_source": "OpenStreetMap Nominatim, Ridgefield, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Southbury",
+        "slug": "southbury",
+        "lat": 41.4814848,
+        "lng": -73.2131693,
+        "coord_source": "OpenStreetMap Nominatim, Southbury, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Brookfield",
+        "slug": "brookfield",
+        "lat": 41.4824311,
+        "lng": -73.4095696,
+        "coord_source": "OpenStreetMap Nominatim, Brookfield, Connecticut, 2026-12-22"
+      },
+      {
+        "name": "Newtown",
+        "slug": "newtown",
+        "lat": 41.4134764,
+        "lng": -73.3086445,
+        "coord_source": "OpenStreetMap Nominatim, Newtown, Connecticut, 2026-12-22"
       }
     ]
   }

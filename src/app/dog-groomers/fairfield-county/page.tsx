@@ -6,9 +6,8 @@ import SponsorBlock from '@/components/westchester/SponsorBlock';
 import GroomerExplorer from '@/components/directory/GroomerExplorer';
 import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
 import {
-  dogGroomerPath,
+  dogGroomerItemPath,
   dogGroomersByRegion,
-  dogGroomersNotice,
   dogGroomersVerifiedDate,
   formatGroomerDate,
   groomerSearchCenters,
@@ -20,13 +19,17 @@ const places = businesses.map(toExplorerPlace);
 const centers = groomerSearchCenters.filter((c) => c.state === 'CT');
 
 export const metadata: Metadata = pageMeta({
-  title: fitTitle(['Dog Groomers Fairfield County CT', 'Dog Groomers in Fairfield County']),
+  title: fitTitle(['Dog Groomers in Fairfield County CT', 'Fairfield County Dog Groomers and Washes']),
   description: fitDescriptionVariants([
     [
       [
-        'Dog groomers and self serve dog washes in Fairfield County CT. Phone numbers, hours, and town lists for Stamford, Norwalk, and nearby.',
+        'Dog groomers, self serve dog washes, and mobile groomers in Fairfield County CT.',
       ],
-      [`${businesses.length} listings with call and booking options.`],
+      [
+        'Phone numbers, hours, and town lists for Stamford, Norwalk, and nearby.',
+        'Call or book a shop near your town.',
+        'Find a salon, wash, or mobile van.',
+      ],
     ],
   ]),
   path: '/dog-groomers/fairfield-county',
@@ -41,7 +44,7 @@ export default function FairfieldDogGroomersPage() {
         <JsonLd
           data={itemListJsonLd(
             'Dog groomers and self serve washes in Fairfield County CT',
-            businesses.map((b) => ({ name: b.name, path: dogGroomerPath(b) })),
+            businesses.map((b) => ({ name: b.name, path: dogGroomerItemPath(b) })),
           )}
         />
         <Breadcrumbs
@@ -54,15 +57,11 @@ export default function FairfieldDogGroomersPage() {
           ]}
         />
 
-        <p className="rounded-md border border-sun-300 bg-sun-100 px-4 py-3 text-sm font-semibold text-pine-950">
-          {dogGroomersNotice}
-        </p>
-
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
           Dog groomers in Fairfield County CT
         </h1>
         <p className="mt-4 text-lg text-ink-700">
-          {businesses.length} groomers and self serve washes in Stamford, Norwalk, Westport, and nearby towns. Checked{' '}
+          {businesses.length} groomers, self serve washes, and mobile vans in Stamford, Norwalk, Greenwich, and nearby towns. Checked{' '}
           {checked}.
         </p>
 

@@ -6,20 +6,21 @@ import JsonLd from '@/components/seo/JsonLd';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
 import SimplePlaceMap from '@/components/westchester/SimplePlaceMap';
 import PhoneFirstActions from '@/components/directory/PhoneFirstActions';
-import DirectoryPlaceCard from '@/components/directory/DirectoryPlaceCard';
-import { absUrl, fitDescriptionVariants, pageMeta } from '@/lib/seo';
+import GroomerListingCard from '@/components/directory/GroomerListingCard';
+import { absUrl, pageMeta } from '@/lib/seo';
 import { haversineMiles, formatMiles } from '@/lib/geo';
 import {
   allDogGroomers,
   detailDogGroomers,
+  dogGroomerDetailDescription,
   dogGroomerDetailTitle,
   dogGroomerHubPath,
   dogGroomerPath,
-  dogGroomersNotice,
   formatGroomerDate,
   getDogGroomer,
   googleMapsDirectionsUrl,
   hasMapPin,
+  needsAddressByPhone,
   typeStatusLabel,
   toDirectoryPlace,
 } from '@/lib/dogGroomers';
@@ -38,15 +39,9 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
   const b = getDogGroomer(slug);
   if (!b) return {};
 
-  const phoneBit = b.phone ? ` Phone ${b.phone}.` : '';
   return pageMeta({
     title: dogGroomerDetailTitle(b),
-    description: fitDescriptionVariants([
-      [
-        [`${b.name} in ${b.town}, ${b.state}.${phoneBit} Hours, services, and how to book from the shop's own site.`],
-        ['Call or book ahead.', 'Call ahead to confirm hours.'],
-      ],
-    ]),
+    description: dogGroomerDetailDescription(b),
     path: dogGroomerPath(b),
   });
 }
@@ -116,11 +111,7 @@ export default async function DogGroomerDetailPage({ params }: { params: Promise
           ]}
         />
 
-        <p className="rounded-md border border-sun-300 bg-sun-100 px-4 py-3 text-sm font-semibold text-pine-950">
-          {dogGroomersNotice}
-        </p>
-
-        <div className="mt-6">
+        <div>
           <span className="inline-flex whitespace-nowrap rounded-md bg-cream px-2.5 py-1 text-xs font-semibold text-ink-800 ring-1 ring-inset ring-line">
             {statusLabel}
           </span>
@@ -154,6 +145,13 @@ export default async function DogGroomerDetailPage({ params }: { params: Promise
             <div>
               <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Address</dt>
               <dd className="mt-1 text-ink-900">{b.address}</dd>
+            </div>
+          ) : needsAddressByPhone(b) ? (
+            <div>
+              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Address</dt>
+              <dd className="mt-1 text-ink-900">
+                {b.town}, {b.state}. By appointment. Call for the address.
+              </dd>
             </div>
           ) : null}
           {b.is_mobile && b.service_area?.length ? (
@@ -200,12 +198,6 @@ export default async function DogGroomerDetailPage({ params }: { params: Promise
               <dd className="mt-1 text-ink-900">{b.requirements_stated}</dd>
             </div>
           ) : null}
-          {b.notes ? (
-            <div>
-              <dt className="text-sm font-semibold uppercase tracking-wide text-ink-500">Note</dt>
-              <dd className="mt-1 text-ink-900">{b.notes}</dd>
-            </div>
-          ) : null}
         </dl>
 
         <p className="mt-8 text-ink-700">{b.summary}</p>
@@ -216,7 +208,9 @@ export default async function DogGroomerDetailPage({ params }: { params: Promise
           </div>
         ) : (
           <p className="mt-8 rounded-md bg-cream px-4 py-3 text-sm text-ink-700 ring-1 ring-inset ring-line">
-            This mobile groomer does not publish a public street address, so there is no map pin here.
+            {b.is_mobile
+              ? 'This mobile groomer comes to you, so there is no shop map pin here.'
+              : 'Call for the address before you visit. There is no map pin on this page.'}
           </p>
         )}
 
@@ -239,10 +233,13 @@ export default async function DogGroomerDetailPage({ params }: { params: Promise
             <ul className="mt-4 space-y-4">
               {nearestByDistance.map(({ other, miles }) => (
                 <li key={other.id}>
-                  <DirectoryPlaceCard
+                  <GroomerListingCard
                     place={toDirectoryPlace(other)}
                     hoursLabel={typeStatusLabel(other)}
                     milesLabel={formatMiles(miles)}
+                    hasDetailPage={other.has_detail_page}
+                    officialUrl={other.official_source_url}
+                    callForAddress={!other.address && !other.is_mobile}
                   />
                 </li>
               ))}

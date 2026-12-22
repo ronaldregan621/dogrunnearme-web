@@ -6,9 +6,8 @@ import SponsorBlock from '@/components/westchester/SponsorBlock';
 import GroomerExplorer from '@/components/directory/GroomerExplorer';
 import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
 import {
-  dogGroomerPath,
+  dogGroomerItemPath,
   dogGroomersByRegion,
-  dogGroomersNotice,
   dogGroomersVerifiedDate,
   formatGroomerDate,
   groomerSearchCenters,
@@ -20,13 +19,17 @@ const places = businesses.map(toExplorerPlace);
 const centers = groomerSearchCenters.filter((c) => c.state === 'NY');
 
 export const metadata: Metadata = pageMeta({
-  title: fitTitle(['Dog Groomers Westchester County NY', 'Dog Groomers in Westchester NY']),
+  title: fitTitle(['Dog Groomers in Westchester County NY', 'Westchester Dog Groomers and Washes']),
   description: fitDescriptionVariants([
     [
       [
-        'Dog groomers, self serve dog washes, and mobile groomers in Westchester County NY. Phone numbers, hours, and town lists.',
+        'Dog groomers, self serve dog washes, and mobile groomers in Westchester County NY.',
       ],
-      [`${businesses.length} listings from White Plains to Mount Kisco and the Sound Shore.`],
+      [
+        'Phone numbers, hours, and town lists for local dog owners.',
+        'Call or book a shop near your town.',
+        'Find a salon, wash, or mobile van.',
+      ],
     ],
   ]),
   path: '/dog-groomers/westchester',
@@ -41,7 +44,7 @@ export default function WestchesterDogGroomersPage() {
         <JsonLd
           data={itemListJsonLd(
             'Dog groomers and self serve washes in Westchester County NY',
-            businesses.map((b) => ({ name: b.name, path: dogGroomerPath(b) })),
+            businesses.map((b) => ({ name: b.name, path: dogGroomerItemPath(b) })),
           )}
         />
         <Breadcrumbs
@@ -54,11 +57,7 @@ export default function WestchesterDogGroomersPage() {
           ]}
         />
 
-        <p className="rounded-md border border-sun-300 bg-sun-100 px-4 py-3 text-sm font-semibold text-pine-950">
-          {dogGroomersNotice}
-        </p>
-
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
           Dog groomers in Westchester NY
         </h1>
         <p className="mt-4 text-lg text-ink-700">

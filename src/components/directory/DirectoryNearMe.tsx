@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { LoaderCircle, LocateFixed, Search } from 'lucide-react';
 import Icon from '@/components/ui/Icon';
 import { formatMiles, geoFailureFromCode, haversineMiles, type GeoFailure } from '@/lib/geo';
@@ -42,6 +42,7 @@ export default function DirectoryNearMe({
   deniedHint = 'Type a town or ZIP above to sort hospitals without sharing your location.',
   limit = 5,
   className,
+  renderResult,
 }: {
   places: DirectoryMapPlace[];
   centers: SearchCenter[];
@@ -55,6 +56,7 @@ export default function DirectoryNearMe({
   deniedHint?: string;
   limit?: number;
   className?: string;
+  renderResult?: (place: DirectoryMapPlace, milesLabel: string) => ReactNode;
 }) {
   const [state, setState] = useState<State>({ kind: 'idle' });
   const [query, setQuery] = useState('');
@@ -178,11 +180,15 @@ export default function DirectoryNearMe({
               <ul className="space-y-4">
                 {state.results.map(({ place, miles }) => (
                   <li key={place.id}>
-                    <DirectoryPlaceCard
-                      place={place}
-                      hoursLabel={hoursLabelFor(place)}
-                      milesLabel={formatMiles(miles)}
-                    />
+                    {renderResult ? (
+                      renderResult(place, formatMiles(miles))
+                    ) : (
+                      <DirectoryPlaceCard
+                        place={place}
+                        hoursLabel={hoursLabelFor(place)}
+                        milesLabel={formatMiles(miles)}
+                      />
+                    )}
                   </li>
                 ))}
               </ul>

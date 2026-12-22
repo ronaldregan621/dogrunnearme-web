@@ -9,10 +9,9 @@ import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/li
 import {
   allDogGroomers,
   dogGroomerHubPath,
-  dogGroomerPath,
+  dogGroomerItemPath,
   dogGroomersByRegion,
   dogGroomersByType,
-  dogGroomersNotice,
   dogGroomersVerifiedDate,
   formatGroomerDate,
   groomerExplorerPlaces,
@@ -36,9 +35,13 @@ export const metadata: Metadata = pageMeta({
   description: fitDescriptionVariants([
     [
       [
-        'Find dog groomers, self serve dog washes, and mobile groomers in Westchester County NY and Fairfield County CT. Call or book a nearby shop.',
+        'Find dog groomers, self serve dog washes, and mobile groomers in Westchester County NY and Fairfield County CT.',
       ],
-      [`${listed.length} listings with phone numbers and source links.`],
+      [
+        'Phone numbers and hours are on each listing.',
+        'Call or book a nearby shop.',
+        'Search by town or ZIP.',
+      ],
     ],
   ]),
   path: '/dog-groomers',
@@ -53,7 +56,7 @@ export default function DogGroomersHubPage() {
         <JsonLd
           data={itemListJsonLd(
             'Dog groomers and self serve washes in Westchester and Fairfield County',
-            listed.map((b) => ({ name: b.name, path: dogGroomerPath(b) })),
+            listed.map((b) => ({ name: b.name, path: dogGroomerItemPath(b) })),
           )}
         />
         <Breadcrumbs
@@ -62,16 +65,12 @@ export default function DogGroomersHubPage() {
           items={[{ name: 'Home', href: '/' }, { name: 'Dog groomers' }]}
         />
 
-        <p className="rounded-md border border-sun-300 bg-sun-100 px-4 py-3 text-sm font-semibold text-pine-950">
-          {dogGroomersNotice}
-        </p>
-
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
           Dog groomers in Westchester and Fairfield County
         </h1>
         <p className="mt-4 text-lg text-ink-700">
-          Phone numbers, hours, and booking links for {listed.length} groomers, self serve washes, and mobile vans.
-          Checked {checked}. This site does not partner with these businesses.
+          Phone numbers, hours, and booking details for {listed.length} groomers, self serve washes, and mobile vans.
+          Checked {checked}.
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">

@@ -3,9 +3,9 @@
 import { useMemo, useState } from 'react';
 import DirectoryMap from '@/components/directory/DirectoryMap';
 import DirectoryNearMe from '@/components/directory/DirectoryNearMe';
-import DirectoryPlaceCard from '@/components/directory/DirectoryPlaceCard';
+import GroomerListingCard from '@/components/directory/GroomerListingCard';
 import type { DirectoryMapPlace, SearchCenter } from '@/lib/directoryTypes';
-import type { GroomerType } from '@/lib/dogGroomers';
+import type { GroomerExplorerPlace, GroomerType } from '@/lib/dogGroomers';
 import { resolveGroomerSearchQuery } from '@/lib/dogGroomers';
 import { cn } from '@/lib/cn';
 
@@ -18,12 +18,12 @@ const FILTERS: Array<{ key: FilterKey; label: string }> = [
   { key: 'mobile_groomer', label: 'Mobile groomers' },
 ];
 
-function matchesFilter(place: DirectoryMapPlace & { types?: GroomerType[] }, filter: FilterKey): boolean {
+function matchesFilter(place: GroomerExplorerPlace, filter: FilterKey): boolean {
   if (filter === 'all') return true;
   return (place.types ?? []).includes(filter);
 }
 
-export type GroomerMapPlace = DirectoryMapPlace & { types: GroomerType[] };
+export type GroomerMapPlace = GroomerExplorerPlace;
 
 export default function GroomerExplorer({
   places,
@@ -32,7 +32,7 @@ export default function GroomerExplorer({
   nearMeTitle = 'Find a dog groomer near me',
   nearMeDescription = 'Use your location, or type a town or ZIP. Call or book ahead.',
 }: {
-  places: GroomerMapPlace[];
+  places: GroomerExplorerPlace[];
   centers: SearchCenter[];
   mapLabel: string;
   nearMeTitle?: string;
@@ -97,12 +97,25 @@ export default function GroomerExplorer({
         doneSearchLabel={(name) => `Closest shops to ${name}`}
         emptyResultsLabel="No shops with a map pin to show for this search."
         deniedHint="Type a town or ZIP above to sort shops without sharing your location."
+        renderResult={(place, milesLabel) => {
+          const groomer = place as GroomerExplorerPlace;
+          return (
+            <GroomerListingCard
+              place={groomer}
+              hoursLabel={groomer.statusText}
+              milesLabel={milesLabel}
+              hasDetailPage={groomer.hasDetailPage}
+              officialUrl={groomer.officialUrl}
+              callForAddress={!groomer.address && groomer.statusText !== 'Mobile groomer'}
+            />
+          );
+        }}
       />
 
       <div>
         <h2 className="font-display text-2xl font-bold text-pine-950">Map</h2>
         <p className="mt-2 text-sm text-ink-700">
-          Tap a pin for details. Mobile groomers without a public street address are listed below the map, not as pins.
+          Tap a pin for the shop. Mobile groomers and studios that do not publish a street address are listed below the map, not as pins.
         </p>
         <div className="mt-4">
           <DirectoryMap places={mapPlaces} label={mapLabel} activeId={activeId} />
@@ -133,7 +146,13 @@ export default function GroomerExplorer({
                     onFocus={() => setActiveId(place.id)}
                     onBlur={() => setActiveId(null)}
                   >
-                    <DirectoryPlaceCard place={place} hoursLabel={place.statusText} />
+                    <GroomerListingCard
+                      place={place}
+                      hoursLabel={place.statusText}
+                      hasDetailPage={place.hasDetailPage}
+                      officialUrl={place.officialUrl}
+                      callForAddress={!place.address && place.statusText !== 'Mobile groomer'}
+                    />
                   </li>
                 ))}
               </ul>

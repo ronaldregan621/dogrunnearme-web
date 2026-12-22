@@ -3,12 +3,11 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import SponsorBlock from '@/components/westchester/SponsorBlock';
-import DirectoryPlaceCard from '@/components/directory/DirectoryPlaceCard';
+import GroomerListingCard from '@/components/directory/GroomerListingCard';
 import GroomingGuidance from '@/components/directory/GroomingGuidance';
 import { fitDescriptionVariants, fitTitle, itemListJsonLd, pageMeta } from '@/lib/seo';
 import {
-  dogGroomerPath,
-  dogGroomersNotice,
+  dogGroomerItemPath,
   dogGroomersVerifiedDate,
   formatGroomerDate,
   selfServeWashes,
@@ -16,6 +15,7 @@ import {
   toDirectoryPlace,
   typeStatusLabel,
 } from '@/lib/dogGroomers';
+
 
 const washes = sortDogGroomers(selfServeWashes());
 const westchester = washes.filter((b) => b.region === 'westchester');
@@ -26,9 +26,13 @@ export const metadata: Metadata = pageMeta({
   description: fitDescriptionVariants([
     [
       [
-        'Self serve dog wash locations in Westchester County NY and Fairfield County CT. Phone numbers, hours, and addresses from each shop.',
+        'Self serve dog wash locations in Westchester County NY and Fairfield County CT.',
       ],
-      [`${washes.length} places where you can wash your dog yourself.`],
+      [
+        'Phone numbers, hours, and addresses from each shop.',
+        'Call ahead if you want to check wash hours.',
+        'Find a wash near your town.',
+      ],
     ],
   ]),
   path: '/self-serve-dog-wash',
@@ -43,7 +47,7 @@ export default function SelfServeDogWashPage() {
         <JsonLd
           data={itemListJsonLd(
             'Self serve dog wash locations in Westchester and Fairfield County',
-            washes.map((b) => ({ name: b.name, path: dogGroomerPath(b) })),
+            washes.map((b) => ({ name: b.name, path: dogGroomerItemPath(b) })),
           )}
         />
         <Breadcrumbs
@@ -56,11 +60,7 @@ export default function SelfServeDogWashPage() {
           ]}
         />
 
-        <p className="rounded-md border border-sun-300 bg-sun-100 px-4 py-3 text-sm font-semibold text-pine-950">
-          {dogGroomersNotice}
-        </p>
-
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight text-pine-950 sm:text-5xl">
           Self serve dog wash near Westchester and Fairfield
         </h1>
         <p className="mt-4 text-lg text-ink-700">
@@ -90,7 +90,13 @@ export default function SelfServeDogWashPage() {
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {washes.map((b) => (
               <li key={b.id}>
-                <DirectoryPlaceCard place={toDirectoryPlace(b)} hoursLabel={typeStatusLabel(b)} />
+                <GroomerListingCard
+                  place={toDirectoryPlace(b)}
+                  hoursLabel={typeStatusLabel(b)}
+                  hasDetailPage={b.has_detail_page}
+                  officialUrl={b.official_source_url}
+                  callForAddress={!b.address && !b.is_mobile}
+                />
               </li>
             ))}
           </ul>
