@@ -168,7 +168,7 @@ export default function NycIndexPage() {
                     <span className="block font-semibold leading-snug text-ink-900 group-hover:text-pine-700">{park.name}</span>
                     <span className="block text-xs text-ink-500">
                       {park.location.address}, {park.location.borough}
-                      {`. Hours ${park.hours.open} to ${park.hours.close}`}
+                      {`. ${park.hours.close ? `Hours ${park.hours.open} to ${park.hours.close}` : park.hours.open}`}
                       {park.features.separateAreas ? ', separate areas' : ''}
                       {park.features.waterFountain ? ', water fountain' : ''}
                       {park.features.shade ? ', shade' : ''}
