@@ -95,8 +95,9 @@ export default function Home() {
               ))}
             </h1>
             <p className="text-body-lg hero-in-block mt-5 max-w-xl text-ink-700" style={{ animationDelay: '480ms' }}>
-              Dog runs across Westchester with hours, rules, permit costs and what to expect before you go. We list{' '}
-              {listedRuns.length} runs and dog parks, each with its source and the date we last checked it.
+              From Bark Dog Park on Brockway Place in White Plains to Abendroth in Port Chester and Playland Dog Beach in
+              Rye, we list {listedRuns.length} Westchester runs with the hours, permit cost, and posted rules each town
+              publishes, plus the date we last checked the source.
             </p>
 
             <div className="hero-in-block mt-8 max-w-2xl" style={{ animationDelay: '560ms' }}>
@@ -210,8 +211,8 @@ export default function Home() {
             <SectionHeader
               id="map-heading"
               eyebrow="Dog park map"
-              title="Explore the map"
-              intro="Tap a filter to see only the runs where our sources confirm it. Then open a pin for hours and permit rules."
+              title="Explore the Westchester map"
+              intro="Filter for free entry, a small dog area, water, shade, or a fence when our sources confirm it. Open a pin for that run's hours and permit line."
             />
           </Reveal>
           <Reveal className="mt-8">
@@ -348,10 +349,11 @@ export default function Home() {
                 How we check every listing
               </h2>
               <p className="prose-width mt-3 text-ink-700">
-                For each Westchester run we look for the page published by the town, village, city or county that runs it,
-                and take the hours, permit cost and rules from there. When there is no official page, the listing says so and
-                names the other sources we used. When a detail is not published, we say &ldquo;Not listed&rdquo; instead of
-                guessing. Every run page shows the date we last checked it, and you can report a change from any run page.
+                For each Westchester run we read the page from the town, village, city, or county that operates it, then copy
+                the hours, permit cost, and rules from there. New Rochelle&apos;s Ward Acres permit page, White Plains
+                membership PDF, and Westchester County Parks Be Informed page are the kinds of sources we use. When a detail
+                is missing we write &ldquo;Not listed&rdquo; instead of guessing. Every run page shows the date we checked it,
+                and you can report a change from that page.
               </p>
             </div>
           </Reveal>

@@ -44,7 +44,7 @@ const check = (ok, msg) => {
 // 1. Page counts
 const runPages = listHtml(path.join(APP, 'dog-runs'));
 // M4 adds one static guide under /westchester. It is not a town page, and no town may use its slug.
-const WESTCHESTER_STATIC = ['best-dog-runs'];
+const WESTCHESTER_STATIC = ['best-dog-runs', 'dog-park-rules', 'seasonal-conditions'];
 const townPages = listHtml(path.join(APP, 'westchester')).filter((p) => !WESTCHESTER_STATIC.includes(path.basename(p, '.html')));
 const hub = path.join(APP, 'westchester.html');
 const expectedRuns = runsJson.dog_runs.map((r) => `${slugify(r.town)}/${slugify(r.name)}`).sort();

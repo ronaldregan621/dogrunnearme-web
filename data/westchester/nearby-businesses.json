@@ -1,0 +1,1025 @@
+{
+  "source": "OpenStreetMap Overpass API (shop=pet, amenity=veterinary)",
+  "source_url": "https://www.openstreetmap.org/copyright",
+  "fetched_note": "Queried Overpass around Westchester dog run coordinates. Names and websites come from OSM tags. Distances are straight line miles from each run.",
+  "radius_miles": 8,
+  "by_run": {
+    "wp-bark-park": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 2.2,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 5.7,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "The Animal Cardiology Center - Westchester",
+        "kind": "veterinary",
+        "town": "White Plains",
+        "address": "25 West Red Oak Lane",
+        "website": "https://www.taccvets.com/westchester",
+        "miles": 2.2,
+        "osm_id": "node/13640758261"
+      },
+      {
+        "name": "Feline Veterinary Medical Center",
+        "kind": "veterinary",
+        "town": "Ardsley",
+        "address": "917 Saw Mill River Road",
+        "website": "https://felinevetmed.com",
+        "miles": 4.8,
+        "osm_id": "node/8805917300"
+      }
+    ],
+    "wp-battle-hill": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 1.0,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 4.5,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Feline Veterinary Medical Center",
+        "kind": "veterinary",
+        "town": "Ardsley",
+        "address": "917 Saw Mill River Road",
+        "website": "https://felinevetmed.com",
+        "miles": 3.2,
+        "osm_id": "node/8805917300"
+      },
+      {
+        "name": "The Animal Cardiology Center - Westchester",
+        "kind": "veterinary",
+        "town": "White Plains",
+        "address": "25 West Red Oak Lane",
+        "website": "https://www.taccvets.com/westchester",
+        "miles": 3.3,
+        "osm_id": "node/13640758261"
+      }
+    ],
+    "greenburgh-east-rumbrook": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 1.2,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 4.4,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Feline Veterinary Medical Center",
+        "kind": "veterinary",
+        "town": "Ardsley",
+        "address": "917 Saw Mill River Road",
+        "website": "https://felinevetmed.com",
+        "miles": 1.9,
+        "osm_id": "node/8805917300"
+      },
+      {
+        "name": "Banfield Pet Hospital",
+        "kind": "veterinary",
+        "town": "Yonkers",
+        "address": "2290 Central Park Avenue",
+        "website": "https://www.banfield.com/locations/veterinarians/ny/yonkers/yon",
+        "miles": 4.5,
+        "osm_id": "node/10016161857"
+      }
+    ],
+    "yonkers-trevor-park": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Closter",
+        "address": "59 Vervalen Street",
+        "website": "https://stores.petco.com/nj/closter/pet-supplies-closter-nj-5837.html",
+        "miles": 3.3,
+        "osm_id": "node/6113919177"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 3.9,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Banfield Pet Hospital",
+        "kind": "veterinary",
+        "town": "Yonkers",
+        "address": "2290 Central Park Avenue",
+        "website": "https://www.banfield.com/locations/veterinarians/ny/yonkers/yon",
+        "miles": 3.8,
+        "osm_id": "node/10016161857"
+      },
+      {
+        "name": "Petchester Veterinary",
+        "kind": "veterinary",
+        "town": "Eastchester",
+        "address": "309 White Plains Road",
+        "website": "https://www.petchesterveterinary.com/",
+        "miles": 4.1,
+        "osm_id": "way/1356103432"
+      }
+    ],
+    "yonkers-ridge-hill": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 1.8,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Closter",
+        "address": "59 Vervalen Street",
+        "website": "https://stores.petco.com/nj/closter/pet-supplies-closter-nj-5837.html",
+        "miles": 5.3,
+        "osm_id": "node/6113919177"
+      },
+      {
+        "name": "Banfield Pet Hospital",
+        "kind": "veterinary",
+        "town": "Yonkers",
+        "address": "2290 Central Park Avenue",
+        "website": "https://www.banfield.com/locations/veterinarians/ny/yonkers/yon",
+        "miles": 1.7,
+        "osm_id": "node/10016161857"
+      },
+      {
+        "name": "Petchester Veterinary",
+        "kind": "veterinary",
+        "town": "Eastchester",
+        "address": "309 White Plains Road",
+        "website": "https://www.petchesterveterinary.com/",
+        "miles": 2.1,
+        "osm_id": "way/1356103432"
+      }
+    ],
+    "new-rochelle-paws-place": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 2.3,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 2.9,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Petchester Veterinary",
+        "kind": "veterinary",
+        "town": "Eastchester",
+        "address": "309 White Plains Road",
+        "website": "https://www.petchesterveterinary.com/",
+        "miles": 1.9,
+        "osm_id": "way/1356103432"
+      },
+      {
+        "name": "Banfield Pet Hospital",
+        "kind": "veterinary",
+        "town": "Yonkers",
+        "address": "2290 Central Park Avenue",
+        "website": "https://www.banfield.com/locations/veterinarians/ny/yonkers/yon",
+        "miles": 2.9,
+        "osm_id": "node/10016161857"
+      }
+    ],
+    "mamaroneck-harbor-island": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 0.8,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 5.4,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Petchester Veterinary",
+        "kind": "veterinary",
+        "town": "Eastchester",
+        "address": "309 White Plains Road",
+        "website": "https://www.petchesterveterinary.com/",
+        "miles": 4.3,
+        "osm_id": "way/1356103432"
+      },
+      {
+        "name": "The Animal Cardiology Center - Westchester",
+        "kind": "veterinary",
+        "town": "White Plains",
+        "address": "25 West Red Oak Lane",
+        "website": "https://www.taccvets.com/westchester",
+        "miles": 4.9,
+        "osm_id": "node/13640758261"
+      }
+    ],
+    "port-chester-abendroth": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 5.4,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 6.9,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Veterinary Eye Center",
+        "kind": "veterinary",
+        "town": "Greenwich",
+        "address": "100 Putnam Green",
+        "website": "https://www.vecct.com/",
+        "miles": 1.9,
+        "osm_id": "node/13398378939"
+      },
+      {
+        "name": "Hospital for Veterinary Surgery - Connecticut",
+        "kind": "veterinary",
+        "town": "Greenwich",
+        "address": "100 Putnam Green",
+        "website": "https://www.hvsct.com",
+        "miles": 1.9,
+        "osm_id": "node/13397175888"
+      }
+    ],
+    "harrison-dog-park": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 2.8,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 6.1,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "The Animal Cardiology Center - Westchester",
+        "kind": "veterinary",
+        "town": "White Plains",
+        "address": "25 West Red Oak Lane",
+        "website": "https://www.taccvets.com/westchester",
+        "miles": 3.2,
+        "osm_id": "node/13640758261"
+      },
+      {
+        "name": "Veterinary Eye Center",
+        "kind": "veterinary",
+        "town": "Greenwich",
+        "address": "100 Putnam Green",
+        "website": "https://www.vecct.com/",
+        "miles": 4.4,
+        "osm_id": "node/13398378939"
+      }
+    ],
+    "sleepy-hollow-kingsland-point": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 5.0,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 8.0,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Feline Veterinary Medical Center",
+        "kind": "veterinary",
+        "town": "Ardsley",
+        "address": "917 Saw Mill River Road",
+        "website": "https://felinevetmed.com",
+        "miles": 4.9,
+        "osm_id": "node/8805917300"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 7.8,
+        "osm_id": "node/5965305785"
+      }
+    ],
+    "croton-black-rock": [
+      {
+        "name": "Croton Pet Station",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 1.6,
+        "osm_id": "node/13819037422"
+      },
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 6.6,
+        "osm_id": "node/2837206946"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 1.4,
+        "osm_id": "way/700863682"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 3.7,
+        "osm_id": "node/5965305785"
+      }
+    ],
+    "ossining-cedar-lane": [
+      {
+        "name": "Croton Pet Station",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 1.3,
+        "osm_id": "node/13819037422"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 7.5,
+        "osm_id": "node/13392067872"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 2.1,
+        "osm_id": "way/700863682"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 2.7,
+        "osm_id": "node/5965305785"
+      }
+    ],
+    "ossining-ryder-park": [
+      {
+        "name": "Croton Pet Station",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 3.5,
+        "osm_id": "node/13819037422"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 6.3,
+        "osm_id": "node/13392067872"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 1.4,
+        "osm_id": "node/5965305785"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 4.4,
+        "osm_id": "way/700863682"
+      }
+    ],
+    "peekskill-dog-park": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 2.2,
+        "osm_id": "node/2837206946"
+      },
+      {
+        "name": "Croton Pet Station",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 7.1,
+        "osm_id": "node/13819037422"
+      },
+      {
+        "name": "Mohegan Lake Veterinary Hospital",
+        "kind": "veterinary",
+        "town": "Mohegan Lake",
+        "address": "1960 E Main St",
+        "website": "https://www.moheganlakevet.com",
+        "miles": 3.1,
+        "osm_id": "node/12969531787"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 6.2,
+        "osm_id": "way/700863682"
+      }
+    ],
+    "pleasantville-dog-park": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 5.8,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Croton Pet Station",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 6.6,
+        "osm_id": "node/13819037422"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 4.3,
+        "osm_id": "node/5965305785"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 7.6,
+        "osm_id": "way/700863682"
+      }
+    ],
+    "elmsford-dog-park": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 1.5,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 5.8,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Feline Veterinary Medical Center",
+        "kind": "veterinary",
+        "town": "Ardsley",
+        "address": "917 Saw Mill River Road",
+        "website": "https://felinevetmed.com",
+        "miles": 3.2,
+        "osm_id": "node/8805917300"
+      },
+      {
+        "name": "The Animal Cardiology Center - Westchester",
+        "kind": "veterinary",
+        "town": "White Plains",
+        "address": "25 West Red Oak Lane",
+        "website": "https://www.taccvets.com/westchester",
+        "miles": 5.6,
+        "osm_id": "node/13640758261"
+      }
+    ],
+    "bedford-canine-commons": [
+      {
+        "name": "Wild Birds Unlimited",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 2.3,
+        "osm_id": "node/13411156797"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 2.8,
+        "osm_id": "node/13392067872"
+      },
+      {
+        "name": "Katonah Bedford Veterinary Center",
+        "kind": "veterinary",
+        "town": null,
+        "address": null,
+        "website": "https://vcahospitals.com/",
+        "miles": 2.2,
+        "osm_id": "node/13411139157"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 7.9,
+        "osm_id": "node/5965305785"
+      }
+    ],
+    "cortlandt-sprout-brook": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 2.7,
+        "osm_id": "node/2837206946"
+      },
+      {
+        "name": "Mohegan Lake Veterinary Hospital",
+        "kind": "veterinary",
+        "town": "Mohegan Lake",
+        "address": "1960 E Main St",
+        "website": "https://www.moheganlakevet.com",
+        "miles": 3.4,
+        "osm_id": "node/12969531787"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 7.7,
+        "osm_id": "way/700863682"
+      }
+    ],
+    "yorktown-paw-park": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 1.6,
+        "osm_id": "node/2837206946"
+      },
+      {
+        "name": "Feed Barn - Pet Supply",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 5.9,
+        "osm_id": "node/12723855589"
+      },
+      {
+        "name": "Mohegan Lake Veterinary Hospital",
+        "kind": "veterinary",
+        "town": "Mohegan Lake",
+        "address": "1960 E Main St",
+        "website": "https://www.moheganlakevet.com",
+        "miles": 1.7,
+        "osm_id": "node/12969531787"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 6.8,
+        "osm_id": "way/700863682"
+      }
+    ],
+    "somers-dog-park": [
+      {
+        "name": "Feed Barn - Pet Supply",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 3.8,
+        "osm_id": "node/12723855589"
+      },
+      {
+        "name": "Wild Birds Unlimited",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 7.0,
+        "osm_id": "node/13411156797"
+      },
+      {
+        "name": "Katonah Bedford Veterinary Center",
+        "kind": "veterinary",
+        "town": null,
+        "address": null,
+        "website": "https://vcahospitals.com/",
+        "miles": 7.0,
+        "osm_id": "node/13411139157"
+      },
+      {
+        "name": "Progressive Animal Hospital",
+        "kind": "veterinary",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 0.2,
+        "osm_id": "node/12688642731"
+      }
+    ],
+    "north-castle-armonk": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 6.7,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 7.3,
+        "osm_id": "node/13392067872"
+      },
+      {
+        "name": "The Animal Cardiology Center - Westchester",
+        "kind": "veterinary",
+        "town": "White Plains",
+        "address": "25 West Red Oak Lane",
+        "website": "https://www.taccvets.com/westchester",
+        "miles": 6.9,
+        "osm_id": "node/13640758261"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 7.0,
+        "osm_id": "node/5965305785"
+      }
+    ],
+    "ardsley-mcdowell": [
+      {
+        "name": "PetSmart",
+        "kind": "pet_store",
+        "town": "White Plains",
+        "address": "369 Tarrytown Road",
+        "website": "https://www.petsmart.com/stores/us/ny/greenburgh-store2353.html",
+        "miles": 2.3,
+        "osm_id": "node/6483948886"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 2.8,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Feline Veterinary Medical Center",
+        "kind": "veterinary",
+        "town": "Ardsley",
+        "address": "917 Saw Mill River Road",
+        "website": "https://felinevetmed.com",
+        "miles": 0.8,
+        "osm_id": "node/8805917300"
+      },
+      {
+        "name": "Banfield Pet Hospital",
+        "kind": "veterinary",
+        "town": "Yonkers",
+        "address": "2290 Central Park Avenue",
+        "website": "https://www.banfield.com/locations/veterinarians/ny/yonkers/yon",
+        "miles": 2.9,
+        "osm_id": "node/10016161857"
+      }
+    ],
+    "bronxville-dog-park": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Yonkers",
+        "address": "2350 Central Park Avenue",
+        "website": "https://stores.petco.com/ny/yonkers/pet-supplies-yonkers-ny-1714.html",
+        "miles": 2.6,
+        "osm_id": "node/10016161840"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 3.8,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "Petchester Veterinary",
+        "kind": "veterinary",
+        "town": "Eastchester",
+        "address": "309 White Plains Road",
+        "website": "https://www.petchesterveterinary.com/",
+        "miles": 0.7,
+        "osm_id": "way/1356103432"
+      },
+      {
+        "name": "Banfield Pet Hospital",
+        "kind": "veterinary",
+        "town": "Yonkers",
+        "address": "2290 Central Park Avenue",
+        "website": "https://www.banfield.com/locations/veterinarians/ny/yonkers/yon",
+        "miles": 2.6,
+        "osm_id": "node/10016161857"
+      }
+    ],
+    "playland-dog-beach": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 4.3,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Glen Cove",
+        "address": "227 Forest Avenue",
+        "website": "https://stores.petco.com/ny/glencove",
+        "miles": 6.9,
+        "osm_id": "way/439055349"
+      },
+      {
+        "name": "Veterinary Eye Center",
+        "kind": "veterinary",
+        "town": "Greenwich",
+        "address": "100 Putnam Green",
+        "website": "https://www.vecct.com/",
+        "miles": 3.5,
+        "osm_id": "node/13398378939"
+      },
+      {
+        "name": "Hospital for Veterinary Surgery - Connecticut",
+        "kind": "veterinary",
+        "town": "Greenwich",
+        "address": "100 Putnam Green",
+        "website": "https://www.hvsct.com",
+        "miles": 3.5,
+        "osm_id": "node/13397175888"
+      }
+    ],
+    "rye-town-park-north-end-hill": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 3.7,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Glen Cove",
+        "address": "227 Forest Avenue",
+        "website": "https://stores.petco.com/ny/glencove",
+        "miles": 6.7,
+        "osm_id": "way/439055349"
+      },
+      {
+        "name": "Veterinary Eye Center",
+        "kind": "veterinary",
+        "town": "Greenwich",
+        "address": "100 Putnam Green",
+        "website": "https://www.vecct.com/",
+        "miles": 4.1,
+        "osm_id": "node/13398378939"
+      },
+      {
+        "name": "Hospital for Veterinary Surgery - Connecticut",
+        "kind": "veterinary",
+        "town": "Greenwich",
+        "address": "100 Putnam Green",
+        "website": "https://www.hvsct.com",
+        "miles": 4.1,
+        "osm_id": "node/13397175888"
+      }
+    ],
+    "new-castle-gedney-park": [
+      {
+        "name": "Croton Pet Station",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 4.3,
+        "osm_id": "node/13819037422"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": null,
+        "address": null,
+        "website": null,
+        "miles": 5.0,
+        "osm_id": "node/13392067872"
+      },
+      {
+        "name": "Millwood Animal Hospital",
+        "kind": "veterinary",
+        "town": "Millwood",
+        "address": "231 Saw Mill River Road",
+        "website": "https://millwoodanimalhosp.com",
+        "miles": 0.5,
+        "osm_id": "node/5965305785"
+      },
+      {
+        "name": "Croton Animal Hospital",
+        "kind": "veterinary",
+        "town": "Croton-on-Hudson",
+        "address": "7 South Riverside Avenue",
+        "website": "https://www.crotonanimalhospital.com",
+        "miles": 5.1,
+        "osm_id": "way/700863682"
+      }
+    ],
+    "larchmont-dog-beach": [
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Larchmont",
+        "address": "1275 West Boston Post Road",
+        "website": "https://stores.petco.com/ny/larchmont/pet-supplies-larchmont-ny-3719.html",
+        "miles": 1.4,
+        "osm_id": "way/830867294"
+      },
+      {
+        "name": "Petco",
+        "kind": "pet_store",
+        "town": "Bronx",
+        "address": "1750 East Gun Hill Road",
+        "website": "https://stores.petco.com/ny/bronx/pet-supplies-bronx-ny-3780.html",
+        "miles": 5.8,
+        "osm_id": "node/9009287010"
+      },
+      {
+        "name": "Petchester Veterinary",
+        "kind": "veterinary",
+        "town": "Eastchester",
+        "address": "309 White Plains Road",
+        "website": "https://www.petchesterveterinary.com/",
+        "miles": 4.2,
+        "osm_id": "way/1356103432"
+      },
+      {
+        "name": "Banfield Pet Hospital",
+        "kind": "veterinary",
+        "town": "Yonkers",
+        "address": "2290 Central Park Avenue",
+        "website": "https://www.banfield.com/locations/veterinarians/ny/yonkers/yon",
+        "miles": 5.9,
+        "osm_id": "node/10016161857"
+      }
+    ]
+  }
+}

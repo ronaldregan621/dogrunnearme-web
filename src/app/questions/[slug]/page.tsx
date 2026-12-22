@@ -8,6 +8,7 @@ import { faqJsonLd, pageMeta } from '@/lib/seo';
 import { QUESTION_SEO } from '@/lib/nycSeo';
 import Breadcrumbs from '@/components/westchester/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
+import { publicText, recommendableRuns, type RunWithSlugs } from '@/lib/westchester';
 
 export const dynamicParams = false;
 
@@ -26,6 +27,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMeta({ ...seo, path: `/questions/${question.slug}`, type: 'article' });
 }
 
+/** Stable hash so each question page rotates which three Westchester runs it highlights. */
+function hashSlug(slug: string): number {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) {
+    h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
+function pickWestchesterRuns(slug: string, count: number): RunWithSlugs[] {
+  const pool = recommendableRuns;
+  if (pool.length === 0) return [];
+  const start = hashSlug(slug) % pool.length;
+  const out: RunWithSlugs[] = [];
+  for (let i = 0; i < Math.min(count, pool.length); i++) {
+    out.push(pool[(start + i) % pool.length]);
+  }
+  return out;
+}
+
 export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const question = dogParkQuestions.find(q => q.slug === slug);
@@ -40,6 +61,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
 
   // The question and its full answer are both visible on the page, so FAQPage is allowed here.
   const jsonLd = faqJsonLd([{ q: question.title, a: question.fullAnswer }]);
+  const westchesterPicks = pickWestchesterRuns(question.slug, 3);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -74,6 +96,44 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         </div>
 
         <section className="mt-12 border-t pt-8">
+          <h2 className="text-2xl font-bold mb-4 text-gray-900">Westchester County options</h2>
+          <p className="text-gray-700 mb-4">
+            If you are comparing NYC dog parks with county runs, these three recommendable Westchester runs from our verified directory are a useful starting set for this topic.
+            Each listing uses the name, town, and address stored in our Westchester data. Hours, permits, and amenities are on the run page.
+          </p>
+          <ul className="space-y-4 mb-6">
+            {westchesterPicks.map((run) => (
+              <li key={run.id} className="text-gray-700">
+                <Link href={run.path} className="font-semibold text-pine-700 hover:underline">
+                  {run.name}
+                </Link>
+                {' '}in {run.town}
+                {run.address ? ` at ${publicText(run.address)}` : ''}
+                {run.city_state_zip ? `, ${publicText(run.city_state_zip)}` : ''}.
+                {run.hours ? ` Hours in our data: ${publicText(run.hours)}.` : ''}
+                {run.fenced ? ` Fenced note: ${publicText(run.fenced)}.` : ''}
+                {' '}Status: {run.status}.
+              </li>
+            ))}
+          </ul>
+          <p className="text-gray-700">
+            Read the{' '}
+            <Link href="/westchester/dog-park-rules" className="text-pine-700 font-semibold hover:underline">
+              Westchester dog park rules
+            </Link>
+            {' '}guide for permits and the county 6 foot leash rule, and check{' '}
+            <Link href="/westchester/seasonal-conditions" className="text-pine-700 font-semibold hover:underline">
+              seasonal conditions
+            </Link>
+            {' '}before planning a beach or seasonal visit. The full map and town list live on{' '}
+            <Link href="/westchester" className="text-pine-700 font-semibold hover:underline">
+              Westchester dog runs
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section className="mt-12 border-t pt-8">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Related Questions</h2>
           <div className="grid gap-4">
             {relatedQuestions.map((related) => (
@@ -94,18 +154,26 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         </section>
 
         <section className="mt-12 bg-green-50 p-6 rounded-lg">
-          <h2 className="text-xl font-bold mb-3">Find Dog Parks Near You</h2>
+          <h2 className="text-xl font-bold mb-3">Find dog parks by borough or county</h2>
           <p className="text-gray-700 mb-4">
-            Discover the best dog parks in your area with reviews, photos, and amenities.
+            Browse the NYC directory for parks with hours and amenity flags, open a borough page such as Manhattan or Brooklyn for a local shortlist, or switch to Westchester for fenced runs, beaches, and town pages with straight line distances.
           </p>
-          <Link 
-            href="/" 
-            className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
-          >
-            Browse Dog Parks Directory
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link 
+              href="/parks" 
+              className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
+            >
+              NYC dog parks directory
+            </Link>
+            <Link 
+              href="/westchester" 
+              className="inline-block border border-green-700 text-green-800 px-6 py-3 rounded-lg hover:bg-green-100 transition"
+            >
+              Westchester dog runs
+            </Link>
+          </div>
         </section>
       </article>
     </div>
   );
-} 
+}

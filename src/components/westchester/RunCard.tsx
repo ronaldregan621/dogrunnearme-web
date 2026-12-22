@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { RunWithSlugs } from '@/lib/westchester';
-import { displayHours, formatMiles, isRecommendable, showableRating, typeLabel } from '@/lib/westchester';
+import { cleanBody, displayHours, formatMiles, isRecommendable, showableRating, typeLabel } from '@/lib/westchester';
 import { classifyAll, type FilterKey } from '@/lib/filters';
 import { cn } from '@/lib/cn';
 import FeatureBadge from '@/components/ui/FeatureBadge';
@@ -84,9 +84,12 @@ export default function RunCard({
             {run.name}
           </Link>
         </Heading>
-        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-ink-500">
-          <Icon icon={ICONS.address} size={16} />
-          {showTown ? `${run.town}, NY` : run.city_state_zip}
+        <p className="mt-1.5 flex items-start gap-1.5 text-sm text-ink-500">
+          <Icon icon={ICONS.address} size={16} firstLine />
+          <span className="line-clamp-2">
+            {run.address ? cleanBody(run.address) : null}
+            {run.address ? (showTown ? ` · ${run.town}` : '') : showTown ? `${run.town}, NY` : run.city_state_zip}
+          </span>
         </p>
 
         {rating ? <Rating value={rating.rating} count={rating.count} size="sm" className="mt-3" /> : null}

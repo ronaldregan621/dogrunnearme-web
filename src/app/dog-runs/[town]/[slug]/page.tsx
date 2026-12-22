@@ -47,8 +47,11 @@ import Rating from '@/components/ui/Rating';
 import Reveal from '@/components/ui/Reveal';
 import { reportChangeHref } from '@/lib/site';
 import { pageMeta } from '@/lib/seo';
-import { runDescription, runJsonLd, runTitle } from '@/lib/westchesterSeo';
+import { runDescription, runFaqs, runJsonLd, runTitle } from '@/lib/westchesterSeo';
 import JsonLd from '@/components/seo/JsonLd';
+import FaqSection from '@/components/seo/FaqSection';
+import NearbyBusinesses from '@/components/westchester/NearbyBusinesses';
+import { nearbyForRun } from '@/lib/nearbyBusinesses';
 
 type Params = { town: string; slug: string };
 
@@ -216,6 +219,8 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
   const aka = cleanText(run.aka);
   const recommendable = run.status === 'open' || run.status === 'seasonal_currently_open';
   const reportHref = reportChangeHref(run.name, `${SITE_URL}${run.path}`);
+  const faqs = runFaqs(run);
+  const nearbyBiz = nearbyForRun(run.id);
 
   return (
     <div className="pb-6">
@@ -263,6 +268,13 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
             </span>
           </p>
           {aka ? <p className="mt-1 pl-7 text-sm text-ink-500">Also known as {aka.split(/;\s*/).join(', ')}</p> : null}
+          <p className="mt-4 max-w-3xl text-ink-700">
+            {run.operator ? `${cleanBody(run.operator)} runs ${cleanBody(run.name)}` : cleanBody(run.name)}
+            {run.access ? `. Access: ${publicText(run.access)}` : '.'}
+            {run.hours ? ` Hours: ${publicText(run.hours)}` : ''}
+            {run.permit_cost ? ` Permit cost: ${publicText(run.permit_cost)}` : ''}
+            {run.rules_summary ? ` Posted rules start with: ${publicText(run.rules_summary.split(/[.;]/)[0])}.` : ''}
+          </p>
           {rating ? <Rating value={rating.rating} count={rating.count} className="mt-4" /> : null}
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={directionsUrl(run)} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'md')}>
@@ -423,6 +435,12 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
             </Reveal>
           ) : null}
 
+          {nearbyBiz.length > 0 ? (
+            <Reveal>
+              <NearbyBusinesses runId={run.id} runName={run.name} />
+            </Reveal>
+          ) : null}
+
           <Reveal>
             <section aria-labelledby="sources-heading" className="rounded-xl border border-pine-100 bg-pine-50 p-6 md:p-8">
               <div className="flex items-start gap-4">
@@ -573,6 +591,16 @@ export default async function RunPage({ params }: { params: Promise<Params> }) {
           </Reveal>
         </Container>
       </section>
+
+      {faqs.length > 0 ? (
+        <FaqSection
+          id="run-faq-heading"
+          title={`${run.name}: common questions`}
+          intro="Answered from the same fields and sources shown above."
+          faqs={faqs}
+          className="mt-8 bg-cream py-12 md:py-16"
+        />
+      ) : null}
     </div>
   );
 }
