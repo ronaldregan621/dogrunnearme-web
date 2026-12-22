@@ -7,6 +7,7 @@ import { swimByRegion } from '@/lib/swimming';
 import { allLicenseTowns } from '@/lib/dogLicenses';
 import { allEmergencyVets, emergencyVetsByRegion } from '@/lib/emergencyVets';
 import { allDogGroomers, dogGroomersByRegion, selfServeWashes } from '@/lib/dogGroomers';
+import { allDogDaycare, boardingBusinesses, dogDaycareByRegion, trainingBusinesses } from '@/lib/dogDaycare';
 
 // /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
 // Built at build time from the same data as the pages, so every number here traces to data/westchester.
@@ -51,6 +52,11 @@ function body(): string {
     `- [Dog groomers in Westchester](${url('/dog-groomers/westchester')}): ${dogGroomersByRegion('westchester').length} listings`,
     `- [Dog groomers in Fairfield County](${url('/dog-groomers/fairfield-county')}): ${dogGroomersByRegion('fairfield').length} listings`,
     `- [Self serve dog wash](${url('/self-serve-dog-wash')}): ${selfServeWashes().length} places where you can wash your dog yourself`,
+    `- [Dog daycare](${url('/dog-daycare')}): ${allDogDaycare.length} daycare, boarding, and training businesses in Westchester and Fairfield County`,
+    `- [Dog daycare in Westchester](${url('/dog-daycare/westchester')}): ${dogDaycareByRegion('westchester').length} listings`,
+    `- [Dog daycare in Fairfield County](${url('/dog-daycare/fairfield-county')}): ${dogDaycareByRegion('fairfield').length} listings`,
+    `- [Dog boarding](${url('/dog-boarding')}): ${boardingBusinesses().length} overnight boarding listings`,
+    `- [Dog training](${url('/dog-training')}): ${trainingBusinesses().length} trainers and training facilities`,
     `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
     `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
     '',
@@ -75,6 +81,9 @@ function body(): string {
     `- [Emergency vets](${url('/emergency-vets')})`,
     `- [Dog groomers](${url('/dog-groomers')})`,
     `- [Self serve dog wash](${url('/self-serve-dog-wash')})`,
+    `- [Dog daycare](${url('/dog-daycare')})`,
+    `- [Dog boarding](${url('/dog-boarding')})`,
+    `- [Dog training](${url('/dog-training')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
     `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,

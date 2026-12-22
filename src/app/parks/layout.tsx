@@ -115,6 +115,10 @@ export default function ParksLayout({
             <Link href="/dog-groomers" className="text-pine-700 font-semibold hover:underline">
               dog groomers
             </Link>
+            ,{' '}
+            <Link href="/dog-daycare" className="text-pine-700 font-semibold hover:underline">
+              dog daycare
+            </Link>
             , and{' '}
             <Link href="/questions" className="text-pine-700 font-semibold hover:underline">
               dog park questions

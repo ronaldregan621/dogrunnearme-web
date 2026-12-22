@@ -24,6 +24,7 @@ import {
   typeStatusLabel,
   toDirectoryPlace,
 } from '@/lib/dogGroomers';
+import { daycareForGroomerSlug, dogDaycarePath } from '@/lib/dogDaycare';
 import { buttonClass } from '@/components/ui/Button';
 
 type PageParams = { slug: string };
@@ -95,6 +96,8 @@ export default async function DogGroomerDetailPage({ params }: { params: Promise
     }))
     .sort((a, c) => a.miles - c.miles)
     .slice(0, 3);
+
+  const relatedDaycare = daycareForGroomerSlug(b.slug);
 
   return (
     <div className="bg-cream py-12">
@@ -201,6 +204,16 @@ export default async function DogGroomerDetailPage({ params }: { params: Promise
         </dl>
 
         <p className="mt-8 text-ink-700">{b.summary}</p>
+
+        {relatedDaycare ? (
+          <p className="mt-6 text-sm text-ink-700">
+            This location also has a{' '}
+            <Link href={dogDaycarePath(relatedDaycare)} className="font-semibold text-pine-800 hover:underline">
+              daycare and boarding page
+            </Link>
+            .
+          </p>
+        ) : null}
 
         {hasMapPin(b) ? (
           <div className="mt-8">
