@@ -33,6 +33,7 @@ const explore = [
   { href: '/dog-boarding', label: 'Dog boarding' },
   { href: '/dog-training', label: 'Dog training' },
   { href: '/dog-friendly-restaurants', label: 'Dog friendly restaurants' },
+  { href: '/low-cost-vets', label: 'Low cost vet care' },
   { href: '/dog-rules', label: 'NYC dog park rules' },
   { href: '/questions', label: 'Questions and answers' },
   { href: '/faq', label: 'FAQ' },

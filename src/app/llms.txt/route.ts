@@ -12,6 +12,7 @@ import {
   allDogFriendlyRestaurants,
   dogFriendlyRestaurantsByRegion,
 } from '@/lib/dogFriendlyRestaurants';
+import { allLowCostVets, lowCostVetsByRegion } from '@/lib/lowCostVets';
 
 // /llms.txt: a plain words summary of the site for AI assistants and search crawlers (llmstxt.org format).
 // Built at build time from the same data as the pages, so every number here traces to data/westchester.
@@ -64,6 +65,9 @@ function body(): string {
     `- [Dog friendly restaurants](${url('/dog-friendly-restaurants')}): ${allDogFriendlyRestaurants.length} restaurants, cafes, and brewery patios in Westchester and Fairfield County`,
     `- [Dog friendly restaurants in Westchester](${url('/dog-friendly-restaurants/westchester')}): ${dogFriendlyRestaurantsByRegion('westchester').length} listings`,
     `- [Dog friendly restaurants in Fairfield County](${url('/dog-friendly-restaurants/fairfield-county')}): ${dogFriendlyRestaurantsByRegion('fairfield').length} listings`,
+    `- [Low cost vet care](${url('/low-cost-vets')}): ${allLowCostVets.length} nonprofit clinics, county rabies clinics, vaccine clinics, and funds in Westchester and Fairfield County`,
+    `- [Low cost vet care in Westchester](${url('/low-cost-vets/westchester')}): ${lowCostVetsByRegion('westchester').length} listings`,
+    `- [Low cost vet care in Fairfield County](${url('/low-cost-vets/fairfield-county')}): ${lowCostVetsByRegion('fairfield').length} listings`,
     `- [NYC dog parks](${url('/parks')}): ${dogParks.length} dog runs in Manhattan, Brooklyn, Queens, the Bronx and Staten Island`,
     `- [Advertise](${url('/advertise')}): featured local sponsor spots for Westchester businesses`,
     '',
@@ -92,6 +96,7 @@ function body(): string {
     `- [Dog boarding](${url('/dog-boarding')})`,
     `- [Dog training](${url('/dog-training')})`,
     `- [Dog friendly restaurants](${url('/dog-friendly-restaurants')})`,
+    `- [Low cost vet care](${url('/low-cost-vets')})`,
     `- [NYC dog rules](${url('/dog-rules')})`,
     `- [Privacy policy](${url('/privacy')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,

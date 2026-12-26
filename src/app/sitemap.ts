@@ -14,6 +14,7 @@ import {
   detailDogFriendlyRestaurants,
   dogFriendlyRestaurantsVerifiedDate,
 } from '@/lib/dogFriendlyRestaurants';
+import { detailLowCostVets, lowCostVetsVerifiedDate } from '@/lib/lowCostVets';
 
 // Every prerendered page, and nothing else. scripts/verify-m4.mjs checks this list against the build output,
 // so a page that is added without a sitemap entry (or an entry that would 404) fails the done tests.
@@ -93,6 +94,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
   ];
 
+  const lowCostVets: MetadataRoute.Sitemap = [
+    page('/low-cost-vets', 0.8, 'weekly', lowCostVetsVerifiedDate),
+    page('/low-cost-vets/westchester', 0.8, 'weekly', lowCostVetsVerifiedDate),
+    page('/low-cost-vets/fairfield-county', 0.8, 'weekly', lowCostVetsVerifiedDate),
+    ...detailLowCostVets().map((p) => page(`/low-cost-vets/${p.slug}`, 0.6, 'weekly', p.checked_date)),
+  ];
+
   const nyc: MetadataRoute.Sitemap = [
     page('/nyc', 0.8, 'weekly'),
     page('/parks', 0.8, 'weekly'),
@@ -121,6 +129,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...dogGroomers,
     ...dogDaycare,
     ...dogFriendlyRestaurants,
+    ...lowCostVets,
     ...nyc,
     ...guides,
   ];

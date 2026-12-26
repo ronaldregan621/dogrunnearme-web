@@ -114,7 +114,11 @@ export default function DogLicensesHubPage() {
         </section>
 
         <p className="mt-12 text-sm text-ink-700">
-          After you license, find a run on{' '}
+          Need a rabies certificate before you license? See{' '}
+          <Link href="/low-cost-vets" className="font-semibold text-pine-800 hover:underline">
+            low cost rabies and vaccine clinics
+          </Link>
+          . After you license, find a run on{' '}
           <Link href="/westchester" className="font-semibold text-pine-800 hover:underline">
             Westchester dog runs
           </Link>{' '}
